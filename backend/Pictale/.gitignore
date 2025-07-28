@@ -160,3 +160,6 @@ buildNumber.properties
 .classpath
 
 # End of https://www.toptal.com/developers/gitignore/api/java,intellij,maven
+
+# Spring Boot 설정 파일 무시
+backend/Pictale/src/main/resources/application.properties
