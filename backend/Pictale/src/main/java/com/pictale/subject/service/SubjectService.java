@@ -1,5 +1,7 @@
 package com.pictale.subject.service;
 
+import com.pictale.common.exception.ErrorCode;
+import com.pictale.common.exception.NotFoundException;
 import com.pictale.subject.domain.Subject;
 import com.pictale.subject.dto.SubjectResponseDto;
 import com.pictale.subject.repository.SubjectRepository;
@@ -23,5 +25,13 @@ public class SubjectService {
                 .map(SubjectResponseDto::of)
                 .toList();
     }
+
+    @Transactional(readOnly = true)
+    public SubjectResponseDto getSubjectById(Long id) {
+        Subject subject = subjectRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException(ErrorCode.SUBJECT_NOT_FOUND));
+        return SubjectResponseDto.of(subject);
+    }
+
 
 }
