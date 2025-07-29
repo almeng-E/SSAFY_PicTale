@@ -1,0 +1,48 @@
+package com.pictale.subject;
+
+import com.pictale.subject.domain.Subject;
+import com.pictale.subject.dto.SubjectResponseDto;
+import com.pictale.subject.repository.SubjectRepository;
+import com.pictale.subject.service.SubjectService;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.BDDMockito.given;
+
+@ExtendWith(MockitoExtension.class)
+class SubjectServiceTest {
+
+    @InjectMocks
+    private SubjectService subjectService;
+
+    @Mock
+    private SubjectRepository subjectRepository;
+
+    @DisplayName("모든 주제를 조회한다.")
+    @Test
+    void getAllSubjects() {
+        // given
+        List<Subject> subjects = List.of(
+                new Subject(1L, "일상"),
+                new Subject(2L, "자연")
+        );
+        given(subjectRepository.findAll()).willReturn(subjects);
+
+        // when
+        List<SubjectResponseDto> result = subjectService.getAllSubjects();
+
+        // then
+        assertThat(result).hasSize(2);
+        assertThat(result.get(0).getSubjectId()).isEqualTo(1L);
+        assertThat(result.get(0).getSubjectName()).isEqualTo("일상");
+        assertThat(result.get(1).getSubjectId()).isEqualTo(2L);
+        assertThat(result.get(1).getSubjectName()).isEqualTo("자연");
+    }
+}
