@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class User {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long userId;
 
     @Column(nullable = false,unique = true)
     private String email;
@@ -36,7 +36,7 @@ public class User {
     @Column(nullable = true)
     private String profileImage;
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private LocalDateTime birthday;
 
     @Column(nullable = false,columnDefinition = "TINYINT(1) DEFAULT 1")
@@ -49,9 +49,9 @@ public class User {
     private LocalDateTime registDate;
 
     @Column(nullable = false,columnDefinition = "TINYINT(1) DEFAULT 0")
-    private boolean publish;
-    public User(Long id,String userName,String profileImage){
-        this.id = id;
+    private boolean publishs;
+    public User(Long userId,String userName,String profileImage){
+        this.userId = userId;
         this.userName = userName;
         this.profileImage = profileImage;
     }
