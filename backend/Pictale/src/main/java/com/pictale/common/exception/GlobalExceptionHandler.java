@@ -2,6 +2,7 @@ package com.pictale.common.exception;
 
 import com.pictale.auth.exception.InvalidRefreshTokenException;
 import com.pictale.common.response.CommonResponse;
+import com.pictale.user.exception.EmailAlreadyExistsException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -32,6 +33,12 @@ public class GlobalExceptionHandler {
     public ResponseEntity<?> handleInvalidRefreshToken(InvalidRefreshTokenException ex) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body(Map.of("error", "invalid_refresh_token", "message", ex.getMessage()));
+    }
+
+    @ExceptionHandler(EmailAlreadyExistsException.class)
+    public ResponseEntity<?> handleEmailAlreadyExistsException(EmailAlreadyExistsException ex){
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(Map.of("error", "Already Exist", "message", ex.getMessage()));
     }
 
 }
