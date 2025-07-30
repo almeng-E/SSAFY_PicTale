@@ -49,7 +49,7 @@ public class User {
     private LocalDateTime registDate;
 
     @Column(nullable = false,columnDefinition = "TINYINT(1) DEFAULT 0")
-    private boolean publishs;
+    private boolean publish;
     public User(Long userId,String userName,String profileImage){
         this.userId = userId;
         this.userName = userName;
