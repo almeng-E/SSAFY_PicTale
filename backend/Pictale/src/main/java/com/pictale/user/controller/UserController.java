@@ -17,8 +17,8 @@ public class UserController {
     private final UserService userService;
 
     @PostMapping()
-    public ResponseEntity<?> register(@RequestBody RegisterRequestDto request){
-        User user = userService.registerUser(request.getEmail(),request.getPassword(),request.getUserName(),request.getNickname(),request.getBirthday());
+    public ResponseEntity<?> register(@RequestBody RegisterRequestDto registerRequestDto){
+        User user = userService.registerUser(registerRequestDto);
         return ResponseEntity.ok("회원가입 성공");
     }
 
