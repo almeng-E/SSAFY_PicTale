@@ -2,7 +2,7 @@ package com.pictale.subject;
 
 import com.pictale.common.exception.NotFoundException;
 import com.pictale.subject.dto.SubjectResponseDto;
-import com.pictale.subject.service.SubjectService;
+import com.pictale.subject.service.SubjectServiceImpl;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,16 +16,16 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SpringBootTest
 @Transactional(readOnly = true) // 읽기만
-class SubjectServiceIntegrationTest {
+class SubjectServiceImplIntegrationTest {
 
     @Autowired
-    private SubjectService subjectService;
+    private SubjectServiceImpl subjectServiceImpl;
 
     @Test
     @DisplayName("실제 MySQL DB에서 주제를 모두 조회한다.")
     void getSubjects_fromDb() {
         // when
-        List<SubjectResponseDto> subjects = subjectService.getAllSubjects();
+        List<SubjectResponseDto> subjects = subjectServiceImpl.getAllSubjects();
 
         // then
         assertThat(subjects).hasSize(5);
@@ -40,7 +40,7 @@ class SubjectServiceIntegrationTest {
         Long subjectId = 3L;
 
         // when
-        SubjectResponseDto subject = subjectService.getSubjectById(subjectId);
+        SubjectResponseDto subject = subjectServiceImpl.getSubjectById(subjectId);
 
         // then
         assertThat(subject.getSubjectId()).isEqualTo(3L);
@@ -55,7 +55,7 @@ class SubjectServiceIntegrationTest {
         Long nonExistentId = 9999L;
 
         // when & then
-        assertThatThrownBy(() -> subjectService.getSubjectById(nonExistentId))
+        assertThatThrownBy(() -> subjectServiceImpl.getSubjectById(nonExistentId))
                 .isInstanceOf(NotFoundException.class)
                 .hasMessageContaining("주제");
     }

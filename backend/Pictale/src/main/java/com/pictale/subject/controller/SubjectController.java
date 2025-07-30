@@ -1,7 +1,7 @@
 package com.pictale.subject.controller;
 
 import com.pictale.subject.dto.SubjectResponseDto;
-import com.pictale.subject.service.SubjectService;
+import com.pictale.subject.service.SubjectServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,17 +16,17 @@ import java.util.List;
 @RequestMapping("/subjects")
 public class SubjectController {
 
-    private final SubjectService subjectService;
+    private final SubjectServiceImpl subjectServiceImpl;
 
     @GetMapping
     public ResponseEntity<List<SubjectResponseDto>> getSubjects(){
-        final List<SubjectResponseDto> subjectResponseDtos = subjectService.getAllSubjects();
+        final List<SubjectResponseDto> subjectResponseDtos = subjectServiceImpl.getAllSubjects();
         return ResponseEntity.ok(subjectResponseDtos);
     }
 
     @GetMapping("/{subjectId}")
     public ResponseEntity<SubjectResponseDto> getSubject(@PathVariable Long subjectId) {
-        return ResponseEntity.ok(subjectService.getSubjectById(subjectId));
+        return ResponseEntity.ok(subjectServiceImpl.getSubjectById(subjectId));
     }
 
 }

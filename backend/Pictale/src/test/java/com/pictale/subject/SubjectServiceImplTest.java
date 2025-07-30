@@ -4,7 +4,7 @@ import com.pictale.common.exception.NotFoundException;
 import com.pictale.subject.domain.Subject;
 import com.pictale.subject.dto.SubjectResponseDto;
 import com.pictale.subject.repository.SubjectRepository;
-import com.pictale.subject.service.SubjectService;
+import com.pictale.subject.service.SubjectServiceImpl;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -20,10 +20,10 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.BDDMockito.given;
 
 @ExtendWith(MockitoExtension.class)
-class SubjectServiceTest {
+class SubjectServiceImplTest {
 
     @InjectMocks
-    private SubjectService subjectService;
+    private SubjectServiceImpl subjectServiceImpl;
 
     @Mock
     private SubjectRepository subjectRepository;
@@ -39,7 +39,7 @@ class SubjectServiceTest {
         given(subjectRepository.findAll()).willReturn(subjects);
 
         // when
-        List<SubjectResponseDto> result = subjectService.getAllSubjects();
+        List<SubjectResponseDto> result = subjectServiceImpl.getAllSubjects();
 
         // then
         assertThat(result).hasSize(2);
@@ -54,7 +54,7 @@ class SubjectServiceTest {
         given(subjectRepository.findById(3L))
                 .willReturn(Optional.of(new Subject(3L, "판타지")));
 
-        SubjectResponseDto result = subjectService.getSubjectById(3L);
+        SubjectResponseDto result = subjectServiceImpl.getSubjectById(3L);
 
         assertThat(result.getSubjectName()).isEqualTo("판타지");
     }
@@ -67,7 +67,7 @@ class SubjectServiceTest {
         given(subjectRepository.findById(invalidId)).willReturn(Optional.empty());
 
         // when & then
-        assertThatThrownBy(() -> subjectService.getSubjectById(invalidId))
+        assertThatThrownBy(() -> subjectServiceImpl.getSubjectById(invalidId))
                 .isInstanceOf(NotFoundException.class)
                 .hasMessageContaining("주제");
     }
