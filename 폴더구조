@@ -1,17 +1,27 @@
-src/
-├── assets/               # 이미지, 폰트, 정적 리소스
-├── components/
-│   ├── atoms/            # 최소 단위 UI 컴포넌트들 (재사용 가능한 기본 조각)
-│   ├── organisms/        # Atom들을 조합한 중간 규모 UI 묶음
-│   └── templates/        # 페이지 레이아웃 및 구조 (Organism 조합 + 배치 담당)
-├── contexts/             # 전역 컨텍스트 (예: AuthContext)
-├── hooks/                # 커스텀 훅
-├── lib/                  # 외부 라이브러리 래퍼
-├── pages/                # 페이지 컴포넌트
-├── routes/               # 라우팅 설정
-├── services/             # API 호출 관련 함수
-├── stores/               # 상태 관리 라이브러리 (예: Zustand)
-├── styles/               # 글로벌 스타일 (CSS/SCSS or Tailwind 설정)
-├── types/                # 공용 TypeScript 인터페이스
-├── utils/                # 유틸 함수들
-└── App.tsx / main.tsx
+frontend/
+├── .vscode/               # VSCode 설정 (선택 사항)
+├── public/                # index.html, 파비콘 등 정적 파일
+├── src/                   # ✨ 실제 소스 코드가 위치하는 곳
+│   ├── assets/            # 이미지, 폰트
+│   ├── components/        # 재사용 가능한 UI 컴포넌트
+│   │   ├── atoms/
+│   │   ├── molecules/
+│   │   └── organisms/
+│   ├── contexts/          # 전역 상태 관리 (Context API)
+│   ├── hooks/             # 커스텀 훅
+│   ├── pages/             # 페이지 단위 컴포넌트
+│   ├── routes/            # 라우팅 설정
+│   ├── services/          # API 통신 관련 로직
+│   ├── stores/            # 전역 상태 관리 (Zustand, Recoil 등)
+│   ├── styles/            # 전역 스타일, 테마
+│   ├── types/             # 공용 타입스크립트 타입
+│   ├── utils/             # 기타 유틸리티 함수
+│   └── main.tsx           # 애플리케이션 진입점
+│
+├── .eslintrc.js           # ✅ ESLint 설정
+├── .gitignore
+├── .prettierrc            # ✅ Prettier 설정
+├── package.json           # ✅ 프로젝트 정보 및 의존성 관리
+├── README.md
+├── tsconfig.json          # ✅ TypeScript 설정
+└── vite.config.ts         # ✅ Vite, Webpack 등 번들러 설정
