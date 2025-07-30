@@ -1,9 +1,8 @@
 package com.pictale.subject;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.pictale.subject.controller.SubjectController;
 import com.pictale.subject.dto.SubjectResponseDto;
-import com.pictale.subject.service.SubjectService;
+import com.pictale.subject.service.SubjectServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,13 +28,13 @@ class SubjectControllerTest {
     private MockMvc mockMvc;
 
     @Autowired
-    private SubjectService subjectService;
+    private SubjectServiceImpl subjectServiceImpl;
 
     @TestConfiguration
     static class MockConfig {
         @Bean
-        public SubjectService subjectService() {
-            return Mockito.mock(SubjectService.class);
+        public SubjectServiceImpl subjectService() {
+            return Mockito.mock(SubjectServiceImpl.class);
         }
     }
 
@@ -46,10 +45,10 @@ class SubjectControllerTest {
                 new SubjectResponseDto(1L, "일상"),
                 new SubjectResponseDto(2L, "자연")
         );
-        Mockito.when(subjectService.getAllSubjects()).thenReturn(mockResponse);
+        Mockito.when(subjectServiceImpl.getAllSubjects()).thenReturn(mockResponse);
 
         // when & then
-        mockMvc.perform(get("/subject").accept(APPLICATION_JSON))
+        mockMvc.perform(get("/subjects").accept(APPLICATION_JSON))
                 .andExpect(status().isOk());
     }
 }

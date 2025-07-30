@@ -5,7 +5,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
 @Getter
-@RequiredArgsConstructor()
+@RequiredArgsConstructor
 public class SubjectResponseDto {
 
     private final Long subjectId;
