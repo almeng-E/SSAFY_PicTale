@@ -6,7 +6,6 @@ import com.pictale.place.dto.response.PlaceResponseDto;
 import com.pictale.place.repository.PlaceRepository;
 import com.pictale.place.service.PlaceServiceImpl;
 import com.pictale.subject.domain.Subject;
-import com.pictale.subject.dto.SubjectResponseDto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -46,8 +45,8 @@ class PlaceServiceImplTest {
 
         // then
         assertThat(result).hasSize(2);
-        assertThat(result.get(0).getPlaceName()).isEqualTo("house");
-        assertThat(result.get(0).getPlaceNameKr()).isEqualTo("집");
+        assertThat(result.getFirst().getPlaceName()).isEqualTo("house");
+        assertThat(result.getFirst().getPlaceNameKr()).isEqualTo("집");
     }
 
     @Test

@@ -1,9 +1,7 @@
 package com.pictale.place.controller;
 
-import com.pictale.place.domain.Place;
 import com.pictale.place.dto.response.PlaceResponseDto;
 import com.pictale.place.service.PlaceService;
-import com.pictale.place.service.PlaceServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
