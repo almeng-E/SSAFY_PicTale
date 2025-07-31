@@ -46,6 +46,13 @@ export default function Focus() {
             background: 'rgba(255,255,255,0.1)',
             textDecoration: 'none'
             }}>집중</Link>
+            <Link to="/center" style={{
+            color: 'white',
+            padding: '0.4rem 0.8rem',
+            borderRadius: '4px',
+            background: 'rgba(255,255,255,0.1)',
+            textDecoration: 'none'
+            }}>중앙</Link>
         </div>
       }
     >
