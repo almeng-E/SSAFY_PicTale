@@ -21,7 +21,7 @@ function Home() {
       }}
       onClick={() => alert('메뉴 클릭!')}
     >
-      🍔 메뉴
+      메뉴
     </button>
   )
 
@@ -74,6 +74,13 @@ function Home() {
         background: 'rgba(255,255,255,0.1)',
         textDecoration: 'none'
       }}>소개</Link>
+      <Link to="/focus" style={{
+        color: 'white',
+        padding: '0.4rem 0.8rem',
+        borderRadius: '4px',
+        background: 'rgba(255,255,255,0.1)',
+        textDecoration: 'none'
+      }}>집중</Link>
     </div>
   )
 
