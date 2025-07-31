@@ -1,5 +1,5 @@
 // src/components/layouts/BaseLayout.tsx
-import { Link } from 'react-router-dom';
+// import { Link } from 'react-router-dom';
 import styles from './BaseLayout.module.css';
 
 // 슬롯 기반 Props 타입 정의
@@ -36,12 +36,7 @@ function BaseLayout({
           {headerCenter}
         </div>
         <div className={styles.headerNav}>
-          {headerRight || (
-            <>
-              <Link to="/" className={styles.navLink}>홈</Link>
-              <Link to="/about" className={styles.navLink}>소개</Link>
-            </>
-          )}
+          {headerRight || null}  
         </div>
       </header>
 
