@@ -47,7 +47,7 @@ class BackgroundControllerTest {
                 .thenReturn(responseDto);
 
         // when & then
-        mockMvc.perform(get("/background")
+        mockMvc.perform(get("/backgrounds")
                         .param("placeId", "1")
                         .param("timeId", "2")
                         .accept(MediaType.APPLICATION_JSON))
