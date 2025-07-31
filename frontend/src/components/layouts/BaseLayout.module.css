@@ -75,7 +75,7 @@
 /* Left Sidebar - 1 */
 .leftSidebar {
   flex: 1;
-  min-width: 0;
+  min-width: 0;  
 }
 
 .sidebarContent {
@@ -103,9 +103,14 @@
 }
 
 /* Right Sidebar - 1 */
+
+.leftSidebar,
 .rightSidebar {
   flex: 1;
   min-width: 0;
+  display: flex; /* flex 컨테이너로 지정 */
+  flex-direction: column; /* 아이템을 세로로 쌓음 */
+  gap: 1rem; /* 아이템 간의 간격 */
 }
 
 /* Footer (Control Bar) 영역 */

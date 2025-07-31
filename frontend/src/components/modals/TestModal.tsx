@@ -1,4 +1,6 @@
 // src/components/modals/TestModal.tsx
+// 테스트용 모달 컴포넌트
+
 import Modal from './Modal';
 
 type TestModalProps = {
