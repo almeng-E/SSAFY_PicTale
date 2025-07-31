@@ -28,7 +28,6 @@ public class PlaceController {
         return ResponseEntity.ok(responseDtos);
     }
 
-
     @GetMapping("/{placeId}")
     public ResponseEntity<PlaceResponseDto> getPlace(@PathVariable Long placeId){
         return ResponseEntity.ok(placeService.getPlaceById(placeId));
