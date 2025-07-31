@@ -1,42 +1,138 @@
 /* src/components/layouts/BaseLayout.module.css */
 .container {
   display: flex;
-  flex-direction: column; /* 세로 정렬 (header, main, controlBar) */
-  width: 100vw;
+  flex-direction: column;
+  width: 100%;
   height: 100vh;
-  background-color: #d3d3d3; /* 전체 배경색 */
+  background-color: #d3d3d3;
+  overflow: hidden;
 }
 
-.header, .controlBar {
+/* Header 영역 */
+.header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   background-color: #808080;
   color: white;
   padding: 0 1rem;
-  height: 60px; /* 고정 높이 */
+  height: 60px;
+  flex-shrink: 0;
 }
 
-.header {
-  justify-content: space-between;
+.headerButton {
+  flex: 0 0 80px;
+  text-align: center;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.headerButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .headerLocation {
-  flex-grow: 1;
+  flex: 1;
   text-align: center;
+  font-weight: bold;
+  font-size: 1.1rem;
 }
 
-.controlBar {
-  justify-content: space-around;
-}
-
-.main {
-  flex-grow: 1; /* 남은 공간을 모두 차지 */
-  padding: 1rem;
+/* Header 네비게이션 */
+.headerNav {
   display: flex;
+  gap: 0.5rem;
+  flex: 0 0 auto;
 }
 
-/* BaseLayout.tsx의 children이 렌더링될 공간 */
-.main > :first-child {
+.navLink {
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  font-size: 0.9rem;
+}
+
+.navLink:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.navLink:active {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Main Content 영역 - 1:6:1 Flexbox */
+.main {
+  flex: 1;
+  display: flex;
+  padding: 1rem;
+  gap: 1rem;
+  overflow: hidden;
+}
+
+/* Left Sidebar - 1 */
+.leftSidebar {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebarContent {
   width: 100%;
+  height: 100%;
   background-color: #a9a9a9;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #666;
+}
+
+/* Main Content - 6 */
+.content {
+  flex: 6;
+  min-width: 0;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Right Sidebar - 1 */
+.rightSidebar {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Footer (Control Bar) 영역 */
+.controlBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background-color: #808080;
+  color: white;
+  height: 60px;
+  flex-shrink: 0;
+}
+
+.controlItem {
+  flex: 1;
+  text-align: center;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border-radius: 4px;
+  margin: 0 0.25rem;
+}
+
+.controlItem:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.controlItem:active {
+  background-color: rgba(255, 255, 255, 0.2);
 }
