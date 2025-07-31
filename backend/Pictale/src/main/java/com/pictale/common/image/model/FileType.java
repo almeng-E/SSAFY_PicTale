@@ -7,7 +7,8 @@ public enum FileType {
     PROFILE("profile/"),
     COVER("tale/cover/"),
     ARTWORK("tale/artwork/"),
-    WORD("word/");
+    WORD("word/"),
+    BACKGROUND("background/");
 
     private final String subDirectory;
 
