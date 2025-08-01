@@ -1,13 +1,20 @@
-import { Routes } from "react-router-dom";
-
-// TODO: Welcome 컴포넌트가 구현되면 import 추가
-// import Welcome from "../pages/onboarding/Welcome";
+import { Routes, Route } from "react-router-dom";
+import WelcomePage from "../pages/onboarding/WelcomePage";
+import LoginPage from "../pages/onboarding/LoginPage";
+import SignupPage from "../pages/onboarding/SignupPage";
+import RegisterPage from "../pages/onboarding/RegisterPage";
+import FindPasswordPage from "../pages/onboarding/FindPasswordPage";
+import OnboardingCompletePage from "../pages/onboarding/OnboardingCompletePage";
 
 export default function OnboardingRoutes() {
   return (
     <Routes>
-      {/* TODO: Welcome 컴포넌트가 구현되면 라우트 추가 */}
-      {/* <Route path="/welcome" element={<Welcome />} /> */}
+      <Route path="/welcome" element={<WelcomePage />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/signup" element={<SignupPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/find-password" element={<FindPasswordPage />} />
+      <Route path="/complete" element={<OnboardingCompletePage />} />
     </Routes>
   );
 }
