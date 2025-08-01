@@ -1,7 +1,6 @@
 package com.pictale.user.controller;
 
-import com.pictale.user.domain.User;
-import com.pictale.user.dto.request.RegisterRequestDto;
+import com.pictale.user.dto.request.UserRegisterRequestDto;
 import com.pictale.user.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -17,8 +16,8 @@ public class UserController {
     private final UserService userService;
 
     @PostMapping()
-    public ResponseEntity<?> register(@RequestBody RegisterRequestDto registerRequestDto){
-        User user = userService.registerUser(registerRequestDto);
+    public ResponseEntity<?> register(@RequestBody UserRegisterRequestDto userRegisterRequestDto){
+        userService.registerUser(userRegisterRequestDto);
         return ResponseEntity.ok("회원가입 성공");
     }
 

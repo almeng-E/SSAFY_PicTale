@@ -1,12 +1,11 @@
 package com.pictale.auth.dto.request;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 
 @Getter
-@NoArgsConstructor
+@AllArgsConstructor
 public class TokenReissueRequestDto {
-    //todo : notnyll 같은거 포함??
     private String accessToken;
     private String refreshToken;
 }

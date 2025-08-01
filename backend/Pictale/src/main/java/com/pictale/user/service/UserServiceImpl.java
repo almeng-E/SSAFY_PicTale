@@ -1,13 +1,14 @@
 package com.pictale.user.service;
 
 import com.pictale.user.domain.User;
-import com.pictale.user.dto.request.RegisterRequestDto;
+import com.pictale.user.dto.request.UserRegisterRequestDto;
 import com.pictale.user.exception.EmailAlreadyExistsException;
 import com.pictale.user.exception.NicknameAlreadyExistsException;
 import com.pictale.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 
@@ -17,12 +18,13 @@ public class UserServiceImpl implements UserService{
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     @Override
-    public User registerUser(RegisterRequestDto registerRequestDto) {
-        String email = registerRequestDto.getEmail();
-        String password = registerRequestDto.getPassword();
-        String userName = registerRequestDto.getUserName();
-        String nickname = registerRequestDto.getNickname();
-        LocalDate birthDay = registerRequestDto.getBirthday();
+    @Transactional
+    public void registerUser(UserRegisterRequestDto userRegisterRequestDto) {
+        String email = userRegisterRequestDto.getEmail();
+        String password = userRegisterRequestDto.getPassword();
+        String userName = userRegisterRequestDto.getUserName();
+        String nickname = userRegisterRequestDto.getNickname();
+        LocalDate birthDay = userRegisterRequestDto.getBirthday();
 
         userRepository.findByEmail(email).ifPresent(user ->{
             throw new EmailAlreadyExistsException();
@@ -33,15 +35,8 @@ public class UserServiceImpl implements UserService{
         });
         String encodedPassword = passwordEncoder.encode(password);
 
-        User user = User.builder()
-                .email(email)
-                .password(encodedPassword)
-                .userName(userName)
-                .nickname(nickname)
-                .birthday(birthDay)
-                .build();
-
-        return userRepository.save(user);
+        User user = User.of(email, encodedPassword, userName, nickname, birthDay);
+        userRepository.save(user);
     }
 
 }

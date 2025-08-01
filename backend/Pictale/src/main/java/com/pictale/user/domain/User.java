@@ -5,7 +5,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import org.springframework.cglib.core.Local;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -23,13 +22,13 @@ public class User {
     @Column(nullable = false,unique = true)
     private String email;
 
-    @Column(nullable = true)
+    @Column
     private String password;
 
-    @Column(nullable = true,length = 50)
+    @Column(length = 50)
     private String oauthProvider;
 
-    @Column(nullable = true)
+    @Column
     private String oauthId;
 
     @Column(nullable = false,length = 50)
@@ -38,7 +37,7 @@ public class User {
     @Column(nullable = false , unique = true,length = 50)
     private String nickname;
 
-    @Column(nullable = true)
+    @Column
     private String profileImage;
 
     @Column(nullable = false)
@@ -59,5 +58,23 @@ public class User {
         this.userId = userId;
         this.userName = userName;
         this.profileImage = profileImage;
+    }
+
+    public User(String email,String userName,String oauthProvider,String oauthId){
+        this.email = email;
+        this.userName = userName;
+        this.oauthProvider = oauthProvider;
+        this.oauthId = oauthId;
+
+    }
+
+    public static User of(String email, String password, String userName, String nickname, LocalDate birthday) {
+        return User.builder()
+                .email(email)
+                .password(password)
+                .userName(userName)
+                .nickname(nickname)
+                .birthday(birthday)
+                .build();
     }
 }
