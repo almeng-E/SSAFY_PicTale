@@ -1,7 +1,7 @@
 // src/components/layouts/TestPagesLayout.tsx
 import React from "react";
 import { Link } from "react-router-dom";
-import BaseLayout from "./coreLayouts/BaseLayout";
+import BaseLayout from "./core-layouts/BaseLayout";
 
 // TestPages 섹션 전용 Props (BaseLayout을 확장)
 type TestPagesLayoutProps = {

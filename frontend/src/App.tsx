@@ -1,18 +1,19 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Home from "./pages/TEST_PAGES/Home";
-import Focus from "./pages/TEST_PAGES/Focus";
-import Center from "./pages/TEST_PAGES/Center";
-import BlankPage from "./pages/TEST_PAGES/BlankPage";
+import { TestPagesRoutes, OnboardingRoutes, RootRoutes } from "./routes";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/test-page/home" element={<Home />} />
-        <Route path="/test-page/focus" element={<Focus />} />
-        <Route path="/test-page/center" element={<Center />} />
-        <Route path="/test-page/blank" element={<BlankPage />} />
+        {/* 루트 라우트 (기본 페이지, 리다이렉트 등) */}
+        <Route path="/*" element={<RootRoutes />} />
+
+        {/* 테스트 페이지들 */}
+        <Route path="/test-page/*" element={<TestPagesRoutes />} />
+
+        {/* 온보딩 페이지들 */}
+        <Route path="/onboarding/*" element={<OnboardingRoutes />} />
       </Routes>
     </BrowserRouter>
   );
