@@ -40,7 +40,7 @@ class BackgroundControllerTest {
         SubjectResponseDto subject = new SubjectResponseDto(1L, "등장인물");
         // given
         PlaceResponseDto place = new PlaceResponseDto(1L, subject,"under-sea", "바닷속");
-        TimezoneResponseDto time = new TimezoneResponseDto(2L, "evening", "저녁");
+        TimezoneResponseDto time = new TimezoneResponseDto(2L, "night", "밤");
         BackgroundResponseDto responseDto = BackgroundResponseDto.of(place, time);
 
         Mockito.when(backgroundService.getBackgroundImage(anyLong(), anyLong()))
@@ -53,7 +53,7 @@ class BackgroundControllerTest {
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.place.placeName").value("under-sea"))
-                .andExpect(jsonPath("$.timezone.timezoneName").value("evening"))
-                .andExpect(jsonPath("$.img").value("/images/backgrounds/under-sea_evening.png"));
+                .andExpect(jsonPath("$.timezone.timezoneName").value("night"))
+                .andExpect(jsonPath("$.img").value("/images/backgrounds/under-sea_night.png"));
     }
 }
