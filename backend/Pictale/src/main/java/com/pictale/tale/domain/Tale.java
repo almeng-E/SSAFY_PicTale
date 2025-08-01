@@ -1,0 +1,56 @@
+package com.pictale.tale.domain;
+
+import com.pictale.scenario.domain.Scenario;
+import com.pictale.subject.domain.Subject;
+import com.pictale.user.domain.User;
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Getter
+@Table(name = "tales")
+@AllArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Builder
+public class Tale {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "tale_id", nullable = false)
+    private Long taleId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "scenario_id", nullable = false)
+    private Scenario scenario;
+
+    @Column(name = "tale_title", nullable = false)
+    private String taleTitle;
+
+    @Column(name = "tale_cover")
+    private String taleCover;
+
+    @Column(name = "publish", nullable = false)
+    private Boolean publish;
+
+    @Column(name = "tale_summary")
+    private String taleSummary;
+
+    @Column(name = "tale_date", nullable = false)
+    private LocalDateTime taleDate;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "subject_id", nullable = false)
+    private Subject subject;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    @Column(name = "reaction_img", nullable = false)
+    private Boolean reactionImg;
+
+    @Column(name = "tale_state", nullable = false)
+    private Boolean taleState;
+}
