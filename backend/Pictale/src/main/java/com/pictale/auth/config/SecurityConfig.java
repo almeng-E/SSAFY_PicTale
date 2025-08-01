@@ -2,7 +2,7 @@ package com.pictale.auth.config;
 
 import com.pictale.auth.jwt.JwtAuthenticationFilter;
 import com.pictale.auth.jwt.JwtTokenProvider;
-import com.pictale.auth.security.CustomUserDetailsService;
+import com.pictale.auth.service.CustomUserDetailsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -48,8 +48,12 @@ public class SecurityConfig {
                 .csrf(csrf ->  csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/v1/auth/login").permitAll()
-//                        .requestMatchers("**").hasAnyAuthority("USER")
+                        .requestMatchers(
+                                "/api/v1/auth/login",
+                                "/api/v1/auth/reissue",
+                                "/api/v1/users",
+                                "/images/**"
+                        ).permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(new JwtAuthenticationFilter(jwtTokenProvider,customUserDetailsService), UsernamePasswordAuthenticationFilter.class);

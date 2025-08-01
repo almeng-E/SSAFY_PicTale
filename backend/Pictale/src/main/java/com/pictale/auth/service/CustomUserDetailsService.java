@@ -1,4 +1,4 @@
-package com.pictale.auth.security;
+package com.pictale.auth.service;
 
 import com.pictale.user.domain.User;
 import com.pictale.user.repository.UserRepository;

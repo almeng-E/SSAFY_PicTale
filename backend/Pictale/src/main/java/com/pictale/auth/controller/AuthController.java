@@ -1,47 +1,34 @@
 package com.pictale.auth.controller;
 
 import com.pictale.auth.dto.request.LoginRequestDto;
+import com.pictale.auth.dto.request.TokenReissueRequestDto;
+import com.pictale.auth.dto.response.JwtTokenResponseDto;
 import com.pictale.auth.dto.response.LoginResponseDto;
-import com.pictale.auth.jwt.JwtTokenProvider;
-import com.pictale.user.domain.User;
-import com.pictale.user.repository.UserRepository;
+import com.pictale.auth.service.AuthService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.web.bind.annotation.*;
 
 @Slf4j
 @RestController
 @RequestMapping("/api/v1/auth")
+@RequiredArgsConstructor
 public class AuthController {
-    private final AuthenticationManager authenticationManager;
-    private final JwtTokenProvider jwtTokenProvider;
-    private final UserRepository userRepository;
+    private final AuthService authService;
 
-    public AuthController(AuthenticationManager authenticationManager,
-                          JwtTokenProvider jwtTokenProvider,
-                          UserRepository userRepository) {
-        this.authenticationManager = authenticationManager;
-        this.jwtTokenProvider = jwtTokenProvider;
-        this.userRepository = userRepository;
-    }
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequestDto loginRequestDto){
-        log.info("email: {}", loginRequestDto.getEmail());
-        log.info("password: {}", loginRequestDto.getPassword());
-        Authentication authentication = authenticationManager.authenticate((
-                new UsernamePasswordAuthenticationToken(loginRequestDto.getEmail(),loginRequestDto.getPassword())
-                ));
+        LoginResponseDto loginResponseDto = authService.login(loginRequestDto);
 
-        User user = userRepository.findByEmail(loginRequestDto.getEmail())
-                .orElseThrow(()->new UsernameNotFoundException("해당 이메일의 유저를 찾을 수 없습니다."));
+        return ResponseEntity.ok(loginResponseDto);
+    }
 
-        String token = jwtTokenProvider.createToken(user.getEmail(),user.isRole());
+    @PostMapping("/reissue")
+    public ResponseEntity<?> reissue(@RequestBody TokenReissueRequestDto tokenReissueRequestDto){
+        JwtTokenResponseDto jwtTokenResponseDto = authService.reissue(tokenReissueRequestDto);
 
-        return ResponseEntity.ok(new LoginResponseDto(token));
+        return ResponseEntity.ok(jwtTokenResponseDto);
     }
 }
