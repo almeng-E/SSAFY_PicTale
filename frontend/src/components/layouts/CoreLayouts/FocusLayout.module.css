@@ -1,0 +1,112 @@
+/* src/components/layouts/FocusLayout.module.css */
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  background-color: #e8f4fd;
+  overflow: hidden;
+}
+
+/* Header 영역 */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #4a90e2;
+  color: white;
+  padding: 0 1rem;
+  height: 60px;
+  flex-shrink: 0;
+}
+
+.headerButton {
+  flex: 0 0 80px;
+  text-align: center;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.headerButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.headerLocation {
+  flex: 1;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* Header 네비게이션 */
+.headerNav {
+  display: flex;
+  gap: 0.5rem;
+  flex: 0 0 auto;
+}
+
+.navLink {
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  font-size: 0.9rem;
+}
+
+.navLink:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.navLink:active {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Main Content 영역 - 사이드바 없이 전체 사용 */
+.main {
+  flex: 1;
+  display: flex;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+/* Main Content - 전체 너비 사용 */
+.content {
+  flex: 1;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 2rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Footer (Control Bar) 영역 */
+.controlBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background-color: #4a90e2; /* 비교를 위해 색상 다르게 */
+  color: white;
+  height: 60px;
+  flex-shrink: 0;
+}
+
+.controlItem {
+  flex: 1;
+  text-align: center;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border-radius: 4px;
+  margin: 0 0.25rem;
+}
+
+.controlItem:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.controlItem:active {
+  background-color: rgba(255, 255, 255, 0.2);
+}
