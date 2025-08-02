@@ -1,24 +1,116 @@
 package com.pictale.user.controller;
 
+import com.pictale.common.image.model.FileType;
+import com.pictale.common.image.model.ImageUploadResponse;
+import com.pictale.common.image.service.ImageService;
+import com.pictale.user.dto.request.GetUserByEmailReqeustDto;
+import com.pictale.user.dto.request.UpdatePasswordRequestDto;
 import com.pictale.user.dto.request.UserRegisterRequestDto;
+import com.pictale.user.dto.request.UserUpdateRequestDto;
+import com.pictale.user.dto.response.UserMyInfoResponseDto;
 import com.pictale.user.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import javax.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/users")
 @RequiredArgsConstructor
 public class UserController {
     private final UserService userService;
+    private final ImageService imageService;
 
     @PostMapping()
-    public ResponseEntity<?> register(@RequestBody UserRegisterRequestDto userRegisterRequestDto){
+    public ResponseEntity<?> register(@RequestBody @Valid UserRegisterRequestDto userRegisterRequestDto){
         userService.registerUser(userRegisterRequestDto);
         return ResponseEntity.ok("회원가입 성공");
+    }
+
+    @GetMapping("/mypage")
+    public ResponseEntity<?> getMyInfo(@AuthenticationPrincipal UserDetails userDetails){
+        if(userDetails == null){
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("인증된 사용자가 아닙니다.");
+        }
+
+        UserMyInfoResponseDto userMyInfoResponseDto = userService.getMyIfno(userDetails.getUsername());
+        return ResponseEntity.ok(userMyInfoResponseDto);
+    }
+
+    @PutMapping()
+    public ResponseEntity<?> updateMyInfo(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @RequestBody @Valid UserUpdateRequestDto userUpdateRequestDto
+    ){
+        if(userDetails == null){
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("인증된 사용자가 아닙니다.");
+        }
+
+        String email = userDetails.getUsername();
+        userService.updateUser(email,userUpdateRequestDto);
+        return ResponseEntity.ok("회원수정 성공");
+    }
+
+    @DeleteMapping()
+    public ResponseEntity<?> deleteUser(
+            @AuthenticationPrincipal UserDetails userDetails
+    ){
+        if(userDetails == null){
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("인증된 사용자가 아닙니다.");
+        }
+
+        String email =  userDetails.getUsername();
+        userService.deleteUser(email);
+        return ResponseEntity.ok("회원이 삭제되었습니다");
+    }
+
+    @PutMapping("/profile-image")
+    public ResponseEntity<?> updateMyProfileImage(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @RequestParam("file")MultipartFile file
+            ){
+
+        if(userDetails == null){
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("인증된 사용자가 아닙니다.");
+        }
+
+        if (file == null || file.isEmpty()) {
+            return ResponseEntity.badRequest().body("파일이 업로드되지 않았습니다.");
+        }
+
+        FileType type = FileType.PROFILE;
+        String email = userDetails.getUsername();
+        ImageUploadResponse imageUploadResponse = imageService.uploadImage(file,type);
+        userService.updateUserProfileImage(imageUploadResponse.getFileUrl(),email);
+        return ResponseEntity.ok("회원 이미지가 수정되었습니다.");
+    }
+
+    @PutMapping("/password-update")
+    public ResponseEntity<?> updatePassword(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @RequestBody @Valid UpdatePasswordRequestDto updatePasswordRequestDto
+
+            ){
+        if(userDetails == null){
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("인증된 사용자가 아닙니다.");
+        }
+        String email = userDetails.getUsername();
+        userService.updatePassword(email,updatePasswordRequestDto);
+        return ResponseEntity.ok("비밀번호 수정이 완료되었습니다.");
+    }
+
+    @GetMapping("/{email}")
+    public ResponseEntity<?> getUserByEmail(@PathVariable String email){
+        //todo : 사용자 이미지 수정하기 부터
+        GetUserByEmailReqeustDto getUserByEmailReqeustDto = new GetUserByEmailReqeustDto(email);
+
+
+        return null;
     }
 
 }

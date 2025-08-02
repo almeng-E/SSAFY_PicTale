@@ -1,5 +1,6 @@
 package com.pictale.user.domain;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -75,6 +76,26 @@ public class User {
                 .userName(userName)
                 .nickname(nickname)
                 .birthday(birthday)
+                .state(true)
+                .role(false)
+                .publish(false)
                 .build();
+    }
+
+    public void updateUserInfo(String userName, LocalDate birthday, String nickname) {
+        this.userName = userName;
+        this.birthday = birthday;
+        this.nickname = nickname;
+    }
+
+    public void updateUserProfileImage(String profileImageUrl){
+        this.profileImage = profileImageUrl;
+    }
+    public void deleteUser() {
+        this.state = false;
+    }
+
+    public void updatePassword(String newPassword) {
+        this.password = newPassword;
     }
 }
