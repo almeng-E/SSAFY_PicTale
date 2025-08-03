@@ -1,0 +1,39 @@
+/* 수정중입니다 */
+
+.icon-label-wrapper {
+  display: inline-block;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.icon-label-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 82px;
+  height: 112px;
+}
+
+.icon-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #b568d5;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.icon-label-text {
+  margin-top: 6px;
+  font-family: 'Cafe24 Ssurround', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 26px;
+  text-align: center;
+  color: #ffffff;
+  text-shadow: -2px -2px 0 #b568d5, 2px -2px 0 #b568d5, -2px 2px 0 #b568d5, 2px 2px 0 #b568d5;
+}
