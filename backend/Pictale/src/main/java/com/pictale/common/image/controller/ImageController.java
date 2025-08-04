@@ -23,4 +23,5 @@ public class ImageController {
         ImageUploadResponse response = imageService.uploadImage(file, type);
         return ResponseEntity.ok(response);
     }
+
 }
