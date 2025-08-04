@@ -31,13 +31,13 @@ public class Scenario {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @Column(name = "scenarios_time", nullable = false)
-    private LocalDateTime scenariosTime;
+    @Column(name = "scenario_time", nullable = false)
+    private LocalDateTime scenarioTime;
 
     @PrePersist
     @PreUpdate
     public void updateTime() {
-        this.scenariosTime = LocalDateTime.now();
+        this.scenarioTime = LocalDateTime.now();
     }
 
 }
