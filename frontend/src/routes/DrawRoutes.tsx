@@ -14,7 +14,7 @@ export default function DrawRoutes() {
       <Route path="/object" element={<DrawObjectPage />} />
       <Route path="/action" element={<DrawActionPage />} />
       <Route path="/emotion" element={<DrawEmotionPage />} />
-      <Route path="/canvas" element={<WordCanvasPage />} />
+      <Route path="/canvas/:wordId" element={<WordCanvasPage />} />
     </Routes>
   );
 }

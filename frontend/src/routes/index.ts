@@ -6,3 +6,4 @@ export { default as RootRoutes } from "./root";
 export { default as DrawRoutes } from "./DrawRoutes";
 export { default as StoryRoutes } from "./StoryRoutes";
 export { default as ParentModeRoutes } from "./ParentModeRoutes";
+export { default as CommunityRoutes } from "./CommunityRoutes";

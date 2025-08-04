@@ -1,11 +1,10 @@
 import React from "react";
-import { useLocation } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import CanvasLayout from "../../components/layouts/CanvasLayout";
 
 const WordCanvasPage: React.FC = () => {
-  const location = useLocation();
-  const searchParams = new URLSearchParams(location.search);
-  const word = searchParams.get("word") || "단어";
+  const { wordId } = useParams<{ wordId: string }>();
+  const word = wordId || "단어";
 
   return (
     <CanvasLayout pageTitle={`${word} 그리기`}>
