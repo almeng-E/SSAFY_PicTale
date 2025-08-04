@@ -4,6 +4,7 @@ import DrawCharaterPage from "../pages/draw/DrawCharaterPage";
 import DrawObjectPage from "../pages/draw/DrawObjectPage";
 import DrawActionPage from "../pages/draw/DrawActionPage";
 import DrawEmotionPage from "../pages/draw/DrawEmotionPage";
+import WordCanvasPage from "../pages/draw/WordCanvasPage";
 
 export default function DrawRoutes() {
   return (
@@ -13,6 +14,7 @@ export default function DrawRoutes() {
       <Route path="/object" element={<DrawObjectPage />} />
       <Route path="/action" element={<DrawActionPage />} />
       <Route path="/emotion" element={<DrawEmotionPage />} />
+      <Route path="/canvas" element={<WordCanvasPage />} />
     </Routes>
   );
 }
