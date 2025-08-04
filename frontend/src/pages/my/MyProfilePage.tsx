@@ -1,5 +1,6 @@
 import React from "react";
 import MyProfileLayout from "../../components/layouts/MyProfileLayout";
+import RoundedPurpleButton from "../../components/atoms/RoundedPurpleButton.tsx";
 
 const MyProfilePage: React.FC = () => {
   return (
@@ -25,6 +26,10 @@ const MyProfilePage: React.FC = () => {
             <li>계정 관리</li>
           </ul>
         </div>
+        <RoundedPurpleButton
+          label="테스트용 입니다"
+          style={{ width: "170px" }}
+        />
       </div>
     </MyProfileLayout>
   );
