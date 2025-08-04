@@ -6,6 +6,7 @@ import {
   RootRoutes,
   MyRoutes,
   DrawRoutes,
+  StorySelectRoutes,
 } from "./routes";
 
 function App() {
@@ -26,6 +27,9 @@ function App() {
 
         {/* 드로잉 관련 페이지들 */}
         <Route path="/draw/*" element={<DrawRoutes />} />
+
+        {/* 스토리 만들기 관련 페이지들 */}
+        <Route path="/story/select/*" element={<StorySelectRoutes />} />
 
         {/* 기타 페이지들 */}
         {/* 여기에 다른 페이지 라우트를 추가할 수 있습니다 */}
