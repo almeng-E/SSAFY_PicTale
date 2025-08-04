@@ -1,5 +1,4 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
 import {
   OnboardingRoutes,
   RootRoutes,
@@ -28,10 +27,7 @@ function App() {
         {/* 부모 모드 페이지들 */}
         <Route path="/parent-mode/*" element={<ParentModeRoutes />} />
         {/* 커뮤니티 페이지들 */}
-        <Route path="/community/*" element={<CommunityRoutes />} />
-
-        {/* 기타 페이지들 */}
-        {/* 여기에 다른 페이지 라우트를 추가할 수 있습니다 */}
+        <Route path="/community/*" element={<CommunityRoutes />} />        
       </Routes>
     </BrowserRouter>
   );
