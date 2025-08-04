@@ -31,7 +31,7 @@ public class Tale {
     @Column(name = "tale_cover")
     private String taleCover;
 
-    @Column(name = "publish", nullable = false)
+    @Column(name = "publish", columnDefinition = "TINYINT(1) DEFAULT 1", nullable = false)
     private Boolean publish;
 
     @Column(name = "tale_summary")
@@ -49,8 +49,8 @@ public class Tale {
     private User user;
 
     @Column(name = "reaction_img", nullable = false)
-    private Boolean reactionImg;
+    private String reactionImg;
 
-    @Column(name = "tale_state", nullable = false)
+    @Column(name = "tale_state", columnDefinition = "TINYINT(1) DEFAULT 0", nullable = false)
     private Boolean taleState;
 }
