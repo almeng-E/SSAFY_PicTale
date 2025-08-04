@@ -3,7 +3,7 @@ import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 
 const SelectObjectPage: React.FC = () => {
   return (
-    <MakeStoryLayout selectTarget="사물을">
+    <MakeStoryLayout pageTitle="사물을 선택해주세요">
       <div style={{ padding: "2rem", textAlign: "center" }}>
         <h1>사물 선택</h1>
         <p>그림책의 주인공을 선택해주세요!</p>

@@ -4,8 +4,8 @@ import { Routes, Route, Navigate } from "react-router-dom";
 export default function RootRoutes() {
   return (
     <Routes>
-      {/* 기본 경로를 테스트 페이지로 리다이렉트 (필요에 따라 수정) */}
-      <Route path="/" element={<Navigate to="/test-page/home" replace />} />
+      {/* 기본 경로를 내 방으로 리다이렉트 (필요에 따라 수정) */}
+      <Route path="/" element={<Navigate to="/my/room" replace />} />
     </Routes>
   );
 }
