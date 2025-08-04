@@ -9,6 +9,7 @@ import com.pictale.common.image.model.ImageUploadResponse;
 import com.pictale.common.image.validate.ImageValidator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -19,6 +20,7 @@ import java.nio.file.Path;
 import java.util.UUID;
 
 @Service
+@Transactional
 @RequiredArgsConstructor
 public class LocalImageServiceImpl implements ImageService {
 
@@ -27,17 +29,17 @@ public class LocalImageServiceImpl implements ImageService {
     @Override
     public ImageUploadResponse uploadImage(MultipartFile file, FileType fileType) {
         ImageValidator.validate(file, imageProperties);
-
         String ext = StringUtils.getFilenameExtension(file.getOriginalFilename());
         String uniqueName = UUID.randomUUID() + "." + ext;
-
         String saveDir = imageProperties.getBasePath() + fileType.getSubDirectory();
         File dir = new File(saveDir);
+
         if (!dir.exists()) {
             dir.mkdirs();
         }
 
         File destination = new File(saveDir + uniqueName);
+
         try {
             file.transferTo(destination);
         } catch (IOException e) {
@@ -45,15 +47,14 @@ public class LocalImageServiceImpl implements ImageService {
         }
 
         String fileUrl = imageProperties.getBaseUrl() + fileType.getSubDirectory() + uniqueName;
-
         return new ImageUploadResponse(fileUrl);
     }
 
     @Override
     public void deleteImage(ImageDeleteRequestDto dto) {
-
         String relative = dto.getFileName();
         String urlPrefix = imageProperties.getBaseUrl();
+
         if (relative.startsWith(urlPrefix)) {
             relative = relative.substring(urlPrefix.length());
         }
@@ -65,7 +66,6 @@ public class LocalImageServiceImpl implements ImageService {
                 .resolve(fileNameOnly)
                 .normalize();
 
-        /* 4) 실제 파일 존재 여부 확인 후 삭제 */
         try {
             if (Files.notExists(target) || !Files.isRegularFile(target)) {
                 throw new FileNotFoundException("해당하는 파일이 없습니다. 파일 경로: "+target);
