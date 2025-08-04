@@ -7,6 +7,7 @@ import {
   MyRoutes,
   DrawRoutes,
   StoryRoutes,
+  ParentModeRoutes,
 } from "./routes";
 
 function App() {
@@ -25,6 +26,8 @@ function App() {
         <Route path="/draw/*" element={<DrawRoutes />} />
         {/* 스토리 만들기 관련 페이지들 */}
         <Route path="/story/*" element={<StoryRoutes />} />
+        {/* 부모 모드 페이지들 */}
+        <Route path="/parent-mode/*" element={<ParentModeRoutes />} />
 
         {/* 기타 페이지들 */}
         {/* 여기에 다른 페이지 라우트를 추가할 수 있습니다 */}
