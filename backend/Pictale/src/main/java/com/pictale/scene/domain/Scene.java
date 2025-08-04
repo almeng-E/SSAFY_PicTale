@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 
 @Entity
 @Getter
+@Table(name = "scenes")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Scene {
 
