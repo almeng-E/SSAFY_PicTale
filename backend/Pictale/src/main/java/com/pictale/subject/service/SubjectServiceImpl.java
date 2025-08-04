@@ -13,12 +13,11 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-@Transactional(readOnly = true)
+@Transactional
 public class SubjectServiceImpl implements SubjectService{
 
     private final SubjectRepository subjectRepository;
 
-    @Transactional
     public List<SubjectResponseDto> getAllSubjects(){
         final List<Subject> subjects = subjectRepository.findAll();
         return subjects.stream()
@@ -26,12 +25,10 @@ public class SubjectServiceImpl implements SubjectService{
                 .toList();
     }
 
-    @Transactional(readOnly = true)
     public SubjectResponseDto getSubjectById(Long id) {
         Subject subject = subjectRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException(ErrorCode.SUBJECT_NOT_FOUND));
         return SubjectResponseDto.of(subject);
     }
-
 
 }

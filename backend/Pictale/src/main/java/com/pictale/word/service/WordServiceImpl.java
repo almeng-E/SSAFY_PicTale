@@ -13,11 +13,10 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-@Transactional(readOnly = true)
+@Transactional
 public class WordServiceImpl implements WordService{
     private final WordRepository wordRepository;
 
-    @Transactional
     @Override
     public List<WordResponseDto> getAllWords() {
         final List<Word> words = wordRepository.findAll();
@@ -26,7 +25,6 @@ public class WordServiceImpl implements WordService{
                 .toList();
     }
 
-    @Transactional(readOnly = true)
     @Override
     public WordResponseDto getWordById(Long id) {
         Word word = wordRepository.findById(id)
@@ -34,7 +32,6 @@ public class WordServiceImpl implements WordService{
         return WordResponseDto.of(word);
     }
 
-    @Transactional
     @Override
     public List<WordResponseDto> getWordsByGroupId(Long groupId) {
         final List<Word> words = wordRepository.findAllByWordGroup_WordGroupId(groupId);

@@ -32,6 +32,7 @@ public class WordImageServiceImpl implements WordImageService {
     private final ImageService imageService;
     private final WordRepository wordRepository;
     private final UserRepository userRepository;
+
     @Override
     public WordImageDetailResponseDto getWordImage(Long wordImageId) {
         WordImage wordImage = wordImageRepository.findById(wordImageId)
@@ -50,7 +51,6 @@ public class WordImageServiceImpl implements WordImageService {
 
     @Override
     public void createWordImage(Long wordId, String userEmail, MultipartFile file) {
-        // 1) 이미지 업로드
         ImageUploadResponse uploadResp = imageService.uploadImage(file, FileType.WORD);
 
         Optional<User> user = userRepository.findByEmail(userEmail);
@@ -60,7 +60,6 @@ public class WordImageServiceImpl implements WordImageService {
         Word word = wordRepository.findById(wordId)
                 .orElseThrow(() -> new NotFoundException(ErrorCode.INVALID_INPUT_VALUE));
 
-
         WordImage wordImage = WordImage.of(
                 uploadResp.getFileUrl(),
                 maxSeq + 1,
@@ -69,8 +68,6 @@ public class WordImageServiceImpl implements WordImageService {
         );
 
         wordImageRepository.save(wordImage);
-
     }
-
 
 }

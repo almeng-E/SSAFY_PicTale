@@ -13,11 +13,10 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-@Transactional(readOnly = true)
+@Transactional
 public class PlaceServiceImpl implements PlaceService{
     private final PlaceRepository placeRepository;
 
-    @Transactional
     @Override
     public List<PlaceResponseDto> getAllPlaces() {
         final List<Place> places = placeRepository.findAll();
@@ -26,7 +25,6 @@ public class PlaceServiceImpl implements PlaceService{
                 .toList();
     }
 
-    @Transactional(readOnly = true)
     @Override
     public PlaceResponseDto getPlaceById(Long id) {
         Place place = placeRepository.findById(id)
@@ -34,7 +32,6 @@ public class PlaceServiceImpl implements PlaceService{
         return PlaceResponseDto.of(place);
     }
 
-    @Transactional
     @Override
     public List<PlaceResponseDto> getPlacesBySubjectId(Long subjectId) {
         final List<Place> places = placeRepository.findAllBySubject_SubjectId(subjectId);

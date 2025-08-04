@@ -11,9 +11,11 @@ import com.pictale.timezone.dto.TimezoneResponseDto;
 import com.pictale.timezone.repository.TimezoneRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class BackgroundServiceImpl implements BackgroundService{
 
     private final PlaceRepository placeRepository;

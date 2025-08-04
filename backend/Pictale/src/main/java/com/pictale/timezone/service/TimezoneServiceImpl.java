@@ -13,12 +13,11 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-@Transactional(readOnly = true)
+@Transactional
 public class TimezoneServiceImpl implements TimezoneService {
 
     private final TimezoneRepository timezoneRepository;
 
-    @Transactional
     public List<TimezoneResponseDto> getAllTimezones(){
         final List<Timezone> timezones = timezoneRepository.findAll();
         return timezones.stream()
@@ -26,10 +25,10 @@ public class TimezoneServiceImpl implements TimezoneService {
                 .toList();
     }
 
-    @Transactional(readOnly = true)
     public TimezoneResponseDto getTimezoneById(Long id){
         Timezone timezone = timezoneRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException(ErrorCode.INVALID_INPUT_VALUE));
         return TimezoneResponseDto.of(timezone);
     }
+
 }
