@@ -1,5 +1,6 @@
 package com.pictale.user.domain;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -8,6 +9,7 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Collection;
 
 @Entity
 @Getter
@@ -75,6 +77,37 @@ public class User {
                 .userName(userName)
                 .nickname(nickname)
                 .birthday(birthday)
+                .state(true)
+                .role(false)
+                .publish(false)
                 .build();
+    }
+
+    public void updateUserInfo(String userName, LocalDate birthday, String nickname) {
+        this.userName = userName;
+        this.birthday = birthday;
+        this.nickname = nickname;
+    }
+
+    public void updateUserProfileImage(String profileImageUrl){
+        this.profileImage = profileImageUrl;
+    }
+    public void deleteUser() {
+        this.state = false;
+    }
+
+    public void updatePassword(String newPassword) {
+        this.password = newPassword;
+    }
+
+    @OneToMany(mappedBy = "follower")
+    private Collection<Follow> follow;
+
+    public Collection<Follow> getFollow() {
+        return follow;
+    }
+
+    public void setFollow(Collection<Follow> follow) {
+        this.follow = follow;
     }
 }

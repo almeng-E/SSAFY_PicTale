@@ -1,11 +1,13 @@
 package com.pictale.auth.dto.response;
 
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 @Getter
+@NoArgsConstructor
 public class JwtTokenResponseDto {
-    private final String accessToken;
-    private final String refreshToken;
+    private String accessToken;
+    private String refreshToken;
 
     public JwtTokenResponseDto(String accessToken,String refreshToken){
         this.accessToken = accessToken;
