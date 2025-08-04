@@ -3,7 +3,7 @@ import DrawSelectLayout from "../../components/layouts/DrawSelectLayout";
 
 const DrawSelectPage: React.FC = () => {
   return (
-    <DrawSelectLayout headerCenter="그림 선택">
+    <DrawSelectLayout pageTitle="그리고 싶은 단어 주제를 골라주세요">
       <div style={{ padding: "2rem", textAlign: "center" }}>
         <h1>그림 선택 페이지</h1>
         <p>여기에서 그릴 주제를 선택합니다.</p>

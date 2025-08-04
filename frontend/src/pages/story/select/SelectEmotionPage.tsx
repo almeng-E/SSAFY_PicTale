@@ -3,7 +3,7 @@ import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 
 const SelectEmotionPage: React.FC = () => {
   return (
-    <MakeStoryLayout selectTarget="감정을">
+    <MakeStoryLayout pageTitle="감정을 선택해주세요">
       <div style={{ padding: "2rem", textAlign: "center" }}>
         <h1>감정 선택</h1>
         <p>그림책에서 표현할 감정을 선택해주세요!</p>

@@ -5,7 +5,7 @@ import BaseLayout from "./core-layouts/BaseLayout";
 // Feeds 섹션 전용 Props
 type FeedsLayoutProps = {
   children: React.ReactNode;
-  nickname?: string; // 닉네임을 받아서 헤더에 표시
+  pageTitle?: string; // 페이지 제목 ("홍길동 그림책 방", "내 피드" 등)
   // 필요시 오버라이드할 수 있는 다른 슬롯들
   leftSidebar?: React.ReactNode;
   rightSidebar?: React.ReactNode;
@@ -14,7 +14,7 @@ type FeedsLayoutProps = {
 
 function FeedsLayout({
   children,
-  nickname = "사용자", // 기본값
+  pageTitle = "내 그림책 방", // 기본값
   leftSidebar,
   rightSidebar,
   footerItems,
@@ -46,8 +46,8 @@ function FeedsLayout({
     </button>
   );
 
-  // 헤더 중앙 - 닉네임 방
-  const headerCenter = `${nickname} 그림책 방`;
+  // 헤더 중앙 - 페이지 제목
+  const headerCenter = pageTitle;
 
   // 마이룸으로 가는 버튼
   const headerRight = (

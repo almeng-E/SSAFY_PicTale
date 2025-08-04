@@ -3,9 +3,9 @@ import CommunityLayout from "../../components/layouts/CommunityLayout";
 
 const FeedsPage: React.FC = () => {
   return (
-    <CommunityLayout pageTitle="커뮤니티 피드">
+    <CommunityLayout pageTitle="이야기 놀이터">
       <div style={{ padding: "2rem", textAlign: "center" }}>
-        <h1>커뮤니티 피드</h1>
+        <h1>이야기 놀이터</h1>
         <p>친구들의 최신 활동과 작품을 확인해보세요!</p>
 
         <div
@@ -16,7 +16,7 @@ const FeedsPage: React.FC = () => {
             borderRadius: "8px",
           }}
         >
-          <p>TODO: 커뮤니티 피드 기능 구현</p>
+          <p>TODO: 이야기 놀이터 기능 구현</p>
           <ul
             style={{ textAlign: "left", maxWidth: "400px", margin: "0 auto" }}
           >

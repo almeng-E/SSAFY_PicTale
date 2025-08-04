@@ -3,7 +3,7 @@ import MyProfileLayout from "../../components/layouts/MyProfileLayout";
 
 const MyProfilePage: React.FC = () => {
   return (
-    <MyProfileLayout nickname="홍길동">
+    <MyProfileLayout pageTitle="나의 프로필">
       <div style={{ padding: "2rem", textAlign: "center" }}>
         <h1>마이 프로필 페이지</h1>
         <p>여기에 프로필 내용이 들어갑니다.</p>
