@@ -1,0 +1,16 @@
+import { Routes, Route } from "react-router-dom";
+import DrawSelectPage from "../pages/draw/DrawSelectPage";
+import DrawCharaterPage from "../pages/draw/DrawCharaterPage";
+import DrawObjectPage from "../pages/draw/DrawObjectPage";
+import DrawActionPage from "../pages/draw/DrawActionPage";
+
+export default function DrawRoutes() {
+  return (
+    <Routes>
+      <Route path="/select" element={<DrawSelectPage />} />
+      <Route path="/character" element={<DrawCharaterPage />} />
+      <Route path="/object" element={<DrawObjectPage />} />
+      <Route path="/action" element={<DrawActionPage />} />
+    </Routes>
+  );
+}
