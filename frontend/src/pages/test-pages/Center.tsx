@@ -1,5 +1,5 @@
 import React from "react";
-import CenterLayout from "../../components/layouts/coreLayouts/CenterLayout";
+import CenterLayout from "../../components/layouts/core-layouts/CenterLayout";
 
 export default function Center() {
   const leftSlot = (
