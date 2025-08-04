@@ -3,6 +3,7 @@ package com.pictale.wordimage.service;
 import com.pictale.common.exception.ErrorCode;
 import com.pictale.common.exception.NotFoundException;
 import com.pictale.common.image.model.FileType;
+import com.pictale.common.image.model.ImageDeleteRequestDto;
 import com.pictale.common.image.model.ImageUploadResponse;
 import com.pictale.common.image.service.ImageService;
 import com.pictale.user.domain.User;
@@ -10,6 +11,7 @@ import com.pictale.user.repository.UserRepository;
 import com.pictale.word.domain.Word;
 import com.pictale.word.repository.WordRepository;
 import com.pictale.wordimage.domain.WordImage;
+import com.pictale.wordimage.dto.request.WordImageDeleteRequestDto;
 import com.pictale.wordimage.dto.response.WordImageDetailResponseDto;
 import com.pictale.wordimage.dto.response.WordImageResponseDto;
 import com.pictale.wordimage.repository.WordImageRepository;
@@ -47,6 +49,15 @@ public class WordImageServiceImpl implements WordImageService {
         return images.stream()
                 .map(WordImageResponseDto::of)
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public void deleteWordImage(WordImageDeleteRequestDto wordImageDeleteRequestDto) {
+        WordImage wordImage = wordImageRepository.findById(wordImageDeleteRequestDto.getWordImageId())
+                .orElseThrow(() -> new EntityNotFoundException("이미지를 찾을 수 없습니다."));
+        imageService.deleteImage(new ImageDeleteRequestDto(wordImage.getImg(),FileType.WORD));
+
+        wordImageRepository.delete(wordImage);
     }
 
     @Override
