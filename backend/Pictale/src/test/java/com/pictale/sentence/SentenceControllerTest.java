@@ -24,7 +24,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 
 @WebMvcTest(controllers = SentenceController.class)
-@Import({SentenceControllerTest.MockConfig.class}) // 전역 예외 처리기가 있다면 여기에 추가
+@Import({SentenceControllerTest.MockConfig.class})
 @WithMockUser
 class SentenceControllerTest {
 

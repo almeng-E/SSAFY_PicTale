@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Transactional
 @RequiredArgsConstructor
 public class SentenceServiceImpl implements SentenceService{
 
@@ -21,7 +22,6 @@ public class SentenceServiceImpl implements SentenceService{
     private final SceneRepository sceneRepository;
 
     @Override
-    @Transactional
     public Long createSentence(SentenceCreateRequestDto requestDto) {
         Scene scene = sceneRepository.findById(requestDto.getSceneId())
                 .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 scene_id입니다."));
@@ -29,16 +29,12 @@ public class SentenceServiceImpl implements SentenceService{
         Long maxSeq = sentenceRepository.findMaxSentenceSeqBySceneId(scene.getSceneId())
                 .orElse(0L);
 
-        Sentence sentence = Sentence.builder()
-                .scene(scene)
-                .sentenceSeq(maxSeq + 1)
-                .build();
+        Sentence sentence = Sentence.of(maxSeq + 1, scene);
 
         return sentenceRepository.save(sentence).getSentenceId();
     }
 
     @Override
-    @Transactional
     public void updateSentenceSeq(SentenceUpdateRequestDto requestDto) {
         Sentence sentence = sentenceRepository.findById(requestDto.getSentenceId())
                 .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 sentence_id입니다."));
@@ -47,7 +43,6 @@ public class SentenceServiceImpl implements SentenceService{
     }
 
     @Override
-    @Transactional
     public void deleteSentence(SentenceDeleteRequestDto requestDto) {
         Sentence sentence = sentenceRepository.findById(requestDto.getSentenceId())
                 .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 sentence_id입니다."));

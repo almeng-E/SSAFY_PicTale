@@ -9,7 +9,6 @@ import lombok.*;
 @Table(name = "sentences")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor
-@Builder
 public class Sentence {
 
     @Id
@@ -22,6 +21,13 @@ public class Sentence {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "scene_id", nullable = false)
     private Scene scene;
+
+    public static Sentence of(Long sentenceSeq, Scene scene) {
+        Sentence sentence = new Sentence();
+        sentence.sentenceSeq = sentenceSeq;
+        sentence.scene = scene;
+        return sentence;
+    }
 
     public void updateSentenceSeq(Long newSeq) {
         this.sentenceSeq = newSeq;

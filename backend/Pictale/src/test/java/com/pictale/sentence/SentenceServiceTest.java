@@ -17,6 +17,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.Optional;
 
@@ -46,11 +47,8 @@ class SentenceServiceTest {
         Scene mockScene = mock(Scene.class);
         when(mockScene.getSceneId()).thenReturn(sceneId);
 
-        Sentence savedSentence = Sentence.builder()
-                .sentenceId(10L)
-                .sentenceSeq(maxSeq + 1)
-                .scene(mockScene)
-                .build();
+        Sentence savedSentence = Sentence.of(maxSeq + 1, mockScene);
+        ReflectionTestUtils.setField(savedSentence, "sentenceId", 10L);
 
         when(sceneRepository.findById(sceneId)).thenReturn(Optional.of(mockScene));
         when(sentenceRepository.findMaxSentenceSeqBySceneId(sceneId)).thenReturn(Optional.of(maxSeq));
