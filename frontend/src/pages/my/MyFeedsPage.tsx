@@ -1,5 +1,5 @@
 import React from "react";
-import FeedsLayout from "../../components/layouts/FeedsLayout";
+import FeedsLayout from "../../components/layouts/MyFeedsLayout";
 
 const MyFeedsPage: React.FC = () => {
   return (

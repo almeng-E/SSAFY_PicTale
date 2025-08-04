@@ -1,5 +1,5 @@
 import React from "react";
-import MakeStoryLayout from "../../../components/layouts/MakeStoryLayout";
+import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 
 const SelectCharacterPage: React.FC = () => {
   return (

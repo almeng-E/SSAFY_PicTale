@@ -1,6 +1,6 @@
 import React from "react";
 import { useParams } from "react-router-dom";
-import CanvasLayout from "../../components/layouts/CanvasLayout";
+import CanvasLayout from "../../components/layouts/DrawCanvasLayout";
 
 const WordCanvasPage: React.FC = () => {
   const { wordId } = useParams<{ wordId: string }>();

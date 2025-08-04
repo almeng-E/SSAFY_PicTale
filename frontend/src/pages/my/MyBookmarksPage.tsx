@@ -1,5 +1,5 @@
 import React from "react";
-import BookMarksLayout from "../../components/layouts/BookMarksLayout";
+import BookMarksLayout from "../../components/layouts/MyBookMarksLayout";
 
 const MyBookmarksPage: React.FC = () => {
   return (

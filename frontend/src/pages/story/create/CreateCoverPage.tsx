@@ -1,5 +1,5 @@
 import React from "react";
-import CreateCoverLayout from "../../../components/layouts/CreateCoverLayout";
+import CreateCoverLayout from "../../../components/layouts/StoryCreateCoverLayout";
 
 const CreateCoverPage: React.FC = () => {
   return (

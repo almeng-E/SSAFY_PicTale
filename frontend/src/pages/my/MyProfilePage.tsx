@@ -1,5 +1,5 @@
 import React from "react";
-import MyProfileLayout from "../../components/layouts/ProfileLayout";
+import MyProfileLayout from "../../components/layouts/MyProfileLayout";
 
 const MyProfilePage: React.FC = () => {
   return (

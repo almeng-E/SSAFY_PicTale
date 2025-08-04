@@ -1,5 +1,5 @@
 import React from "react";
-import CreateScenarioLayout from "../../../components/layouts/CreateScenarioLayout";
+import CreateScenarioLayout from "../../../components/layouts/StoryCreateScenarioLayout";
 
 const CreateScenarioPage: React.FC = () => {
   return (
