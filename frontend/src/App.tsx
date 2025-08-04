@@ -1,21 +1,10 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import React from 'react';
+import Routes from './routes/Route';
 
-import Home from "./pages/TEST_PAGES/Home";
-import Focus from "./pages/TEST_PAGES/Focus";
-import Center from "./pages/TEST_PAGES/Center";
-import BlankPage from "./pages/TEST_PAGES/BlankPage";
-
-function App() {
+const App: React.FC = () => {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/test-page/home" element={<Home />} />
-        <Route path="/test-page/focus" element={<Focus />} />
-        <Route path="/test-page/center" element={<Center />} />
-        <Route path="/test-page/blank" element={<BlankPage />} />
-      </Routes>
-    </BrowserRouter>
+    <Routes />
   );
-}
+};
 
 export default App;
