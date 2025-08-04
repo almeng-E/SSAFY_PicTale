@@ -49,11 +49,11 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
-                                "/api/v1/auth/login",
-                                "/api/v1/auth/reissue",
-                                "/api/v1/users",
+                                "/auth/login",
+                                "/auth/reissue",
+                                "/users",
                                 "/images/**",
-                                "/api/v1/**"
+                                "/**"
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
