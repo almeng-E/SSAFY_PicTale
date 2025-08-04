@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Collection;
 
 @Entity
 @Getter
@@ -97,5 +98,16 @@ public class User {
 
     public void updatePassword(String newPassword) {
         this.password = newPassword;
+    }
+
+    @OneToMany(mappedBy = "follower")
+    private Collection<Follow> follow;
+
+    public Collection<Follow> getFollow() {
+        return follow;
+    }
+
+    public void setFollow(Collection<Follow> follow) {
+        this.follow = follow;
     }
 }

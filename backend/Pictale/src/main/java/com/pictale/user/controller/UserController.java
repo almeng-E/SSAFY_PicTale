@@ -3,10 +3,11 @@ package com.pictale.user.controller;
 import com.pictale.common.image.model.FileType;
 import com.pictale.common.image.model.ImageUploadResponse;
 import com.pictale.common.image.service.ImageService;
-import com.pictale.user.dto.request.GetUserByEmailReqeustDto;
+import com.pictale.user.dto.request.GetUserByEmailRequestDto;
 import com.pictale.user.dto.request.UpdatePasswordRequestDto;
 import com.pictale.user.dto.request.UserRegisterRequestDto;
 import com.pictale.user.dto.request.UserUpdateRequestDto;
+import com.pictale.user.dto.response.GetUserByEmailResponseDto;
 import com.pictale.user.dto.response.UserMyInfoResponseDto;
 import com.pictale.user.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -106,11 +107,9 @@ public class UserController {
 
     @GetMapping("/{email}")
     public ResponseEntity<?> getUserByEmail(@PathVariable String email){
-        //todo : 사용자 이미지 수정하기 부터
-        GetUserByEmailReqeustDto getUserByEmailReqeustDto = new GetUserByEmailReqeustDto(email);
-
-
-        return null;
+        GetUserByEmailRequestDto getUserByEmailRequestDto = new GetUserByEmailRequestDto(email);
+        GetUserByEmailResponseDto getUserByEmailResponseDto = userService.getUserByEmail(getUserByEmailRequestDto);
+        return ResponseEntity.ok(getUserByEmailResponseDto);
     }
 
 }
