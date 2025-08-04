@@ -1,6 +1,12 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import { TestPagesRoutes, OnboardingRoutes, RootRoutes } from "./routes";
+import {
+  TestPagesRoutes,
+  OnboardingRoutes,
+  RootRoutes,
+  MyRoutes,
+  DrawRoutes,
+} from "./routes";
 
 function App() {
   return (
@@ -14,6 +20,15 @@ function App() {
 
         {/* 온보딩 페이지들 */}
         <Route path="/onboarding/*" element={<OnboardingRoutes />} />
+
+        {/* 마이 페이지들 */}
+        <Route path="/my/*" element={<MyRoutes />} />
+
+        {/* 드로잉 관련 페이지들 */}
+        <Route path="/draw/*" element={<DrawRoutes />} />
+
+        {/* 기타 페이지들 */}
+        {/* 여기에 다른 페이지 라우트를 추가할 수 있습니다 */}
       </Routes>
     </BrowserRouter>
   );
