@@ -8,7 +8,7 @@
   overflow: hidden;
 }
 
-/* Header 영역 */
+/* Header 영역 - 1 비율 */
 .header {
   display: flex;
   align-items: center;
@@ -16,8 +16,8 @@
   background-color: #808080;
   color: white;
   padding: 0 1rem;
-  height: 60px;
-  flex-shrink: 0;
+  flex: 1; /* 1 비율 */
+  min-height: 60px;
 }
 
 .headerButton {
@@ -63,9 +63,9 @@
   background-color: rgba(255, 255, 255, 0.3);
 }
 
-/* Main Content 영역 - 1:6:1 Flexbox */
+/* Main Content 영역 - 6 비율 */
 .main {
-  flex: 1;
+  flex: 6; /* 6 비율 */
   display: flex;
   padding: 1rem;
   gap: 1rem;
@@ -75,7 +75,7 @@
 /* Left Sidebar - 1 */
 .leftSidebar {
   flex: 1;
-  min-width: 0;  
+  min-width: 0;
 }
 
 .sidebarContent {
@@ -103,25 +103,24 @@
 }
 
 /* Right Sidebar - 1 */
-
 .leftSidebar,
 .rightSidebar {
   flex: 1;
   min-width: 0;
-  display: flex; /* flex 컨테이너로 지정 */
-  flex-direction: column; /* 아이템을 세로로 쌓음 */
-  gap: 1rem; /* 아이템 간의 간격 */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
-/* Footer (Control Bar) 영역 */
+/* Footer (Control Bar) 영역 - 1 비율 */
 .controlBar {
   display: flex;
   align-items: center;
   justify-content: space-around;
   background-color: #808080;
   color: white;
-  height: 60px;
-  flex-shrink: 0;
+  flex: 1; /* 1 비율 */
+  min-height: 60px;
 }
 
 .controlItem {
