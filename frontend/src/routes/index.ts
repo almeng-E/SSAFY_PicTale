@@ -4,4 +4,4 @@ export { default as OnboardingRoutes } from "./OnboardingRoutes";
 export { default as MyRoutes } from "./MyRoutes";
 export { default as RootRoutes } from "./root";
 export { default as DrawRoutes } from "./DrawRoutes";
-export { default as StorySelectRoutes } from "./StorySelectRoutes"; // Focus 관련 라우트 추가
+export { default as StoryRoutes } from "./StoryRoutes"; // Focus 관련 라우트 추가
