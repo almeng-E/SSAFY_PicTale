@@ -2,7 +2,6 @@ package com.pictale.word.domain;
 
 import com.pictale.wordgroup.domain.WordGroup;
 import jakarta.persistence.*;
-import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -11,7 +10,7 @@ import lombok.NoArgsConstructor;
 @Getter
 @Table(name = "words")
 @AllArgsConstructor
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
 public class Word {
 
     @Id
@@ -25,4 +24,9 @@ public class Word {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "word_group_id", nullable = false)
     private WordGroup wordGroup;
+
+    public static Word of(String word, WordGroup wordGroup) {
+        return new Word(null, word, wordGroup);
+    }
+
 }

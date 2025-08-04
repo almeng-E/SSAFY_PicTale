@@ -2,7 +2,6 @@ package com.pictale.wordgroup.domain;
 
 import com.pictale.wordgroup.dto.WordGroupResponseDto;
 import jakarta.persistence.*;
-import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -11,7 +10,7 @@ import lombok.NoArgsConstructor;
 @Getter
 @Table(name = "word_groups")
 @AllArgsConstructor
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
 public class WordGroup {
 
     @Id
