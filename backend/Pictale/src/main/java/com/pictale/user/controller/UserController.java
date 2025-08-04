@@ -21,7 +21,7 @@ import org.springframework.web.multipart.MultipartFile;
 import javax.validation.Valid;
 
 @RestController
-@RequestMapping("/api/v1/users")
+@RequestMapping("/users")
 @RequiredArgsConstructor
 public class UserController {
     private final UserService userService;
@@ -39,7 +39,7 @@ public class UserController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("인증된 사용자가 아닙니다.");
         }
 
-        UserMyInfoResponseDto userMyInfoResponseDto = userService.getMyIfno(userDetails.getUsername());
+        UserMyInfoResponseDto userMyInfoResponseDto = userService.getMyInfo(userDetails.getUsername());
         return ResponseEntity.ok(userMyInfoResponseDto);
     }
 

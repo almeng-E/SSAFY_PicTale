@@ -1,6 +1,5 @@
 package com.pictale.user.dto.request;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -25,7 +24,6 @@ public class UserRegisterRequestDto {
     private String nickname;
 
     @NotBlank(message = "이름은 필수입니다.")
-    @JsonProperty("user_name")
     private String userName;
 
     private LocalDate birthday;

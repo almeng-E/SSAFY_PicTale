@@ -70,7 +70,7 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
-    public UserMyInfoResponseDto getMyIfno(String email) {
+    public UserMyInfoResponseDto getMyInfo(String email) {
         User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
         int followerCount = followService.countUserFollowers(user.getEmail());
         return UserMyInfoResponseDto.of(user,followerCount);

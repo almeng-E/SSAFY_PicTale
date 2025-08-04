@@ -14,7 +14,7 @@ import javax.validation.Valid;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/follows")
+@RequestMapping("/follows")
 @RequiredArgsConstructor
 public class FollowController {
     private final FollowService followService;

@@ -11,7 +11,7 @@ public interface UserService {
     void registerUser(UserRegisterRequestDto userRegisterRequestDto);
     void updateUser(String email,UserUpdateRequestDto userUpdateRequestDto);
     void deleteUser(String email);
-    UserMyInfoResponseDto getMyIfno(String email);
+    UserMyInfoResponseDto getMyInfo(String email);
     void updateUserProfileImage(String profileImageUrl,String email);
     void updatePassword(String email,UpdatePasswordRequestDto updatePasswordRequestDto);
     GetUserByEmailResponseDto getUserByEmail(GetUserByEmailRequestDto getUserByEmailRequestDto);
