@@ -54,6 +54,6 @@ class BackgroundControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.place.placeName").value("under-sea"))
                 .andExpect(jsonPath("$.timezone.timezoneName").value("night"))
-                .andExpect(jsonPath("$.img").value("/images/backgrounds/under-sea_night.png"));
+                .andExpect(jsonPath("$.img").value("/images/backgrounds/under-sea/under-sea_night.png"));
     }
 }

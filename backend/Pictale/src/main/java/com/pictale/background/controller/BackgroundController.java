@@ -21,6 +21,7 @@ public class BackgroundController {
         BackgroundResponseDto response = backgroundService.getBackgroundImage(placeId, timezoneId);
         return ResponseEntity.ok(response);
     }
+
 }
 
 

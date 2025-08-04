@@ -14,7 +14,8 @@ public class BackgroundResponseDto {
 
     public static BackgroundResponseDto of(PlaceResponseDto placeDto, TimezoneResponseDto timezoneDto) {
         String imageUrl = String.format(
-                "/images/backgrounds/%s_%s.png",
+                "/images/backgrounds/%s/%s_%s.png",
+                placeDto.getPlaceName(),
                 placeDto.getPlaceName(),
                 timezoneDto.getTimezoneName()
         );
