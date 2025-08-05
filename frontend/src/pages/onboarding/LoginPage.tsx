@@ -1,5 +1,6 @@
 import React from "react";
 import OnboardingLayout from "../../components/layouts/OnboardingLayout";
+import { LoginIdInput, LoginPasswordInput } from '../../components/atoms/Input';
 
 const LoginPage: React.FC = () => {
   return (
