@@ -1,6 +1,6 @@
 // src/components/atoms/Typography.tsx
 import React from 'react';
-import styles from '../../styles/Typograpy.module.css';
+import styles from '../../styles/Typography.module.css';
 import type { 
   TypographyProps, 
   TypographyVariant,
