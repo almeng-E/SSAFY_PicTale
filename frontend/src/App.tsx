@@ -1,3 +1,4 @@
+import GlobalAudioPlayer from "./components/layouts/GlobalAudioPlayer";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import {
   OnboardingRoutes,
@@ -12,6 +13,7 @@ import {
 function App() {
   return (
     <BrowserRouter>
+    <GlobalAudioPlayer />
       <Routes>
         {/* 루트 라우트 (기본 페이지, 리다이렉트 등) */}
         <Route path="/*" element={<RootRoutes />} />
