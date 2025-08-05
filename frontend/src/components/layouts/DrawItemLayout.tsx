@@ -3,7 +3,7 @@ import BaseLayout from "./core-layouts/BaseLayout";
 import {
   BackButton,
   HomeButton,
-  DeleteButton,
+  DeleteImageButton,
   ButtonGroup,
 } from "../ui/HeaderButtons";
 
@@ -35,7 +35,7 @@ function DrawItemLayout({
   // 삭제하기 + 마이룸 버튼
   const headerRight = (
     <ButtonGroup>
-      <DeleteButton onDelete={onDelete} />
+      <DeleteImageButton onDelete={onDelete} />
       <HomeButton />
     </ButtonGroup>
   );
