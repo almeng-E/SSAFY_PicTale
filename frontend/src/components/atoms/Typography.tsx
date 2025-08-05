@@ -1,97 +1,78 @@
+// src/components/atoms/Typography.tsx
 import React from 'react';
-import styles from './Typography.module.css';
+import styles from '../../styles/Typograpy.module.css';
+import type { 
+  TypographyProps, 
+  TypographyVariant,
+  SpecificTypographyProps,
+  // TYPOGRAPHY_TAG_MAP,
+  // TYPOGRAPHY_DEFAULT_COLORS,
+  // TYPOGRAPHY_DEFAULT_ALIGN,
+  // TYPOGRAPHY_BORDERED_VARIANTS
+} from '../../types/typography';
 
-// Typography 타입 정의
-export type TypographyVariant = 
-  // Headings - 제목
-  | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
-  // Body Text - 본문
-  | 'body1' | 'body2' | 'bodySmall'
-  // UI Text - UI 요소
-  | 'button' | 'buttonSmall' | 'label' | 'caption'
-  // Special Text - 특수 텍스트
-  | 'display' | 'subtitle' | 'overline';
+// 유틸리티 함수들
+const getDefaultComponent = (variant: TypographyVariant): keyof JSX.IntrinsicElements => {
+  const componentMap: Record<TypographyVariant, keyof JSX.IntrinsicElements> = {
+    // Titles
+    titleL: 'h1',
+    titleM: 'h1',
+    
+    // Subtitles
+    subtitle1: 'h2',
+    subtitle2: 'h2', 
+    subtitle3: 'h2',
+    
+    // Headings
+    h1Modal: 'h1',
+    h1Alarm: 'h1',
+    h2: 'h2',
+    h2Menu: 'h2',
+    h3: 'h3',
+    h4Black: 'h4',
+    h4White: 'h4',
+    
+    // Body & Content
+    body: 'p',
+    helper: 'span',
+    
+    // UI Elements
+    label: 'label',
+    caption: 'span',
+    captionAlarm: 'span',
+    captionCover: 'span',
+    badge: 'span',
+  };
+  return componentMap[variant] || 'p';
+};
 
-export type TypographyColor = 
-  | 'primary' 
-  | 'secondary' 
-  | 'disabled' 
-  | 'error' 
-  | 'warning' 
-  | 'success'
-  | 'white'
-  | 'black';
+const shouldHaveBorder = (variant: TypographyVariant): boolean => {
+  return ['subtitle3', 'h2Menu', 'h3', 'captionCover', 'badge'].includes(variant);
+};
 
-export type TypographyAlign = 'left' | 'center' | 'right' | 'justify';
-
-export type TypographyWeight = 'light' | 'regular' | 'medium' | 'semibold' | 'bold';
-
-export interface TypographyProps {
-  /** 텍스트 변형 스타일 */
-  variant?: TypographyVariant;
-  /** 텍스트 색상 */
-  color?: TypographyColor;
-  /** 텍스트 정렬 */
-  align?: TypographyAlign;
-  /** 폰트 굵기 */
-  weight?: TypographyWeight;
-  /** HTML 태그 오버라이드 */
-  component?: keyof JSX.IntrinsicElements;
-  /** 추가 클래스명 */
-  className?: string;
-  /** 자식 요소 */
-  children: React.ReactNode;
-  /** 기타 HTML 속성 */
-  [key: string]: any;
-}
-
+// 메인 Typography 컴포넌트
 const Typography: React.FC<TypographyProps> = ({
-  variant = 'body1',
+  variant = 'body',
   color = 'primary',
-  align = 'left',
-  weight,
+  align = 'center',
   component,
   className = '',
+  bordered,
   children,
   ...props
 }) => {
-  // 기본 HTML 태그 매핑
-  const getDefaultComponent = (variant: TypographyVariant): keyof JSX.IntrinsicElements => {
-    const componentMap: Record<TypographyVariant, keyof JSX.IntrinsicElements> = {
-      // Headings - 제목
-      h1: 'h1',
-      h2: 'h2', 
-      h3: 'h3',
-      h4: 'h4',
-      h5: 'h5',
-      h6: 'h6',
-      display: 'h1',
-      subtitle: 'h2',
-      
-      // Body Text - 본문
-      body1: 'p',
-      body2: 'p',
-      bodySmall: 'p',
-      
-      // UI Text - UI 요소
-      button: 'span',
-      buttonSmall: 'span',
-      label: 'label',
-      caption: 'span',
-      overline: 'span',
-    };
-    return componentMap[variant] || 'p';
-  };
-
   const Component = component || getDefaultComponent(variant);
+  
+  // 보더 적용 여부 결정 (props로 전달되거나 variant에 따라 자동)
+  const hasBorder = bordered !== undefined ? bordered : shouldHaveBorder(variant);
   
   // CSS 클래스 조합
   const classNames = [
     styles.typography,
     styles[variant],
-    styles[`color-${color}`],
-    styles[`align-${align}`],
-    weight && styles[`weight-${weight}`],
+    color !== 'primary' && styles[`color-${color}`],
+    align !== 'center' && styles[`align-${align}`],
+    hasBorder && styles.bordered,
     className
   ].filter(Boolean).join(' ');
 
@@ -103,117 +84,102 @@ const Typography: React.FC<TypographyProps> = ({
 };
 
 // ==============================================
+// Titles - 메인 타이틀 컴포넌트들
+// ==============================================
+
+export const TitleL: React.FC<SpecificTypographyProps> = (props) => (
+  <Typography variant="titleL" {...props} />
+);
+
+export const TitleM: React.FC<SpecificTypographyProps> = (props) => (
+  <Typography variant="titleM" {...props} />
+);
+
+// ==============================================
+// Subtitles - 서브타이틀 컴포넌트들
+// ==============================================
+
+export const Subtitle1: React.FC<SpecificTypographyProps> = (props) => (
+  <Typography variant="subtitle1" {...props} />
+);
+
+export const Subtitle2: React.FC<SpecificTypographyProps> = (props) => (
+  <Typography variant="subtitle2" {...props} />
+);
+
+export const Subtitle3: React.FC<SpecificTypographyProps> = (props) => (
+  <Typography variant="subtitle3" {...props} />
+);
+
+// ==============================================
 // Headings - 제목 컴포넌트들
 // ==============================================
 
-export const Display: React.FC<Omit<TypographyProps, 'variant'>> = (props) => (
-  <Typography variant="display" {...props} />
+export const H1Modal: React.FC<SpecificTypographyProps> = (props) => (
+  <Typography variant="h1Modal" {...props} />
 );
 
-export const H1: React.FC<Omit<TypographyProps, 'variant'>> = (props) => (
-  <Typography variant="h1" {...props} />
+export const H1Alarm: React.FC<SpecificTypographyProps> = (props) => (
+  <Typography variant="h1Alarm" {...props} />
 );
 
-export const H2: React.FC<Omit<TypographyProps, 'variant'>> = (props) => (
+export const H2: React.FC<SpecificTypographyProps> = (props) => (
   <Typography variant="h2" {...props} />
 );
 
-export const H3: React.FC<Omit<TypographyProps, 'variant'>> = (props) => (
+export const H2Menu: React.FC<SpecificTypographyProps> = (props) => (
+  <Typography variant="h2Menu" {...props} />
+);
+
+export const H3: React.FC<SpecificTypographyProps> = (props) => (
   <Typography variant="h3" {...props} />
 );
 
-export const H4: React.FC<Omit<TypographyProps, 'variant'>> = (props) => (
-  <Typography variant="h4" {...props} />
+export const H4Black: React.FC<SpecificTypographyProps> = (props) => (
+  <Typography variant="h4Black" color="black" {...props} />
 );
 
-export const H5: React.FC<Omit<TypographyProps, 'variant'>> = (props) => (
-  <Typography variant="h5" {...props} />
-);
-
-export const H6: React.FC<Omit<TypographyProps, 'variant'>> = (props) => (
-  <Typography variant="h6" {...props} />
-);
-
-export const Subtitle: React.FC<Omit<TypographyProps, 'variant'>> = (props) => (
-  <Typography variant="subtitle" {...props} />
+export const H4White: React.FC<SpecificTypographyProps> = (props) => (
+  <Typography variant="h4White" color="white" {...props} />
 );
 
 // ==============================================
-// Body Text - 본문 컴포넌트들
+// Body & Content - 본문 컴포넌트들
 // ==============================================
 
-export const Body1: React.FC<Omit<TypographyProps, 'variant'>> = (props) => (
-  <Typography variant="body1" {...props} />
+export const Body: React.FC<SpecificTypographyProps> = (props) => (
+  <Typography variant="body" {...props} />
 );
 
-export const Body2: React.FC<Omit<TypographyProps, 'variant'>> = (props) => (
-  <Typography variant="body2" {...props} />
-);
-
-export const BodySmall: React.FC<Omit<TypographyProps, 'variant'>> = (props) => (
-  <Typography variant="bodySmall" {...props} />
+export const Helper: React.FC<SpecificTypographyProps> = (props) => (
+  <Typography variant="helper" color="white" align="right" {...props} />
 );
 
 // ==============================================
-// UI Text - UI 요소 컴포넌트들
+// UI Elements - UI 요소 컴포넌트들
 // ==============================================
 
-export const ButtonText: React.FC<Omit<TypographyProps, 'variant'>> = (props) => (
-  <Typography variant="button" {...props} />
+export const Label: React.FC<SpecificTypographyProps> = (props) => (
+  <Typography variant="label" color="black" {...props} />
 );
 
-export const ButtonSmallText: React.FC<Omit<TypographyProps, 'variant'>> = (props) => (
-  <Typography variant="buttonSmall" {...props} />
+export const Caption: React.FC<SpecificTypographyProps> = (props) => (
+  <Typography variant="caption" color="white" {...props} />
 );
 
-export const Label: React.FC<Omit<TypographyProps, 'variant'>> = (props) => (
-  <Typography variant="label" {...props} />
+export const CaptionAlarm: React.FC<SpecificTypographyProps> = (props) => (
+  <Typography variant="captionAlarm" color="black" {...props} />
 );
 
-export const Caption: React.FC<Omit<TypographyProps, 'variant'>> = (props) => (
-  <Typography variant="caption" {...props} />
+export const CaptionCover: React.FC<SpecificTypographyProps> = (props) => (
+  <Typography variant="captionCover" color="white" {...props} />
 );
 
-// ==============================================
-// Special Text - 특수 텍스트 컴포넌트들
-// ==============================================
-
-export const Overline: React.FC<Omit<TypographyProps, 'variant'>> = (props) => (
-  <Typography variant="overline" {...props} />
+export const Badge: React.FC<SpecificTypographyProps> = (props) => (
+  <Typography variant="badge" color="white" {...props} />
 );
 
 export default Typography;
 
-// ==============================================
-// 사용 예시
-// ==============================================
-
-/*
-// 기본 사용법
-<Typography variant="h1" color="primary">
-  메인 제목
-</Typography>
-
-// 단축 컴포넌트 사용법
-<H1 color="primary">메인 제목</H1>
-<Body1 color="secondary">본문 텍스트</Body1>
-<Caption color="disabled">캡션 텍스트</Caption>
-
-// 고급 사용법
-<Typography 
-  variant="h2" 
-  color="primary" 
-  align="center"
-  weight="bold"
-  component="div"
-  className="custom-class"
->
-  커스텀 제목
-</Typography>
-
-// PicTale 앱 예시 (이미지 기반)
-<Display color="primary">PicTale</Display>
-<Body1 color="secondary">내 방대로 그리는 그림책 세상</Body1>
-<ButtonText color="white">로그인이 필요해요!</ButtonText>
-<Caption color="disabled">Quickname에 친구 추천 목록 올 예정입니다.</Caption>
-*/
+// 타입도 함께 export
+export type { TypographyProps, SpecificTypographyProps } from '../../types/typography';

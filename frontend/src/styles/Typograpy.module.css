@@ -1,0 +1,670 @@
+/* src/components/atoms/Typography/Typography.module.css */
+
+/* ==============================================
+   폰트 및 CSS 변수 정의
+   ============================================== */
+
+/* 로컬 폰트 정의 */
+@font-face {
+  font-family: 'Cafe24 Moyamoya';
+  src: url('../assets/fonts/Cafe24Moyamoya-Regular-v1.0.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cafe24 Ssurround';
+  src: url('../assets/fonts/Cafe24Ssurround-v2.0.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KoPubWorldDotum';
+  src: url('../assets/fonts/KoPubWorld\ Dotum\ Medium.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KoPubWorldBatang';
+  src: url('../assets/fonts/KoPubWorld\ Batang\ Medium.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GangwonEduPower';
+  src: url('../assets/fonts/GangwonEduPower.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* PicTale Brand Colors */
+  --color-primary: #000000;
+  --color-white: #FFFFFF;
+  --color-purple: #B568D5;
+  --color-teal: #639699;
+  --color-brown: #5B3200;
+  --color-dark-purple: #7710A2;
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(180deg, #B569D5 45.19%, #639699 100%);
+  --gradient-secondary: linear-gradient(90deg, #B568D5 45%, #639699 100%);
+  
+  /* Font Families */
+  --font-moyamoya: 'Cafe24 Moyamoya', cursive;
+  --font-ssurround: 'Cafe24 Ssurround', sans-serif;
+  --font-dotum: 'KoPubWorldDotum', sans-serif;
+  --font-batang: 'KoPubWorldBatang', serif;
+  --font-gangwon: 'GangwonEduPower', sans-serif;
+}
+
+/* ==============================================
+   기본 타이포그래피 스타일
+   ============================================== */
+.typography {
+  margin: 0;
+  padding: 0;
+  font-style: normal;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==============================================
+   Titles - 메인 타이틀 스타일
+   ============================================== */
+
+/* TitleL - 대형 타이틀 */
+.titleL {
+  font-family: var(--font-moyamoya);
+  font-weight: 400;
+  font-size: 128px;
+  line-height: 157px;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* TitleM - 중형 타이틀 */
+.titleM {
+  font-family: var(--font-moyamoya);
+  font-weight: 400;
+  font-size: 96px;
+  line-height: 118px;
+  color: var(--color-white);
+  mix-blend-mode: lighten;
+}
+
+/* ==============================================
+   Subtitles - 서브타이틀 스타일
+   ============================================== */
+
+/* Subtitle1 - 그라디언트 서브타이틀 */
+.subtitle1 {
+  font-family: var(--font-ssurround);
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 62px;
+  background: var(--gradient-secondary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtitle2 - 흰색 서브타이틀 */
+.subtitle2 {
+  font-family: var(--font-ssurround);
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 62px;
+  color: var(--color-white);
+}
+
+/* Subtitle3 - 글자 외곽선 (4px, #B568D5) */
+.subtitle3 {
+  font-family: var(--font-ssurround);
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 62px;
+  color: var(--color-white);
+  text-shadow: 
+    -4px -4px 0 #B568D5,
+    -3px -4px 0 #B568D5,
+    -2px -4px 0 #B568D5,
+    -1px -4px 0 #B568D5,
+     0px -4px 0 #B568D5,
+     1px -4px 0 #B568D5,
+     2px -4px 0 #B568D5,
+     3px -4px 0 #B568D5,
+     4px -4px 0 #B568D5,
+     4px -3px 0 #B568D5,
+     4px -2px 0 #B568D5,
+     4px -1px 0 #B568D5,
+     4px  0px 0 #B568D5,
+     4px  1px 0 #B568D5,
+     4px  2px 0 #B568D5,
+     4px  3px 0 #B568D5,
+     4px  4px 0 #B568D5,
+     3px  4px 0 #B568D5,
+     2px  4px 0 #B568D5,
+     1px  4px 0 #B568D5,
+     0px  4px 0 #B568D5,
+    -1px  4px 0 #B568D5,
+    -2px  4px 0 #B568D5,
+    -3px  4px 0 #B568D5,
+    -4px  4px 0 #B568D5,
+    -4px  3px 0 #B568D5,
+    -4px  2px 0 #B568D5,
+    -4px  1px 0 #B568D5,
+    -4px  0px 0 #B568D5,
+    -4px -1px 0 #B568D5,
+    -4px -2px 0 #B568D5,
+    -4px -3px 0 #B568D5;
+}
+
+/* ==============================================
+   Headings - 제목 스타일
+   ============================================== */
+
+/* H1 Modal */
+.h1Modal {
+  font-family: var(--font-ssurround);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 84px;
+  color: var(--color-white);
+}
+
+/* H1 Alarm */
+.h1Alarm {
+  font-family: var(--font-ssurround);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 126px;
+  color: var(--color-white);
+}
+
+/* H2 */
+.h2 {
+  font-family: var(--font-ssurround);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 84px;
+  color: var(--color-white);
+}
+
+/* H2 Menu - 글자 외곽선 (4px, #5B3200) */
+.h2Menu {
+  font-family: var(--font-ssurround);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 40px;
+  letter-spacing: -0.1em;
+  color: var(--color-white);
+  text-shadow: 
+    -4px -4px 0 #5B3200,
+    -3px -4px 0 #5B3200,
+    -2px -4px 0 #5B3200,
+    -1px -4px 0 #5B3200,
+     0px -4px 0 #5B3200,
+     1px -4px 0 #5B3200,
+     2px -4px 0 #5B3200,
+     3px -4px 0 #5B3200,
+     4px -4px 0 #5B3200,
+     4px -3px 0 #5B3200,
+     4px -2px 0 #5B3200,
+     4px -1px 0 #5B3200,
+     4px  0px 0 #5B3200,
+     4px  1px 0 #5B3200,
+     4px  2px 0 #5B3200,
+     4px  3px 0 #5B3200,
+     4px  4px 0 #5B3200,
+     3px  4px 0 #5B3200,
+     2px  4px 0 #5B3200,
+     1px  4px 0 #5B3200,
+     0px  4px 0 #5B3200,
+    -1px  4px 0 #5B3200,
+    -2px  4px 0 #5B3200,
+    -3px  4px 0 #5B3200,
+    -4px  4px 0 #5B3200,
+    -4px  3px 0 #5B3200,
+    -4px  2px 0 #5B3200,
+    -4px  1px 0 #5B3200,
+    -4px  0px 0 #5B3200,
+    -4px -1px 0 #5B3200,
+    -4px -2px 0 #5B3200,
+    -4px -3px 0 #5B3200;
+}
+
+/* H3 - 글자 외곽선 (4px, #B568D5) */
+.h3 {
+  font-family: var(--font-ssurround);
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 47px;
+  color: var(--color-white);
+  text-shadow: 
+    -4px -4px 0 #B568D5,
+    -3px -4px 0 #B568D5,
+    -2px -4px 0 #B568D5,
+    -1px -4px 0 #B568D5,
+     0px -4px 0 #B568D5,
+     1px -4px 0 #B568D5,
+     2px -4px 0 #B568D5,
+     3px -4px 0 #B568D5,
+     4px -4px 0 #B568D5,
+     4px -3px 0 #B568D5,
+     4px -2px 0 #B568D5,
+     4px -1px 0 #B568D5,
+     4px  0px 0 #B568D5,
+     4px  1px 0 #B568D5,
+     4px  2px 0 #B568D5,
+     4px  3px 0 #B568D5,
+     4px  4px 0 #B568D5,
+     3px  4px 0 #B568D5,
+     2px  4px 0 #B568D5,
+     1px  4px 0 #B568D5,
+     0px  4px 0 #B568D5,
+    -1px  4px 0 #B568D5,
+    -2px  4px 0 #B568D5,
+    -3px  4px 0 #B568D5,
+    -4px  4px 0 #B568D5,
+    -4px  3px 0 #B568D5,
+    -4px  2px 0 #B568D5,
+    -4px  1px 0 #B568D5,
+    -4px  0px 0 #B568D5,
+    -4px -1px 0 #B568D5,
+    -4px -2px 0 #B568D5,
+    -4px -3px 0 #B568D5;
+}
+
+/* H4 Black */
+.h4Black {
+  font-family: var(--font-ssurround);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 84px;
+  color: var(--color-primary);
+}
+
+/* H4 White */
+.h4White {
+  font-family: var(--font-ssurround);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 42px;
+  color: var(--color-white);
+  text-align: right;
+}
+
+/* ==============================================
+   Body & Content - 본문 스타일
+   ============================================== */
+
+/* Body - 본문 */
+.body {
+  font-family: var(--font-batang);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 45px;
+  color: var(--color-primary);
+}
+
+/* Helper - 도움말 텍스트 */
+.helper {
+  font-family: var(--font-dotum);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 31px;
+  color: var(--color-white);
+  text-align: right;
+}
+
+/* ==============================================
+   UI Elements - UI 요소 스타일
+   ============================================== */
+
+/* Label */
+.label {
+  font-family: var(--font-gangwon);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 17px;
+  color: var(--color-primary);
+}
+
+/* Caption */
+.caption {
+  font-family: var(--font-ssurround);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 31px;
+  color: var(--color-white);
+}
+
+/* Caption Alarm */
+.captionAlarm {
+  font-family: var(--font-ssurround);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 31px;
+  color: var(--color-primary);
+}
+
+/* Caption Cover - 글자 외곽선 (3px, #7710A2) */
+.captionCover {
+  font-family: var(--font-ssurround);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 17px;
+  color: var(--color-white);
+  text-shadow: 
+    -3px -3px 0 #7710A2,
+    -2px -3px 0 #7710A2,
+    -1px -3px 0 #7710A2,
+     0px -3px 0 #7710A2,
+     1px -3px 0 #7710A2,
+     2px -3px 0 #7710A2,
+     3px -3px 0 #7710A2,
+     3px -2px 0 #7710A2,
+     3px -1px 0 #7710A2,
+     3px  0px 0 #7710A2,
+     3px  1px 0 #7710A2,
+     3px  2px 0 #7710A2,
+     3px  3px 0 #7710A2,
+     2px  3px 0 #7710A2,
+     1px  3px 0 #7710A2,
+     0px  3px 0 #7710A2,
+    -1px  3px 0 #7710A2,
+    -2px  3px 0 #7710A2,
+    -3px  3px 0 #7710A2,
+    -3px  2px 0 #7710A2,
+    -3px  1px 0 #7710A2,
+    -3px  0px 0 #7710A2,
+    -3px -1px 0 #7710A2,
+    -3px -2px 0 #7710A2;
+  align-items: flex-end;
+}
+
+/* Badge - 글자 외곽선 (4px, #B568D5) */
+.badge {
+  font-family: var(--font-ssurround);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 26px;
+  color: var(--color-white);
+  text-shadow: 
+    -4px -4px 0 #B568D5,
+    -3px -4px 0 #B568D5,
+    -2px -4px 0 #B568D5,
+    -1px -4px 0 #B568D5,
+     0px -4px 0 #B568D5,
+     1px -4px 0 #B568D5,
+     2px -4px 0 #B568D5,
+     3px -4px 0 #B568D5,
+     4px -4px 0 #B568D5,
+     4px -3px 0 #B568D5,
+     4px -2px 0 #B568D5,
+     4px -1px 0 #B568D5,
+     4px  0px 0 #B568D5,
+     4px  1px 0 #B568D5,
+     4px  2px 0 #B568D5,
+     4px  3px 0 #B568D5,
+     4px  4px 0 #B568D5,
+     3px  4px 0 #B568D5,
+     2px  4px 0 #B568D5,
+     1px  4px 0 #B568D5,
+     0px  4px 0 #B568D5,
+    -1px  4px 0 #B568D5,
+    -2px  4px 0 #B568D5,
+    -3px  4px 0 #B568D5,
+    -4px  4px 0 #B568D5,
+    -4px  3px 0 #B568D5,
+    -4px  2px 0 #B568D5,
+    -4px  1px 0 #B568D5,
+    -4px  0px 0 #B568D5,
+    -4px -1px 0 #B568D5,
+    -4px -2px 0 #B568D5,
+    -4px -3px 0 #B568D5;
+  text-align: center;
+}
+
+/* ==============================================
+   Color Overrides - 색상 오버라이드
+   ============================================== */
+
+.color-white {
+  color: var(--color-white) !important;
+}
+
+.color-black {
+  color: var(--color-primary) !important;
+}
+
+.color-gradient.titleL,
+.color-gradient.subtitle1 {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent !important;
+}
+
+.color-gradient.subtitle2,
+.color-gradient.subtitle3 {
+  background: var(--gradient-secondary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent !important;
+}
+
+/* ==============================================
+   Alignment Overrides - 정렬 오버라이드
+   ============================================== */
+
+.align-left {
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+.align-right {
+  text-align: right !important;
+  justify-content: flex-end !important;
+}
+
+.align-center {
+  text-align: center !important;
+  justify-content: center !important;
+}
+
+/* ==============================================
+   Border Utilities - 글자 외곽선 유틸리티  
+   ============================================== */
+
+.bordered.subtitle3 {
+  text-shadow: 
+    -4px -4px 0 #B568D5, -3px -4px 0 #B568D5, -2px -4px 0 #B568D5, -1px -4px 0 #B568D5, 0px -4px 0 #B568D5,
+     1px -4px 0 #B568D5,  2px -4px 0 #B568D5,  3px -4px 0 #B568D5,  4px -4px 0 #B568D5, 4px -3px 0 #B568D5,
+     4px -2px 0 #B568D5,  4px -1px 0 #B568D5,  4px  0px 0 #B568D5,  4px  1px 0 #B568D5, 4px  2px 0 #B568D5,
+     4px  3px 0 #B568D5,  4px  4px 0 #B568D5,  3px  4px 0 #B568D5,  2px  4px 0 #B568D5, 1px  4px 0 #B568D5,
+     0px  4px 0 #B568D5, -1px  4px 0 #B568D5, -2px  4px 0 #B568D5, -3px  4px 0 #B568D5, -4px  4px 0 #B568D5,
+    -4px  3px 0 #B568D5, -4px  2px 0 #B568D5, -4px  1px 0 #B568D5, -4px  0px 0 #B568D5, -4px -1px 0 #B568D5,
+    -4px -2px 0 #B568D5, -4px -3px 0 #B568D5;
+}
+
+.bordered.h2Menu {
+  text-shadow: 
+    -4px -4px 0 #5B3200, -3px -4px 0 #5B3200, -2px -4px 0 #5B3200, -1px -4px 0 #5B3200, 0px -4px 0 #5B3200,
+     1px -4px 0 #5B3200,  2px -4px 0 #5B3200,  3px -4px 0 #5B3200,  4px -4px 0 #5B3200, 4px -3px 0 #5B3200,
+     4px -2px 0 #5B3200,  4px -1px 0 #5B3200,  4px  0px 0 #5B3200,  4px  1px 0 #5B3200, 4px  2px 0 #5B3200,
+     4px  3px 0 #5B3200,  4px  4px 0 #5B3200,  3px  4px 0 #5B3200,  2px  4px 0 #5B3200, 1px  4px 0 #5B3200,
+     0px  4px 0 #5B3200, -1px  4px 0 #5B3200, -2px  4px 0 #5B3200, -3px  4px 0 #5B3200, -4px  4px 0 #5B3200,
+    -4px  3px 0 #5B3200, -4px  2px 0 #5B3200, -4px  1px 0 #5B3200, -4px  0px 0 #5B3200, -4px -1px 0 #5B3200,
+    -4px -2px 0 #5B3200, -4px -3px 0 #5B3200;
+}
+
+.bordered.h3 {
+  text-shadow: 
+    -4px -4px 0 #B568D5, -3px -4px 0 #B568D5, -2px -4px 0 #B568D5, -1px -4px 0 #B568D5, 0px -4px 0 #B568D5,
+     1px -4px 0 #B568D5,  2px -4px 0 #B568D5,  3px -4px 0 #B568D5,  4px -4px 0 #B568D5, 4px -3px 0 #B568D5,
+     4px -2px 0 #B568D5,  4px -1px 0 #B568D5,  4px  0px 0 #B568D5,  4px  1px 0 #B568D5, 4px  2px 0 #B568D5,
+     4px  3px 0 #B568D5,  4px  4px 0 #B568D5,  3px  4px 0 #B568D5,  2px  4px 0 #B568D5, 1px  4px 0 #B568D5,
+     0px  4px 0 #B568D5, -1px  4px 0 #B568D5, -2px  4px 0 #B568D5, -3px  4px 0 #B568D5, -4px  4px 0 #B568D5,
+    -4px  3px 0 #B568D5, -4px  2px 0 #B568D5, -4px  1px 0 #B568D5, -4px  0px 0 #B568D5, -4px -1px 0 #B568D5,
+    -4px -2px 0 #B568D5, -4px -3px 0 #B568D5;
+}
+
+.bordered.captionCover {
+  text-shadow: 
+    -3px -3px 0 #7710A2, -2px -3px 0 #7710A2, -1px -3px 0 #7710A2, 0px -3px 0 #7710A2, 1px -3px 0 #7710A2,
+     2px -3px 0 #7710A2,  3px -3px 0 #7710A2,  3px -2px 0 #7710A2, 3px -1px 0 #7710A2, 3px  0px 0 #7710A2,
+     3px  1px 0 #7710A2,  3px  2px 0 #7710A2,  3px  3px 0 #7710A2, 2px  3px 0 #7710A2, 1px  3px 0 #7710A2,
+     0px  3px 0 #7710A2, -1px  3px 0 #7710A2, -2px  3px 0 #7710A2, -3px  3px 0 #7710A2, -3px  2px 0 #7710A2,
+    -3px  1px 0 #7710A2, -3px  0px 0 #7710A2, -3px -1px 0 #7710A2, -3px -2px 0 #7710A2;
+}
+
+.bordered.badge {
+  text-shadow: 
+    -4px -4px 0 #B568D5, -3px -4px 0 #B568D5, -2px -4px 0 #B568D5, -1px -4px 0 #B568D5, 0px -4px 0 #B568D5,
+     1px -4px 0 #B568D5,  2px -4px 0 #B568D5,  3px -4px 0 #B568D5,  4px -4px 0 #B568D5, 4px -3px 0 #B568D5,
+     4px -2px 0 #B568D5,  4px -1px 0 #B568D5,  4px  0px 0 #B568D5,  4px  1px 0 #B568D5, 4px  2px 0 #B568D5,
+     4px  3px 0 #B568D5,  4px  4px 0 #B568D5,  3px  4px 0 #B568D5,  2px  4px 0 #B568D5, 1px  4px 0 #B568D5,
+     0px  4px 0 #B568D5, -1px  4px 0 #B568D5, -2px  4px 0 #B568D5, -3px  4px 0 #B568D5, -4px  4px 0 #B568D5,
+    -4px  3px 0 #B568D5, -4px  2px 0 #B568D5, -4px  1px 0 #B568D5, -4px  0px 0 #B568D5, -4px -1px 0 #B568D5,
+    -4px -2px 0 #B568D5, -4px -3px 0 #B568D5;
+}
+
+/* ==============================================
+   Responsive Design - 반응형 디자인
+   ============================================== */
+
+/* 모바일 (768px 이하) */
+@media (max-width: 768px) {
+  .titleL {
+    font-size: 64px;
+    line-height: 78px;
+  }
+  
+  .titleM {
+    font-size: 48px;
+    line-height: 59px;
+  }
+  
+  .subtitle1,
+  .subtitle2,
+  .subtitle3 {
+    font-size: 32px;
+    line-height: 42px;
+  }
+  
+  .h2,
+  .h2Menu,
+  .h1Modal,
+  .h1Alarm {
+    font-size: 28px;
+    line-height: 36px;
+  }
+  
+  .h3 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+  
+  .h4Black,
+  .h4White {
+    font-size: 20px;
+    line-height: 28px;
+  }
+  
+  .body {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  
+  .helper {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  
+  .caption,
+  .captionAlarm,
+  .captionCover {
+    font-size: 16px;
+    line-height: 22px;
+  }
+  
+  .badge {
+    font-size: 14px;
+    line-height: 18px;
+  }
+  
+  .label {
+    font-size: 24px;
+    line-height: 12px;
+  }
+}
+
+/* 태블릿 (769px ~ 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .titleL {
+    font-size: 96px;
+    line-height: 118px;
+  }
+  
+  .titleM {
+    font-size: 72px;
+    line-height: 88px;
+  }
+  
+  .subtitle1,
+  .subtitle2,
+  .subtitle3 {
+    font-size: 40px;
+    line-height: 52px;
+  }
+}
+
+/* ==============================================
+   Accessibility & Utilities
+   ============================================== */
+
+/* 포커스 상태 */
+.typography:focus {
+  outline: 2px solid var(--color-purple);
+  outline-offset: 2px;
+}
+
+/* 선택 불가능한 텍스트 */
+.typography.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 말줄임표 */
+.typography.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 애니메이션 */
+.typography.animated {
+  transition: all 0.3s ease;
+}
+
+.typography.animated:hover {
+  transform: translateY(-2px);
+}
