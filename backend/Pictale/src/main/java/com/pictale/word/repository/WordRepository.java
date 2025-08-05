@@ -9,4 +9,7 @@ import java.util.List;
 @Repository
 public interface WordRepository extends JpaRepository<Word,Long> {
     List<Word> findAllByWordGroup_WordGroupId(Long wordGroupId);
+    List<Word> findAllBySubject_SubjectId(Long subjectId);
+    List<Word> findAllBySubject_SubjectIdAndWordGroup_WordGroupId(Long subjectId, Long wordGroupId);
+
 }
