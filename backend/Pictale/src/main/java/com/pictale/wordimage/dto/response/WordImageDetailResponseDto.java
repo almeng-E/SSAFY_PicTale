@@ -11,14 +11,14 @@ public class WordImageDetailResponseDto {
 
     private Long wordImageId;
     private String img;
-    private Long wordImgSeq;
+    private String wordImageCaption;
     private WordResponseDto word;
 
     public static WordImageDetailResponseDto of(WordImage wordImage) {
         return new WordImageDetailResponseDto(
                 wordImage.getWordImageId(),
                 wordImage.getImg(),
-                wordImage.getWordImgSeq(),
+                wordImage.getWordImageCaption(),
                 WordResponseDto.of(wordImage.getWord())
         );
     }
