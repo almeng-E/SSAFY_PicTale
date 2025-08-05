@@ -12,12 +12,6 @@ public interface WordImageService {
     // Create
     void createWordImage(Long wordId, String userEmail, MultipartFile file);
 
-    // Read - 단일 조회
-    WordImageDetailResponseDto getWordImage(Long wordImageId);
-
-    // Read - 단어별 전체 이미지 조회
-    List<WordImageResponseDto> getWordImagesByWordId(Long wordId);
-
-    void deleteWordImage(WordImageDeleteRequestDto wordImageDeleteRequestDto);
+    void deleteWordImage(WordImageDeleteRequestDto wordImageDeleteRequestDto, String userEmail);
 
 }

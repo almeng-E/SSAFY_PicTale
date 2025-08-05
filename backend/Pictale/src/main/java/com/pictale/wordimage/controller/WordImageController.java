@@ -2,6 +2,7 @@ package com.pictale.wordimage.controller;
 
 import com.pictale.wordimage.dto.request.WordImageDeleteRequestDto;
 import com.pictale.wordimage.service.WordImageService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -10,8 +11,9 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+
 @RestController
-@RequestMapping("/words/images/")
+@RequestMapping("/words/images")
 @RequiredArgsConstructor
 public class WordImageController {
 
@@ -32,9 +34,11 @@ public class WordImageController {
 
     @DeleteMapping
     public ResponseEntity<?> deleteWordImage(
-            @RequestParam WordImageDeleteRequestDto wordImageDeleteRequestDto
+            @RequestBody @Valid WordImageDeleteRequestDto wordImageDeleteRequestDto,
+            @AuthenticationPrincipal UserDetails userDetails
     ){
-        wordImageService.deleteWordImage(wordImageDeleteRequestDto);
+        String email = userDetails.getUsername();
+        wordImageService.deleteWordImage(wordImageDeleteRequestDto, email);
 
         return ResponseEntity.status(HttpStatus.OK).build();
     }

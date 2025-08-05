@@ -22,8 +22,8 @@ public class WordImage {
     @Column(name = "img", nullable = false)
     private String img;
 
-    @Column(name = "word_img_seq", nullable = false)
-    private Long wordImgSeq;
+    @Column(name = "word_img_caption", nullable = false)
+    private String wordImageCaption;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "word_id")
@@ -33,11 +33,11 @@ public class WordImage {
     @JoinColumn(name = "user_id")
     private User user;
 
-    public static WordImage of(String img, Long wordImgSeq, Word word, User user) {
+    public static WordImage of(String img, String wordImageCaption, Word word, User user) {
         return new WordImage(
                 null,
                 img,
-                wordImgSeq,
+                wordImageCaption,
                 word,
                 user
         );

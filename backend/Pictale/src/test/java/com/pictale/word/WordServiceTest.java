@@ -7,6 +7,8 @@ import com.pictale.word.repository.WordRepository;
 import com.pictale.word.service.WordService;
 import com.pictale.word.service.WordServiceImpl;
 import com.pictale.wordgroup.domain.WordGroup;
+import com.pictale.wordimage.repository.WordImageRepository;
+import com.pictale.wordimage.service.WordImageService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -21,11 +23,12 @@ public class WordServiceTest {
 
     private WordRepository wordRepository;
     private WordService wordService;
+    private WordImageRepository wordImageRepository;
 
     @BeforeEach
     void setUp() {
         wordRepository = mock(WordRepository.class);
-        wordService = new WordServiceImpl(wordRepository);
+        wordService = new WordServiceImpl(wordRepository, wordImageRepository);
     }
 
     @Test

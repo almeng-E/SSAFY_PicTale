@@ -1,5 +1,6 @@
 package com.pictale.wordimage.service;
 
+import com.pictale.auth.exception.UserNotFoundException;
 import com.pictale.common.exception.ErrorCode;
 import com.pictale.common.exception.NotFoundException;
 import com.pictale.common.image.model.FileType;
@@ -12,18 +13,15 @@ import com.pictale.word.domain.Word;
 import com.pictale.word.repository.WordRepository;
 import com.pictale.wordimage.domain.WordImage;
 import com.pictale.wordimage.dto.request.WordImageDeleteRequestDto;
-import com.pictale.wordimage.dto.response.WordImageDetailResponseDto;
-import com.pictale.wordimage.dto.response.WordImageResponseDto;
 import com.pictale.wordimage.repository.WordImageRepository;
-import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -36,26 +34,17 @@ public class WordImageServiceImpl implements WordImageService {
     private final UserRepository userRepository;
 
     @Override
-    public WordImageDetailResponseDto getWordImage(Long wordImageId) {
-        WordImage wordImage = wordImageRepository.findById(wordImageId)
-                .orElseThrow(() -> new EntityNotFoundException("이미지를 찾을 수 없습니다."));
+    public void deleteWordImage(WordImageDeleteRequestDto dto, String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(UserNotFoundException::new);
 
-        return WordImageDetailResponseDto.of(wordImage);
-    }
+        WordImage wordImage = wordImageRepository
+                .findByWordImageIdAndUser_UserId(dto.getWordImageId(), user.getUserId())
+                .orElseThrow(() -> new AccessDeniedException("본인이 업로드한 이미지만 삭제할 수 있습니다."));
 
-    @Override
-    public List<WordImageResponseDto> getWordImagesByWordId(Long wordId) {
-        List<WordImage> images = wordImageRepository.findAllByWord_WordIdOrderByWordImgSeqAsc(wordId);
-        return images.stream()
-                .map(WordImageResponseDto::of)
-                .collect(Collectors.toList());
-    }
-
-    @Override
-    public void deleteWordImage(WordImageDeleteRequestDto wordImageDeleteRequestDto) {
-        WordImage wordImage = wordImageRepository.findById(wordImageDeleteRequestDto.getWordImageId())
-                .orElseThrow(() -> new EntityNotFoundException("이미지를 찾을 수 없습니다."));
-        imageService.deleteImage(new ImageDeleteRequestDto(wordImage.getImg(),FileType.WORD));
+        imageService.deleteImage(
+                new ImageDeleteRequestDto(wordImage.getImg(), FileType.WORD)
+        );
 
         wordImageRepository.delete(wordImage);
     }
@@ -66,14 +55,15 @@ public class WordImageServiceImpl implements WordImageService {
 
         Optional<User> user = userRepository.findByEmail(userEmail);
 
-        Long maxSeq = wordImageRepository.findMaxSeqByUserIdAndWordId(user.get().getUserId(), wordId);
-
         Word word = wordRepository.findById(wordId)
                 .orElseThrow(() -> new NotFoundException(ErrorCode.INVALID_INPUT_VALUE));
 
+        //임시값 추후 gpt를 통해 그림에 대한 설명이 첨부될 예정
+        String imageCaption = "imageCaption";
+
         WordImage wordImage = WordImage.of(
                 uploadResp.getFileUrl(),
-                maxSeq + 1,
+                imageCaption,
                 word,
                 user.get()
         );
