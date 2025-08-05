@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useState } from "react";
 import type { ReactNode } from "react";
 
 export type DrawingColor =
@@ -21,22 +21,14 @@ export interface DrawingContextType {
   setBrushSize: (size: number) => void;
 }
 
-export const DrawingContext = createContext<DrawingContextType | undefined>(
-  undefined
-);
-
-export const useDrawing = () => {
-  const context = useContext(DrawingContext);
-  if (!context) {
-    throw new Error("useDrawing must be used within a DrawingProvider");
-  }
-  return context;
-};
+// Context는 내부에서만 사용
+const DrawingContext = createContext<DrawingContextType | undefined>(undefined);
 
 interface DrawingProviderProps {
   children: ReactNode;
 }
 
+// Provider만 export
 export const DrawingProvider: React.FC<DrawingProviderProps> = ({
   children,
 }) => {
@@ -59,3 +51,6 @@ export const DrawingProvider: React.FC<DrawingProviderProps> = ({
     </DrawingContext.Provider>
   );
 };
+
+// useDrawing 훅에서 사용할 수 있도록 Context export
+export { DrawingContext };

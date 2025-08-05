@@ -131,7 +131,7 @@ const WordCanvasPage: React.FC = () => {
 
   return (
     <DrawingProvider>
-      <CanvasLayout pageTitle={`${word} 그리기`}>
+      <CanvasLayout pageTitle={`"${word}" 그리기`}>
         <WordCanvasContent word={word} />
       </CanvasLayout>
     </DrawingProvider>
