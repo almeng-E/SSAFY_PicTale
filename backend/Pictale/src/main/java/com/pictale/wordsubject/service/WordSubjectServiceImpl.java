@@ -14,7 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
-@Transactional(readOnly = true)
+@Transactional
 @RequiredArgsConstructor
 public class WordSubjectServiceImpl implements WordSubjectService {
 
@@ -22,7 +22,6 @@ public class WordSubjectServiceImpl implements WordSubjectService {
     private final SubjectRepository subjectRepository;
 
     @Override
-    @Transactional
     public WordSubjectResponseDto getWordsBySubjectId(Long subjectId) {
         Subject subject = subjectRepository.findById(subjectId)
                 .orElseThrow(() -> new IllegalArgumentException("주제를 찾을 수 없습니다."));
@@ -35,4 +34,5 @@ public class WordSubjectServiceImpl implements WordSubjectService {
 
         return new WordSubjectResponseDto(subject.getSubjectId(), subject.getSubjectName(), words);
     }
+
 }

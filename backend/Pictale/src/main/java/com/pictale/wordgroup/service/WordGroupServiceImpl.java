@@ -13,12 +13,13 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
+@Transactional
 @RequiredArgsConstructor
 public class WordGroupServiceImpl implements WordGroupService{
 
     private final WordGroupRepository wordGroupRepository;
+
     @Override
-    @Transactional
     public List<WordGroupResponseDto> getAllWordGroup() {
         final List<WordGroup> wordGroups = wordGroupRepository.findAll();
         return wordGroups.stream()
@@ -27,10 +28,10 @@ public class WordGroupServiceImpl implements WordGroupService{
     }
 
     @Override
-    @Transactional(readOnly = true)
     public WordGroupResponseDto getWordGroupById(Long id) {
         WordGroup wordGroup = wordGroupRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException(ErrorCode.INVALID_INPUT_VALUE));
         return WordGroupResponseDto.of(wordGroup);
     }
+
 }
