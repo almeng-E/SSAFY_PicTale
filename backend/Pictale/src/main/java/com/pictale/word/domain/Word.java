@@ -25,6 +25,7 @@ public class Word {
     @JoinColumn(name = "word_group_id", nullable = false)
     private WordGroup wordGroup;
 
+
     public static Word of(String word, WordGroup wordGroup) {
         return new Word(null, word, wordGroup);
     }

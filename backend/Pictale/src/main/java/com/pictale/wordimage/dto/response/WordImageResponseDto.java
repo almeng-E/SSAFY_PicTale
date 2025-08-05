@@ -10,13 +10,13 @@ public class WordImageResponseDto {
 
     private Long wordImageId;
     private String img;
-    private Long wordImgSeq;
+    private String wordImageCaption;
 
     public static WordImageResponseDto of(WordImage wordImage) {
         return new WordImageResponseDto(
                 wordImage.getWordImageId(),
                 wordImage.getImg(),
-                wordImage.getWordImgSeq()
+                wordImage.getWordImageCaption()
         );
     }
 }
