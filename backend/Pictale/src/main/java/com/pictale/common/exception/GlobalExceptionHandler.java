@@ -2,9 +2,9 @@ package com.pictale.common.exception;
 
 import com.pictale.auth.exception.RefreshTokenInvalidException;
 import com.pictale.common.response.CommonResponse;
+import com.pictale.reaction.exception.DuplicateReactionException;
 import com.pictale.user.exception.EmailAlreadyExistsException;
 import com.pictale.user.exception.NicknameAlreadyExistsException;
-import org.apache.coyote.ErrorState;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -49,5 +49,14 @@ public class GlobalExceptionHandler {
                 .body(Map.of("error", "Already Exist", "message", ex.getMessage()));
     }
 
+    @ExceptionHandler(DuplicateReactionException.class)
+    public ResponseEntity<?> handleDuplicateReaction(DuplicateReactionException ex) {
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT) // 409 Conflict
+                .body(Map.of(
+                        "error", "duplicate_reaction",
+                        "message", ex.getMessage()
+                ));
+    }
 
 }
