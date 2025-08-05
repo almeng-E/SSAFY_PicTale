@@ -83,7 +83,7 @@ function CanvasLayout({
       headerRight={headerRight}
       leftSidebar={leftSidebar}
       rightSidebar={rightSidebar}
-      footerItems={[]}
+      hideFooter={true} // ✅ footer 숨김으로 설정
     >
       {children}
     </BaseLayout>

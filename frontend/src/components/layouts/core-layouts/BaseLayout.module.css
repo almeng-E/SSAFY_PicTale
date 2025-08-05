@@ -63,13 +63,16 @@
   background-color: rgba(255, 255, 255, 0.3);
 }
 
-/* Main Content 영역 - 6 비율 */
+/* Main Content 영역 - 6 비율 (기본값) */
 .main {
-  flex: 6; /* 6 비율 */
+  flex: 6; /* 6 비율 - footer 있을 때 */
   display: flex;
-  /* padding: 1rem; */
-  /* gap: 1rem; */
   overflow: hidden;
+}
+
+/* Main Content 영역 - 7 비율 (footer 숨김 시) */
+.mainExpanded {
+  flex: 7; /* 7 비율 - footer 숨김 시 */
 }
 
 /* Left Sidebar - 1 */
