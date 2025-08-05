@@ -4,7 +4,6 @@ import com.pictale.auth.jwt.JwtAuthenticationFilter;
 import com.pictale.auth.jwt.JwtTokenProvider;
 import com.pictale.auth.service.CustomUserDetailsService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -27,9 +26,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SecurityConfig {
 
-    @Autowired
     private final JwtTokenProvider jwtTokenProvider;
-    @Autowired
     private final CustomUserDetailsService customUserDetailsService;
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
