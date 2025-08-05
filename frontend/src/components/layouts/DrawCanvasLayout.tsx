@@ -13,6 +13,12 @@ import BlueButtonIcon from "../../assets/icons/Btn_CrayonBlue.svg";
 import PurpleButtonIcon from "../../assets/icons/Btn_CrayonPurple.svg";
 import RainbowButtonIcon from "../../assets/icons/Btn_CrayonRainbow.svg";
 
+// 도구 버튼 아이콘들
+import BrushSizeIcon from "../../assets/icons/Btn_BrushSize.svg";
+import FillCanvasIcon from "../../assets/icons/Btn_FillCanvas.svg";
+import EraserIcon from "../../assets/icons/Btn_Eraser.svg";
+import DeleteIcon from "../../assets/icons/Btn_Delete.svg";
+
 // Canvas 섹션 전용 Props
 type CanvasLayoutProps = {
   children: React.ReactNode;
@@ -49,6 +55,34 @@ function CanvasLayout({
     { color: "rainbow" as DrawingColor, icon: RainbowButtonIcon },
   ];
 
+  // 도구 버튼 데이터 배열
+  const toolData = [
+    { name: "brushSize", icon: BrushSizeIcon, label: "붓 크기" },
+    { name: "fillCanvas", icon: FillCanvasIcon, label: "채우기" },
+    { name: "eraser", icon: EraserIcon, label: "지우개" },
+    { name: "delete", icon: DeleteIcon, label: "삭제하기" },
+  ];
+
+  // 도구 버튼 클릭 핸들러
+  const handleToolClick = (toolName: string) => {
+    console.log(`${toolName} 도구 클릭됨`);
+    // 여기에 각 도구별 기능 구현
+    switch (toolName) {
+      case "brushSize":
+        console.log("붓 크기 조절 모드");
+        break;
+      case "fillCanvas":
+        console.log("캔버스 채우기 실행");
+        break;
+      case "eraser":
+        console.log("지우개 모드 활성화");
+        break;
+      case "delete":
+        console.log("캔버스 전체 삭제");
+        break;
+    }
+  };
+
   // Left Sidebar - 크레용 버튼 7개를 세로로 배치
   const leftSidebar = (
     <div
@@ -76,13 +110,71 @@ function CanvasLayout({
     </div>
   );
 
+  // Right Sidebar - 도구 버튼 4개를 세로로 배치
+  const defaultRightSidebar = (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        width: "100%",
+        justifyContent: "center",
+        alignItems: "center",
+        gap: "1rem",
+        padding: "1rem",
+        overflow: "hidden",
+      }}
+    >
+      {/* 도구 버튼 4개 생성 */}
+      {toolData.map((tool) => (
+        <button
+          key={tool.name}
+          style={{
+            background: "none",
+            border: "none",
+            cursor: "pointer",
+            padding: "0.5rem",
+            borderRadius: "8px",
+            transition: "all 0.2s ease",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: "100px",
+            height: "100px",
+          }}
+          onClick={() => handleToolClick(tool.name)}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.transform = "scale(1.1)";
+            e.currentTarget.style.backgroundColor = "rgba(0, 123, 255, 0.1)";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.transform = "scale(1)";
+            e.currentTarget.style.backgroundColor = "transparent";
+          }}
+          title={tool.label} // 툴팁으로 라벨 표시
+        >
+          <img
+            src={tool.icon}
+            alt={tool.label}
+            style={{
+              width: "100%",
+              height: "100%",
+              display: "block",
+              objectFit: "contain",
+            }}
+          />
+        </button>
+      ))}
+    </div>
+  );
+
   return (
     <BaseLayout
       headerLeft={headerLeft}
       headerCenter={headerCenter}
       headerRight={headerRight}
       leftSidebar={leftSidebar}
-      rightSidebar={rightSidebar}
+      rightSidebar={rightSidebar || defaultRightSidebar} // props로 받은 것이 없으면 기본 도구 사이드바 사용
       hideFooter={true} // ✅ footer 숨김으로 설정
     >
       {children}
