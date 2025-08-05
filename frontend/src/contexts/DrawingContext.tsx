@@ -10,14 +10,20 @@ export type DrawingColor =
   | "purple"
   | "rainbow";
 
-interface DrawingContextType {
+export type DrawingTool = "brushSize" | "fillCanvas" | "eraser" | "delete";
+
+export interface DrawingContextType {
   selectedColor: DrawingColor;
   setSelectedColor: (color: DrawingColor) => void;
+  selectedTool: DrawingTool | null;
+  setSelectedTool: (tool: DrawingTool) => void;
   brushSize: number;
   setBrushSize: (size: number) => void;
 }
 
-const DrawingContext = createContext<DrawingContextType | undefined>(undefined);
+export const DrawingContext = createContext<DrawingContextType | undefined>(
+  undefined
+);
 
 export const useDrawing = () => {
   const context = useContext(DrawingContext);
@@ -35,6 +41,7 @@ export const DrawingProvider: React.FC<DrawingProviderProps> = ({
   children,
 }) => {
   const [selectedColor, setSelectedColor] = useState<DrawingColor>("red");
+  const [selectedTool, setSelectedTool] = useState<DrawingTool | null>(null);
   const [brushSize, setBrushSize] = useState<number>(5);
 
   return (
@@ -42,6 +49,8 @@ export const DrawingProvider: React.FC<DrawingProviderProps> = ({
       value={{
         selectedColor,
         setSelectedColor,
+        selectedTool,
+        setSelectedTool,
         brushSize,
         setBrushSize,
       }}

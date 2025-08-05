@@ -2,8 +2,9 @@ import React from "react";
 import BaseLayout from "./core-layouts/BaseLayout";
 import { BackButton, HomeButton } from "../ui/HeaderButtons";
 import CrayonButton from "../atoms/CrayonButton";
-import { useDrawing } from "../../contexts/DrawingContext";
-import type { DrawingColor } from "../../contexts/DrawingContext";
+import ToolButton from "../atoms/DrawToolButton.tsx";
+import { useDrawing } from "../../hooks/useDrawing.ts";
+import type { DrawingColor, DrawingTool } from "../../contexts/DrawingContext";
 
 import RedButtonIcon from "../../assets/icons/Btn_CrayonRed.svg";
 import YellowButtonIcon from "../../assets/icons/Btn_CrayonYellow.svg";
@@ -33,7 +34,8 @@ function CanvasLayout({
   pageTitle = "캔버스", // 기본값
   rightSidebar,
 }: CanvasLayoutProps) {
-  const { selectedColor, setSelectedColor } = useDrawing();
+  const { selectedColor, setSelectedColor, selectedTool, setSelectedTool } =
+    useDrawing();
 
   // 뒤로가기 버튼
   const headerLeft = <BackButton />;
@@ -57,31 +59,15 @@ function CanvasLayout({
 
   // 도구 버튼 데이터 배열
   const toolData = [
-    { name: "brushSize", icon: BrushSizeIcon, label: "붓 크기" },
-    { name: "fillCanvas", icon: FillCanvasIcon, label: "채우기" },
-    { name: "eraser", icon: EraserIcon, label: "지우개" },
-    { name: "delete", icon: DeleteIcon, label: "삭제하기" },
+    { tool: "brushSize" as DrawingTool, icon: BrushSizeIcon, label: "붓 크기" },
+    {
+      tool: "fillCanvas" as DrawingTool,
+      icon: FillCanvasIcon,
+      label: "채우기",
+    },
+    { tool: "eraser" as DrawingTool, icon: EraserIcon, label: "지우개" },
+    { tool: "delete" as DrawingTool, icon: DeleteIcon, label: "삭제하기" },
   ];
-
-  // 도구 버튼 클릭 핸들러
-  const handleToolClick = (toolName: string) => {
-    console.log(`${toolName} 도구 클릭됨`);
-    // 여기에 각 도구별 기능 구현
-    switch (toolName) {
-      case "brushSize":
-        console.log("붓 크기 조절 모드");
-        break;
-      case "fillCanvas":
-        console.log("캔버스 채우기 실행");
-        break;
-      case "eraser":
-        console.log("지우개 모드 활성화");
-        break;
-      case "delete":
-        console.log("캔버스 전체 삭제");
-        break;
-    }
-  };
 
   // Left Sidebar - 크레용 버튼 7개를 세로로 배치
   const leftSidebar = (
@@ -126,44 +112,16 @@ function CanvasLayout({
       }}
     >
       {/* 도구 버튼 4개 생성 */}
-      {toolData.map((tool) => (
-        <button
-          key={tool.name}
-          style={{
-            background: "none",
-            border: "none",
-            cursor: "pointer",
-            padding: "0.5rem",
-            borderRadius: "8px",
-            transition: "all 0.2s ease",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: "100px",
-            height: "100px",
-          }}
-          onClick={() => handleToolClick(tool.name)}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = "scale(1.1)";
-            e.currentTarget.style.backgroundColor = "rgba(0, 123, 255, 0.1)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = "scale(1)";
-            e.currentTarget.style.backgroundColor = "transparent";
-          }}
-          title={tool.label} // 툴팁으로 라벨 표시
-        >
-          <img
-            src={tool.icon}
-            alt={tool.label}
-            style={{
-              width: "100%",
-              height: "100%",
-              display: "block",
-              objectFit: "contain",
-            }}
-          />
-        </button>
+      {toolData.map((toolItem) => (
+        <ToolButton
+          key={toolItem.tool}
+          icon={toolItem.icon}
+          tool={toolItem.tool}
+          label={toolItem.label}
+          isSelected={selectedTool === toolItem.tool}
+          onClick={setSelectedTool}
+          size={100}
+        />
       ))}
     </div>
   );
