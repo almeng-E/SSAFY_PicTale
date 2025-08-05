@@ -5,7 +5,6 @@ import com.pictale.word.dto.response.WordDetailResponseDto;
 import com.pictale.word.dto.response.WordResponseDto;
 import jakarta.annotation.Nullable;
 
-import java.util.List;
 
 public interface WordService {
     WordDetailListResponseDto getAllWords();

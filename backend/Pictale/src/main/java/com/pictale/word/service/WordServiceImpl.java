@@ -43,7 +43,7 @@ public class WordServiceImpl implements WordService {
 
     @Override
     public WordDetailListResponseDto getWordsBySubjectId(Long subjectId) {
-        List<Word> words = wordRepository.findAllBySubject_SubjectId(subjectId);
+        List<Word> words = wordRepository.findAllBySubjectId(subjectId);
         return WordDetailListResponseDto.of(words.stream()
                 .map(this::toDetailDto)
                 .toList());
@@ -52,7 +52,7 @@ public class WordServiceImpl implements WordService {
     @Override
     public WordDetailListResponseDto getWordsBySubjectAndGroup(Long subjectId, Long groupId) {
         List<Word> words = wordRepository
-                .findAllBySubject_SubjectIdAndWordGroup_WordGroupId(subjectId, groupId);
+                .findAllBySubjectIdAndGroupId(subjectId, groupId);
         return WordDetailListResponseDto.of(words.stream()
                 .map(this::toDetailDto)
                 .toList());
@@ -78,7 +78,7 @@ public class WordServiceImpl implements WordService {
 
     private WordDetailResponseDto toDetailDto(Word word) {
         Optional<WordImage> firstImage = wordImageRepository
-                .findFirstByWord_WordIdOrderByIdxAsc(word.getWordId());
+                .findFirstByWord_WordIdOrderByWordImageIdAsc(word.getWordId());
         return WordDetailResponseDto.of(word, firstImage.orElse(null));
     }
 }
