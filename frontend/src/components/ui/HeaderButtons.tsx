@@ -1,7 +1,9 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
+import BackIcon from "../../assets/icons/Btn_Back.svg";
+import MyRoomIcon from "../../assets/icons/Btn_MyRoom.svg";
 
-// 뒤로가기 버튼 컴포넌트
+// 뒤로가기 버튼 컴포넌트 - SVG 이미지 사용
 export const BackButton: React.FC = () => {
   const navigate = useNavigate();
 
@@ -10,27 +12,38 @@ export const BackButton: React.FC = () => {
       style={{
         background: "none",
         border: "none",
-        color: "white",
         cursor: "pointer",
-        fontSize: "1rem",
         padding: "0.5rem",
         borderRadius: "4px",
-        transition: "background-color 0.2s",
+        transition: "all 0.2s ease",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
       }}
       onClick={() => navigate(-1)}
       onMouseEnter={(e) => {
         e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.1)";
+        e.currentTarget.style.transform = "scale(1.1)";
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.backgroundColor = "transparent";
+        e.currentTarget.style.transform = "scale(1)";
       }}
     >
-      ← 뒤로
+      <img
+        src={BackIcon}
+        alt="뒤로가기"
+        style={{
+          width: "80px",
+          height: "80px",
+          display: "block",
+        }}
+      />
     </button>
   );
 };
 
-// 마이룸/마이홈 버튼 컴포넌트
+// 마이룸/마이홈 버튼 컴포넌트 - SVG 이미지 사용
 interface HomeButtonProps {
   label?: "마이룸" | "마이홈";
 }
@@ -40,21 +53,35 @@ export const HomeButton: React.FC<HomeButtonProps> = ({ label = "마이룸" }) =
     <Link
       to="/my/room"
       style={{
-        color: "white",
-        padding: "0.5rem 1rem",
+        background: "none",
+        border: "none",
+        cursor: "pointer",
+        padding: "0.5rem",
         borderRadius: "4px",
-        background: "rgba(255,255,255,0.1)",
+        transition: "all 0.2s ease",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
         textDecoration: "none",
-        transition: "background-color 0.2s",
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.2)";
+        e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.1)";
+        e.currentTarget.style.transform = "scale(1.1)";
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.1)";
+        e.currentTarget.style.backgroundColor = "transparent";
+        e.currentTarget.style.transform = "scale(1)";
       }}
     >
-      🏠 {label}
+      <img
+        src={MyRoomIcon}
+        alt={label}
+        style={{
+          width: "80px",
+          height: "80px",
+          display: "block",
+        }}
+      />
     </Link>
   );
 };
@@ -78,6 +105,9 @@ export const AddFriendButton: React.FC<AddFriendButtonProps> = ({
         cursor: "pointer",
         textDecoration: "none",
         transition: "background-color 0.2s",
+        display: "flex",
+        alignItems: "center",
+        gap: "0.25rem",
       }}
       onClick={onClick}
       onMouseEnter={(e) => {
@@ -113,6 +143,9 @@ export const DeleteButton: React.FC<DeleteButtonProps> = ({
         cursor: "pointer",
         textDecoration: "none",
         transition: "background-color 0.2s",
+        display: "flex",
+        alignItems: "center",
+        gap: "0.25rem",
       }}
       onClick={onDelete}
       onMouseEnter={(e) => {

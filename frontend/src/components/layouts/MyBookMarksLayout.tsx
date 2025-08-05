@@ -1,11 +1,11 @@
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
 import BaseLayout from "./core-layouts/BaseLayout";
+import { BackButton, HomeButton } from "../ui/HeaderButtons";
 
 // BookMarks 섹션 전용 Props
 type BookMarksProps = {
   children: React.ReactNode;
-  nickname?: string; // 닉네임을 받아서 헤더에 표시
+  pageTitle?: string; // 페이지 제목 ("사용자의 책갈피" 등)
   // 필요시 오버라이드할 수 있는 다른 슬롯들
   leftSidebar?: React.ReactNode;
   rightSidebar?: React.ReactNode;
@@ -14,63 +14,19 @@ type BookMarksProps = {
 
 function BookMarks({
   children,
-  nickname = "사용자", // 기본값
+  pageTitle = "내 책갈피", // 기본값
   leftSidebar,
   rightSidebar,
   footerItems,
 }: BookMarksProps) {
-  const navigate = useNavigate();
-
   // 뒤로가기 버튼
-  const headerLeft = (
-    <button
-      style={{
-        background: "none",
-        border: "none",
-        color: "white",
-        cursor: "pointer",
-        fontSize: "1rem",
-        padding: "0.5rem",
-        borderRadius: "4px",
-        transition: "background-color 0.2s",
-      }}
-      onClick={() => navigate(-1)}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.1)";
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.backgroundColor = "transparent";
-      }}
-    >
-      ← 뒤로
-    </button>
-  );
+  const headerLeft = <BackButton />;
 
-  // 헤더 중앙 - 닉네임 방
-  const headerCenter = `${nickname}의 책갈피`;
+  // 헤더 중앙 - 페이지 제목
+  const headerCenter = pageTitle;
 
   // 마이룸으로 가는 버튼
-  const headerRight = (
-    <Link
-      to="/my/room"
-      style={{
-        color: "white",
-        padding: "0.5rem 1rem",
-        borderRadius: "4px",
-        background: "rgba(255,255,255,0.1)",
-        textDecoration: "none",
-        transition: "background-color 0.2s",
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.2)";
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.1)";
-      }}
-    >
-      🏠 마이룸
-    </Link>
-  );
+  const headerRight = <HomeButton />;
 
   return (
     <BaseLayout

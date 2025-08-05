@@ -67,7 +67,7 @@
 .main {
   flex: 6; /* 6 비율 */
   display: flex;
-  padding: 1rem;
+  /* padding: 1rem; */
   gap: 1rem;
   overflow: hidden;
 }
