@@ -1,7 +1,18 @@
 import React from "react";
 import DrawItemLayout from "../../components/layouts/DrawItemLayout";
+import WordCard from "../../components/atoms/WordCard";
 
 const DrawEmotionPage: React.FC = () => {
+  // 테스트용 감정 단어 배열
+  const test_emotion_array = [
+    { id: 1, text: "기쁨", image: null },
+    { id: 2, text: "슬픔", image: null },
+    { id: 3, text: "화남", image: null },
+    { id: 4, text: "놀람", image: null },
+    { id: 5, text: "사랑", image: null },
+    { id: 6, text: "무서움", image: null },
+  ];
+
   const handleDelete = () => {
     // TODO: 감정 그림 삭제 로직
     console.log("감정 그림 삭제");
@@ -10,11 +21,41 @@ const DrawEmotionPage: React.FC = () => {
     }
   };
 
+  const handleCardClick = (word: string) => {
+    console.log(`${word} 감정 카드 클릭됨 - 캔버스로 이동`);
+  };
+
   return (
-    <DrawItemLayout onDelete={handleDelete}>
+    <DrawItemLayout pageTitle="감정 그리기" onDelete={handleDelete}>
       <div style={{ padding: "2rem", textAlign: "center" }}>
         <h1>감정 그리기</h1>
-        <p>여기에서 감정를 그리고 편집합니다.</p>
+        <p>그리고 싶은 감정을 선택해주세요!</p>
+
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: "2rem",
+            marginTop: "2rem",
+            marginBottom: "2rem",
+            flexWrap: "wrap",
+            maxWidth: "800px",
+            margin: "2rem auto",
+          }}
+        >
+          {test_emotion_array.map((wordItem) => (
+            <WordCard
+              key={wordItem.id}
+              text={wordItem.text}
+              image={wordItem.image || undefined}
+              linkTo={`/draw/canvas/${wordItem.text}`}
+              onClick={() => handleCardClick(wordItem.text)}
+              size={100}
+            />
+          ))}
+        </div>
+
         <div
           style={{
             marginTop: "2rem",
