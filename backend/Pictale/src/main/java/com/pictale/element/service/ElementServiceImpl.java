@@ -17,6 +17,7 @@ import com.pictale.word.dto.response.WordDetailResponseDto;
 import com.pictale.word.repository.WordRepository;
 
 import com.pictale.wordimage.domain.WordImage;
+import com.pictale.wordimage.repository.WordImageRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
