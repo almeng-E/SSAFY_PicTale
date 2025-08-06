@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { Label } from "../../components/atoms/Typography";
 
 const MyRoomPage: React.FC = () => {
   return (
@@ -7,7 +8,7 @@ const MyRoomPage: React.FC = () => {
       className="my-room-page"
       style={{ padding: "2rem", textAlign: "center" }}
     >
-      <h1>내 방</h1>
+      <Label>내 방</Label>
       <h2>아직 레이아웃 미정!!!</h2>
       <h3>링크도 하드코딩된상태</h3>
 

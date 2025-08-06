@@ -1,5 +1,6 @@
 import React from 'react';
 import styles from './CenterLayout.module.css';
+import OnboardingBackground from '../../../assets/backgrounds/ui/OnboardingBackground.png';
 
 // CenterLayout Props 타입 정의
 type CenterLayoutProps = {
@@ -14,7 +15,12 @@ function CenterLayout({
   rightSlot
 }: CenterLayoutProps) {
   return (
-    <div className={styles.container}>
+    <div className={styles.container}
+    style={{
+      backgroundImage: `url(${OnboardingBackground})`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    }}>
       {/* Left Slot - 1 */}
       <div className={styles.leftSlot}>
         {leftSlot || (

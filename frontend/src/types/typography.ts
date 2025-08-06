@@ -3,6 +3,7 @@ export type TypographyVariant =
   // Titles - 메인 타이틀
   | 'titleL'      // 대형 타이틀 (128px, Cafe24 Moyamoya)
   | 'titleM'      // 중형 타이틀 (96px, Cafe24 Moyamoya)
+  | 'titleS'      // 소형 타이틀 (64px, Cafe24 Ssurround)
   
   // Subtitles - 서브타이틀  
   | 'subtitle1'   // 그라디언트 서브타이틀 (48px, Cafe24 Ssurround)
@@ -77,6 +78,7 @@ export const TYPOGRAPHY_TAG_MAP: Record<TypographyVariant, keyof JSX.IntrinsicEl
   // Titles
   titleL: 'h1',
   titleM: 'h1',
+  titleS: 'h1',
   
   // Subtitles
   subtitle1: 'h2',
@@ -108,6 +110,7 @@ export const TYPOGRAPHY_TAG_MAP: Record<TypographyVariant, keyof JSX.IntrinsicEl
 export const TYPOGRAPHY_DEFAULT_COLORS: Partial<Record<TypographyVariant, TypographyColor>> = {
   titleL: 'gradient',
   titleM: 'white',
+  titleS: 'white',
   subtitle1: 'gradient',
   subtitle2: 'white',
   subtitle3: 'white',

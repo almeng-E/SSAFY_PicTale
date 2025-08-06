@@ -17,6 +17,7 @@ const getDefaultComponent = (variant: TypographyVariant): keyof JSX.IntrinsicEle
     // Titles
     titleL: 'h1',
     titleM: 'h1',
+    titleS: 'h1',
     
     // Subtitles
     subtitle1: 'h2',
@@ -93,6 +94,10 @@ export const TitleL: React.FC<SpecificTypographyProps> = (props) => (
 
 export const TitleM: React.FC<SpecificTypographyProps> = (props) => (
   <Typography variant="titleM" {...props} />
+);
+
+export const TitleS: React.FC<SpecificTypographyProps> = (props) => (
+  <Typography variant="titleS" {...props} />
 );
 
 // ==============================================
