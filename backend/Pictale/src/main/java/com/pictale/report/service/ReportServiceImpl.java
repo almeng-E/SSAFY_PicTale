@@ -3,8 +3,8 @@ package com.pictale.report.service;
 import com.pictale.auth.exception.UserNotFoundException;
 import com.pictale.report.domain.Report;
 import com.pictale.report.domain.ReportContents;
-import com.pictale.report.dto.request.DoReportReqeustDto;
-import com.pictale.report.dto.response.GetReportByTaleId;
+import com.pictale.report.dto.request.RegistReportReqeustDto;
+import com.pictale.report.dto.response.GetReportByTaleIdResponseDto;
 import com.pictale.report.dto.response.GetReportResponseListDto;
 import com.pictale.report.repository.ReportContentsRepository;
 import com.pictale.report.repository.ReportRepository;
@@ -28,13 +28,13 @@ public class ReportServiceImpl implements ReportService{
     private final ReportRepository reportRepository;
     private final ReportContentsRepository reportContentsRepository;
     @Override
-    public void doReport(String email, DoReportReqeustDto doReportReqeustDto) {
+    public void registReport(String email, RegistReportReqeustDto registReportReqeustDto) {
         User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
-        Tale tale = taleRepository.findById(doReportReqeustDto.getTaleId())
+        Tale tale = taleRepository.findById(registReportReqeustDto.getTaleId())
                 .orElseThrow(() -> new IllegalArgumentException("잘못된 그림책 아이디입니다."));
-        ReportContents reportContents = reportContentsRepository.findById(doReportReqeustDto.getReportContentId())
+        ReportContents reportContents = reportContentsRepository.findById(registReportReqeustDto.getReportContentId())
                 .orElseThrow(() -> new IllegalArgumentException("잘못된 신고 내용입니다."));
-        Report report = Report.of(tale,user, doReportReqeustDto.getReportText(),reportContents);
+        Report report = Report.of(tale,user, registReportReqeustDto.getReportText(),reportContents);
         reportRepository.save(report);
     }
 
@@ -48,11 +48,11 @@ public class ReportServiceImpl implements ReportService{
     }
 
     @Override
-    public List<GetReportByTaleId> getReportByTaleId(Long taleId) {
+    public List<GetReportByTaleIdResponseDto> getReportByTaleId(Long taleId) {
         List<Report> reports = reportRepository.findByTaleTaleId(taleId);
 
         return reports.stream()
-                .map(GetReportByTaleId::of)
+                .map(GetReportByTaleIdResponseDto::of)
                 .collect(Collectors.toList());
     }
 }

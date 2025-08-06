@@ -5,7 +5,7 @@ import lombok.Getter;
 
 @Getter
 @AllArgsConstructor
-public class DoReportReqeustDto {
+public class RegistReportReqeustDto {
     private Long taleId;
     private String reportText;
     private Long reportContentId;

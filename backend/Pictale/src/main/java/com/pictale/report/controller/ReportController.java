@@ -1,6 +1,6 @@
 package com.pictale.report.controller;
 
-import com.pictale.report.dto.request.DoReportReqeustDto;
+import com.pictale.report.dto.request.RegistReportReqeustDto;
 import com.pictale.report.service.ReportService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -18,12 +18,12 @@ public class ReportController {
     @PostMapping
     public ResponseEntity<?> doReport(
             @AuthenticationPrincipal UserDetails userDetails,
-            @RequestBody DoReportReqeustDto doReportReqeustDto
+            @RequestBody RegistReportReqeustDto registReportReqeustDto
             ){
         if(userDetails == null){
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("인증된 사용자가 아닙니다.");
         }
-        reportService.doReport(userDetails.getUsername(),doReportReqeustDto);
+        reportService.registReport(userDetails.getUsername(), registReportReqeustDto);
 
         return ResponseEntity.ok("신고가 완료되었습니다.");
     }
