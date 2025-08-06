@@ -383,6 +383,58 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
     console.log("단어 선택 요소 업데이트됨:", selectedElement);
   };
 
+  // 선택된 요소를 새 단어로 문장에 추가
+  const addWordToSentence = (
+    pageId: string,
+    sentenceId: string,
+    selectedElement:
+      | CharacterOption
+      | ObjectOption
+      | EmotionOption
+      | ActionOption,
+    wordType: "character" | "object" | "emotion" | "action"
+  ) => {
+    if (!state.currentBook) return;
+
+    const newWordId = generateId();
+    const wordText = selectedElement.text || "단어";
+
+    setState((prev) => ({
+      ...prev,
+      currentBook: prev.currentBook
+        ? {
+            ...prev.currentBook,
+            pages: prev.currentBook.pages.map((page) =>
+              page.id === pageId
+                ? {
+                    ...page,
+                    sentences: page.sentences.map((sentence) =>
+                      sentence.id === sentenceId
+                        ? {
+                            ...sentence,
+                            words: [
+                              ...sentence.words,
+                              {
+                                id: newWordId,
+                                text: wordText,
+                                type: wordType,
+                                selectedElement,
+                              },
+                            ],
+                          }
+                        : sentence
+                    ),
+                  }
+                : page
+            ),
+            updatedAt: new Date(),
+          }
+        : undefined,
+    }));
+
+    console.log(`새 단어가 문장에 추가됨: ${wordText} (${wordType})`);
+  };
+
   const deleteWord = (pageId: string, sentenceId: string, wordId: string) => {
     if (!state.currentBook) return;
 
@@ -461,6 +513,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
         deleteSentence,
         updateSentenceText,
         addWord,
+        addWordToSentence,
         updateWord,
         deleteWord,
         clearBook,

@@ -50,6 +50,16 @@ export interface BookContextType {
     text: string,
     type: "normal" | "character" | "object" | "emotion" | "action"
   ) => void;
+  addWordToSentence: (
+    pageId: string,
+    sentenceId: string,
+    selectedElement:
+      | CharacterOption
+      | ObjectOption
+      | EmotionOption
+      | ActionOption,
+    wordType: "character" | "object" | "emotion" | "action"
+  ) => void;
   updateWord: (
     pageId: string,
     sentenceId: string,

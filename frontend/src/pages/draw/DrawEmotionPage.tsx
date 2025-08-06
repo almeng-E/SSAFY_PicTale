@@ -1,18 +1,9 @@
 import React from "react";
 import DrawItemLayout from "../../components/layouts/DrawItemLayout";
 import WordCard from "../../components/atoms/WordCard";
+import { EMOTIONS } from "../../data";
 
 const DrawEmotionPage: React.FC = () => {
-  // 테스트용 감정 단어 배열
-  const test_emotion_array = [
-    { id: 1, text: "기쁨", image: null },
-    { id: 2, text: "슬픔", image: null },
-    { id: 3, text: "화남", image: null },
-    { id: 4, text: "놀람", image: null },
-    { id: 5, text: "사랑", image: null },
-    { id: 6, text: "무서움", image: null },
-  ];
-
   const handleDelete = () => {
     // TODO: 감정 그림 삭제 로직
     console.log("감정 그림 삭제");
@@ -44,11 +35,11 @@ const DrawEmotionPage: React.FC = () => {
             margin: "2rem auto",
           }}
         >
-          {test_emotion_array.map((wordItem) => (
+          {EMOTIONS.map((wordItem) => (
             <WordCard
               key={wordItem.id}
-              text={wordItem.text}
-              image={wordItem.image || undefined}
+              text={`${wordItem.emoji} ${wordItem.text}`}
+              image={undefined}
               linkTo={`/draw/canvas/${wordItem.text}`}
               onClick={() => handleCardClick(wordItem.text)}
               size={100}

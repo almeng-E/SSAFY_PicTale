@@ -3,48 +3,15 @@ import { useNavigate } from "react-router-dom";
 import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import CategoryCard from "../../../components/atoms/CategoryCard";
 import { useSelection } from "../../../hooks/useSelection";
+import { SUBJECTS } from "../../../data";
 
 const SelectSubjectPage: React.FC = () => {
   const navigate = useNavigate();
   const selection = useSelection();
 
-  // 주제 데이터 배열
-  const subjects = [
-    {
-      id: "daily",
-      label: "일상",
-      backgroundColor: "#FFE8E8", // 연분홍
-      placeholder: "🏠",
-    },
-    {
-      id: "nature",
-      label: "자연",
-      backgroundColor: "#E8F5E8", // 연초록
-      placeholder: "🌳",
-    },
-    {
-      id: "fantasy",
-      label: "판타지",
-      backgroundColor: "#E8D5FF", // 연보라
-      placeholder: "🧙‍♂️",
-    },
-    {
-      id: "science",
-      label: "과학기술",
-      backgroundColor: "#E8F5FF", // 연파랑
-      placeholder: "🚀",
-    },
-    {
-      id: "adventure",
-      label: "모험",
-      backgroundColor: "#FFF5E8", // 연주황
-      placeholder: "⚔️",
-    },
-  ];
-
   // 주제 클릭 핸들러 - 상태 저장만
   const handleSubjectClick = (subjectId: string) => {
-    const selectedSubject = subjects.find((s) => s.id === subjectId);
+    const selectedSubject = SUBJECTS.find((s) => s.id === subjectId);
     if (selectedSubject) {
       selection.setSubject({
         id: selectedSubject.id,
@@ -135,7 +102,7 @@ const SelectSubjectPage: React.FC = () => {
             margin: "3rem auto 2rem auto",
           }}
         >
-          {subjects.map((subject) => (
+          {SUBJECTS.map((subject) => (
             <CategoryCard
               key={subject.id}
               id={subject.id}

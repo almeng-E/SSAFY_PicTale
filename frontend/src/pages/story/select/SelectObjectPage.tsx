@@ -4,6 +4,7 @@ import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
 import { useSelection } from "../../../hooks/useSelection";
 import { useBook } from "../../../hooks/useBook";
+import { OBJECTS } from "../../../data";
 
 const SelectObjectPage: React.FC = () => {
   const navigate = useNavigate();
@@ -18,31 +19,19 @@ const SelectObjectPage: React.FC = () => {
     );
   }, [selection.state.pendingWordSelection]);
 
-  // 사물 배열
-  const object_array = [
-    { id: 1, text: "책", emoji: "📖", backgroundColor: "#F5F5DC" },
-    { id: 2, text: "공", emoji: "⚽", backgroundColor: "#E0F6FF" },
-    { id: 3, text: "꽃", emoji: "🌸", backgroundColor: "#FFE4E1" },
-    { id: 4, text: "자전거", emoji: "🚲", backgroundColor: "#E6FFE6" },
-    { id: 5, text: "모자", emoji: "👒", backgroundColor: "#FFF8DC" },
-    { id: 6, text: "가방", emoji: "🎒", backgroundColor: "#E0E6FF" },
-    { id: 7, text: "음식", emoji: "🍎", backgroundColor: "#FFE4E4" },
-    { id: 8, text: "장난감", emoji: "🧸", backgroundColor: "#FFE0B2" },
-  ];
-
   // 사물 선택 핸들러 - 단어 선택 모드와 일반 모드 구분
   const handleObjectSelect = (objectText: string) => {
-    const selectedObject = object_array.find((o) => o.text === objectText);
+    const selectedObject = OBJECTS.find((o) => o.text === objectText);
     if (selectedObject) {
       // 단어 선택 모드인 경우
       if (selection.state.pendingWordSelection?.wordType === "object") {
-        // BookContext에서 실제 단어 업데이트
+        // BookContext에서 실제 단어 추가
         const pending = selection.state.pendingWordSelection;
-        book.updateWord(
+        book.addWordToSentence(
           pending.pageId,
           pending.sentenceId,
-          pending.wordId,
-          selectedObject
+          selectedObject,
+          "object"
         );
 
         // 선택 완료 처리
@@ -122,7 +111,7 @@ const SelectObjectPage: React.FC = () => {
             margin: "2rem auto",
           }}
         >
-          {object_array.map((object) => (
+          {OBJECTS.map((object) => (
             <WordCard
               key={object.id}
               text={`${object.emoji} ${object.text}`}
