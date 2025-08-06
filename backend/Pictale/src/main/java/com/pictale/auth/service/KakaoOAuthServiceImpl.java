@@ -80,12 +80,11 @@ public class KakaoOAuthServiceImpl implements KakaoOAuthService {
         log.info(kakaoNickname);
 
         // 3. 회원가입 or 로그인
-        KakaoUserInfoResponseDto kakaoUserInfoResponseDto = new KakaoUserInfoResponseDto(
+        return new KakaoUserInfoResponseDto(
                 email,
                 kakaoId.toString(),
                 kakaoNickname
         );
-        return kakaoUserInfoResponseDto;
     }
 
     @Override

@@ -118,22 +118,12 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public boolean checkRegistedUser(String email) {
-        if(userRepository.findByEmail(email).isEmpty()){
-            return false;
-        }
-        else{
-            return true;
-        }
+        return userRepository.findByEmail(email).isPresent();
     }
 
     @Override
     public boolean checkExistNickname(CheckExistNicknameReqeustDto checkExistNicknameReqeustDto) {
-        if(userRepository.existsByNickname(checkExistNicknameReqeustDto.getNickname())){
-            return false;
-        }
-        else{
-            return true;
-        }
+        return !userRepository.existsByNickname(checkExistNicknameReqeustDto.getNickname());
     }
 
 

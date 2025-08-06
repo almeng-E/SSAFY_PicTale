@@ -104,11 +104,4 @@ public class User {
     @OneToMany(mappedBy = "follower")
     private Collection<Follow> follow;
 
-    public Collection<Follow> getFollow() {
-        return follow;
-    }
-
-    public void setFollow(Collection<Follow> follow) {
-        this.follow = follow;
-    }
 }
