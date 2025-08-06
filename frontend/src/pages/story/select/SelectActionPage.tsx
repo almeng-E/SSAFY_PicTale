@@ -4,6 +4,7 @@ import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
 import { useSelection } from "../../../hooks/useSelection";
 import { useBook } from "../../../hooks/useBook";
+import { ACTIONS } from "../../../data";
 
 const SelectActionPage: React.FC = () => {
   const navigate = useNavigate();
@@ -18,21 +19,9 @@ const SelectActionPage: React.FC = () => {
     );
   }, [selection.state.pendingWordSelection]);
 
-  // 행동 배열
-  const action_array = [
-    { id: 1, text: "뛰다", emoji: "🏃", backgroundColor: "#FFE4E1" },
-    { id: 2, text: "웃다", emoji: "😄", backgroundColor: "#FFFFE0" },
-    { id: 3, text: "울다", emoji: "😭", backgroundColor: "#E6F3FF" },
-    { id: 4, text: "춤추다", emoji: "💃", backgroundColor: "#FFB6C1" },
-    { id: 5, text: "노래하다", emoji: "🎵", backgroundColor: "#E0FFFF" },
-    { id: 6, text: "그리다", emoji: "🎨", backgroundColor: "#E6E6FA" },
-    { id: 7, text: "읽다", emoji: "📖", backgroundColor: "#F5F5DC" },
-    { id: 8, text: "놀다", emoji: "🎮", backgroundColor: "#98FB98" },
-  ];
-
   // 행동 선택 핸들러 - 단어 선택 모드와 일반 모드 구분
   const handleActionSelect = (actionText: string) => {
-    const selectedAction = action_array.find((a) => a.text === actionText);
+    const selectedAction = ACTIONS.find((a) => a.text === actionText);
     if (selectedAction) {
       // 단어 선택 모드인 경우
       if (selection.state.pendingWordSelection?.wordType === "action") {
@@ -122,7 +111,7 @@ const SelectActionPage: React.FC = () => {
             margin: "2rem auto",
           }}
         >
-          {action_array.map((action) => (
+          {ACTIONS.map((action) => (
             <WordCard
               key={action.id}
               text={`${action.emoji} ${action.text}`}

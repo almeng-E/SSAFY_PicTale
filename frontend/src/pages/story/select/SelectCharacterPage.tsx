@@ -4,6 +4,7 @@ import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
 import { useSelection } from "../../../hooks/useSelection";
 import { useBook } from "../../../hooks/useBook";
+import { CHARACTERS } from "../../../data";
 
 const SelectCharacterPage: React.FC = () => {
   const navigate = useNavigate();
@@ -18,21 +19,9 @@ const SelectCharacterPage: React.FC = () => {
     );
   }, [selection.state.pendingWordSelection]);
 
-  // 테스트용 등장인물 배열 (DrawCharacterPage와 동일)
-  const test_character_array = [
-    { id: 1, text: "공주", image: null },
-    { id: 2, text: "기사", image: null },
-    { id: 3, text: "마법사", image: null },
-    { id: 4, text: "용사", image: null },
-    { id: 5, text: "왕자", image: null },
-    { id: 6, text: "요정", image: null },
-  ];
-
   // 등장인물 선택 핸들러 - 단어 선택 모드와 일반 모드 구분
   const handleCharacterSelect = (character: string) => {
-    const selectedCharacter = test_character_array.find(
-      (c) => c.text === character
-    );
+    const selectedCharacter = CHARACTERS.find((c) => c.text === character);
     if (selectedCharacter) {
       // 단어 선택 모드인 경우
       if (selection.state.pendingWordSelection?.wordType === "character") {
@@ -199,7 +188,7 @@ const SelectCharacterPage: React.FC = () => {
             margin: "2rem auto",
           }}
         >
-          {test_character_array.map((character) => (
+          {CHARACTERS.map((character) => (
             <WordCard
               key={character.id}
               text={character.text}

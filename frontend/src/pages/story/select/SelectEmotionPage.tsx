@@ -4,6 +4,7 @@ import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
 import { useSelection } from "../../../hooks/useSelection";
 import { useBook } from "../../../hooks/useBook";
+import { EMOTIONS } from "../../../data";
 
 const SelectEmotionPage: React.FC = () => {
   const navigate = useNavigate();
@@ -18,21 +19,9 @@ const SelectEmotionPage: React.FC = () => {
     );
   }, [selection.state.pendingWordSelection]);
 
-  // 감정 배열
-  const emotion_array = [
-    { id: 1, text: "기쁨", emoji: "😊", backgroundColor: "#FFFFE0" },
-    { id: 2, text: "슬픔", emoji: "😢", backgroundColor: "#E6F3FF" },
-    { id: 3, text: "화남", emoji: "😠", backgroundColor: "#FFE4E1" },
-    { id: 4, text: "놀라움", emoji: "😲", backgroundColor: "#F0E68C" },
-    { id: 5, text: "두려움", emoji: "😨", backgroundColor: "#E6E6FA" },
-    { id: 6, text: "사랑", emoji: "🥰", backgroundColor: "#FFB6C1" },
-    { id: 7, text: "호기심", emoji: "🤔", backgroundColor: "#E0FFFF" },
-    { id: 8, text: "자신감", emoji: "😎", backgroundColor: "#98FB98" },
-  ];
-
   // 감정 선택 핸들러 - 단어 선택 모드와 일반 모드 구분
   const handleEmotionSelect = (emotionText: string) => {
-    const selectedEmotion = emotion_array.find((e) => e.text === emotionText);
+    const selectedEmotion = EMOTIONS.find((e) => e.text === emotionText);
     if (selectedEmotion) {
       // 단어 선택 모드인 경우
       if (selection.state.pendingWordSelection?.wordType === "emotion") {
@@ -122,7 +111,7 @@ const SelectEmotionPage: React.FC = () => {
             margin: "2rem auto",
           }}
         >
-          {emotion_array.map((emotion) => (
+          {EMOTIONS.map((emotion) => (
             <WordCard
               key={emotion.id}
               text={`${emotion.emoji} ${emotion.text}`}
