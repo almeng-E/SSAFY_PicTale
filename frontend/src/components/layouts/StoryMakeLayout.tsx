@@ -1,6 +1,9 @@
 import React from "react";
 import BaseLayout from "./core-layouts/BaseLayout";
 import { BackButton, HomeButton } from "../ui/HeaderButtons";
+import BackgroundLayout from "./core-layouts/BackgroundLayout";
+
+import BasicBackgroundBg from "../../assets/backgrounds/ui/BasicBackground.png";
 
 // MakeStory 섹션 전용 Props
 type MakeStoryLayoutProps = {
