@@ -29,6 +29,10 @@ export interface BookContextType {
   deletePage: (pageId: string) => void;
   setCurrentPage: (pageId: string) => void;
   getCurrentPage: () => Page | undefined;
+  getCurrentPageIndex: () => number;
+  goToPreviousPage: () => void;
+  goToNextPage: () => void;
+  goToPageByNumber: (pageNumber: number) => void;
 
   // 문장 관리
   addSentence: (pageId: string) => void;

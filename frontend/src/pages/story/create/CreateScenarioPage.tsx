@@ -104,6 +104,15 @@ const CreateScenarioPage: React.FC = () => {
     navigate(routeMap[wordType]);
   };
 
+  // 페이지 네비게이션 핸들러들
+  const handlePreviousPage = () => {
+    book.goToPreviousPage();
+  };
+
+  const handleNextPage = () => {
+    book.goToNextPage();
+  };
+
   // 책 완성 핸들러
   const handleCompleteBook = () => {
     book.completeBook();
@@ -113,8 +122,69 @@ const CreateScenarioPage: React.FC = () => {
 
   const progress = book.getBookProgress();
 
+  // 페이지 네비게이션 정보
+  const currentPageIndex = book.getCurrentPageIndex();
+  const canGoPrevious = currentBook && currentPageIndex > 0;
+  const canGoNext =
+    currentBook && currentPageIndex < currentBook.pages.length - 1;
+
+  // 좌측 사이드바: 이전 페이지 버튼만
+  const leftSidebarContent = (
+    <div style={{ padding: "1rem" }}>
+      <button
+        onClick={handlePreviousPage}
+        disabled={!canGoPrevious}
+        style={{
+          padding: "0.8rem",
+          fontSize: "0.9rem",
+          backgroundColor: canGoPrevious ? "#6c757d" : "#e9ecef",
+          color: canGoPrevious ? "white" : "#6c757d",
+          border: "none",
+          borderRadius: "6px",
+          cursor: canGoPrevious ? "pointer" : "not-allowed",
+          width: "100%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: "0.5rem",
+        }}
+      >
+        ← 이전 페이지
+      </button>
+    </div>
+  );
+
+  // 우측 사이드바: 다음 페이지 버튼만
+  const rightSidebarContent = (
+    <div style={{ padding: "1rem" }}>
+      <button
+        onClick={handleNextPage}
+        disabled={!canGoNext}
+        style={{
+          padding: "0.8rem",
+          fontSize: "0.9rem",
+          backgroundColor: canGoNext ? "#6c757d" : "#e9ecef",
+          color: canGoNext ? "white" : "#6c757d",
+          border: "none",
+          borderRadius: "6px",
+          cursor: canGoNext ? "pointer" : "not-allowed",
+          width: "100%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: "0.5rem",
+        }}
+      >
+        다음 페이지 →
+      </button>
+    </div>
+  );
+
   return (
-    <CreateScenarioLayout>
+    <CreateScenarioLayout
+      leftSidebar={leftSidebarContent}
+      rightSidebar={rightSidebarContent}
+    >
       <div style={{ padding: "2rem", maxWidth: "800px", margin: "0 auto" }}>
         {/* 책 정보 헤더 */}
         <div style={{ marginBottom: "2rem", textAlign: "center" }}>
@@ -144,10 +214,21 @@ const CreateScenarioPage: React.FC = () => {
               backgroundColor: "#f8f9fa",
             }}
           >
-            <h3>📄 {currentPage.pageNumber}페이지</h3>
-            <p>
-              <strong>문장 수:</strong> {currentPage.sentences.length}개
-            </p>
+            {/* 페이지 제목과 정보만 */}
+            <div style={{ textAlign: "center", marginBottom: "1rem" }}>
+              <h3 style={{ margin: "0 0 0.5rem 0" }}>
+                📄 {currentPage.pageNumber}페이지
+              </h3>
+              <p style={{ margin: "0", fontSize: "0.9rem", color: "#666" }}>
+                <strong>문장 수:</strong> {currentPage.sentences.length}개
+                {currentBook && (
+                  <>
+                    {" "}
+                    | <strong>전체:</strong> {currentBook.pages.length}페이지
+                  </>
+                )}
+              </p>
+            </div>
 
             {/* 문장 목록 (간단 표시) */}
             {currentPage.sentences.length > 0 && (
@@ -177,6 +258,27 @@ const CreateScenarioPage: React.FC = () => {
                     </span>
                   </div>
                 ))}
+              </div>
+            )}
+
+            {/* 문장이 없을 때 안내 */}
+            {currentPage.sentences.length === 0 && (
+              <div
+                style={{
+                  textAlign: "center",
+                  padding: "2rem",
+                  color: "#666",
+                  backgroundColor: "white",
+                  borderRadius: "8px",
+                  border: "2px dashed #ddd",
+                }}
+              >
+                <p style={{ margin: "0", fontSize: "1.1rem" }}>
+                  📝 아직 작성된 문장이 없습니다
+                </p>
+                <p style={{ margin: "0.5rem 0 0 0", fontSize: "0.9rem" }}>
+                  아래 버튼에서 "문장 추가"를 클릭해보세요!
+                </p>
               </div>
             )}
           </div>

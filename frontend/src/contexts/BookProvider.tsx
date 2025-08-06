@@ -160,6 +160,42 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
     );
   };
 
+  // 페이지 네비게이션
+  const getCurrentPageIndex = (): number => {
+    if (!state.currentBook || !state.currentPageId) return -1;
+    return state.currentBook.pages.findIndex(
+      (page) => page.id === state.currentPageId
+    );
+  };
+
+  const goToPreviousPage = () => {
+    if (!state.currentBook) return;
+    const currentIndex = getCurrentPageIndex();
+    if (currentIndex > 0) {
+      const previousPage = state.currentBook.pages[currentIndex - 1];
+      setCurrentPage(previousPage.id);
+    }
+  };
+
+  const goToNextPage = () => {
+    if (!state.currentBook) return;
+    const currentIndex = getCurrentPageIndex();
+    if (currentIndex < state.currentBook.pages.length - 1) {
+      const nextPage = state.currentBook.pages[currentIndex + 1];
+      setCurrentPage(nextPage.id);
+    }
+  };
+
+  const goToPageByNumber = (pageNumber: number) => {
+    if (!state.currentBook) return;
+    const page = state.currentBook.pages.find(
+      (p) => p.pageNumber === pageNumber
+    );
+    if (page) {
+      setCurrentPage(page.id);
+    }
+  };
+
   // 문장 관리
   const addSentence = (pageId: string) => {
     if (!state.currentBook) return;
@@ -417,6 +453,10 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
         deletePage,
         setCurrentPage,
         getCurrentPage,
+        getCurrentPageIndex,
+        goToPreviousPage,
+        goToNextPage,
+        goToPageByNumber,
         addSentence,
         deleteSentence,
         updateSentenceText,
