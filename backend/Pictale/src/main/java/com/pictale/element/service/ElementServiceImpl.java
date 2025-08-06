@@ -13,8 +13,10 @@ import com.pictale.sentence.domain.Sentence;
 import com.pictale.sentence.repository.SentenceRepository;
 
 import com.pictale.word.domain.Word;
+import com.pictale.word.dto.response.WordDetailResponseDto;
 import com.pictale.word.repository.WordRepository;
 
+import com.pictale.wordimage.domain.WordImage;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -46,8 +48,8 @@ public class ElementServiceImpl implements ElementService {
                 .max()
                 .orElse(0L) + 1;
 
-        Element element = new Element(word, sentence, nextSeq);
-        return elementRepository.save(element).getId();
+        Element element = new Element(sentence, word, nextSeq);
+        return elementRepository.save(element).getElementId();
     }
 
     // #2. 문장요소 조회하기 (가져오기)
@@ -57,7 +59,12 @@ public class ElementServiceImpl implements ElementService {
         List<Element> elements = elementRepository.findBySentenceIdOrderByWordSeq(sentenceId);
 
         List<ElementResponseDto> result = elements.stream()
-                .map(e -> new ElementResponseDto(e.getWord().getWord(), e.getWordSeq()))
+                .map(e -> {
+                    Word word = e.getWord();
+                    WordImage wordImage = e.getWordImage();
+                    WordDetailResponseDto wordDto = WordDetailResponseDto.of(word, wordImage);
+                    return new ElementResponseDto(wordDto, e.getWordSeq());
+                })
                 .toList();
 
         return new ElementListResponseDto(result);
@@ -66,10 +73,26 @@ public class ElementServiceImpl implements ElementService {
     // #3. 문장요소 순서 수정하기
     @Override
     public void updateElementSeq(ElementUpdateRequestDto requestDto) {
-        Element element = elementRepository.findById(requestDto.getElementId())
+        // 1. 수정 대상 요소 조회
+        Element targetElement = elementRepository.findById(requestDto.getElementId())
                 .orElseThrow(ElementNotFoundException::new);
 
-        element.updateWordSeq(requestDto.getWordSeq());
+        // 2. 대상 요소의 문장 ID로 같은 문장의 모든 요소 조회 (순서대로)
+        List<Element> elements = elementRepository.findBySentenceIdOrderByWordSeq(
+                targetElement.getSentence().getSentenceId());
+
+        // 3. 리스트에서 대상 요소 제거
+        elements.removeIf(e -> e.getElementId().equals(targetElement.getElementId()));
+
+        // 4. 새 순서에 삽입
+        int insertIndex = Math.toIntExact(requestDto.getWordSeq() - 1);
+        insertIndex = Math.max(0, Math.min(insertIndex, elements.size()));
+        elements.add(insertIndex, targetElement);
+
+        // 5. 순서 재정렬 (1부터 시작)
+        for (int i = 0; i < elements.size(); i++) {
+            elements.get(i).updateWordSeq((long) (i + 1));
+        }
     }
 
     // #4. 문장요소 삭제하기

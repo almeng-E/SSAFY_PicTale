@@ -36,6 +36,11 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body("입력값이 유효하지 않습니다.");
     }
 
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<String> handleIllegalArgument(IllegalArgumentException e) {
+        return ResponseEntity.badRequest().body("잘못된 파라미터입니다.");
+    }
+
     @ExceptionHandler(RefreshTokenInvalidException.class)
     public ResponseEntity<?> handleInvalidRefreshToken(RefreshTokenInvalidException ex) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)

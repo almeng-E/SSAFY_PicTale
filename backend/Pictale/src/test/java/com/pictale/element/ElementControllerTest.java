@@ -9,11 +9,14 @@ import com.pictale.element.dto.response.ElementListResponseDto;
 import com.pictale.element.dto.response.ElementResponseDto;
 import com.pictale.element.exception.ElementNotFoundException;
 import com.pictale.element.service.ElementService;
+import com.pictale.word.domain.Word;
+import com.pictale.word.dto.response.WordDetailResponseDto;
+import com.pictale.wordgroup.domain.WordGroup;
+import com.pictale.wordgroup.dto.WordGroupResponseDto;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import org.mockito.BDDMockito;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -28,8 +31,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.doNothing;
-import static org.mockito.Mockito.doThrow;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -45,7 +48,7 @@ class ElementControllerTest {
     static class MockConfig {
         @Bean
         public ElementService elementService() {
-            return Mockito.mock(ElementService.class);
+            return mock(ElementService.class);
         }
     }
 
@@ -70,7 +73,7 @@ class ElementControllerTest {
             ReflectionTestUtils.setField(dto, "sentenceId", 1L);
             ReflectionTestUtils.setField(dto, "wordId", 2L);
 
-            BDDMockito.given(elementService.createElement(any())).willReturn(100L);
+            given(elementService.createElement(any())).willReturn(100L);
 
             mockMvc.perform(post("/elements")
                             .contentType(MediaType.APPLICATION_JSON)
@@ -98,17 +101,32 @@ class ElementControllerTest {
 
         @Test
         void getElements_success() throws Exception {
+            WordGroupResponseDto wordGroup = new WordGroupResponseDto(1L, "동사");
+
+            Word word1 = mock(Word.class);
+            given(word1.getWordId()).willReturn(1L);
+            given(word1.getWord()).willReturn("먹다");
+            given(word1.getWordGroup()).willReturn(mock(WordGroup.class));
+
+            Word word2 = mock(Word.class);
+            given(word2.getWordId()).willReturn(2L);
+            given(word2.getWord()).willReturn("사과");
+            given(word2.getWordGroup()).willReturn(mock(WordGroup.class));
+
+            WordDetailResponseDto wordDto1 = WordDetailResponseDto.of(word1, null);
+            WordDetailResponseDto wordDto2 = WordDetailResponseDto.of(word2, null);
+
             List<ElementResponseDto> list = List.of(
-                    new ElementResponseDto("먹다", 1L),
-                    new ElementResponseDto("사과", 2L)
+                    new ElementResponseDto(wordDto1, 1L),
+                    new ElementResponseDto(wordDto2, 2L)
             );
 
-            BDDMockito.given(elementService.getElementsBySentenceId(1L))
+            given(elementService.getElementsBySentenceId(1L))
                     .willReturn(new ElementListResponseDto(list));
 
             mockMvc.perform(get("/elements/1"))
                     .andExpect(status().isOk())
-                    .andExpect(jsonPath("$.elements[0].word").value("먹다"))
+                    .andExpect(jsonPath("$.elements[0].word.word").value("먹다"))
                     .andExpect(jsonPath("$.elements[1].wordSeq").value(2));
         }
     }
@@ -122,6 +140,8 @@ class ElementControllerTest {
             ElementUpdateRequestDto dto = new ElementUpdateRequestDto();
             ReflectionTestUtils.setField(dto, "elementId", 10L);
             ReflectionTestUtils.setField(dto, "wordSeq", 3L);
+
+            doNothing().when(elementService).updateElementSeq(any());
 
             mockMvc.perform(put("/elements")
                             .contentType(MediaType.APPLICATION_JSON)
