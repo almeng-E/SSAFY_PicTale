@@ -2,11 +2,11 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import CategoryCard from "../../../components/atoms/CategoryCard";
-import { useStory } from "../../../hooks/useStory";
+import { useSelection } from "../../../hooks/useSelection";
 
 const SelectSubjectPage: React.FC = () => {
   const navigate = useNavigate();
-  const { selections, setSubject } = useStory();
+  const selection = useSelection();
 
   // 주제 데이터 배열
   const subjects = [
@@ -42,20 +42,18 @@ const SelectSubjectPage: React.FC = () => {
     },
   ];
 
-  // 주제 클릭 핸들러 - 상태 저장 로직 추가
+  // 주제 클릭 핸들러 - 상태 저장만
   const handleSubjectClick = (subjectId: string) => {
     const selectedSubject = subjects.find((s) => s.id === subjectId);
     if (selectedSubject) {
-      setSubject({
+      selection.setSubject({
         id: selectedSubject.id,
         label: selectedSubject.label,
         backgroundColor: selectedSubject.backgroundColor,
         placeholder: selectedSubject.placeholder,
       });
     }
-  };
-
-  // 다음 단계로 이동하는 핸들러
+  }; // 다음 단계로 이동하는 핸들러
   const handleNextStep = () => {
     navigate("/story/select/background");
   };
@@ -64,31 +62,34 @@ const SelectSubjectPage: React.FC = () => {
   const rightSidebarContent = (
     <div style={{ padding: "1rem", textAlign: "center" }}>
       <h3 style={{ fontSize: "1rem", marginBottom: "1rem", color: "#333" }}>
-        다음 단계
+        선택 진행상황
       </h3>
-      <button
-        onClick={handleNextStep}
-        style={{
-          width: "100%",
-          padding: "0.8rem 1rem",
-          backgroundColor: "#6c757d",
-          color: "white",
-          border: "none",
-          borderRadius: "8px",
-          fontSize: "0.9rem",
-          fontWeight: "bold",
-          cursor: "pointer",
-          transition: "background-color 0.2s",
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.backgroundColor = "#5a6268";
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.backgroundColor = "#6c757d";
-        }}
-      >
-        배경 선택 →
-      </button>
+      <div style={{ fontSize: "0.9rem", color: "#666", marginBottom: "1rem" }}>
+        <div>1. 주제 선택 ← 현재</div>
+        <div>2. 배경 선택</div>
+        <div>3. 시간대 선택</div>
+        <div>4. 책 만들기</div>
+      </div>
+
+      {selection.state.currentSelections.subject && (
+        <button
+          onClick={handleNextStep}
+          style={{
+            width: "100%",
+            padding: "0.8rem 1rem",
+            backgroundColor: "#007bff",
+            color: "white",
+            border: "none",
+            borderRadius: "8px",
+            fontSize: "0.9rem",
+            fontWeight: "bold",
+            cursor: "pointer",
+            transition: "background-color 0.2s",
+          }}
+        >
+          배경 선택 →
+        </button>
+      )}
     </div>
   );
 
@@ -102,19 +103,20 @@ const SelectSubjectPage: React.FC = () => {
         <p>어떤 주제로 그림책을 만들까요?</p>
 
         {/* 현재 선택된 주제 표시 */}
-        {selections.subject && (
+        {selection.state.currentSelections.subject && (
           <div
             style={{
               marginBottom: "1rem",
               padding: "0.5rem 1rem",
-              backgroundColor: selections.subject.backgroundColor,
+              backgroundColor:
+                selection.state.currentSelections.subject.backgroundColor,
               borderRadius: "20px",
               display: "inline-block",
               fontSize: "0.9rem",
             }}
           >
-            ✅ 선택됨: {selections.subject.label}{" "}
-            {selections.subject.placeholder}
+            ✅ 선택됨: {selection.state.currentSelections.subject.label}{" "}
+            {selection.state.currentSelections.subject.placeholder}
           </div>
         )}
 
@@ -143,7 +145,9 @@ const SelectSubjectPage: React.FC = () => {
               onClick={() => handleSubjectClick(subject.id)}
               size="medium"
               variant={
-                selections.subject?.id === subject.id ? "rounded" : "default"
+                selection.state.currentSelections.subject?.id === subject.id
+                  ? "rounded"
+                  : "default"
               }
             />
           ))}
@@ -159,7 +163,7 @@ const SelectSubjectPage: React.FC = () => {
             margin: "2rem auto",
           }}
         >
-          <p>💡 주제를 선택하면 다음 단계로 이동합니다</p>
+          <p>💡 주제를 선택하고 오른쪽 버튼으로 다음 단계로 이동하세요</p>
           <ul
             style={{
               textAlign: "left",

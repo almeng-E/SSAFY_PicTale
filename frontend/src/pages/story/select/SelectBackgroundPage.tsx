@@ -2,11 +2,11 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
-import { useStory } from "../../../hooks/useStory";
+import { useSelection } from "../../../hooks/useSelection";
 
 const SelectBackgroundPage: React.FC = () => {
   const navigate = useNavigate();
-  const { selections, setBackground, getSelectionsSummary } = useStory();
+  const selection = useSelection();
 
   // 배경 배열 (8개)
   const background_array = [
@@ -20,22 +20,20 @@ const SelectBackgroundPage: React.FC = () => {
     { id: 8, text: "길", emoji: "🛤️", backgroundColor: "#F0F0F0" },
   ];
 
-  // 배경 선택 핸들러 - 상태 저장 로직 추가
+  // 배경 선택 핸들러 - 상태 저장만
   const handleBackgroundSelect = (backgroundText: string) => {
     const selectedBackground = background_array.find(
       (b) => b.text === backgroundText
     );
     if (selectedBackground) {
-      setBackground({
+      selection.setBackground({
         id: selectedBackground.id,
         text: selectedBackground.text,
         emoji: selectedBackground.emoji,
         backgroundColor: selectedBackground.backgroundColor,
       });
     }
-  };
-
-  // 이전 단계로 이동 (주제 선택)
+  }; // 이전 단계로 이동 (주제 선택)
   const handlePrevStep = () => {
     navigate("/story/select/subject");
   };
@@ -120,7 +118,7 @@ const SelectBackgroundPage: React.FC = () => {
         <p>이야기가 펼쳐질 배경을 선택해주세요!</p>
 
         {/* 현재까지의 선택 상태 요약 표시 */}
-        {getSelectionsSummary().length > 0 && (
+        {selection.getSelectionsSummary().length > 0 && (
           <div
             style={{
               marginBottom: "1rem",
@@ -139,7 +137,7 @@ const SelectBackgroundPage: React.FC = () => {
                 listStyle: "none",
               }}
             >
-              {getSelectionsSummary().map((item, index) => (
+              {selection.getSelectionsSummary().map((item, index) => (
                 <li key={index}>• {item}</li>
               ))}
             </ul>
@@ -147,19 +145,20 @@ const SelectBackgroundPage: React.FC = () => {
         )}
 
         {/* 현재 선택된 배경 표시 */}
-        {selections.background && (
+        {selection.state.currentSelections.background && (
           <div
             style={{
               marginBottom: "1rem",
               padding: "0.5rem 1rem",
-              backgroundColor: selections.background.backgroundColor,
+              backgroundColor:
+                selection.state.currentSelections.background.backgroundColor,
               borderRadius: "20px",
               display: "inline-block",
               fontSize: "0.9rem",
             }}
           >
-            ✅ 선택됨: {selections.background.emoji}{" "}
-            {selections.background.text}
+            ✅ 선택됨: {selection.state.currentSelections.background.emoji}{" "}
+            {selection.state.currentSelections.background.text}
           </div>
         )}
 
@@ -201,7 +200,7 @@ const SelectBackgroundPage: React.FC = () => {
           }}
         >
           <p style={{ color: "#666", fontSize: "1rem", margin: "0" }}>
-            💡 배경을 선택하면 다음 단계로 진행됩니다
+            💡 배경을 선택하고 오른쪽 버튼으로 다음 단계로 이동하세요
           </p>
           <div
             style={{

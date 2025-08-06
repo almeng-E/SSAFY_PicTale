@@ -2,11 +2,11 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
-import { useStory } from "../../../hooks/useStory";
+import { useSelection } from "../../../hooks/useSelection";
 
 const SelectTimelinePage: React.FC = () => {
   const navigate = useNavigate();
-  const { selections, setTimeline, getSelectionsSummary } = useStory();
+  const selection = useSelection();
 
   // 시간대 배열 (낮/밤 2개만)
   const timeline_array = [
@@ -26,29 +26,27 @@ const SelectTimelinePage: React.FC = () => {
     },
   ];
 
-  // 시간대 선택 핸들러 - 상태 저장 로직 추가
+  // 시간대 선택 핸들러 - 상태 저장만
   const handleTimelineSelect = (timelineText: string) => {
     const selectedTimeline = timeline_array.find(
       (t) => t.text === timelineText
     );
     if (selectedTimeline) {
-      setTimeline({
+      selection.setTimeline({
         id: selectedTimeline.id,
         text: selectedTimeline.text,
         emoji: selectedTimeline.emoji,
         backgroundColor: selectedTimeline.backgroundColor,
       });
     }
-  };
-
-  // 이전 단계로 이동 (배경 선택)
+  }; // 이전 단계로 이동 (배경 선택)
   const handlePrevStep = () => {
     navigate("/story/select/background");
   };
 
-  // 다음 단계로 이동 (등장인물 선택)
+  // 다음 단계로 이동 (책 만들기)
   const handleNextStep = () => {
-    navigate("/story/select/character");
+    navigate("/story/create");
   };
 
   // 좌측 사이드바 - 이전 페이지 이동
@@ -94,7 +92,7 @@ const SelectTimelinePage: React.FC = () => {
         style={{
           width: "100%",
           padding: "0.8rem 1rem",
-          backgroundColor: "#6c757d",
+          backgroundColor: "#28a745",
           color: "white",
           border: "none",
           borderRadius: "8px",
@@ -104,13 +102,13 @@ const SelectTimelinePage: React.FC = () => {
           transition: "background-color 0.2s",
         }}
         onMouseEnter={(e) => {
-          e.currentTarget.style.backgroundColor = "#5a6268";
+          e.currentTarget.style.backgroundColor = "#218838";
         }}
         onMouseLeave={(e) => {
-          e.currentTarget.style.backgroundColor = "#6c757d";
+          e.currentTarget.style.backgroundColor = "#28a745";
         }}
       >
-        등장인물 선택 →
+        책 만들기 →
       </button>
     </div>
   );
@@ -126,7 +124,7 @@ const SelectTimelinePage: React.FC = () => {
         <p>이야기가 펼쳐질 시간대를 선택해주세요!</p>
 
         {/* 현재까지의 선택 상태 요약 표시 */}
-        {getSelectionsSummary().length > 0 && (
+        {selection.getSelectionsSummary().length > 0 && (
           <div
             style={{
               marginBottom: "1rem",
@@ -145,7 +143,7 @@ const SelectTimelinePage: React.FC = () => {
                 listStyle: "none",
               }}
             >
-              {getSelectionsSummary().map((item, index) => (
+              {selection.getSelectionsSummary().map((item, index) => (
                 <li key={index}>• {item}</li>
               ))}
             </ul>
@@ -153,19 +151,24 @@ const SelectTimelinePage: React.FC = () => {
         )}
 
         {/* 현재 선택된 시간대 표시 */}
-        {selections.timeline && (
+        {selection.state.currentSelections.timeline && (
           <div
             style={{
               marginBottom: "1rem",
               padding: "0.5rem 1rem",
-              backgroundColor: selections.timeline.backgroundColor,
+              backgroundColor:
+                selection.state.currentSelections.timeline.backgroundColor,
               borderRadius: "20px",
               display: "inline-block",
               fontSize: "0.9rem",
-              color: selections.timeline.id === 2 ? "white" : "black", // 밤일 때 흰색 글자
+              color:
+                selection.state.currentSelections.timeline.id === 2
+                  ? "white"
+                  : "black", // 밤일 때 흰색 글자
             }}
           >
-            ✅ 선택됨: {selections.timeline.emoji} {selections.timeline.text}
+            ✅ 선택됨: {selection.state.currentSelections.timeline.emoji}{" "}
+            {selection.state.currentSelections.timeline.text}
           </div>
         )}
 
@@ -207,7 +210,7 @@ const SelectTimelinePage: React.FC = () => {
           }}
         >
           <p style={{ color: "#666", fontSize: "1rem", margin: "0" }}>
-            💡 시간대를 선택하면 다음 단계로 진행됩니다
+            💡 시간대를 선택하고 오른쪽 버튼으로 책 만들기를 시작하세요
           </p>
           <div style={{ marginTop: "1rem", fontSize: "0.9rem", color: "#555" }}>
             <p style={{ margin: "0.5rem 0" }}>

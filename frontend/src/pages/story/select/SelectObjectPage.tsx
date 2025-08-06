@@ -1,10 +1,22 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
-import { useStory } from "../../../hooks/useStory";
+import { useSelection } from "../../../hooks/useSelection";
+import { useBook } from "../../../hooks/useBook";
 
 const SelectObjectPage: React.FC = () => {
-  const { selections, setObject, getSelectionsSummary } = useStory();
+  const navigate = useNavigate();
+  const selection = useSelection();
+  const book = useBook();
+
+  // 페이지 진입 시 단어 선택 모드인지 확인
+  useEffect(() => {
+    console.log(
+      "Object 페이지 진입 - pending:",
+      selection.state.pendingWordSelection
+    );
+  }, [selection.state.pendingWordSelection]);
 
   // 사물 배열
   const object_array = [
@@ -18,16 +30,30 @@ const SelectObjectPage: React.FC = () => {
     { id: 8, text: "장난감", emoji: "🧸", backgroundColor: "#FFE0B2" },
   ];
 
-  // 사물 선택 핸들러
+  // 사물 선택 핸들러 - 단어 선택 모드와 일반 모드 구분
   const handleObjectSelect = (objectText: string) => {
     const selectedObject = object_array.find((o) => o.text === objectText);
     if (selectedObject) {
-      setObject({
-        id: selectedObject.id,
-        text: selectedObject.text,
-        emoji: selectedObject.emoji,
-        backgroundColor: selectedObject.backgroundColor,
-      });
+      // 단어 선택 모드인 경우
+      if (selection.state.pendingWordSelection?.wordType === "object") {
+        // BookContext에서 실제 단어 업데이트
+        const pending = selection.state.pendingWordSelection;
+        book.updateWord(
+          pending.pageId,
+          pending.sentenceId,
+          pending.wordId,
+          selectedObject
+        );
+
+        // 선택 완료 처리
+        selection.completeWordSelection(selectedObject);
+
+        // 원래 페이지로 돌아가기
+        navigate(pending.returnPath);
+      } else {
+        // 일반 선택 모드
+        selection.setObject(selectedObject);
+      }
     }
   };
 
@@ -38,7 +64,7 @@ const SelectObjectPage: React.FC = () => {
         <p>이야기에 등장할 중요한 사물을 선택해주세요!</p>
 
         {/* 현재까지의 선택 상태 요약 표시 */}
-        {getSelectionsSummary().length > 0 && (
+        {selection.getSelectionsSummary().length > 0 && (
           <div
             style={{
               marginBottom: "1rem",
@@ -57,7 +83,7 @@ const SelectObjectPage: React.FC = () => {
                 listStyle: "none",
               }}
             >
-              {getSelectionsSummary().map((item, index) => (
+              {selection.getSelectionsSummary().map((item, index) => (
                 <li key={index}>• {item}</li>
               ))}
             </ul>
@@ -65,18 +91,20 @@ const SelectObjectPage: React.FC = () => {
         )}
 
         {/* 현재 선택된 사물 표시 */}
-        {selections.object && (
+        {selection.state.currentSelections.object && (
           <div
             style={{
               marginBottom: "1rem",
               padding: "0.5rem 1rem",
-              backgroundColor: selections.object.backgroundColor,
+              backgroundColor:
+                selection.state.currentSelections.object.backgroundColor,
               borderRadius: "20px",
               display: "inline-block",
               fontSize: "0.9rem",
             }}
           >
-            ✅ 선택됨: {selections.object.emoji} {selections.object.text}
+            ✅ 선택됨: {selection.state.currentSelections.object.emoji}{" "}
+            {selection.state.currentSelections.object.text}
           </div>
         )}
 

@@ -1,21 +1,365 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import CreateScenarioLayout from "../../../components/layouts/StoryCreateScenarioLayout";
+import { useSelection } from "../../../hooks/useSelection";
+import { useBook } from "../../../hooks/useBook";
 
 const CreateScenarioPage: React.FC = () => {
+  const navigate = useNavigate();
+  const selection = useSelection();
+  const book = useBook();
+
+  // 페이지 진입 시 책 생성 (기본 선택사항이 있는 경우)
+  useEffect(() => {
+    const { subject, background, timeline } = selection.state.currentSelections;
+
+    // 아직 책이 없고, 기본 선택사항이 모두 있으면 책 생성
+    if (!book.state.currentBook && subject && background && timeline) {
+      book.createBook(subject, background, timeline);
+      console.log("새 책이 생성되었습니다!");
+    }
+  }, [selection.state.currentSelections, book]);
+
+  // 현재 페이지와 문장 정보
+  const currentPage = book.getCurrentPage();
+  const currentBook = book.state.currentBook;
+
+  // 기본 선택사항이 없으면 선택 페이지로 리다이렉트
+  if (!selection.isReadyToCreateBook()) {
+    return (
+      <CreateScenarioLayout>
+        <div style={{ padding: "2rem", textAlign: "center" }}>
+          <h2>📝 책 만들기 준비</h2>
+          <p>먼저 주제, 배경, 시간대를 선택해주세요!</p>
+          <div style={{ marginTop: "2rem" }}>
+            <button
+              onClick={() => navigate("/story/select/subject")}
+              style={{
+                padding: "1rem 2rem",
+                fontSize: "1.1rem",
+                backgroundColor: "#007bff",
+                color: "white",
+                border: "none",
+                borderRadius: "8px",
+                cursor: "pointer",
+              }}
+            >
+              주제 선택하러 가기
+            </button>
+          </div>
+        </div>
+      </CreateScenarioLayout>
+    );
+  }
+
+  // 책 정보가 없으면 로딩
+  if (!currentBook) {
+    return (
+      <CreateScenarioLayout>
+        <div style={{ padding: "2rem", textAlign: "center" }}>
+          <h2>📚 책 준비 중...</h2>
+        </div>
+      </CreateScenarioLayout>
+    );
+  }
+
+  // 페이지 추가 핸들러
+  const handleAddPage = () => {
+    book.addPage();
+  };
+
+  // 문장 추가 핸들러
+  const handleAddSentence = () => {
+    if (currentPage) {
+      book.addSentence(currentPage.id);
+    }
+  };
+
+  // 단어 선택 시작 핸들러
+  const handleStartWordSelection = (
+    wordType: "character" | "object" | "emotion" | "action"
+  ) => {
+    if (!currentPage) return;
+
+    // 임시로 더미 문장과 단어 ID 생성 (실제로는 사용자가 문장을 먼저 만들어야 함)
+    const dummySentenceId = "temp-sentence";
+    const dummyWordId = "temp-word";
+
+    selection.startWordSelection(
+      currentPage.id,
+      dummySentenceId,
+      dummyWordId,
+      wordType,
+      "/story/create" // 선택 완료 후 이 페이지로 돌아옴
+    );
+
+    // 해당 선택 페이지로 이동
+    const routeMap = {
+      character: "/story/select/character",
+      object: "/story/select/object",
+      emotion: "/story/select/emotion",
+      action: "/story/select/action",
+    };
+
+    navigate(routeMap[wordType]);
+  };
+
+  // 책 완성 핸들러
+  const handleCompleteBook = () => {
+    book.completeBook();
+    alert("책이 완성되었습니다! 🎉");
+    // TODO: 완성된 책 보기 페이지로 이동
+  };
+
+  const progress = book.getBookProgress();
+
   return (
     <CreateScenarioLayout>
-      <div style={{ padding: "2rem", textAlign: "center" }}>
-        <h1>시나리오 생성 페이지</h1>
-        <p>AI와 함께 그림책 시나리오를 만들어보세요!</p>
+      <div style={{ padding: "2rem", maxWidth: "800px", margin: "0 auto" }}>
+        {/* 책 정보 헤더 */}
+        <div style={{ marginBottom: "2rem", textAlign: "center" }}>
+          <h1>📖 {currentBook.title}</h1>
+          <div style={{ marginTop: "1rem", color: "#666" }}>
+            <p>
+              <strong>주제:</strong> {currentBook.subject.label} |
+              <strong> 배경:</strong> {currentBook.background.text} |
+              <strong> 시간대:</strong> {currentBook.timeline.text}
+            </p>
+            <p>
+              <strong>진행상황:</strong> {progress.totalPages}페이지 중{" "}
+              {progress.completedPages}페이지 완성 (
+              {progress.completedSentences}문장 작성됨)
+            </p>
+          </div>
+        </div>
+
+        {/* 현재 페이지 정보 */}
+        {currentPage && (
+          <div
+            style={{
+              marginBottom: "2rem",
+              padding: "1rem",
+              border: "2px solid #e0e0e0",
+              borderRadius: "8px",
+              backgroundColor: "#f8f9fa",
+            }}
+          >
+            <h3>📄 {currentPage.pageNumber}페이지</h3>
+            <p>
+              <strong>문장 수:</strong> {currentPage.sentences.length}개
+            </p>
+
+            {/* 문장 목록 (간단 표시) */}
+            {currentPage.sentences.length > 0 && (
+              <div style={{ marginTop: "1rem" }}>
+                <h4>작성된 문장들:</h4>
+                {currentPage.sentences.map((sentence, index) => (
+                  <div
+                    key={sentence.id}
+                    style={{
+                      padding: "0.5rem",
+                      margin: "0.5rem 0",
+                      backgroundColor: "white",
+                      borderRadius: "4px",
+                      border: "1px solid #ddd",
+                    }}
+                  >
+                    <strong>{index + 1}번 문장:</strong>{" "}
+                    {sentence.text || "(작성 중...)"}
+                    <span
+                      style={{
+                        marginLeft: "1rem",
+                        fontSize: "0.9rem",
+                        color: sentence.isComplete ? "green" : "orange",
+                      }}
+                    >
+                      {sentence.isComplete ? "✅ 완성" : "⏳ 작성중"}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* 버튼 그룹 1: 페이지/문장 관리 */}
+        <div
+          style={{
+            marginBottom: "2rem",
+            padding: "1.5rem",
+            border: "2px solid #007bff",
+            borderRadius: "8px",
+            backgroundColor: "#f0f8ff",
+          }}
+        >
+          <h3>📝 페이지 & 문장 관리</h3>
+          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+            <button
+              onClick={handleAddPage}
+              style={{
+                padding: "1rem 1.5rem",
+                fontSize: "1rem",
+                backgroundColor: "#007bff",
+                color: "white",
+                border: "none",
+                borderRadius: "6px",
+                cursor: "pointer",
+              }}
+            >
+              ➕ 새 페이지 추가
+            </button>
+
+            <button
+              onClick={handleAddSentence}
+              disabled={!currentPage}
+              style={{
+                padding: "1rem 1.5rem",
+                fontSize: "1rem",
+                backgroundColor: currentPage ? "#28a745" : "#6c757d",
+                color: "white",
+                border: "none",
+                borderRadius: "6px",
+                cursor: currentPage ? "pointer" : "not-allowed",
+              }}
+            >
+              ✏️ 문장 추가
+            </button>
+          </div>
+        </div>
+
+        {/* 버튼 그룹 2: 단어 선택 */}
+        <div
+          style={{
+            marginBottom: "2rem",
+            padding: "1.5rem",
+            border: "2px solid #fd7e14",
+            borderRadius: "8px",
+            backgroundColor: "#fff8f0",
+          }}
+        >
+          <h3>🎭 단어 선택 (문장 완성용)</h3>
+          <p style={{ color: "#666", marginBottom: "1rem" }}>
+            문장에 들어갈 특별한 단어들을 선택하세요
+          </p>
+          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+            <button
+              onClick={() => handleStartWordSelection("character")}
+              style={{
+                padding: "1rem 1.5rem",
+                fontSize: "1rem",
+                backgroundColor: "#e74c3c",
+                color: "white",
+                border: "none",
+                borderRadius: "6px",
+                cursor: "pointer",
+              }}
+            >
+              👤 등장인물 선택
+            </button>
+
+            <button
+              onClick={() => handleStartWordSelection("object")}
+              style={{
+                padding: "1rem 1.5rem",
+                fontSize: "1rem",
+                backgroundColor: "#3498db",
+                color: "white",
+                border: "none",
+                borderRadius: "6px",
+                cursor: "pointer",
+              }}
+            >
+              📦 사물 선택
+            </button>
+
+            <button
+              onClick={() => handleStartWordSelection("emotion")}
+              style={{
+                padding: "1rem 1.5rem",
+                fontSize: "1rem",
+                backgroundColor: "#9b59b6",
+                color: "white",
+                border: "none",
+                borderRadius: "6px",
+                cursor: "pointer",
+              }}
+            >
+              😊 감정 선택
+            </button>
+
+            <button
+              onClick={() => handleStartWordSelection("action")}
+              style={{
+                padding: "1rem 1.5rem",
+                fontSize: "1rem",
+                backgroundColor: "#f39c12",
+                color: "white",
+                border: "none",
+                borderRadius: "6px",
+                cursor: "pointer",
+              }}
+            >
+              🏃 행동 선택
+            </button>
+          </div>
+        </div>
+
+        {/* 버튼 그룹 3: 책 완성 */}
+        <div
+          style={{
+            padding: "1.5rem",
+            border: "2px solid #28a745",
+            borderRadius: "8px",
+            backgroundColor: "#f0fff4",
+            textAlign: "center",
+          }}
+        >
+          <h3>🎯 책 마무리</h3>
+          <button
+            onClick={handleCompleteBook}
+            style={{
+              padding: "1.5rem 3rem",
+              fontSize: "1.2rem",
+              backgroundColor: "#28a745",
+              color: "white",
+              border: "none",
+              borderRadius: "8px",
+              cursor: "pointer",
+              fontWeight: "bold",
+            }}
+          >
+            📚 책 완성하기
+          </button>
+        </div>
+
+        {/* 디버그 정보 (개발용) */}
         <div
           style={{
             marginTop: "2rem",
             padding: "1rem",
-            border: "1px dashed #ccc",
-            borderRadius: "8px",
+            backgroundColor: "#f8f9fa",
+            borderRadius: "4px",
+            fontSize: "0.9rem",
+            color: "#666",
           }}
         >
-          <p>TODO: 시나리오 생성 기능 구현</p>
+          <h4>🔧 개발 정보</h4>
+          <p>
+            <strong>현재 책 ID:</strong> {currentBook.id}
+          </p>
+          <p>
+            <strong>현재 페이지 ID:</strong>{" "}
+            {book.state.currentPageId || "없음"}
+          </p>
+          <p>
+            <strong>생성 중:</strong> {book.state.isCreating ? "예" : "아니오"}
+          </p>
+          <p>
+            <strong>선택 대기 중:</strong>{" "}
+            {selection.state.pendingWordSelection
+              ? `${selection.state.pendingWordSelection.wordType} 선택 중`
+              : "없음"}
+          </p>
         </div>
       </div>
     </CreateScenarioLayout>

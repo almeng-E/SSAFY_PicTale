@@ -1,12 +1,22 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
-import { useStory } from "../../../hooks/useStory";
+import { useSelection } from "../../../hooks/useSelection";
+import { useBook } from "../../../hooks/useBook";
 
 const SelectCharacterPage: React.FC = () => {
   const navigate = useNavigate();
-  const { selections, setCharacter, getSelectionsSummary } = useStory();
+  const selection = useSelection();
+  const book = useBook();
+
+  // 페이지 진입 시 단어 선택 모드인지 확인
+  useEffect(() => {
+    console.log(
+      "Character 페이지 진입 - pending:",
+      selection.state.pendingWordSelection
+    );
+  }, [selection.state.pendingWordSelection]);
 
   // 테스트용 등장인물 배열 (DrawCharacterPage와 동일)
   const test_character_array = [
@@ -18,13 +28,32 @@ const SelectCharacterPage: React.FC = () => {
     { id: 6, text: "요정", image: null },
   ];
 
-  // 등장인물 선택 핸들러 - 상태 저장 로직 추가
+  // 등장인물 선택 핸들러 - 단어 선택 모드와 일반 모드 구분
   const handleCharacterSelect = (character: string) => {
     const selectedCharacter = test_character_array.find(
       (c) => c.text === character
     );
     if (selectedCharacter) {
-      setCharacter(selectedCharacter);
+      // 단어 선택 모드인 경우
+      if (selection.state.pendingWordSelection?.wordType === "character") {
+        // BookContext에서 실제 단어 업데이트
+        const pending = selection.state.pendingWordSelection;
+        book.updateWord(
+          pending.pageId,
+          pending.sentenceId,
+          pending.wordId,
+          selectedCharacter
+        );
+
+        // 선택 완료 처리
+        selection.completeWordSelection(selectedCharacter);
+
+        // 원래 페이지로 돌아가기
+        navigate(pending.returnPath);
+      } else {
+        // 일반 선택 모드
+        selection.setCharacter(selectedCharacter);
+      }
     }
   };
 
@@ -114,7 +143,7 @@ const SelectCharacterPage: React.FC = () => {
         <p>그림책의 주인공을 선택해주세요!</p>
 
         {/* 현재까지의 선택 상태 요약 표시 */}
-        {getSelectionsSummary().length > 0 && (
+        {selection.getSelectionsSummary().length > 0 && (
           <div
             style={{
               marginBottom: "1rem",
@@ -133,7 +162,7 @@ const SelectCharacterPage: React.FC = () => {
                 listStyle: "none",
               }}
             >
-              {getSelectionsSummary().map((item, index) => (
+              {selection.getSelectionsSummary().map((item, index) => (
                 <li key={index}>• {item}</li>
               ))}
             </ul>
@@ -141,7 +170,7 @@ const SelectCharacterPage: React.FC = () => {
         )}
 
         {/* 현재 선택된 등장인물 표시 */}
-        {selections.character && (
+        {selection.state.currentSelections.character && (
           <div
             style={{
               marginBottom: "1rem",
@@ -152,7 +181,7 @@ const SelectCharacterPage: React.FC = () => {
               fontSize: "0.9rem",
             }}
           >
-            ✅ 선택됨: {selections.character.text}
+            ✅ 선택됨: {selection.state.currentSelections.character.text}
           </div>
         )}
 
@@ -194,7 +223,7 @@ const SelectCharacterPage: React.FC = () => {
           }}
         >
           <p style={{ color: "#666", fontSize: "1rem", margin: "0" }}>
-            💡 등장인물을 선택하면 다음 단계로 진행됩니다
+            💡 등장인물을 선택하고 오른쪽 버튼으로 다음 단계로 이동하세요
           </p>
         </div>
       </div>

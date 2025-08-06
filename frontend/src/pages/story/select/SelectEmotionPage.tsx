@@ -1,10 +1,22 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
-import { useStory } from "../../../hooks/useStory";
+import { useSelection } from "../../../hooks/useSelection";
+import { useBook } from "../../../hooks/useBook";
 
 const SelectEmotionPage: React.FC = () => {
-  const { selections, setEmotion, getSelectionsSummary } = useStory();
+  const navigate = useNavigate();
+  const selection = useSelection();
+  const book = useBook();
+
+  // 페이지 진입 시 단어 선택 모드인지 확인
+  useEffect(() => {
+    console.log(
+      "Emotion 페이지 진입 - pending:",
+      selection.state.pendingWordSelection
+    );
+  }, [selection.state.pendingWordSelection]);
 
   // 감정 배열
   const emotion_array = [
@@ -18,16 +30,30 @@ const SelectEmotionPage: React.FC = () => {
     { id: 8, text: "자신감", emoji: "😎", backgroundColor: "#98FB98" },
   ];
 
-  // 감정 선택 핸들러
+  // 감정 선택 핸들러 - 단어 선택 모드와 일반 모드 구분
   const handleEmotionSelect = (emotionText: string) => {
     const selectedEmotion = emotion_array.find((e) => e.text === emotionText);
     if (selectedEmotion) {
-      setEmotion({
-        id: selectedEmotion.id,
-        text: selectedEmotion.text,
-        emoji: selectedEmotion.emoji,
-        backgroundColor: selectedEmotion.backgroundColor,
-      });
+      // 단어 선택 모드인 경우
+      if (selection.state.pendingWordSelection?.wordType === "emotion") {
+        // BookContext에서 실제 단어 업데이트
+        const pending = selection.state.pendingWordSelection;
+        book.updateWord(
+          pending.pageId,
+          pending.sentenceId,
+          pending.wordId,
+          selectedEmotion
+        );
+
+        // 선택 완료 처리
+        selection.completeWordSelection(selectedEmotion);
+
+        // 원래 페이지로 돌아가기
+        navigate(pending.returnPath);
+      } else {
+        // 일반 선택 모드
+        selection.setEmotion(selectedEmotion);
+      }
     }
   };
 
@@ -38,7 +64,7 @@ const SelectEmotionPage: React.FC = () => {
         <p>이야기에서 표현하고 싶은 감정을 선택해주세요!</p>
 
         {/* 현재까지의 선택 상태 요약 표시 */}
-        {getSelectionsSummary().length > 0 && (
+        {selection.getSelectionsSummary().length > 0 && (
           <div
             style={{
               marginBottom: "1rem",
@@ -57,7 +83,7 @@ const SelectEmotionPage: React.FC = () => {
                 listStyle: "none",
               }}
             >
-              {getSelectionsSummary().map((item, index) => (
+              {selection.getSelectionsSummary().map((item, index) => (
                 <li key={index}>• {item}</li>
               ))}
             </ul>
@@ -65,18 +91,20 @@ const SelectEmotionPage: React.FC = () => {
         )}
 
         {/* 현재 선택된 감정 표시 */}
-        {selections.emotion && (
+        {selection.state.currentSelections.emotion && (
           <div
             style={{
               marginBottom: "1rem",
               padding: "0.5rem 1rem",
-              backgroundColor: selections.emotion.backgroundColor,
+              backgroundColor:
+                selection.state.currentSelections.emotion.backgroundColor,
               borderRadius: "20px",
               display: "inline-block",
               fontSize: "0.9rem",
             }}
           >
-            ✅ 선택됨: {selections.emotion.emoji} {selections.emotion.text}
+            ✅ 선택됨: {selection.state.currentSelections.emotion.emoji}{" "}
+            {selection.state.currentSelections.emotion.text}
           </div>
         )}
 
