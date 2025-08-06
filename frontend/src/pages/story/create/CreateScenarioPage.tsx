@@ -116,8 +116,9 @@ const CreateScenarioPage: React.FC = () => {
   // 책 완성 핸들러
   const handleCompleteBook = () => {
     book.completeBook();
-    alert("책이 완성되었습니다! 🎉");
+    alert("책의 표지를 그려주세요! 🎨");
     // TODO: 완성된 책 보기 페이지로 이동
+    navigate("/story/create/cover"); // 예시로 책 보기 페이지로 이동
   };
 
   const progress = book.getBookProgress();
