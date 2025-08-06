@@ -2,9 +2,10 @@ package com.pictale.common.exception;
 
 import com.pictale.auth.exception.RefreshTokenInvalidException;
 import com.pictale.common.response.CommonResponse;
+import com.pictale.element.exception.ElementNotFoundException;
 import com.pictale.user.exception.EmailAlreadyExistsException;
 import com.pictale.user.exception.NicknameAlreadyExistsException;
-import org.apache.coyote.ErrorState;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -25,10 +26,19 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<CommonResponse<?>> handleException(Exception ex) {
-        // 예상 못한 예외
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(CommonResponse.error("알 수 없는 오류가 발생했습니다."));
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<String> handleValidationException(MethodArgumentNotValidException e) {
+        return ResponseEntity.badRequest().body("입력값이 유효하지 않습니다.");
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<String> handleIllegalArgument(IllegalArgumentException e) {
+        return ResponseEntity.badRequest().body("잘못된 파라미터입니다.");
     }
 
     @ExceptionHandler(RefreshTokenInvalidException.class)
@@ -49,5 +59,9 @@ public class GlobalExceptionHandler {
                 .body(Map.of("error", "Already Exist", "message", ex.getMessage()));
     }
 
+    @ExceptionHandler(ElementNotFoundException.class)
+    public ResponseEntity<String> handleElementNotFound(ElementNotFoundException e) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+    }
 
 }
