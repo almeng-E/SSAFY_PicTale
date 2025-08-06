@@ -62,14 +62,15 @@ public class User {
         this.profileImage = profileImage;
     }
 
-    public User(String email,String userName,String oauthProvider,String oauthId){
+    public User(String email,String userName,String oauthProvider,String oauthId,String nickname,LocalDate birthday
+                ){
         this.email = email;
         this.userName = userName;
         this.oauthProvider = oauthProvider;
         this.oauthId = oauthId;
-
+        this.nickname = nickname;
+        this.birthday = birthday;
     }
-
     public static User of(String email, String password, String userName, String nickname, LocalDate birthday) {
         return User.builder()
                 .email(email)

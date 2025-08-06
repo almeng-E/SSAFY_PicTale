@@ -2,10 +2,7 @@ package com.pictale.user.service;
 
 import com.pictale.auth.exception.UserNotFoundException;
 import com.pictale.user.domain.User;
-import com.pictale.user.dto.request.GetUserByEmailRequestDto;
-import com.pictale.user.dto.request.UpdatePasswordRequestDto;
-import com.pictale.user.dto.request.UserRegisterRequestDto;
-import com.pictale.user.dto.request.UserUpdateRequestDto;
+import com.pictale.user.dto.request.*;
 import com.pictale.user.dto.response.GetUserByEmailResponseDto;
 import com.pictale.user.dto.response.UserMyInfoResponseDto;
 import com.pictale.user.exception.EmailAlreadyExistsException;
@@ -117,6 +114,26 @@ public class UserServiceImpl implements UserService{
         }
 
         return getUserByEmailResponseDto;
+    }
+
+    @Override
+    public boolean checkRegistedUser(String email) {
+        if(userRepository.findByEmail(email).isEmpty()){
+            return false;
+        }
+        else{
+            return true;
+        }
+    }
+
+    @Override
+    public boolean checkExistNickname(CheckExistNicknameReqeustDto checkExistNicknameReqeustDto) {
+        if(userRepository.existsByNickname(checkExistNicknameReqeustDto.getNickname())){
+            return false;
+        }
+        else{
+            return true;
+        }
     }
 
 
