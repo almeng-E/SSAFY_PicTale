@@ -22,10 +22,10 @@
 .category-grid {
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: center;
   align-items: stretch;
   gap: 2rem;
-  /* max-width: 1000px; */
+  max-width: 1000px;
   margin: 0 auto;
   padding: 2rem 0;
 }
@@ -107,24 +107,6 @@
     gap: 1.5rem;
     padding: 1rem 0;
   }
-
-  .category-card {
-    flex: none;
-    max-width: 300px;
-    margin: 0 auto;
-  }
-
-  .category-image {
-    max-width: 250px;
-  }
-
-  .category-button {
-    max-width: 200px;
-  }
-
-  .category-label {
-    font-size: 1.1rem;
-  }
 }
 
 @media (max-width: 480px) {
@@ -142,18 +124,5 @@
 
   .category-grid {
     gap: 1rem;
-  }
-
-  .category-image {
-    max-width: 200px;
-  }
-
-  .category-button {
-    padding: 0.6rem 1rem;
-    max-width: 150px;
-  }
-
-  .category-label {
-    font-size: 0.9rem;
   }
 }

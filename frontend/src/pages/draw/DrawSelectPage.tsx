@@ -1,11 +1,9 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
-import DrawSelectLayout from "../../components/layouts/DrawSelectLayout";
+import DrawSelectLayout from "../../components/layouts/DrawSelectLayout.tsx";
+import CategoryCard from "../../components/atoms/CategoryCard.tsx";
 import "./DrawSelectPage.css";
 
 const DrawSelectPage: React.FC = () => {
-  const navigate = useNavigate();
-
   // 카테고리 데이터
   const categories = [
     {
@@ -34,35 +32,36 @@ const DrawSelectPage: React.FC = () => {
     },
   ];
 
-  // 카테고리 클릭 핸들러
-  const handleCategoryClick = (path: string) => {
-    navigate(path);
+  // 카테고리 클릭 핸들러 (추가 로직이 필요한 경우)
+  const handleCategoryClick = (categoryId: string, path: string) => {
+    console.log(`${categoryId} 카테고리 클릭됨 ${path} 이동경로`);
+    // 추가 분석이나 로깅 로직
   };
 
   return (
     <DrawSelectLayout pageTitle="그리고 싶은 단어 주제를 골라주세요">
-      <div className="category-grid">
-        {categories.map((category) => (
-          <div
-            key={category.id}
-            className="category-card"
-            onClick={() => handleCategoryClick(category.path)}
-          >
-            {/* 이미지 영역 (나중에 이미지 추가될 곳) */}
-            <div
-              className="category-image"
-              style={{ backgroundColor: category.backgroundColor }}
-            >
-              {/* 임시 플레이스홀더 */}
-              <span className="image-placeholder">🖼️</span>
-            </div>
+      <div className="draw-select-container">
+        <h1 className="draw-select-title">그림 선택 페이지</h1>
+        <p className="draw-select-description">
+          여기에서 그릴 주제를 선택합니다.
+        </p>
 
-            {/* 라벨 버튼 */}
-            <div className="category-button">
-              <span className="category-label">{category.label}</span>
-            </div>
-          </div>
-        ))}
+        {/* 카테고리 카드 그리드 */}
+        <div className="category-grid">
+          {categories.map((category) => (
+            <CategoryCard
+              key={category.id}
+              id={category.id}
+              label={category.label}
+              backgroundColor={category.backgroundColor}
+              linkTo={category.path}
+              onClick={() => handleCategoryClick(category.id, category.path)}
+              size="medium"
+              variant="default"
+              placeholder="🖼️"
+            />
+          ))}
+        </div>
       </div>
     </DrawSelectLayout>
   );

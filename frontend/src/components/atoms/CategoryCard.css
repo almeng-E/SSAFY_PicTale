@@ -1,0 +1,189 @@
+/* 기본 카테고리 카드 스타일 */
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 20px;
+  padding: 1rem;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  flex: 1;
+  min-width: 0;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.category-card:active {
+  transform: translateY(-2px);
+}
+
+/* 이미지 영역 */
+.category-card__image {
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.category-card:hover .category-card__image {
+  transform: scale(1.02);
+}
+
+/* 실제 이미지 */
+.category-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 플레이스홀더 */
+.category-card__placeholder {
+  font-size: 3rem;
+  opacity: 0.7;
+}
+
+/* 라벨 버튼 */
+.category-card__button {
+  background: #b568d5;
+  border-radius: 25px;
+  padding: 0.8rem 1.5rem;
+  width: 100%;
+  max-width: 150px;
+  transition: all 0.3s ease;
+}
+
+.category-card:hover .category-card__button {
+  background: #9d4fc2;
+  transform: scale(1.05);
+}
+
+.category-card__label {
+  color: #f9f9f9;
+  font-family: "KoPubWorldDotum", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: center;
+  display: block;
+}
+
+/* 카드 크기 변형 */
+.category-card--small {
+  padding: 0.5rem;
+  max-width: 150px;
+}
+
+.category-card--small .category-card__image {
+  max-width: 120px;
+}
+
+.category-card--small .category-card__placeholder {
+  font-size: 2rem;
+}
+
+.category-card--small .category-card__button {
+  padding: 0.5rem 1rem;
+  max-width: 100px;
+}
+
+.category-card--small .category-card__label {
+  font-size: 0.8rem;
+}
+
+.category-card--medium {
+  /* 기본 스타일 사용 */
+}
+
+.category-card--large {
+  padding: 1.5rem;
+  max-width: 300px;
+}
+
+.category-card--large .category-card__image {
+  max-width: 250px;
+}
+
+.category-card--large .category-card__placeholder {
+  font-size: 4rem;
+}
+
+.category-card--large .category-card__button {
+  padding: 1rem 2rem;
+  max-width: 200px;
+}
+
+.category-card--large .category-card__label {
+  font-size: 1.2rem;
+}
+
+/* 카드 스타일 변형 */
+.category-card--rounded {
+  border-radius: 30px;
+}
+
+.category-card--rounded .category-card__image {
+  border-radius: 25px;
+}
+
+.category-card--square {
+  border-radius: 8px;
+}
+
+.category-card--square .category-card__image {
+  border-radius: 5px;
+  aspect-ratio: 1/1; /* 정사각형 */
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .category-card {
+    flex: none;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .category-card__image {
+    max-width: 250px;
+  }
+
+  .category-card__button {
+    max-width: 200px;
+  }
+
+  .category-card__label {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .category-card {
+    padding: 0.8rem;
+  }
+
+  .category-card__image {
+    max-width: 200px;
+  }
+
+  .category-card__button {
+    padding: 0.6rem 1rem;
+    max-width: 150px;
+  }
+
+  .category-card__label {
+    font-size: 0.9rem;
+  }
+
+  .category-card__placeholder {
+    font-size: 2.5rem;
+  }
+}
