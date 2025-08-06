@@ -36,13 +36,13 @@ const SelectCharacterPage: React.FC = () => {
     if (selectedCharacter) {
       // 단어 선택 모드인 경우
       if (selection.state.pendingWordSelection?.wordType === "character") {
-        // BookContext에서 실제 단어 업데이트
+        // BookContext에서 실제 단어 추가
         const pending = selection.state.pendingWordSelection;
-        book.updateWord(
+        book.addWordToSentence(
           pending.pageId,
           pending.sentenceId,
-          pending.wordId,
-          selectedCharacter
+          selectedCharacter,
+          "character"
         );
 
         // 선택 완료 처리

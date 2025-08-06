@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CreateScenarioLayout from "../../../components/layouts/StoryCreateScenarioLayout";
 import { useSelection } from "../../../hooks/useSelection";
@@ -23,6 +23,11 @@ const CreateScenarioPage: React.FC = () => {
   // 현재 페이지와 문장 정보
   const currentPage = book.getCurrentPage();
   const currentBook = book.state.currentBook;
+
+  // 선택된 문장 상태 관리
+  const [selectedSentenceId, setSelectedSentenceId] = useState<string | null>(
+    null
+  );
 
   // 기본 선택사항이 없으면 선택 페이지로 리다이렉트
   if (!selection.isReadyToCreateBook()) {
@@ -79,15 +84,17 @@ const CreateScenarioPage: React.FC = () => {
   const handleStartWordSelection = (
     wordType: "character" | "object" | "emotion" | "action"
   ) => {
-    if (!currentPage) return;
+    if (!currentPage || !selectedSentenceId) {
+      alert("먼저 단어를 추가할 문장을 선택해주세요!");
+      return;
+    }
 
-    // 임시로 더미 문장과 단어 ID 생성 (실제로는 사용자가 문장을 먼저 만들어야 함)
-    const dummySentenceId = "temp-sentence";
-    const dummyWordId = "temp-word";
+    // 임시 단어 ID 생성
+    const dummyWordId = `word-${Date.now()}`;
 
     selection.startWordSelection(
       currentPage.id,
-      dummySentenceId,
+      selectedSentenceId,
       dummyWordId,
       wordType,
       "/story/create" // 선택 완료 후 이 페이지로 돌아옴
@@ -111,6 +118,13 @@ const CreateScenarioPage: React.FC = () => {
 
   const handleNextPage = () => {
     book.goToNextPage();
+  };
+
+  // 문장 선택 핸들러
+  const handleSelectSentence = (sentenceId: string) => {
+    setSelectedSentenceId(
+      sentenceId === selectedSentenceId ? null : sentenceId
+    );
   };
 
   // 책 완성 핸들러
@@ -235,28 +249,131 @@ const CreateScenarioPage: React.FC = () => {
             {currentPage.sentences.length > 0 && (
               <div style={{ marginTop: "1rem" }}>
                 <h4>작성된 문장들:</h4>
+                <p
+                  style={{
+                    fontSize: "0.8rem",
+                    color: "#666",
+                    marginBottom: "1rem",
+                  }}
+                >
+                  💡 문장을 클릭하여 선택한 후 단어를 추가할 수 있습니다
+                </p>
                 {currentPage.sentences.map((sentence, index) => (
                   <div
                     key={sentence.id}
+                    onClick={() => handleSelectSentence(sentence.id)}
                     style={{
-                      padding: "0.5rem",
+                      padding: "0.8rem",
                       margin: "0.5rem 0",
                       backgroundColor: "white",
                       borderRadius: "4px",
-                      border: "1px solid #ddd",
+                      border:
+                        selectedSentenceId === sentence.id
+                          ? "2px solid #9b59b6"
+                          : "1px solid #ddd",
+                      cursor: "pointer",
+                      transition: "all 0.2s ease",
+                      boxShadow:
+                        selectedSentenceId === sentence.id
+                          ? "0 2px 8px rgba(155, 89, 182, 0.2)"
+                          : "none",
                     }}
                   >
-                    <strong>{index + 1}번 문장:</strong>{" "}
-                    {sentence.text || "(작성 중...)"}
-                    <span
+                    <div
                       style={{
-                        marginLeft: "1rem",
-                        fontSize: "0.9rem",
-                        color: sentence.isComplete ? "green" : "orange",
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
                       }}
                     >
-                      {sentence.isComplete ? "✅ 완성" : "⏳ 작성중"}
-                    </span>
+                      <div>
+                        <strong>{index + 1}번 문장:</strong>{" "}
+                        {selectedSentenceId === sentence.id && "👈 선택됨"}
+                      </div>
+                      <span
+                        style={{
+                          fontSize: "0.8rem",
+                          color: sentence.isComplete ? "green" : "orange",
+                          fontWeight: "bold",
+                        }}
+                      >
+                        {sentence.isComplete ? "✅ 완성" : "⏳ 작성중"}
+                      </span>
+                    </div>
+
+                    {/* 단어 표시 영역 */}
+                    <div
+                      style={{
+                        marginTop: "0.5rem",
+                        padding: "0.5rem",
+                        backgroundColor: "#f8f9fa",
+                        borderRadius: "4px",
+                      }}
+                    >
+                      {sentence.words && sentence.words.length > 0 ? (
+                        <div
+                          style={{
+                            display: "flex",
+                            gap: "0.5rem",
+                            flexWrap: "wrap",
+                          }}
+                        >
+                          {sentence.words.map((word) => (
+                            <span
+                              key={word.id}
+                              style={{
+                                padding: "0.2rem 0.5rem",
+                                backgroundColor:
+                                  word.type === "normal"
+                                    ? "#e9ecef"
+                                    : word.type === "character"
+                                    ? "#ffebee"
+                                    : word.type === "object"
+                                    ? "#e3f2fd"
+                                    : word.type === "emotion"
+                                    ? "#f3e5f5"
+                                    : word.type === "action"
+                                    ? "#fff3e0"
+                                    : "#e9ecef",
+                                borderRadius: "12px",
+                                fontSize: "0.8rem",
+                                border: "1px solid #ddd",
+                              }}
+                            >
+                              {word.text}
+                              {word.type !== "normal" && (
+                                <span
+                                  style={{
+                                    marginLeft: "0.2rem",
+                                    fontSize: "0.7rem",
+                                  }}
+                                >
+                                  {word.type === "character"
+                                    ? "👤"
+                                    : word.type === "object"
+                                    ? "📦"
+                                    : word.type === "emotion"
+                                    ? "😊"
+                                    : word.type === "action"
+                                    ? "🏃"
+                                    : ""}
+                                </span>
+                              )}
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <span
+                          style={{
+                            color: "#999",
+                            fontSize: "0.8rem",
+                            fontStyle: "italic",
+                          }}
+                        >
+                          단어를 추가해보세요
+                        </span>
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -278,7 +395,7 @@ const CreateScenarioPage: React.FC = () => {
                   📝 아직 작성된 문장이 없습니다
                 </p>
                 <p style={{ margin: "0.5rem 0 0 0", fontSize: "0.9rem" }}>
-                  아래 버튼에서 "문장 추가"를 클릭해보세요!
+                  아래 "문장 추가" 버튼을 클릭해보세요!
                 </p>
               </div>
             )}
@@ -342,19 +459,37 @@ const CreateScenarioPage: React.FC = () => {
         >
           <h3>🎭 단어 선택 (문장 완성용)</h3>
           <p style={{ color: "#666", marginBottom: "1rem" }}>
-            문장에 들어갈 특별한 단어들을 선택하세요
+            {selectedSentenceId
+              ? "선택된 문장에 특별한 단어를 추가하세요"
+              : "먼저 위에서 문장을 선택한 후 단어를 추가하세요"}
           </p>
+          {!selectedSentenceId && (
+            <div
+              style={{
+                padding: "0.8rem",
+                marginBottom: "1rem",
+                backgroundColor: "#fff3cd",
+                border: "1px solid #ffeaa7",
+                borderRadius: "6px",
+                fontSize: "0.9rem",
+              }}
+            >
+              ⚠️ 문장을 먼저 선택해주세요!
+            </div>
+          )}
           <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
             <button
               onClick={() => handleStartWordSelection("character")}
+              disabled={!selectedSentenceId}
               style={{
                 padding: "1rem 1.5rem",
                 fontSize: "1rem",
-                backgroundColor: "#e74c3c",
+                backgroundColor: selectedSentenceId ? "#e74c3c" : "#bdc3c7",
                 color: "white",
                 border: "none",
                 borderRadius: "6px",
-                cursor: "pointer",
+                cursor: selectedSentenceId ? "pointer" : "not-allowed",
+                opacity: selectedSentenceId ? 1 : 0.6,
               }}
             >
               👤 등장인물 선택
@@ -362,14 +497,16 @@ const CreateScenarioPage: React.FC = () => {
 
             <button
               onClick={() => handleStartWordSelection("object")}
+              disabled={!selectedSentenceId}
               style={{
                 padding: "1rem 1.5rem",
                 fontSize: "1rem",
-                backgroundColor: "#3498db",
+                backgroundColor: selectedSentenceId ? "#3498db" : "#bdc3c7",
                 color: "white",
                 border: "none",
                 borderRadius: "6px",
-                cursor: "pointer",
+                cursor: selectedSentenceId ? "pointer" : "not-allowed",
+                opacity: selectedSentenceId ? 1 : 0.6,
               }}
             >
               📦 사물 선택
@@ -377,14 +514,16 @@ const CreateScenarioPage: React.FC = () => {
 
             <button
               onClick={() => handleStartWordSelection("emotion")}
+              disabled={!selectedSentenceId}
               style={{
                 padding: "1rem 1.5rem",
                 fontSize: "1rem",
-                backgroundColor: "#9b59b6",
+                backgroundColor: selectedSentenceId ? "#9b59b6" : "#bdc3c7",
                 color: "white",
                 border: "none",
                 borderRadius: "6px",
-                cursor: "pointer",
+                cursor: selectedSentenceId ? "pointer" : "not-allowed",
+                opacity: selectedSentenceId ? 1 : 0.6,
               }}
             >
               😊 감정 선택
@@ -392,14 +531,16 @@ const CreateScenarioPage: React.FC = () => {
 
             <button
               onClick={() => handleStartWordSelection("action")}
+              disabled={!selectedSentenceId}
               style={{
                 padding: "1rem 1.5rem",
                 fontSize: "1rem",
-                backgroundColor: "#f39c12",
+                backgroundColor: selectedSentenceId ? "#f39c12" : "#bdc3c7",
                 color: "white",
                 border: "none",
                 borderRadius: "6px",
-                cursor: "pointer",
+                cursor: selectedSentenceId ? "pointer" : "not-allowed",
+                opacity: selectedSentenceId ? 1 : 0.6,
               }}
             >
               🏃 행동 선택
