@@ -16,16 +16,6 @@ const CreateScenarioPage: React.FC = () => {
           }}
         >
           <p>TODO: 시나리오 생성 기능 구현</p>
-          <ul
-            style={{ textAlign: "left", maxWidth: "400px", margin: "0 auto" }}
-          >
-            <li>선택한 요소들 요약 표시</li>
-            <li>AI 시나리오 생성</li>
-            <li>시나리오 편집 도구</li>
-            <li>페이지별 구성</li>
-            <li>미리보기 기능</li>
-            <li>저장 및 다음 단계</li>
-          </ul>
         </div>
       </div>
     </CreateScenarioLayout>

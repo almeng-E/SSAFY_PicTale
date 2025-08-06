@@ -30,6 +30,16 @@ export const StoryProvider: React.FC<StoryProviderProps> = ({ children }) => {
     console.log("시간대 선택됨:", timeline?.text);
   };
 
+  const setObject = (object: StorySelections["object"]) => {
+    setSelections((prev) => ({ ...prev, object }));
+    console.log("사물 선택됨:", object?.text);
+  };
+
+  const setEmotion = (emotion: StorySelections["emotion"]) => {
+    setSelections((prev) => ({ ...prev, emotion }));
+    console.log("감정 선택됨:", emotion?.text);
+  };
+
   const clearSelections = () => {
     setSelections({});
     console.log("모든 선택 초기화됨");
@@ -44,6 +54,8 @@ export const StoryProvider: React.FC<StoryProviderProps> = ({ children }) => {
       summary.push(`배경: ${selections.background.text}`);
     if (selections.timeline)
       summary.push(`시간대: ${selections.timeline.text}`);
+    if (selections.object) summary.push(`사물: ${selections.object.text}`);
+    if (selections.emotion) summary.push(`감정: ${selections.emotion.text}`);
     return summary;
   };
 
@@ -55,6 +67,8 @@ export const StoryProvider: React.FC<StoryProviderProps> = ({ children }) => {
         setCharacter,
         setBackground,
         setTimeline,
+        setObject,
+        setEmotion,
         clearSelections,
         getSelectionsSummary,
       }}

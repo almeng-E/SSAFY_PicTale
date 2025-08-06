@@ -22,8 +22,16 @@ export interface StorySelections {
     emoji: string;
     backgroundColor: string;
   };
-  // 추후 확장을 위한 다른 선택 항목들
-  // emotion?: any;
-  // object?: any;
-  // action?: any;
+  object?: {
+    id: number;
+    text: string;
+    emoji: string;
+    backgroundColor: string;
+  };
+  emotion?: {
+    id: number;
+    text: string;
+    emoji: string;
+    backgroundColor: string;
+  };
 }
