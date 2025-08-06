@@ -1,65 +1,91 @@
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import HeaderImageButton from "../atoms/HeaderImageButton";
+
+// 아이콘 import (기존 경로 참조)
+import BackIcon from "../../assets/icons/Btn_Back.svg";
+import MyRoomIcon from "../../assets/icons/Btn_MyRoom.svg";
+import DeleteIcon from "../../assets/icons/Btn_Delete.svg";
 
 // 뒤로가기 버튼 컴포넌트
 export const BackButton: React.FC = () => {
   const navigate = useNavigate();
 
+  const handleBack = () => {
+    navigate(-1); // 이전 페이지로
+  };
+
   return (
-    <button
-      style={{
-        background: "none",
-        border: "none",
-        color: "white",
-        cursor: "pointer",
-        fontSize: "1rem",
-        padding: "0.5rem",
-        borderRadius: "4px",
-        transition: "background-color 0.2s",
-      }}
-      onClick={() => navigate(-1)}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.1)";
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.backgroundColor = "transparent";
-      }}
-    >
-      ← 뒤로
-    </button>
+    <HeaderImageButton
+      icon={BackIcon}
+      alt="뒤로가기"
+      onClick={handleBack}
+      variant="back"
+      size={80}
+    />
   );
 };
 
 // 마이룸/마이홈 버튼 컴포넌트
 interface HomeButtonProps {
   label?: "마이룸" | "마이홈";
+  path?: string; // 커스텀 경로
 }
 
-export const HomeButton: React.FC<HomeButtonProps> = ({ label = "마이룸" }) => {
+export const HomeButton: React.FC<HomeButtonProps> = ({
+  label = "마이룸",
+  path = "/my/room",
+}) => {
+  const navigate = useNavigate();
+
+  const handleHome = () => {
+    navigate(path);
+  };
+
   return (
-    <Link
-      to="/my/room"
-      style={{
-        color: "white",
-        padding: "0.5rem 1rem",
-        borderRadius: "4px",
-        background: "rgba(255,255,255,0.1)",
-        textDecoration: "none",
-        transition: "background-color 0.2s",
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.2)";
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.1)";
-      }}
-    >
-      🏠 {label}
-    </Link>
+    <HeaderImageButton
+      icon={MyRoomIcon}
+      alt={label}
+      onClick={handleHome}
+      variant="home"
+      size={80}
+    />
   );
 };
 
-// 친구추가 버튼 컴포넌트
+// 삭제하기 버튼 컴포넌트 (이미지 버전)
+interface DeleteImageButtonProps {
+  onDelete?: () => void;
+  label?: string;
+}
+
+export const DeleteImageButton: React.FC<DeleteImageButtonProps> = ({
+  onDelete,
+  label = "삭제하기",
+}) => {
+  const handleDelete = () => {
+    if (onDelete) {
+      onDelete();
+    } else {
+      // 기본 삭제 로직
+      if (window.confirm("정말 삭제하시겠습니까?")) {
+        console.log("삭제 실행");
+      }
+    }
+  };
+
+  return (
+    <HeaderImageButton
+      icon={DeleteIcon}
+      alt={label}
+      onClick={handleDelete}
+      variant="delete"
+      size={80}
+    />
+  );
+};
+
+// 기존 텍스트 기반 버튼들 (호환성 유지)
 interface AddFriendButtonProps {
   onClick?: () => void;
 }
@@ -78,6 +104,9 @@ export const AddFriendButton: React.FC<AddFriendButtonProps> = ({
         cursor: "pointer",
         textDecoration: "none",
         transition: "background-color 0.2s",
+        display: "flex",
+        alignItems: "center",
+        gap: "0.25rem",
       }}
       onClick={onClick}
       onMouseEnter={(e) => {
@@ -92,7 +121,7 @@ export const AddFriendButton: React.FC<AddFriendButtonProps> = ({
   );
 };
 
-// 삭제하기 버튼 컴포넌트
+// 텍스트 기반 삭제 버튼 (기존 호환성 유지)
 interface DeleteButtonProps {
   onDelete?: () => void;
   label?: string;
@@ -113,6 +142,9 @@ export const DeleteButton: React.FC<DeleteButtonProps> = ({
         cursor: "pointer",
         textDecoration: "none",
         transition: "background-color 0.2s",
+        display: "flex",
+        alignItems: "center",
+        gap: "0.25rem",
       }}
       onClick={onDelete}
       onMouseEnter={(e) => {
@@ -127,7 +159,7 @@ export const DeleteButton: React.FC<DeleteButtonProps> = ({
   );
 };
 
-// 버튼 그룹 컴포넌트 (여러 버튼을 묶어서 사용)
+// 버튼 그룹 컴포넌트
 interface ButtonGroupProps {
   children: React.ReactNode;
   gap?: string;

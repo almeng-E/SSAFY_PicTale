@@ -29,6 +29,7 @@ function DrawSelectLayout({
       headerCenter={headerCenter}
       headerRight={headerRight}
       footerItems={footerItems}
+      hideFooter={true} // ✅ footer 숨김으로 설정
     >
       {children}
     </FocusLayout>

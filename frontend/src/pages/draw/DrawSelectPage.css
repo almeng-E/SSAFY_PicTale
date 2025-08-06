@@ -1,0 +1,159 @@
+.draw-select-container {
+  padding: 2rem;
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.draw-select-title {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #333;
+  font-weight: bold;
+}
+
+.draw-select-description {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 3rem;
+}
+
+/* 카테고리 1x4 행 레이아웃 */
+.category-grid {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 2rem;
+  /* max-width: 1000px; */
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+/* 개별 카테고리 카드 */
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 20px;
+  padding: 1rem;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  flex: 1; /* 각 카드가 동일한 너비를 가지도록 */
+  min-width: 0; /* flex shrink 허용 */
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.category-card:active {
+  transform: translateY(-2px);
+}
+
+/* 이미지 영역 */
+.category-image {
+  width: 100%;
+  aspect-ratio: 4/3; /* 가로세로 비율 유지 */
+  max-width: 200px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+}
+
+.category-card:hover .category-image {
+  transform: scale(1.02);
+}
+
+.image-placeholder {
+  font-size: 3rem;
+  opacity: 0.7;
+}
+
+/* 라벨 버튼 */
+.category-button {
+  background: #b568d5;
+  border-radius: 25px;
+  padding: 0.8rem 1.5rem;
+  width: 100%;
+  max-width: 150px;
+  transition: all 0.3s ease;
+}
+
+.category-card:hover .category-button {
+  background: #9d4fc2;
+  transform: scale(1.05);
+}
+
+.category-label {
+  color: #f9f9f9;
+  font-family: "KoPubWorldDotum", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: center;
+  display: block;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .category-grid {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem 0;
+  }
+
+  .category-card {
+    flex: none;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .category-image {
+    max-width: 250px;
+  }
+
+  .category-button {
+    max-width: 200px;
+  }
+
+  .category-label {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .draw-select-container {
+    padding: 1rem;
+  }
+
+  .draw-select-title {
+    font-size: 1.5rem;
+  }
+
+  .draw-select-description {
+    font-size: 1rem;
+  }
+
+  .category-grid {
+    gap: 1rem;
+  }
+
+  .category-image {
+    max-width: 200px;
+  }
+
+  .category-button {
+    padding: 0.6rem 1rem;
+    max-width: 150px;
+  }
+
+  .category-label {
+    font-size: 0.9rem;
+  }
+}

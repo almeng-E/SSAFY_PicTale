@@ -9,6 +9,7 @@ import WordCanvasPage from "../pages/draw/WordCanvasPage";
 export default function DrawRoutes() {
   return (
     <Routes>
+      <Route path="/" element={<DrawSelectPage />} />
       <Route path="/select" element={<DrawSelectPage />} />
       <Route path="/character" element={<DrawCharaterPage />} />
       <Route path="/object" element={<DrawObjectPage />} />

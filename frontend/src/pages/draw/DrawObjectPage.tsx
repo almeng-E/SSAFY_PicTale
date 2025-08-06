@@ -1,39 +1,58 @@
 import React from "react";
 import DrawItemLayout from "../../components/layouts/DrawItemLayout";
+import WordCard from "../../components/atoms/WordCard";
 
 const DrawObjectPage: React.FC = () => {
+  // 테스트용 사물 단어 배열
+  const test_object_array = [
+    { id: 1, text: "집", image: null },
+    { id: 2, text: "자동차", image: null },
+    { id: 3, text: "나무", image: null },
+    { id: 4, text: "꽃", image: null },
+    { id: 5, text: "책", image: null },
+    { id: 6, text: "의자", image: null },
+  ];
+
   const handleDelete = () => {
-    // TODO: 오브젝트 그림 삭제 로직
-    console.log("오브젝트 그림 삭제");
+    console.log("사물 그림 삭제");
     if (window.confirm("정말로 삭제하시겠습니까?")) {
       // 삭제 API 호출
     }
   };
 
+  const handleCardClick = (word: string) => {
+    console.log(`${word} 사물 카드 클릭됨 - 캔버스로 이동`);
+  };
+
   return (
-    <DrawItemLayout onDelete={handleDelete}>
+    <DrawItemLayout pageTitle="사물 그리기" onDelete={handleDelete}>
       <div style={{ padding: "2rem", textAlign: "center" }}>
-        <h1>오브젝트 그리기</h1>
-        <p>여기에서 오브젝트를 그리고 편집합니다.</p>
+        <h1>사물 그리기</h1>
+        <p>그리고 싶은 사물을 선택해주세요!</p>
+
         <div
           style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: "2rem",
             marginTop: "2rem",
-            padding: "1rem",
-            border: "1px dashed #ccc",
-            borderRadius: "8px",
+            marginBottom: "2rem",
+            flexWrap: "wrap",
+            maxWidth: "800px",
+            margin: "2rem auto",
           }}
         >
-          <p>TODO: 오브젝트 그리기 캔버스 구현</p>
-          <ul
-            style={{ textAlign: "left", maxWidth: "400px", margin: "0 auto" }}
-          >
-            <li>드로잉 캔버스</li>
-            <li>도형 도구</li>
-            <li>텍스처 브러시</li>
-            <li>변형 도구</li>
-            <li>그리드/가이드</li>
-            <li>오브젝트 라이브러리</li>
-          </ul>
+          {test_object_array.map((wordItem) => (
+            <WordCard
+              key={wordItem.id}
+              text={wordItem.text}
+              image={wordItem.image || undefined}
+              linkTo={`/draw/canvas/${wordItem.text}`}
+              onClick={() => handleCardClick(wordItem.text)}
+              size={100}
+            />
+          ))}
         </div>
       </div>
     </DrawItemLayout>
