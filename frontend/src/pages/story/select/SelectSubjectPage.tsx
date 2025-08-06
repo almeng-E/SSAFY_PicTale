@@ -1,8 +1,13 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import CategoryCard from "../../../components/atoms/CategoryCard";
+import { useStory } from "../../../hooks/useStory";
 
 const SelectSubjectPage: React.FC = () => {
+  const navigate = useNavigate();
+  const { selections, setSubject } = useStory();
+
   // 주제 데이터 배열
   const subjects = [
     {
@@ -10,49 +15,108 @@ const SelectSubjectPage: React.FC = () => {
       label: "일상",
       backgroundColor: "#FFE8E8", // 연분홍
       placeholder: "🏠",
-      linkTo: "/story/select/character",
     },
     {
       id: "nature",
       label: "자연",
       backgroundColor: "#E8F5E8", // 연초록
       placeholder: "🌳",
-      linkTo: "/story/select/character",
     },
     {
       id: "fantasy",
       label: "판타지",
       backgroundColor: "#E8D5FF", // 연보라
       placeholder: "🧙‍♂️",
-      linkTo: "/story/select/character",
     },
     {
       id: "science",
       label: "과학기술",
       backgroundColor: "#E8F5FF", // 연파랑
       placeholder: "🚀",
-      linkTo: "/story/select/character",
     },
     {
       id: "adventure",
       label: "모험",
       backgroundColor: "#FFF5E8", // 연주황
       placeholder: "⚔️",
-      linkTo: "/story/select/character",
     },
   ];
 
-  // 주제 클릭 핸들러
+  // 주제 클릭 핸들러 - 상태 저장 로직 추가
   const handleSubjectClick = (subjectId: string) => {
-    console.log(`${subjectId} 주제 선택됨`);
-    // TODO: 선택한 주제 저장 로직 추가
+    const selectedSubject = subjects.find((s) => s.id === subjectId);
+    if (selectedSubject) {
+      setSubject({
+        id: selectedSubject.id,
+        label: selectedSubject.label,
+        backgroundColor: selectedSubject.backgroundColor,
+        placeholder: selectedSubject.placeholder,
+      });
+    }
   };
 
+  // 다음 단계로 이동하는 핸들러
+  const handleNextStep = () => {
+    navigate("/story/select/background");
+  };
+
+  // 우측 사이드바 컨텐츠
+  const rightSidebarContent = (
+    <div style={{ padding: "1rem", textAlign: "center" }}>
+      <h3 style={{ fontSize: "1rem", marginBottom: "1rem", color: "#333" }}>
+        다음 단계
+      </h3>
+      <button
+        onClick={handleNextStep}
+        style={{
+          width: "100%",
+          padding: "0.8rem 1rem",
+          backgroundColor: "#6c757d",
+          color: "white",
+          border: "none",
+          borderRadius: "8px",
+          fontSize: "0.9rem",
+          fontWeight: "bold",
+          cursor: "pointer",
+          transition: "background-color 0.2s",
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.backgroundColor = "#5a6268";
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.backgroundColor = "#6c757d";
+        }}
+      >
+        배경 선택 →
+      </button>
+    </div>
+  );
+
   return (
-    <MakeStoryLayout pageTitle="주제를 선택해주세요">
+    <MakeStoryLayout
+      pageTitle="주제를 선택해주세요"
+      rightSidebar={rightSidebarContent}
+    >
       <div style={{ padding: "2rem", textAlign: "center" }}>
         <h1>그림책 주제 선택</h1>
         <p>어떤 주제로 그림책을 만들까요?</p>
+
+        {/* 현재 선택된 주제 표시 */}
+        {selections.subject && (
+          <div
+            style={{
+              marginBottom: "1rem",
+              padding: "0.5rem 1rem",
+              backgroundColor: selections.subject.backgroundColor,
+              borderRadius: "20px",
+              display: "inline-block",
+              fontSize: "0.9rem",
+            }}
+          >
+            ✅ 선택됨: {selections.subject.label}{" "}
+            {selections.subject.placeholder}
+          </div>
+        )}
 
         {/* 주제 카드 1x5 행 레이아웃 */}
         <div
@@ -76,10 +140,11 @@ const SelectSubjectPage: React.FC = () => {
               label={subject.label}
               backgroundColor={subject.backgroundColor}
               placeholder={subject.placeholder}
-              linkTo={subject.linkTo}
               onClick={() => handleSubjectClick(subject.id)}
               size="medium"
-              variant="default"
+              variant={
+                selections.subject?.id === subject.id ? "rounded" : "default"
+              }
             />
           ))}
         </div>

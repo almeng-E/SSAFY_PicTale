@@ -16,7 +16,7 @@ const DrawCharaterPage: React.FC = () => {
   const handleDelete = () => {
     console.log("캐릭터 그림 삭제");
     if (window.confirm("정말로 삭제하시겠습니까?")) {
-      // 삭제 API 호출
+      // 삭제 API 호출k
     }
   };
 
