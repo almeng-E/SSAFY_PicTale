@@ -1,5 +1,6 @@
 package com.pictale.scenario.domain;
 
+import com.pictale.scene.domain.Scene;
 import com.pictale.subject.domain.Subject;
 import com.pictale.user.domain.User;
 import jakarta.persistence.*;
@@ -9,10 +10,10 @@ import java.time.LocalDateTime;
 
 @Entity
 @Getter
+@Setter
 @Table(name = "scenarios")
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@Builder
 public class Scenario {
 
     @Id
@@ -34,10 +35,19 @@ public class Scenario {
     @Column(name = "scenario_time", nullable = false)
     private LocalDateTime scenarioTime;
 
+    @OneToMany(mappedBy = "scenario", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Scene> scenes = new ArrayList<>();
+
     @PrePersist
     @PreUpdate
     public void updateTime() {
         this.scenarioTime = LocalDateTime.now();
+    }
+
+    public Scenario(String scenarioName, Subject subject, User user) {
+        this.scenarioName = scenarioName;
+        this.subject = subject;
+        this.user = user;
     }
 
 }

@@ -2,11 +2,15 @@ package com.pictale.scene.domain;
 
 import com.pictale.place.domain.Place;
 import com.pictale.scenario.domain.Scenario;
+import com.pictale.sentence.domain.Sentence;
 import com.pictale.timezone.domain.Timezone;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -18,7 +22,7 @@ public class Scene {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long sceneId;
 
-    private int sceneSeq;
+    private Long sceneSeq;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "timezone_id", nullable = false)
@@ -32,10 +36,19 @@ public class Scene {
     @JoinColumn(name = "scenario_id", nullable = false)
     private Scenario scenario;
 
-    public Scene(int sceneSeq, Timezone timezone, Place place, Scenario scenario) {
+    @OneToMany(mappedBy = "scene", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Sentence> sentences = new ArrayList<>();
+
+    public Scene(Long sceneSeq, Timezone timezone, Place place, Scenario scenario) {
         this.sceneSeq = sceneSeq;
         this.timezone = timezone;
         this.place = place;
         this.scenario = scenario;
+    }
+
+    public void updateScene(Long sceneSeq, Timezone timezone, Place place) {
+        this.sceneSeq = sceneSeq;
+        this.timezone = timezone;
+        this.place = place;
     }
 }

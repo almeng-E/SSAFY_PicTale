@@ -1,4 +1,4 @@
-package com.pictale.scene.dto;
+package com.pictale.scene.dto.request;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
