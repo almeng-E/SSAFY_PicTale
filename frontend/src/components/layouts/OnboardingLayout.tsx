@@ -1,7 +1,7 @@
 import React from "react";
 import BackgroundLayout from "./core-layouts/BackgroundLayout";
 import CenterLayout from "./core-layouts/CenterLayout";
-import OnboardingBg from "../../assets/backgrounds/OnboardingBackground.png";
+import OnboardingBg from "../../assets/backgrounds/ui/OnboardingBackground.png";
 
 interface OnboardingLayoutProps {
   children: React.ReactNode;
