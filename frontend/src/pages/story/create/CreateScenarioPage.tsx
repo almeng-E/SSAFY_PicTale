@@ -127,6 +127,23 @@ const CreateScenarioPage: React.FC = () => {
     );
   };
 
+  // 단어 삭제 핸들러
+  const handleDeleteWord = (
+    pageId: string,
+    sentenceId: string,
+    wordId: string,
+    wordText: string
+  ) => {
+    const confirmDelete = window.confirm(
+      `"${wordText}" 단어를 삭제하시겠습니까?`
+    );
+
+    if (confirmDelete) {
+      book.deleteWord(pageId, sentenceId, wordId);
+      console.log(`단어 삭제됨: ${wordText}`);
+    }
+  };
+
   // 책 완성 핸들러
   const handleCompleteBook = () => {
     book.completeBook();
@@ -257,6 +274,8 @@ const CreateScenarioPage: React.FC = () => {
                   }}
                 >
                   💡 문장을 클릭하여 선택한 후 단어를 추가할 수 있습니다
+                  <br />
+                  🗑️ 추가된 단어를 클릭하면 삭제할 수 있습니다
                 </p>
                 {currentPage.sentences.map((sentence, index) => (
                   <div
@@ -321,6 +340,14 @@ const CreateScenarioPage: React.FC = () => {
                           {sentence.words.map((word) => (
                             <span
                               key={word.id}
+                              onClick={() =>
+                                handleDeleteWord(
+                                  currentPage.id,
+                                  sentence.id,
+                                  word.id,
+                                  word.text
+                                )
+                              }
                               style={{
                                 padding: "0.2rem 0.5rem",
                                 backgroundColor:
@@ -338,7 +365,20 @@ const CreateScenarioPage: React.FC = () => {
                                 borderRadius: "12px",
                                 fontSize: "0.8rem",
                                 border: "1px solid #ddd",
+                                cursor: "pointer",
+                                transition: "all 0.2s ease",
+                                position: "relative",
                               }}
+                              onMouseEnter={(e) => {
+                                e.currentTarget.style.transform = "scale(1.05)";
+                                e.currentTarget.style.boxShadow =
+                                  "0 2px 4px rgba(0,0,0,0.2)";
+                              }}
+                              onMouseLeave={(e) => {
+                                e.currentTarget.style.transform = "scale(1)";
+                                e.currentTarget.style.boxShadow = "none";
+                              }}
+                              title={`"${word.text}" 클릭하여 삭제`}
                             >
                               {word.text}
                               {word.type !== "normal" && (
