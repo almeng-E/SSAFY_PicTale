@@ -33,7 +33,9 @@ export const DrawingProvider: React.FC<DrawingProviderProps> = ({
   children,
 }) => {
   const [selectedColor, setSelectedColor] = useState<DrawingColor>("red");
-  const [selectedTool, setSelectedTool] = useState<DrawingTool | null>(null);
+  const [selectedTool, setSelectedTool] = useState<DrawingTool | null>(
+    "brushSize"
+  );
   const [brushSize, setBrushSize] = useState<number>(5);
 
   return (
