@@ -1,0 +1,473 @@
+import React, { useState } from "react";
+import type { ReactNode } from "react";
+import { BookContext } from "./BookContext";
+import type {
+  BookState,
+  Book,
+  Page,
+  SubjectOption,
+  BackgroundOption,
+  TimelineOption,
+  CharacterOption,
+  ObjectOption,
+  EmotionOption,
+  ActionOption,
+} from "../types/story";
+
+interface BookProviderProps {
+  children: ReactNode;
+}
+
+export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
+  const [state, setState] = useState<BookState>({
+    currentBook: undefined,
+    isCreating: false,
+    currentPageId: undefined,
+  });
+
+  // 유틸리티 함수들
+  const generateId = () => Math.random().toString(36).substr(2, 9);
+
+  // 책 관리
+  const createBook = (
+    subject: SubjectOption,
+    background: BackgroundOption,
+    timeline: TimelineOption
+  ) => {
+    const bookId = generateId();
+    const firstPageId = generateId();
+
+    const newBook: Book = {
+      id: bookId,
+      title: `${subject.label} 이야기`,
+      subject,
+      background,
+      timeline,
+      pages: [
+        {
+          id: firstPageId,
+          pageNumber: 1,
+          sentences: [],
+          isComplete: false,
+        },
+      ],
+      createdAt: new Date(),
+      updatedAt: new Date(),
+      isComplete: false,
+    };
+
+    setState((prev) => ({
+      ...prev,
+      currentBook: newBook,
+      isCreating: true,
+      currentPageId: firstPageId,
+    }));
+
+    console.log("새 책 생성됨:", newBook.title);
+  };
+
+  const updateBookTitle = (title: string) => {
+    if (!state.currentBook) return;
+
+    setState((prev) => ({
+      ...prev,
+      currentBook: prev.currentBook
+        ? {
+            ...prev.currentBook,
+            title,
+            updatedAt: new Date(),
+          }
+        : undefined,
+    }));
+  };
+
+  const completeBook = () => {
+    if (!state.currentBook) return;
+
+    setState((prev) => ({
+      ...prev,
+      currentBook: prev.currentBook
+        ? {
+            ...prev.currentBook,
+            isComplete: true,
+            updatedAt: new Date(),
+          }
+        : undefined,
+      isCreating: false,
+    }));
+
+    console.log("책 완성됨!");
+  };
+
+  // 페이지 관리
+  const addPage = () => {
+    if (!state.currentBook) return;
+
+    const newPageId = generateId();
+    const newPageNumber = state.currentBook.pages.length + 1;
+
+    setState((prev) => ({
+      ...prev,
+      currentBook: prev.currentBook
+        ? {
+            ...prev.currentBook,
+            pages: [
+              ...prev.currentBook.pages,
+              {
+                id: newPageId,
+                pageNumber: newPageNumber,
+                sentences: [],
+                isComplete: false,
+              },
+            ],
+            updatedAt: new Date(),
+          }
+        : undefined,
+      currentPageId: newPageId,
+    }));
+
+    console.log(`새 페이지 추가됨: ${newPageNumber}페이지`);
+  };
+
+  const deletePage = (pageId: string) => {
+    if (!state.currentBook) return;
+
+    setState((prev) => ({
+      ...prev,
+      currentBook: prev.currentBook
+        ? {
+            ...prev.currentBook,
+            pages: prev.currentBook.pages.filter((page) => page.id !== pageId),
+            updatedAt: new Date(),
+          }
+        : undefined,
+      currentPageId:
+        prev.currentPageId === pageId ? undefined : prev.currentPageId,
+    }));
+  };
+
+  const setCurrentPage = (pageId: string) => {
+    setState((prev) => ({
+      ...prev,
+      currentPageId: pageId,
+    }));
+  };
+
+  const getCurrentPage = (): Page | undefined => {
+    if (!state.currentBook || !state.currentPageId) return undefined;
+    return state.currentBook.pages.find(
+      (page) => page.id === state.currentPageId
+    );
+  };
+
+  // 페이지 네비게이션
+  const getCurrentPageIndex = (): number => {
+    if (!state.currentBook || !state.currentPageId) return -1;
+    return state.currentBook.pages.findIndex(
+      (page) => page.id === state.currentPageId
+    );
+  };
+
+  const goToPreviousPage = () => {
+    if (!state.currentBook) return;
+    const currentIndex = getCurrentPageIndex();
+    if (currentIndex > 0) {
+      const previousPage = state.currentBook.pages[currentIndex - 1];
+      setCurrentPage(previousPage.id);
+    }
+  };
+
+  const goToNextPage = () => {
+    if (!state.currentBook) return;
+    const currentIndex = getCurrentPageIndex();
+    if (currentIndex < state.currentBook.pages.length - 1) {
+      const nextPage = state.currentBook.pages[currentIndex + 1];
+      setCurrentPage(nextPage.id);
+    }
+  };
+
+  const goToPageByNumber = (pageNumber: number) => {
+    if (!state.currentBook) return;
+    const page = state.currentBook.pages.find(
+      (p) => p.pageNumber === pageNumber
+    );
+    if (page) {
+      setCurrentPage(page.id);
+    }
+  };
+
+  // 문장 관리
+  const addSentence = (pageId: string) => {
+    if (!state.currentBook) return;
+
+    const newSentenceId = generateId();
+
+    setState((prev) => ({
+      ...prev,
+      currentBook: prev.currentBook
+        ? {
+            ...prev.currentBook,
+            pages: prev.currentBook.pages.map((page) =>
+              page.id === pageId
+                ? {
+                    ...page,
+                    sentences: [
+                      ...page.sentences,
+                      {
+                        id: newSentenceId,
+                        words: [],
+                        text: "",
+                        isComplete: false,
+                      },
+                    ],
+                  }
+                : page
+            ),
+            updatedAt: new Date(),
+          }
+        : undefined,
+    }));
+
+    console.log("새 문장 추가됨");
+  };
+
+  const deleteSentence = (pageId: string, sentenceId: string) => {
+    if (!state.currentBook) return;
+
+    setState((prev) => ({
+      ...prev,
+      currentBook: prev.currentBook
+        ? {
+            ...prev.currentBook,
+            pages: prev.currentBook.pages.map((page) =>
+              page.id === pageId
+                ? {
+                    ...page,
+                    sentences: page.sentences.filter(
+                      (sentence) => sentence.id !== sentenceId
+                    ),
+                  }
+                : page
+            ),
+            updatedAt: new Date(),
+          }
+        : undefined,
+    }));
+  };
+
+  const updateSentenceText = (
+    pageId: string,
+    sentenceId: string,
+    text: string
+  ) => {
+    if (!state.currentBook) return;
+
+    setState((prev) => ({
+      ...prev,
+      currentBook: prev.currentBook
+        ? {
+            ...prev.currentBook,
+            pages: prev.currentBook.pages.map((page) =>
+              page.id === pageId
+                ? {
+                    ...page,
+                    sentences: page.sentences.map((sentence) =>
+                      sentence.id === sentenceId
+                        ? {
+                            ...sentence,
+                            text,
+                            isComplete: text.trim().length > 0,
+                          }
+                        : sentence
+                    ),
+                  }
+                : page
+            ),
+            updatedAt: new Date(),
+          }
+        : undefined,
+    }));
+  };
+
+  // 단어 관리
+  const addWord = (
+    pageId: string,
+    sentenceId: string,
+    text: string,
+    type: "normal" | "character" | "object" | "emotion" | "action"
+  ) => {
+    if (!state.currentBook) return;
+
+    const newWordId = generateId();
+
+    setState((prev) => ({
+      ...prev,
+      currentBook: prev.currentBook
+        ? {
+            ...prev.currentBook,
+            pages: prev.currentBook.pages.map((page) =>
+              page.id === pageId
+                ? {
+                    ...page,
+                    sentences: page.sentences.map((sentence) =>
+                      sentence.id === sentenceId
+                        ? {
+                            ...sentence,
+                            words: [
+                              ...sentence.words,
+                              {
+                                id: newWordId,
+                                text,
+                                type,
+                                selectedElement: undefined,
+                              },
+                            ],
+                          }
+                        : sentence
+                    ),
+                  }
+                : page
+            ),
+            updatedAt: new Date(),
+          }
+        : undefined,
+    }));
+
+    console.log(`새 단어 추가됨: ${text} (${type})`);
+  };
+
+  const updateWord = (
+    pageId: string,
+    sentenceId: string,
+    wordId: string,
+    selectedElement:
+      | CharacterOption
+      | ObjectOption
+      | EmotionOption
+      | ActionOption
+  ) => {
+    if (!state.currentBook) return;
+
+    setState((prev) => ({
+      ...prev,
+      currentBook: prev.currentBook
+        ? {
+            ...prev.currentBook,
+            pages: prev.currentBook.pages.map((page) =>
+              page.id === pageId
+                ? {
+                    ...page,
+                    sentences: page.sentences.map((sentence) =>
+                      sentence.id === sentenceId
+                        ? {
+                            ...sentence,
+                            words: sentence.words.map((word) =>
+                              word.id === wordId
+                                ? {
+                                    ...word,
+                                    selectedElement,
+                                  }
+                                : word
+                            ),
+                          }
+                        : sentence
+                    ),
+                  }
+                : page
+            ),
+            updatedAt: new Date(),
+          }
+        : undefined,
+    }));
+
+    console.log("단어 선택 요소 업데이트됨:", selectedElement);
+  };
+
+  const deleteWord = (pageId: string, sentenceId: string, wordId: string) => {
+    if (!state.currentBook) return;
+
+    setState((prev) => ({
+      ...prev,
+      currentBook: prev.currentBook
+        ? {
+            ...prev.currentBook,
+            pages: prev.currentBook.pages.map((page) =>
+              page.id === pageId
+                ? {
+                    ...page,
+                    sentences: page.sentences.map((sentence) =>
+                      sentence.id === sentenceId
+                        ? {
+                            ...sentence,
+                            words: sentence.words.filter(
+                              (word) => word.id !== wordId
+                            ),
+                          }
+                        : sentence
+                    ),
+                  }
+                : page
+            ),
+            updatedAt: new Date(),
+          }
+        : undefined,
+    }));
+  };
+
+  // 유틸리티
+  const clearBook = () => {
+    setState({
+      currentBook: undefined,
+      isCreating: false,
+      currentPageId: undefined,
+    });
+    console.log("책 데이터 초기화됨");
+  };
+
+  const getBookProgress = () => {
+    if (!state.currentBook) {
+      return { totalPages: 0, completedPages: 0, completedSentences: 0 };
+    }
+
+    const totalPages = state.currentBook.pages.length;
+    const completedPages = state.currentBook.pages.filter(
+      (page) => page.isComplete
+    ).length;
+    const completedSentences = state.currentBook.pages.reduce(
+      (total, page) =>
+        total + page.sentences.filter((sentence) => sentence.isComplete).length,
+      0
+    );
+
+    return { totalPages, completedPages, completedSentences };
+  };
+
+  return (
+    <BookContext.Provider
+      value={{
+        state,
+        createBook,
+        updateBookTitle,
+        completeBook,
+        addPage,
+        deletePage,
+        setCurrentPage,
+        getCurrentPage,
+        getCurrentPageIndex,
+        goToPreviousPage,
+        goToNextPage,
+        goToPageByNumber,
+        addSentence,
+        deleteSentence,
+        updateSentenceText,
+        addWord,
+        updateWord,
+        deleteWord,
+        clearBook,
+        getBookProgress,
+      }}
+    >
+      {children}
+    </BookContext.Provider>
+  );
+};
