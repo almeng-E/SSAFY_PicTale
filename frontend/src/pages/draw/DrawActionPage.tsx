@@ -1,18 +1,9 @@
 import React from "react";
 import DrawItemLayout from "../../components/layouts/DrawItemLayout";
 import WordCard from "../../components/atoms/WordCard";
+import { ACTIONS } from "../../data";
 
 const DrawActionPage: React.FC = () => {
-  // 테스트용 단어 배열 (나중에 API 데이터로 교체)
-  const test_word_array = [
-    { id: 1, text: "뛰기", image: null },
-    { id: 2, text: "춤추기", image: null },
-    { id: 3, text: "점프", image: null },
-    { id: 4, text: "걷기", image: null },
-    { id: 5, text: "달리기", image: null },
-    { id: 6, text: "수영", image: null },
-  ];
-
   const handleDelete = () => {
     // TODO: 액션 그림 삭제 로직
     console.log("액션 그림 삭제");
@@ -46,11 +37,11 @@ const DrawActionPage: React.FC = () => {
             margin: "2rem auto",
           }}
         >
-          {test_word_array.map((wordItem) => (
+          {ACTIONS.map((wordItem) => (
             <WordCard
               key={wordItem.id}
-              text={wordItem.text}
-              image={wordItem.image || undefined} // null이면 undefined로 변환
+              text={`${wordItem.emoji} ${wordItem.text}`}
+              image={undefined}
               linkTo={`/draw/canvas/${wordItem.text}`} // 캔버스 페이지로 이동
               onClick={() => handleCardClick(wordItem.text)} // 추가 로직
               size={100}
@@ -67,7 +58,7 @@ const DrawActionPage: React.FC = () => {
           }}
         >
           <p>TODO: 액션 그리기 캔버스 구현</p>
-          <p>현재 {test_word_array.length}개의 행동 단어가 있습니다.</p>
+          <p>현재 {ACTIONS.length}개의 행동 단어가 있습니다.</p>
           <p>각 카드를 클릭하면 해당 단어의 그리기 캔버스로 이동합니다.</p>
           <ul
             style={{ textAlign: "left", maxWidth: "400px", margin: "0 auto" }}
