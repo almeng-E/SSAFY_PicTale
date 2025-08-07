@@ -6,8 +6,9 @@ import com.pictale.scenario.dto.request.ScenarioUpdateRequestDto;
 import com.pictale.scenario.dto.response.ScenarioResponseDto;
 
 public interface ScenarioService {
-    Long createScenario(ScenarioCreateRequestDto requestDto);
-    ScenarioResponseDto getScenarioById(Long scenarioId);
-    void updateScenario(ScenarioUpdateRequestDto requestDto);
-    void deleteScenario(ScenarioDeleteRequestDto requestDto);
+    Long createScenario(ScenarioCreateRequestDto requestDto, Long userId);
+    ScenarioResponseDto getScenarioById(Long scenarioId, Long userId);
+    void updateScenario(ScenarioUpdateRequestDto requestDto, Long userId);
+    void deleteScenario(ScenarioDeleteRequestDto requestDto, Long userId);
+
 }
