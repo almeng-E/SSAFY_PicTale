@@ -23,17 +23,12 @@ import com.pictale.timezone.repository.TimezoneRepository;
 import com.pictale.scenario.domain.Scenario;
 import com.pictale.scenario.repository.ScenarioRepository;
 
-import com.pictale.user.repository.UserRepository;
 import com.pictale.word.domain.Word;
 import com.pictale.word.dto.response.WordDetailResponseDto;
 import com.pictale.wordimage.domain.WordImage;
-import com.pictale.wordimage.repository.WordImageRepository;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 
 import java.util.List;
 
@@ -48,8 +43,6 @@ public class SceneServiceImpl implements SceneService {
     private final PlaceRepository placeRepository;
     private final TimezoneRepository timezoneRepository;
     private final ScenarioRepository scenarioRepository;
-    private final WordImageRepository wordImageRepository;
-    private final UserRepository userRepository;
 
     @Override
     public void createScene(SceneCreateRequestDto requestDto) {
@@ -75,31 +68,19 @@ public class SceneServiceImpl implements SceneService {
     @Override
     @Transactional(readOnly = true)
     public SceneResponseDto getScene(Long sceneId) {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String email = authentication.getName();
-
-        Long currentUserId = userRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("유저를 찾을 수 없습니다."))
-                .getUserId();
-
         Scene scene = sceneRepository.findById(sceneId)
                 .orElseThrow(SceneNotFoundException::new);
 
         List<Sentence> sentenceList = sentenceRepository.findByScene_SceneIdOrderBySentenceSeqAsc(sceneId);
 
-        List<SentenceResponseDto> sentenceResponseDtoList = sentenceList.stream().map(sentence -> {
+        List<SentenceResponseDto> sentenceResponseDtoList = sentenceList.stream().
+                map(sentence -> {
             List<Element> elementList = elementRepository.findBySentenceIdOrderByWordSeq(sentence.getSentenceId());
 
-            List<ElementResponseDto> elementResponseDtoList = elementList.stream().map(element -> {
+            List<ElementResponseDto> elementResponseDtoList = elementList.stream()
+                    .map(element -> {
                 Word word = element.getWord();
-                WordImage wordImage = null;
-
-                if (element.getWordImage() != null) {
-                    wordImage = wordImageRepository.findByWordImageIdAndUser_UserId(
-                            element.getWordImage().getWordImageId(), currentUserId
-                    ).orElse(null);
-                }
-
+                WordImage wordImage = element.getWordImage();
                 WordDetailResponseDto wordDto = WordDetailResponseDto.of(word, wordImage);
                 return new ElementResponseDto(wordDto, element.getWordSeq());
             }).toList();
@@ -126,7 +107,6 @@ public class SceneServiceImpl implements SceneService {
         Timezone timezone = timezoneRepository.findById(requestDto.getTimezoneId())
                 .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 시간대입니다."));
 
-        // 값 업데이트
         scene.updateScene(requestDto.getSceneSeq(), timezone, place);
     }
 
