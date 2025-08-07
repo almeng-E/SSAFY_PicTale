@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.validation.Valid;
+
 @RestController
 @RequestMapping("/oauth")
 @AllArgsConstructor
@@ -25,7 +27,7 @@ public class OAuthController {
     private final UserService userService;
     @PostMapping("/kakao/login")
     public ResponseEntity<?> kakoLogin(
-            @RequestBody KakaoOAuthLoginRequestDto kakaoOAuthLoginRequestDto
+            @RequestBody @Valid KakaoOAuthLoginRequestDto kakaoOAuthLoginRequestDto
             ){
 
         KakaoUserInfoResponseDto kakaoUserInfoResponseDto = kakaoOAuthService.getKakaoUserInfo(kakaoOAuthLoginRequestDto.getCode());
@@ -51,7 +53,7 @@ public class OAuthController {
 
     @PostMapping("/kakao/regist")
     public ResponseEntity<?> kakaoUserRegist(
-            @RequestBody KakaoUserRegistReqeustDto kakaoUserRegistReqeustDto
+            @RequestBody @Valid KakaoUserRegistReqeustDto kakaoUserRegistReqeustDto
             ){
         LoginResponseDto loginResponseDto = kakaoOAuthService.kakaoRegist(kakaoUserRegistReqeustDto);
         return ResponseEntity.ok(loginResponseDto);

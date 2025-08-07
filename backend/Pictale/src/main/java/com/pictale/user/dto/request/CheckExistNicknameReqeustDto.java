@@ -7,6 +7,6 @@ import lombok.Getter;
 @Getter
 @AllArgsConstructor
 public class CheckExistNicknameReqeustDto {
-    @NotBlank(message = "닉네임입력은 필수입니다.")
+    @NotBlank(message = "닉네임 입력은 필수입니다.")
     String nickname;
 }
