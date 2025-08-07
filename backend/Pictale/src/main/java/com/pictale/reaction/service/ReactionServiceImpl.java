@@ -14,6 +14,7 @@ import com.pictale.user.domain.User;
 import com.pictale.user.repository.UserRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
@@ -23,6 +24,7 @@ import java.io.IOException;
 
 @Service
 @AllArgsConstructor
+@Transactional
 public class ReactionServiceImpl implements ReactionService{
     private final ReactionRepository reactionRepository;
     private final TaleRepository taleRepository;
@@ -67,7 +69,7 @@ public class ReactionServiceImpl implements ReactionService{
 
         Reaction reaction = Reaction.of(sticker,user,tale);
         reactionRepository.save(reaction);
-
+        tale.increaseReactionCount();
         //todo
 //        tale.updateReactionImagePath(outputPath);
 //        taleRepository.save(tale);

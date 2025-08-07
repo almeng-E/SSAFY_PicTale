@@ -53,4 +53,11 @@ public class Tale {
 
     @Column(name = "tale_state", columnDefinition = "TINYINT(1) DEFAULT 0", nullable = false)
     private Boolean taleState;
+
+    @Column(name = "reaction_count",nullable = false)
+    private Long reactionCount;
+
+    public void increaseReactionCount(){
+        this.reactionCount += 1;
+    }
 }
