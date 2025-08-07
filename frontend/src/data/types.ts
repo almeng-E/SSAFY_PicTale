@@ -2,6 +2,7 @@
 
 export interface SubjectData {
   id: string;
+  subject_id: number;
   label: string;
   backgroundColor: string;
   placeholder: string;
@@ -18,7 +19,7 @@ export interface WordData {
 }
 
 // 각 카테고리별 타입 (WordData 기반)
-export type BackgroundData = WordData;
+// BackgroundData는 이제 backgrounds.ts에서 별도 정의됨
 
 export type CharacterData = WordData;
 

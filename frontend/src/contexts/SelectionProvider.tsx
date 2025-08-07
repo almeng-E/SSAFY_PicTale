@@ -46,7 +46,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       currentSelections: { ...prev.currentSelections, background },
     }));
-    console.log("배경 선택됨:", background.wordText);
+    console.log("배경 선택됨:", background.place_name_kr);
   };
 
   const setTimeline = (timeline: TimelineOption) => {
@@ -147,7 +147,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
     if (currentSelections.character)
       summary.push(`등장인물: ${currentSelections.character.wordText}`);
     if (currentSelections.background)
-      summary.push(`배경: ${currentSelections.background.wordText}`);
+      summary.push(`배경: ${currentSelections.background.place_name_kr}`);
     if (currentSelections.timeline)
       summary.push(`시간대: ${currentSelections.timeline.text}`);
     if (currentSelections.object)

@@ -3,25 +3,31 @@ import { useNavigate } from "react-router-dom";
 import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
 import { useSelection } from "../../../hooks/useSelection";
-import { BACKGROUNDS, applyUIProps } from "../../../data";
+import { BACKGROUNDS } from "../../../data";
 
 const SelectBackgroundPage: React.FC = () => {
   const navigate = useNavigate();
   const selection = useSelection();
 
+  // 선택된 subject_id에 따라 배경 필터링
+  const filteredBackgrounds = React.useMemo(() => {
+    const currentSubject = selection.state.currentSelections.subject;
+    if (!currentSubject) {
+      return BACKGROUNDS; // subject가 선택되지 않았으면 모든 배경 보여주기
+    }
+    return BACKGROUNDS.filter(
+      (background) => background.subject_id === currentSubject.subject_id
+    );
+  }, [selection.state.currentSelections.subject]);
+
   // 배경 선택 핸들러 - 상태 저장만
-  const handleBackgroundSelect = (backgroundText: string) => {
-    const selectedBackground = BACKGROUNDS.find(
-      (b) => b.wordText === backgroundText
+  const handleBackgroundSelect = (backgroundName: string) => {
+    const selectedBackground = filteredBackgrounds.find(
+      (b) => b.place_name_kr === backgroundName
     );
     if (selectedBackground) {
-      selection.setBackground({
-        wordId: selectedBackground.wordId,
-        wordText: selectedBackground.wordText,
-        imgUrl: selectedBackground.imgUrl,
-        emoji: selectedBackground.emoji,
-        backgroundColor: selectedBackground.backgroundColor,
-      });
+      // BackgroundData 구조 그대로 사용
+      selection.setBackground(selectedBackground);
     }
   }; // 이전 단계로 이동 (주제 선택)
   const handlePrevStep = () => {
@@ -140,19 +146,18 @@ const SelectBackgroundPage: React.FC = () => {
             style={{
               marginBottom: "1rem",
               padding: "0.5rem 1rem",
-              backgroundColor:
-                selection.state.currentSelections.background.backgroundColor,
+              backgroundColor: "lightblue",
               borderRadius: "20px",
               display: "inline-block",
               fontSize: "0.9rem",
             }}
           >
-            ✅ 선택됨: {selection.state.currentSelections.background.emoji}{" "}
-            {selection.state.currentSelections.background.wordText}
+            ✅ 선택됨: 🏠{" "}
+            {selection.state.currentSelections.background.place_name_kr}
           </div>
         )}
 
-        {/* WordCard 그리드 (8개 배경) */}
+        {/* WordCard 그리드 - 선택된 주제에 맞는 배경들만 표시 */}
         <div
           style={{
             display: "flex",
@@ -166,18 +171,18 @@ const SelectBackgroundPage: React.FC = () => {
             margin: "2rem auto",
           }}
         >
-          {applyUIProps(BACKGROUNDS).map((background) => (
+          {filteredBackgrounds.map((background) => (
             <WordCard
-              key={background.wordId}
-              text={`${background.emoji} ${background.wordText}`}
-              image={background.imgUrl || undefined}
-              onClick={() => handleBackgroundSelect(background.wordText)}
-              size={100}
+              key={background.place_id}
+              text={background.place_name_kr} // 이모지 제거
+              image={background.img}
+              onClick={() => handleBackgroundSelect(background.place_name_kr)}
+              size={120} // 크기도 좀 더 크게
             />
           ))}
         </div>
 
-        {/* 선택 안내 메시지 */}
+        {/* 선택 안내 메시지 - 현재 주제에 맞는 배경들만 안내 */}
         <div
           style={{
             marginTop: "3rem",
@@ -190,7 +195,8 @@ const SelectBackgroundPage: React.FC = () => {
           }}
         >
           <p style={{ color: "#666", fontSize: "1rem", margin: "0" }}>
-            💡 배경을 선택하고 오른쪽 버튼으로 다음 단계로 이동하세요
+            💡 {selection.state.currentSelections.subject?.label || "주제"} 관련
+            배경을 선택하고 오른쪽 버튼으로 다음 단계로 이동하세요
           </p>
           <div
             style={{
@@ -202,30 +208,11 @@ const SelectBackgroundPage: React.FC = () => {
               gap: "0.5rem",
             }}
           >
-            <p style={{ margin: "0.2rem 0" }}>
-              🏠 <strong>집</strong>: 따뜻한 가정 이야기
-            </p>
-            <p style={{ margin: "0.2rem 0" }}>
-              🏫 <strong>유치원</strong>: 친구들과의 즐거운 시간
-            </p>
-            <p style={{ margin: "0.2rem 0" }}>
-              📚 <strong>도서관</strong>: 조용하고 신비로운 공간
-            </p>
-            <p style={{ margin: "0.2rem 0" }}>
-              🛝 <strong>놀이터</strong>: 활동적이고 즐거운 장소
-            </p>
-            <p style={{ margin: "0.2rem 0" }}>
-              🌾 <strong>시골</strong>: 자연과 함께하는 이야기
-            </p>
-            <p style={{ margin: "0.2rem 0" }}>
-              🏙️ <strong>도시</strong>: 현대적이고 역동적인 공간
-            </p>
-            <p style={{ margin: "0.2rem 0" }}>
-              🍽️ <strong>식당</strong>: 맛있는 음식과 만남
-            </p>
-            <p style={{ margin: "0.2rem 0" }}>
-              🛤️ <strong>길</strong>: 모험과 여행의 시작
-            </p>
+            {filteredBackgrounds.map((background) => (
+              <p key={background.place_id} style={{ margin: "0.2rem 0" }}>
+                � <strong>{background.place_name_kr}</strong>
+              </p>
+            ))}
           </div>
         </div>
       </div>

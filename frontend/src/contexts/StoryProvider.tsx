@@ -22,7 +22,7 @@ export const StoryProvider: React.FC<StoryProviderProps> = ({ children }) => {
 
   const setBackground = (background: StorySelections["background"]) => {
     setSelections((prev) => ({ ...prev, background }));
-    console.log("배경 선택됨:", background?.wordText);
+    console.log("배경 선택됨:", background?.place_name_kr);
   };
 
   const setTimeline = (timeline: StorySelections["timeline"]) => {
@@ -51,7 +51,7 @@ export const StoryProvider: React.FC<StoryProviderProps> = ({ children }) => {
     if (selections.character)
       summary.push(`등장인물: ${selections.character.wordText}`);
     if (selections.background)
-      summary.push(`배경: ${selections.background.wordText}`);
+      summary.push(`배경: ${selections.background.place_name_kr}`);
     if (selections.timeline)
       summary.push(`시간대: ${selections.timeline.text}`);
     if (selections.object) summary.push(`사물: ${selections.object.wordText}`);

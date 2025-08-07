@@ -2,6 +2,7 @@
 
 export { SUBJECTS } from "./subjects";
 export { BACKGROUNDS } from "./backgrounds";
+export type { BackgroundData } from "./backgrounds";
 export { CHARACTERS } from "./characters";
 export { OBJECTS } from "./objects";
 export { EMOTIONS } from "./emotions";
@@ -15,12 +16,10 @@ export {
   getCharacterWithUI,
   getEmotionWithUI,
   getObjectWithUI,
-  getBackgroundWithUI,
 } from "./utils";
 
 export type {
   SubjectData,
-  BackgroundData,
   CharacterData,
   ObjectData,
   EmotionData,

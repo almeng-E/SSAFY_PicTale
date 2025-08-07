@@ -16,11 +16,9 @@ export const applyUIProps = <T extends WordData>(wordDataArray: T[]): T[] => {
   return wordDataArray.map((item) => getUIProps(item) as T);
 };
 
-// 개별 카테고리별 UI props 적용 함수들
+// 개별 카테고리별 UI props 적용 함수들 (배경 제외)
 export const getActionWithUI = (action: WordData) => getUIProps(action);
 export const getCharacterWithUI = (character: WordData) =>
   getUIProps(character);
 export const getEmotionWithUI = (emotion: WordData) => getUIProps(emotion);
 export const getObjectWithUI = (object: WordData) => getUIProps(object);
-export const getBackgroundWithUI = (background: WordData) =>
-  getUIProps(background);
