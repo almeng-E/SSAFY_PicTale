@@ -1,6 +1,7 @@
 // src/components/layouts/BaseLayout.tsx
 // import { Link } from 'react-router-dom';
 import styles from "./BaseLayout.module.css";
+import typoStyles from "../../../styles/Typography.module.css";
 
 // 슬롯 기반 Props 타입 정의
 type BaseLayoutProps = {
@@ -32,7 +33,11 @@ function BaseLayout({
       {/* Header 영역 - 슬롯 기반 */}
       <header className={styles.header}>
         <div className={styles.headerButton}>{headerLeft || "메뉴"}</div>
-        <div className={styles.headerLocation}>{headerCenter}</div>
+        <div
+          className={`${styles.headerLocation} ${typoStyles.typography} ${typoStyles.label}`}
+        >
+          {headerCenter}
+        </div>
         <div className={styles.headerNav}>{headerRight || null}</div>
       </header>
 
@@ -42,7 +47,7 @@ function BaseLayout({
       >
         {/* Left Sidebar - 슬롯 */}
         <div className={styles.leftSidebar}>
-          <div className={styles.sidebarContent}>{leftSidebar || "L"}</div>
+          <div className={styles.sidebarContent}>{leftSidebar}</div>
         </div>
 
         {/* Main Content - 6 */}
@@ -50,7 +55,7 @@ function BaseLayout({
 
         {/* Right Sidebar - 슬롯 */}
         <div className={styles.rightSidebar}>
-          <div className={styles.sidebarContent}>{rightSidebar || "R"}</div>
+          <div className={styles.sidebarContent}>{rightSidebar}</div>
         </div>
       </div>
 

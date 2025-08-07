@@ -111,7 +111,7 @@ const SelectSubjectPage: React.FC = () => {
               backgroundColor={subject.backgroundColor}
               placeholder={subject.placeholder}
               onClick={() => handleSubjectClick(subject.id)}
-              size="medium"
+              size="small" // medium → small로 변경
               variant={
                 selection.state.currentSelections.subject?.id === subject.id
                   ? "rounded"

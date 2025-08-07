@@ -34,15 +34,19 @@
 }
 
 /* 모든 하위 요소들을 투명하게 강제 설정 */
-.backgroundLayout :global(*) {
+/* .backgroundLayout :global(*) {
   background-color: transparent !important;
-}
+} */
 
 /* CenterLayout의 CSS 모듈 클래스들도 투명하게 */
 .backgroundLayout :global([class*="_container_"]),
 .backgroundLayout :global([class*="_leftSlot_"]),
 .backgroundLayout :global([class*="_centerSlot_"]),
 .backgroundLayout :global([class*="_rightSlot_"]),
+.backgroundLayout :global([class*="_header_"]),
+.backgroundLayout :global([class*="_footer_"]),
+.backgroundLayout :global([class*="_content_"]),
+.backgroundLayout :global([class*="_sidebarContent_"]),
 .backgroundLayout :global([class*="_placeholder_"]) {
   background: transparent !important;
   background-color: transparent !important;

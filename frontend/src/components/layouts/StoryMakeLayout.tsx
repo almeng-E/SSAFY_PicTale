@@ -1,9 +1,8 @@
 import React from "react";
 import BaseLayout from "./core-layouts/BaseLayout";
 import { BackButton, HomeButton } from "../ui/HeaderButtons";
-// 나중에 추가할 배경 레이아웃
-// import BackgroundLayout from "./core-layouts/BackgroundLayout";
-// import BasicBackgroundBg from "../../assets/backgrounds/ui/BasicBackground.png";
+import BackgroundLayout from "./core-layouts/BackgroundLayout";
+import BasicBg from "../../assets/backgrounds/ui/BasicBackground.png";
 
 // MakeStory 섹션 전용 Props
 type MakeStoryLayoutProps = {
@@ -32,17 +31,19 @@ function MakeStoryLayout({
   const headerRight = <HomeButton />;
 
   return (
-    <BaseLayout
-      headerLeft={headerLeft}
-      headerCenter={headerCenter}
-      headerRight={headerRight}
-      leftSidebar={leftSidebar}
-      rightSidebar={rightSidebar}
-      footerItems={footerItems}
-      hideFooter={true} // ✅ footer 숨김으로 설정
-    >
-      {children}
-    </BaseLayout>
+    <BackgroundLayout backgroundImage={BasicBg}>
+      <BaseLayout
+        headerLeft={headerLeft}
+        headerCenter={headerCenter}
+        headerRight={headerRight}
+        leftSidebar={leftSidebar}
+        rightSidebar={rightSidebar}
+        footerItems={footerItems}
+        hideFooter={true} // ✅ footer 숨김으로 설정
+      >
+        {children}
+      </BaseLayout>
+    </BackgroundLayout>
   );
 }
 

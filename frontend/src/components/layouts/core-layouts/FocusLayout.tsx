@@ -1,6 +1,7 @@
 // src/components/layouts/FocusLayout.tsx
 // import { Link } from 'react-router-dom';
 import styles from "./FocusLayout.module.css";
+import typoStyles from "../../../styles/Typography.module.css";
 
 // 슬롯 기반 Props 타입 정의 (사이드바 제외)
 type FocusLayoutProps = {
@@ -27,7 +28,11 @@ function FocusLayout({
       {/* Header 영역 - 슬롯 기반 */}
       <header className={styles.header}>
         <div className={styles.headerButton}>{headerLeft || "메뉴"}</div>
-        <div className={styles.headerLocation}>{headerCenter}</div>
+        <div
+          className={`${styles.headerLocation} ${typoStyles.typography} ${typoStyles.label}`}
+        >
+          {headerCenter}
+        </div>
         <div className={styles.headerNav}>{headerRight || null}</div>
       </header>
 
