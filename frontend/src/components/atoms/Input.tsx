@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { InputHTMLAttributes, ReactNode } from 'react';
 import '../../styles/Input.css'; // CSS 파일 import
-
+import { Caption } from './Typography';
 // 기본 Input Props 인터페이스
 export interface BaseInputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'className'> {
@@ -219,7 +219,7 @@ export const BirthdateSelect = ({
             </option>
           ))}
         </select>
-        
+        <Caption>년</Caption>
         <select
           id={`${id}-month`}
           name={`${name}-month`}
@@ -236,7 +236,7 @@ export const BirthdateSelect = ({
             </option>
           ))}
         </select>
-        
+        <Caption>월</Caption>
         <select
           id={`${id}-day`}
           name={`${name}-day`}
@@ -253,6 +253,7 @@ export const BirthdateSelect = ({
             </option>
           ))}
         </select>
+        <Caption>일</Caption>
       </div>
       {error && (
         <p className="error-message">{error}</p>
@@ -321,6 +322,7 @@ export const AuthCodeInput = ({
           type="text"
           placeholder="인증번호를 입력하세요"
           disabled={!isCodeSent || isVerified || props.disabled}
+          style={{width: "349px"}}
           className={`input-field auth-input ${props.error ? 'input-error' : ''} ${(!isCodeSent || isVerified || props.disabled) ? 'input-disabled' : ''}`}
         />
         <button

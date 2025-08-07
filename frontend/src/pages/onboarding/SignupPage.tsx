@@ -17,7 +17,7 @@ const SignupPage: React.FC = () => {
           {/* 이메일과 중복확인 버튼을 가로로 배치 */}
           <div className={styles.horizontalSection} style={{ alignItems: "center", display: "flex" }}>
             <Caption className={styles.SignupEmailInput}>이메일</Caption>
-            <SignupEmailInput />
+            <SignupEmailInput style={{width: "349px"}} />
             <RoundedPurpleButton
                 label="중복 확인"
                 type="button"
@@ -41,7 +41,7 @@ const SignupPage: React.FC = () => {
             </div>
 
           <button
-            type="button"
+            type="submit"
             onClick={() => window.location.href = '/onboarding/register'}
             className={styles.nextButton}
           >

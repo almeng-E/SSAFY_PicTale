@@ -1,4 +1,4 @@
-/* LoginPage.module.css */
+/* SignupPage.module.css */
 .container {
   position: relative;
   width: 100%;
@@ -34,6 +34,10 @@
   gap: 8px;
 }
 
+/* SignupPage에서만 이메일 입력 필드 넓이 줄이기 */
+.content :global(.input-field.email-input) {
+  width: 150px;
+}
 
 /* 반응형 */
 @media (max-width: 480px) {
