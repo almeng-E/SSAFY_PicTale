@@ -46,6 +46,7 @@
 .backgroundLayout :global([class*="_header_"]),
 .backgroundLayout :global([class*="_footer_"]),
 .backgroundLayout :global([class*="_content_"]),
+.backgroundLayout :global([class*="_sidebarContent_"]),
 .backgroundLayout :global([class*="_placeholder_"]) {
   background: transparent !important;
   background-color: transparent !important;

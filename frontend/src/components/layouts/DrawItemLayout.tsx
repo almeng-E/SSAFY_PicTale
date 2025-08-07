@@ -7,6 +7,9 @@ import {
   ButtonGroup,
 } from "../ui/HeaderButtons";
 
+import BackgroundLayout from "./core-layouts/BackgroundLayout";
+import BasicBg from "../../assets/backgrounds/ui/BasicBackground.png";
+
 // DrawItem 섹션 전용 Props
 type DrawItemLayoutProps = {
   children: React.ReactNode;
@@ -41,17 +44,19 @@ function DrawItemLayout({
   );
 
   return (
-    <BaseLayout
-      headerLeft={headerLeft}
-      headerCenter={headerCenter}
-      headerRight={headerRight}
-      leftSidebar={leftSidebar}
-      rightSidebar={rightSidebar}
-      footerItems={footerItems}
-      hideFooter={true} // ✅ footer 숨김으로 설정
-    >
-      {children}
-    </BaseLayout>
+    <BackgroundLayout backgroundImage={BasicBg}>
+      <BaseLayout
+        headerLeft={headerLeft}
+        headerCenter={headerCenter}
+        headerRight={headerRight}
+        leftSidebar={leftSidebar}
+        rightSidebar={rightSidebar}
+        footerItems={footerItems}
+        hideFooter={true} // ✅ footer 숨김으로 설정
+      >
+        {children}
+      </BaseLayout>
+    </BackgroundLayout>
   );
 }
 

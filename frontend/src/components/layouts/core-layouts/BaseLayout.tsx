@@ -47,7 +47,7 @@ function BaseLayout({
       >
         {/* Left Sidebar - 슬롯 */}
         <div className={styles.leftSidebar}>
-          <div className={styles.sidebarContent}>{leftSidebar || "L"}</div>
+          <div className={styles.sidebarContent}>{leftSidebar}</div>
         </div>
 
         {/* Main Content - 6 */}
@@ -55,7 +55,7 @@ function BaseLayout({
 
         {/* Right Sidebar - 슬롯 */}
         <div className={styles.rightSidebar}>
-          <div className={styles.sidebarContent}>{rightSidebar || "R"}</div>
+          <div className={styles.sidebarContent}>{rightSidebar}</div>
         </div>
       </div>
 

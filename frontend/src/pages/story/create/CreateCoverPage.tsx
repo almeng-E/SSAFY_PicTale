@@ -63,7 +63,7 @@ const CreateCoverContent: React.FC<{ bookId: string }> = ({ bookId }) => {
   };
 
   return (
-    <div style={{ padding: "2rem", textAlign: "center" }}>
+    <div style={{ textAlign: "center" }}>
       {/* 간소화된 캔버스 도구 툴바 */}
       <div
         style={{
@@ -162,12 +162,7 @@ const CreateCoverContent: React.FC<{ bookId: string }> = ({ bookId }) => {
             fontSize: "0.9rem",
             color: "#666",
           }}
-        >
-          <p>
-            💡 팁: 좌측 사이드바에서 색상과 도구를 선택하고, 멋진 표지를
-            그려보세요!
-          </p>
-        </div>
+        ></div>
       </div>
     </div>
   );

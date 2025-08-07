@@ -93,29 +93,30 @@
 
 /* 카드 크기 변형 */
 .category-card--small {
-  padding: 1rem;
-  min-width: 200px;
-  max-width: 250px;
+  padding: 0.8rem; /* 1rem → 0.8rem */
+  min-width: 160px; /* 200px → 160px */
+  max-width: 200px; /* 250px → 200px */
   z-index: 10;
 }
 
 .category-card--small .category-card__image {
-  height: 200px;
+  height: 160px; /* 200px → 160px */
+  margin-bottom: 1rem; /* 기본값에서 줄임 */
 }
 
 .category-card--small .category-card__placeholder {
-  font-size: 3rem;
+  font-size: 2.5rem; /* 3rem → 2.5rem */
 }
 
 .category-card--small .category-card__button {
-  padding: 0.8rem 1.5rem;
-  max-width: 150px;
-  background: #8b5cf6;
-  border: 2px solid #7c3aed;
+  padding: 0.6rem 1.2rem; /* 0.8rem 1.5rem → 0.6rem 1.2rem */
+  max-width: 120px; /* 150px → 120px */
+  background: #b568d5;
+  border: 2px solid #b568d5;
 }
 
 .category-card--small .category-card__label {
-  font-size: 1rem;
+  font-size: 0.9rem; /* 1rem → 0.9rem */
   color: #ffffff;
 }
 
