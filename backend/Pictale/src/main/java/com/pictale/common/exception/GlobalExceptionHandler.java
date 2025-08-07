@@ -6,8 +6,6 @@ import com.pictale.reaction.exception.DuplicateReactionException;
 import com.pictale.user.exception.EmailAlreadyExistsException;
 import com.pictale.user.exception.NicknameAlreadyExistsException;
 import com.pictale.element.exception.ElementNotFoundException;
-import com.pictale.user.exception.EmailAlreadyExistsException;
-import com.pictale.user.exception.NicknameAlreadyExistsException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -70,6 +68,8 @@ public class GlobalExceptionHandler {
                         "error", "duplicate_reaction",
                         "message", ex.getMessage()
                 ));
+    }
+
     @ExceptionHandler(ElementNotFoundException.class)
     public ResponseEntity<String> handleElementNotFound(ElementNotFoundException e) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
