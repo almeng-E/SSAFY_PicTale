@@ -5,15 +5,15 @@ import { OBJECTS, applyUIProps } from "../../data";
 
 const DrawObjectPage: React.FC = () => {
   const handleDelete = () => {
-    console.log("사물 그림 삭제");
+    // ...existing code...
     if (window.confirm("정말로 삭제하시겠습니까?")) {
       // 삭제 API 호출
     }
   };
 
-  const handleCardClick = (word: string) => {
-    console.log(`${word} 사물 카드 클릭됨 - 캔버스로 이동`);
-  };
+  // const handleCardClick = (word: string) => {
+  //   // ...existing code...
+  // };
 
   return (
     <DrawItemLayout pageTitle="사물 그리기" onDelete={handleDelete}>
@@ -40,7 +40,7 @@ const DrawObjectPage: React.FC = () => {
               text={`${wordItem.emoji} ${wordItem.wordText}`}
               image={wordItem.imgUrl || undefined}
               linkTo={`/draw/canvas/${wordItem.wordText}`}
-              onClick={() => handleCardClick(wordItem.wordText)}
+              // onClick={() => handleCardClick(wordItem.wordText)}
               size={100}
             />
           ))}

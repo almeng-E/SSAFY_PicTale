@@ -48,7 +48,7 @@ const MyProfilePage: React.FC = () => {
             cursor: "pointer",
             marginTop: "1rem",
           }}
-          onClick={() => console.log("부모모드 클릭")}
+          onClick={() => {}}
         >
           <img
             src={ParentModeIcon}

@@ -6,15 +6,15 @@ import { EMOTIONS, applyUIProps } from "../../data";
 const DrawEmotionPage: React.FC = () => {
   const handleDelete = () => {
     // TODO: 감정 그림 삭제 로직
-    console.log("감정 그림 삭제");
+    // ...existing code...
     if (window.confirm("정말로 삭제하시겠습니까?")) {
       // 삭제 API 호출
     }
   };
 
-  const handleCardClick = (word: string) => {
-    console.log(`${word} 감정 카드 클릭됨 - 캔버스로 이동`);
-  };
+  // const handleCardClick = (word: string) => {
+  //   // ...existing code...
+  // };
 
   return (
     <DrawItemLayout pageTitle="감정 그리기" onDelete={handleDelete}>
@@ -41,7 +41,7 @@ const DrawEmotionPage: React.FC = () => {
               text={`${wordItem.emoji} ${wordItem.wordText}`}
               image={wordItem.imgUrl || undefined}
               linkTo={`/draw/canvas/${wordItem.wordText}`}
-              onClick={() => handleCardClick(wordItem.wordText)}
+              // onClick={() => handleCardClick(wordItem.wordText)}
               size={100}
             />
           ))}

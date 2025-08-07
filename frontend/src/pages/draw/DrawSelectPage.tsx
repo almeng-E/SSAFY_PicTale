@@ -33,10 +33,10 @@ const DrawSelectPage: React.FC = () => {
   ];
 
   // 카테고리 클릭 핸들러 (추가 로직이 필요한 경우)
-  const handleCategoryClick = (categoryId: string, path: string) => {
-    console.log(`${categoryId} 카테고리 클릭됨 ${path} 이동경로`);
-    // 추가 분석이나 로깅 로직
-  };
+  // const handleCategoryClick = (categoryId: string, path: string) => {
+  //   // ...existing code...
+  //   // 추가 분석이나 로깅 로직
+  // };
 
   return (
     <DrawSelectLayout pageTitle="그리고 싶은 단어 주제를 골라주세요">
@@ -55,7 +55,7 @@ const DrawSelectPage: React.FC = () => {
               label={category.label}
               backgroundColor={category.backgroundColor}
               linkTo={category.path}
-              onClick={() => handleCategoryClick(category.id, category.path)}
+              // onClick={() => handleCategoryClick(category.id, category.path)}
               size="medium"
               variant="default"
               placeholder="🖼️"
