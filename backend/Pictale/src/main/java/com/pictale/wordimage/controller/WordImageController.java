@@ -11,7 +11,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-
 @RestController
 @RequestMapping("/words/images")
 @RequiredArgsConstructor
@@ -25,7 +24,6 @@ public class WordImageController {
             @RequestParam("wordId")  Long wordId,
             @AuthenticationPrincipal UserDetails userDetails
     ) {
-
         String email = userDetails.getUsername();
         wordImageService.createWordImage(wordId, email, image);
 
@@ -42,4 +40,5 @@ public class WordImageController {
 
         return ResponseEntity.status(HttpStatus.OK).build();
     }
+
 }
