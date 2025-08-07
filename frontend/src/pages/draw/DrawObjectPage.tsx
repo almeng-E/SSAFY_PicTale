@@ -1,7 +1,7 @@
 import React from "react";
 import DrawItemLayout from "../../components/layouts/DrawItemLayout";
 import WordCard from "../../components/atoms/WordCard";
-import { OBJECTS } from "../../data";
+import { OBJECTS, applyUIProps } from "../../data";
 
 const DrawObjectPage: React.FC = () => {
   const handleDelete = () => {
@@ -34,13 +34,13 @@ const DrawObjectPage: React.FC = () => {
             margin: "2rem auto",
           }}
         >
-          {OBJECTS.map((wordItem) => (
+          {applyUIProps(OBJECTS).map((wordItem) => (
             <WordCard
-              key={wordItem.id}
-              text={`${wordItem.emoji} ${wordItem.text}`}
-              image={undefined}
-              linkTo={`/draw/canvas/${wordItem.text}`}
-              onClick={() => handleCardClick(wordItem.text)}
+              key={wordItem.wordId}
+              text={`${wordItem.emoji} ${wordItem.wordText}`}
+              image={wordItem.imgUrl || undefined}
+              linkTo={`/draw/canvas/${wordItem.wordText}`}
+              onClick={() => handleCardClick(wordItem.wordText)}
               size={100}
             />
           ))}

@@ -224,7 +224,7 @@ const CreateScenarioPage: React.FC = () => {
           <div style={{ marginTop: "1rem", color: "#666" }}>
             <p>
               <strong>주제:</strong> {currentBook.subject.label} |
-              <strong> 배경:</strong> {currentBook.background.text} |
+              <strong> 배경:</strong> {currentBook.background.wordText} |
               <strong> 시간대:</strong> {currentBook.timeline.text}
             </p>
             <p>

@@ -1,12 +1,48 @@
 import type { BackgroundData } from "./types";
 
 export const BACKGROUNDS: BackgroundData[] = [
-  { id: 1, text: "집", emoji: "🏠", backgroundColor: "#FFF0F5" },
-  { id: 2, text: "유치원", emoji: "🏫", backgroundColor: "#F0F8FF" },
-  { id: 3, text: "도서관", emoji: "📚", backgroundColor: "#F5F5DC" },
-  { id: 4, text: "놀이터", emoji: "🛝", backgroundColor: "#F0FFFF" },
-  { id: 5, text: "시골", emoji: "🌾", backgroundColor: "#F5FFFA" },
-  { id: 6, text: "도시", emoji: "🏙️", backgroundColor: "#F8F8FF" },
-  { id: 7, text: "식당", emoji: "🍽️", backgroundColor: "#FFF8DC" },
-  { id: 8, text: "길", emoji: "🛤️", backgroundColor: "#F0F0F0" },
+  {
+    wordId: 1,
+    wordText: "집",
+    imgUrl: "/images/backgrounds/house.png",
+    emoji: "",
+    backgroundColor: "",
+  },
+  {
+    wordId: 2,
+    wordText: "유치원",
+    imgUrl: null,
+    emoji: "",
+    backgroundColor: "",
+  },
+  {
+    wordId: 3,
+    wordText: "도서관",
+    imgUrl: "/images/backgrounds/library.png",
+    emoji: "",
+    backgroundColor: "",
+  },
+  {
+    wordId: 4,
+    wordText: "놀이터",
+    imgUrl: null,
+    emoji: "",
+    backgroundColor: "",
+  },
+  {
+    wordId: 5,
+    wordText: "시골",
+    imgUrl: "/images/backgrounds/countryside.png",
+    emoji: "",
+    backgroundColor: "",
+  },
+  { wordId: 6, wordText: "도시", imgUrl: null, emoji: "", backgroundColor: "" },
+  {
+    wordId: 7,
+    wordText: "식당",
+    imgUrl: "/images/backgrounds/restaurant.png",
+    emoji: "",
+    backgroundColor: "",
+  },
+  { wordId: 8, wordText: "길", imgUrl: null, emoji: "", backgroundColor: "" },
 ];

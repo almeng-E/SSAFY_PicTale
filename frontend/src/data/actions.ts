@@ -1,12 +1,48 @@
 import type { ActionData } from "./types";
 
 export const ACTIONS: ActionData[] = [
-  { id: 1, text: "뛰다", emoji: "🏃", backgroundColor: "#FFE4E1" },
-  { id: 2, text: "웃다", emoji: "😄", backgroundColor: "#FFFFE0" },
-  { id: 3, text: "울다", emoji: "😭", backgroundColor: "#E6F3FF" },
-  { id: 4, text: "춤추다", emoji: "💃", backgroundColor: "#FFB6C1" },
-  { id: 5, text: "노래하다", emoji: "🎵", backgroundColor: "#E0FFFF" },
-  { id: 6, text: "그리다", emoji: "🎨", backgroundColor: "#E6E6FA" },
-  { id: 7, text: "읽다", emoji: "📖", backgroundColor: "#F5F5DC" },
-  { id: 8, text: "놀다", emoji: "🎮", backgroundColor: "#98FB98" },
+  {
+    wordId: 1,
+    wordText: "뛰다",
+    imgUrl: "/images/actions/run.png",
+    emoji: "",
+    backgroundColor: "",
+  },
+  { wordId: 2, wordText: "웃다", imgUrl: null, emoji: "", backgroundColor: "" },
+  {
+    wordId: 3,
+    wordText: "울다",
+    imgUrl: "/images/actions/cry.png",
+    emoji: "",
+    backgroundColor: "",
+  },
+  {
+    wordId: 4,
+    wordText: "춤추다",
+    imgUrl: null,
+    emoji: "",
+    backgroundColor: "",
+  },
+  {
+    wordId: 5,
+    wordText: "노래하다",
+    imgUrl: "/images/actions/sing.png",
+    emoji: "",
+    backgroundColor: "",
+  },
+  {
+    wordId: 6,
+    wordText: "그리다",
+    imgUrl: null,
+    emoji: "",
+    backgroundColor: "",
+  },
+  {
+    wordId: 7,
+    wordText: "읽다",
+    imgUrl: "/images/actions/read.png",
+    emoji: "",
+    backgroundColor: "",
+  },
+  { wordId: 8, wordText: "놀다", imgUrl: null, emoji: "", backgroundColor: "" },
 ];

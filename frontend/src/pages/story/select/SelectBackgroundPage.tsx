@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
 import { useSelection } from "../../../hooks/useSelection";
-import { BACKGROUNDS } from "../../../data";
+import { BACKGROUNDS, applyUIProps } from "../../../data";
 
 const SelectBackgroundPage: React.FC = () => {
   const navigate = useNavigate();
@@ -12,12 +12,13 @@ const SelectBackgroundPage: React.FC = () => {
   // 배경 선택 핸들러 - 상태 저장만
   const handleBackgroundSelect = (backgroundText: string) => {
     const selectedBackground = BACKGROUNDS.find(
-      (b) => b.text === backgroundText
+      (b) => b.wordText === backgroundText
     );
     if (selectedBackground) {
       selection.setBackground({
-        id: selectedBackground.id,
-        text: selectedBackground.text,
+        wordId: selectedBackground.wordId,
+        wordText: selectedBackground.wordText,
+        imgUrl: selectedBackground.imgUrl,
         emoji: selectedBackground.emoji,
         backgroundColor: selectedBackground.backgroundColor,
       });
@@ -147,7 +148,7 @@ const SelectBackgroundPage: React.FC = () => {
             }}
           >
             ✅ 선택됨: {selection.state.currentSelections.background.emoji}{" "}
-            {selection.state.currentSelections.background.text}
+            {selection.state.currentSelections.background.wordText}
           </div>
         )}
 
@@ -165,12 +166,12 @@ const SelectBackgroundPage: React.FC = () => {
             margin: "2rem auto",
           }}
         >
-          {BACKGROUNDS.map((background) => (
+          {applyUIProps(BACKGROUNDS).map((background) => (
             <WordCard
-              key={background.id}
-              text={`${background.emoji} ${background.text}`} // 이모지와 텍스트 함께 표시
-              image={undefined}
-              onClick={() => handleBackgroundSelect(background.text)}
+              key={background.wordId}
+              text={`${background.emoji} ${background.wordText}`}
+              image={background.imgUrl || undefined}
+              onClick={() => handleBackgroundSelect(background.wordText)}
               size={100}
             />
           ))}

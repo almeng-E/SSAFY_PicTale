@@ -4,7 +4,7 @@ import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
 import { useSelection } from "../../../hooks/useSelection";
 import { useBook } from "../../../hooks/useBook";
-import { OBJECTS } from "../../../data";
+import { OBJECTS, applyUIProps } from "../../../data";
 
 const SelectObjectPage: React.FC = () => {
   const navigate = useNavigate();
@@ -21,7 +21,7 @@ const SelectObjectPage: React.FC = () => {
 
   // 사물 선택 핸들러 - 단어 선택 모드와 일반 모드 구분
   const handleObjectSelect = (objectText: string) => {
-    const selectedObject = OBJECTS.find((o) => o.text === objectText);
+    const selectedObject = OBJECTS.find((o) => o.wordText === objectText);
     if (selectedObject) {
       // 단어 선택 모드인 경우
       if (selection.state.pendingWordSelection?.wordType === "object") {
@@ -93,7 +93,7 @@ const SelectObjectPage: React.FC = () => {
             }}
           >
             ✅ 선택됨: {selection.state.currentSelections.object.emoji}{" "}
-            {selection.state.currentSelections.object.text}
+            {selection.state.currentSelections.object.wordText}
           </div>
         )}
 
@@ -111,12 +111,12 @@ const SelectObjectPage: React.FC = () => {
             margin: "2rem auto",
           }}
         >
-          {OBJECTS.map((object) => (
+          {applyUIProps(OBJECTS).map((object) => (
             <WordCard
-              key={object.id}
-              text={`${object.emoji} ${object.text}`}
-              image={undefined}
-              onClick={() => handleObjectSelect(object.text)}
+              key={object.wordId}
+              text={`${object.emoji} ${object.wordText}`}
+              image={object.imgUrl || undefined}
+              onClick={() => handleObjectSelect(object.wordText)}
               size={100}
             />
           ))}

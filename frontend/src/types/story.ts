@@ -1,23 +1,19 @@
+// 새로운 WordData 기반 타입들을 import
+import type {
+  SubjectData,
+  CharacterData,
+  BackgroundData,
+  ObjectData,
+  EmotionData,
+  ActionData,
+} from "../data/types";
+
 // ===== 선택 옵션 타입들 (기존 UI 컴포넌트용) =====
-export interface SubjectOption {
-  id: string;
-  label: string;
-  backgroundColor: string;
-  placeholder: string;
-}
+export type SubjectOption = SubjectData;
 
-export interface CharacterOption {
-  id: number;
-  text: string;
-  image: string | null;
-}
+export type CharacterOption = CharacterData;
 
-export interface BackgroundOption {
-  id: number;
-  text: string;
-  emoji: string;
-  backgroundColor: string;
-}
+export type BackgroundOption = BackgroundData;
 
 export interface TimelineOption {
   id: number;
@@ -26,26 +22,11 @@ export interface TimelineOption {
   backgroundColor: string;
 }
 
-export interface ObjectOption {
-  id: number;
-  text: string;
-  emoji: string;
-  backgroundColor: string;
-}
+export type ObjectOption = ObjectData;
 
-export interface EmotionOption {
-  id: number;
-  text: string;
-  emoji: string;
-  backgroundColor: string;
-}
+export type EmotionOption = EmotionData;
 
-export interface ActionOption {
-  id: number;
-  text: string;
-  emoji: string;
-  backgroundColor: string;
-}
+export type ActionOption = ActionData;
 
 // ===== 선택 상태 인터페이스 (임시 선택용) =====
 export interface StorySelections {

@@ -7,6 +7,17 @@ export { OBJECTS } from "./objects";
 export { EMOTIONS } from "./emotions";
 export { ACTIONS } from "./actions";
 
+// 유틸리티 함수들
+export {
+  getUIProps,
+  applyUIProps,
+  getActionWithUI,
+  getCharacterWithUI,
+  getEmotionWithUI,
+  getObjectWithUI,
+  getBackgroundWithUI,
+} from "./utils";
+
 export type {
   SubjectData,
   BackgroundData,
@@ -14,4 +25,5 @@ export type {
   ObjectData,
   EmotionData,
   ActionData,
+  WordData,
 } from "./types";
