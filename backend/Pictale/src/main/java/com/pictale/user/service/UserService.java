@@ -1,9 +1,6 @@
 package com.pictale.user.service;
 
-import com.pictale.user.dto.request.GetUserByEmailRequestDto;
-import com.pictale.user.dto.request.UpdatePasswordRequestDto;
-import com.pictale.user.dto.request.UserRegisterRequestDto;
-import com.pictale.user.dto.request.UserUpdateRequestDto;
+import com.pictale.user.dto.request.*;
 import com.pictale.user.dto.response.GetUserByEmailResponseDto;
 import com.pictale.user.dto.response.UserMyInfoResponseDto;
 
@@ -15,4 +12,6 @@ public interface UserService {
     void updateUserProfileImage(String profileImageUrl,String email);
     void updatePassword(String email,UpdatePasswordRequestDto updatePasswordRequestDto);
     GetUserByEmailResponseDto getUserByEmail(GetUserByEmailRequestDto getUserByEmailRequestDto);
+    boolean checkRegistedUser(String email);
+    boolean checkExistNickname(CheckExistNicknameReqeustDto checkExistNicknameReqeustDto);
 }
