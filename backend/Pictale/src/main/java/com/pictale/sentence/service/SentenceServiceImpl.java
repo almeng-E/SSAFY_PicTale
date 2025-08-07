@@ -1,5 +1,7 @@
 package com.pictale.sentence.service;
 
+import com.pictale.element.domain.Element;
+import com.pictale.element.dto.response.ElementResponseDto;
 import com.pictale.scene.domain.Scene;
 import com.pictale.scene.repository.SceneRepository;
 
@@ -7,11 +9,15 @@ import com.pictale.sentence.domain.Sentence;
 import com.pictale.sentence.dto.request.SentenceCreateRequestDto;
 import com.pictale.sentence.dto.request.SentenceDeleteRequestDto;
 import com.pictale.sentence.dto.request.SentenceUpdateRequestDto;
+import com.pictale.sentence.dto.response.SentenceListResponseDto;
+import com.pictale.sentence.dto.response.SentenceResponseDto;
 import com.pictale.sentence.repository.SentenceRepository;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @Transactional
@@ -35,11 +41,41 @@ public class SentenceServiceImpl implements SentenceService{
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public SentenceListResponseDto getSentencesBySceneId(Long sceneId) {
+        List<Sentence> sentenceList = sentenceRepository.findByScene_SceneIdOrderBySentenceSeqAsc(sceneId);
+
+        List<SentenceResponseDto> responseList = sentenceList.stream()
+                .map(sentence -> {
+                    List<Element> elements = sentence.getElements(); // ★ 이건 Sentence 엔티티에 getElements()가 있어야 함
+                    List<ElementResponseDto> elementDtos = elements.stream()
+                            .map(e -> new ElementResponseDto(e.getWord(), e.getWordSeq()))
+                            .toList();
+
+                    return new SentenceResponseDto(sentence, elementDtos);
+                })
+                .toList();
+
+        return new SentenceListResponseDto(responseList);
+    }
+
+    @Override
     public void updateSentenceSeq(SentenceUpdateRequestDto requestDto) {
         Sentence sentence = sentenceRepository.findById(requestDto.getSentenceId())
                 .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 sentence_id입니다."));
 
-        sentence.updateSentenceSeq(requestDto.getSentenceSeq());
+        Long sceneId = sentence.getScene().getSceneId();
+        List<Sentence> sentenceList = sentenceRepository.findByScene_SceneIdOrderBySentenceSeqAsc(sceneId);
+
+        sentenceList.removeIf(s -> s.getSentenceId().equals(requestDto.getSentenceId()));
+
+        int insertIndex = Math.toIntExact(requestDto.getSentenceSeq() - 1);
+        insertIndex = Math.max(0, Math.min(insertIndex, sentenceList.size()));
+        sentenceList.add(insertIndex, sentence);
+
+        for (int i = 0; i < sentenceList.size(); i++) {
+            sentenceList.get(i).updateSentenceSeq((long) i + 1);
+        }
     }
 
     @Override

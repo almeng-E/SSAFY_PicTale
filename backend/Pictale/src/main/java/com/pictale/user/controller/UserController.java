@@ -3,10 +3,7 @@ package com.pictale.user.controller;
 import com.pictale.common.image.model.FileType;
 import com.pictale.common.image.model.ImageUploadResponse;
 import com.pictale.common.image.service.ImageService;
-import com.pictale.user.dto.request.GetUserByEmailRequestDto;
-import com.pictale.user.dto.request.UpdatePasswordRequestDto;
-import com.pictale.user.dto.request.UserRegisterRequestDto;
-import com.pictale.user.dto.request.UserUpdateRequestDto;
+import com.pictale.user.dto.request.*;
 import com.pictale.user.dto.response.GetUserByEmailResponseDto;
 import com.pictale.user.dto.response.UserMyInfoResponseDto;
 import com.pictale.user.service.UserService;
@@ -112,4 +109,10 @@ public class UserController {
         return ResponseEntity.ok(getUserByEmailResponseDto);
     }
 
+    @PostMapping("/check-nickname")
+    public ResponseEntity<?> checkExistNickname(
+            @RequestBody @Valid CheckExistNicknameReqeustDto checkExistNicknameReqeustDto
+            ){
+        return ResponseEntity.ok(userService.checkExistNickname(checkExistNicknameReqeustDto));
+    }
 }

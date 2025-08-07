@@ -28,7 +28,7 @@ public class Notice {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @Column(name = "notice_time")
+    @Column(name = "notice_time", nullable = false)
     private LocalDateTime noticeTime;
 
 }
