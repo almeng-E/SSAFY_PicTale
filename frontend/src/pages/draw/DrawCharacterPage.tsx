@@ -1,22 +1,13 @@
 import React from "react";
 import DrawItemLayout from "../../components/layouts/DrawItemLayout";
 import WordCard from "../../components/atoms/WordCard";
+import { CHARACTERS, applyUIProps } from "../../data";
 
 const DrawCharaterPage: React.FC = () => {
-  // 테스트용 캐릭터 단어 배열
-  const test_character_array = [
-    { id: 1, text: "공주", image: null },
-    { id: 2, text: "기사", image: null },
-    { id: 3, text: "마법사", image: null },
-    { id: 4, text: "용사", image: null },
-    { id: 5, text: "왕자", image: null },
-    { id: 6, text: "요정", image: null },
-  ];
-
   const handleDelete = () => {
     console.log("캐릭터 그림 삭제");
     if (window.confirm("정말로 삭제하시겠습니까?")) {
-      // 삭제 API 호출
+      // 삭제 API 호출k
     }
   };
 
@@ -43,13 +34,13 @@ const DrawCharaterPage: React.FC = () => {
             margin: "2rem auto",
           }}
         >
-          {test_character_array.map((wordItem) => (
+          {applyUIProps(CHARACTERS).map((wordItem) => (
             <WordCard
-              key={wordItem.id}
-              text={wordItem.text}
-              image={wordItem.image || undefined}
-              linkTo={`/draw/canvas/${wordItem.text}`}
-              onClick={() => handleCardClick(wordItem.text)}
+              key={wordItem.wordId}
+              text={wordItem.wordText}
+              image={wordItem.imgUrl || undefined}
+              linkTo={`/draw/canvas/${wordItem.wordText}`}
+              onClick={() => handleCardClick(wordItem.wordText)}
               size={100}
             />
           ))}

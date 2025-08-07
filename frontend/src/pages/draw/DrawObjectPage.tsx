@@ -1,18 +1,9 @@
 import React from "react";
 import DrawItemLayout from "../../components/layouts/DrawItemLayout";
 import WordCard from "../../components/atoms/WordCard";
+import { OBJECTS, applyUIProps } from "../../data";
 
 const DrawObjectPage: React.FC = () => {
-  // 테스트용 사물 단어 배열
-  const test_object_array = [
-    { id: 1, text: "집", image: null },
-    { id: 2, text: "자동차", image: null },
-    { id: 3, text: "나무", image: null },
-    { id: 4, text: "꽃", image: null },
-    { id: 5, text: "책", image: null },
-    { id: 6, text: "의자", image: null },
-  ];
-
   const handleDelete = () => {
     console.log("사물 그림 삭제");
     if (window.confirm("정말로 삭제하시겠습니까?")) {
@@ -43,13 +34,13 @@ const DrawObjectPage: React.FC = () => {
             margin: "2rem auto",
           }}
         >
-          {test_object_array.map((wordItem) => (
+          {applyUIProps(OBJECTS).map((wordItem) => (
             <WordCard
-              key={wordItem.id}
-              text={wordItem.text}
-              image={wordItem.image || undefined}
-              linkTo={`/draw/canvas/${wordItem.text}`}
-              onClick={() => handleCardClick(wordItem.text)}
+              key={wordItem.wordId}
+              text={`${wordItem.emoji} ${wordItem.wordText}`}
+              image={wordItem.imgUrl || undefined}
+              linkTo={`/draw/canvas/${wordItem.wordText}`}
+              onClick={() => handleCardClick(wordItem.wordText)}
               size={100}
             />
           ))}

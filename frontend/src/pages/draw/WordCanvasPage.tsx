@@ -3,123 +3,169 @@ import { useParams } from "react-router-dom";
 import CanvasLayout from "../../components/layouts/DrawCanvasLayout";
 import { DrawingProvider } from "../../contexts/DrawingContext";
 import { useDrawing } from "../../hooks/useDrawing.ts";
+import { ReactSketchCanvas } from "react-sketch-canvas";
 
 // 내부 컴포넌트 (Context를 사용)
 const WordCanvasContent: React.FC<{ word: string }> = ({ word }) => {
-  const { selectedColor, selectedTool, brushSize } = useDrawing();
+  const {
+    selectedColor,
+    selectedTool,
+    strokeWidth,
+    eraserWidth,
+    canvasRef,
+    currentRandomColor,
+  } = useDrawing();
 
-  // 도구 이름 한글화
-  const getToolLabel = (tool: string | null) => {
-    switch (tool) {
-      case "brushSize":
-        return "붓 크기";
-      case "fillCanvas":
-        return "채우기";
-      case "eraser":
-        return "지우개";
-      case "delete":
-        return "삭제하기";
-      default:
-        return "선택 안됨";
+  // Context의 selectedTool로 모드 판단
+  const eraseMode = selectedTool === "eraser";
+
+  // 저장 기능 함수  !! 나중에 수정해야함 !!
+  const handleSaveDrawing = async () => {
+    if (!canvasRef.current) {
+      alert("캔버스를 찾을 수 없습니다.");
+      return;
     }
+
+    try {
+      // PNG 형식으로 이미지 데이터 내보내기
+      const dataURL = await canvasRef.current.exportImage("png");
+
+      // 다운로드 링크 생성
+      const link = document.createElement("a");
+      link.download = `${word}_drawing_${new Date().getTime()}.png`;
+      link.href = dataURL;
+
+      // 다운로드 실행
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      alert(`"${word}" 그림이 성공적으로 저장되었습니다!`);
+    } catch (error) {
+      console.error("이미지 저장 중 오류 발생:", error);
+      alert("이미지 저장 중 오류가 발생했습니다.");
+    }
+  };
+
+  // Drawing Context의 색상을 실제 색상값으로 매핑
+  const getActualColor = (color: string) => {
+    const colorMap: { [key: string]: string } = {
+      black: "#000000",
+      red: "#e74c3c",
+      orange: "#f39c12",
+      yellow: "#f1c40f",
+      green: "#2ecc71",
+      blue: "#3498db",
+      purple: "#9b59b6",
+      rainbow: currentRandomColor, // 현재 랜덤 색상 사용
+    };
+    return colorMap[color] || color;
   };
 
   return (
     <div style={{ padding: "2rem", textAlign: "center" }}>
-      <h1>"{word}" 그리기 캔버스</h1>
-      <p>주어진 단어를 자유롭게 그려보세요!</p>
-
-      {/* 현재 선택된 상태 표시 */}
+      {/* 간소화된 캔버스 도구 툴바 */}
       <div
         style={{
           marginBottom: "1rem",
           padding: "1rem",
-          backgroundColor: "#f0f0f0",
+          backgroundColor: "#ffffff",
           borderRadius: "8px",
-          display: "inline-block",
+          border: "1px solid #ddd",
+          display: "flex",
+          gap: "1rem",
+          alignItems: "center",
+          justifyContent: "center",
+          flexWrap: "wrap",
         }}
       >
-        <div style={{ marginBottom: "0.5rem" }}>
-          <strong>현재 색상: </strong>
+        {/* 상태 표시 */}
+        <div style={{ fontSize: "20px", color: "#666" }}>
+          모드: {eraseMode ? "지우개" : "펜"} | 색상:{" "}
           <span
-            style={{
-              color: selectedColor === "rainbow" ? "#ff6b6b" : selectedColor,
-              fontWeight: "bold",
-            }}
+            style={{ color: getActualColor(selectedColor), fontWeight: "bold" }}
           >
             {selectedColor.toUpperCase()}
-          </span>
+          </span>{" "}
+          | 크기: {eraseMode ? eraserWidth : strokeWidth}px
         </div>
 
-        <div style={{ marginBottom: "0.5rem" }}>
-          <strong>선택된 도구: </strong>
-          <span style={{ fontWeight: "bold", color: "#007bff" }}>
-            {getToolLabel(selectedTool)}
-          </span>
-        </div>
-
-        <div>
-          <strong>브러시 크기: </strong>
-          <span style={{ fontWeight: "bold" }}>{brushSize}px</span>
-        </div>
+        {/* 저장 버튼 */}
+        <button
+          onClick={handleSaveDrawing}
+          style={{
+            padding: "0.8rem 1.5rem",
+            backgroundColor: "#007bff",
+            color: "white",
+            border: "none",
+            borderRadius: "6px",
+            cursor: "pointer",
+            fontSize: "16px",
+            fontWeight: "bold",
+            boxShadow: "0 2px 4px rgba(0,123,255,0.3)",
+            transition: "all 0.2s ease",
+          }}
+          onMouseOver={(e) => {
+            e.currentTarget.style.backgroundColor = "#0056b3";
+            e.currentTarget.style.transform = "translateY(-1px)";
+          }}
+          onMouseOut={(e) => {
+            e.currentTarget.style.backgroundColor = "#007bff";
+            e.currentTarget.style.transform = "translateY(0)";
+          }}
+        >
+          💾 그림 저장하기
+        </button>
       </div>
 
+      {/* 메인 캔버스 영역 */}
       <div
         style={{
-          marginTop: "2rem",
-          padding: "2rem",
+          padding: "1rem",
           border: "2px solid #007bff",
           borderRadius: "12px",
           backgroundColor: "#f8f9fa",
-          minHeight: "400px",
         }}
       >
         <h2 style={{ color: "#007bff", marginBottom: "1rem" }}>
-          🎨 그리기 영역
+          🎨 "{word}" 그리기 영역
         </h2>
-        <p style={{ color: "#666" }}>여기에 "{word}"를 그려주세요</p>
 
         <div
           style={{
-            marginTop: "2rem",
-            padding: "1rem",
-            border: "1px dashed #ccc",
+            border: "2px solid #ddd",
             borderRadius: "8px",
+            overflow: "hidden",
             backgroundColor: "white",
+            display: "inline-block",
           }}
         >
-          <p>TODO: 캔버스 그리기 기능 구현</p>
-          <p>
-            선택된 색상 "<strong>{selectedColor}</strong>"와 도구 "
-            <strong>{getToolLabel(selectedTool)}</strong>"로 그리기
-          </p>
-          <ul
-            style={{ textAlign: "left", maxWidth: "400px", margin: "0 auto" }}
-          >
-            <li>HTML5 Canvas 또는 SVG 드로잉</li>
-            <li>브러시 도구 (펜, 연필, 마커)</li>
-            <li>색상 선택기 ✅ (크레용 버튼으로 구현됨)</li>
-            <li>도구 선택기 ✅ (도구 버튼으로 구현됨)</li>
-            <li>선 굵기 조절</li>
-            <li>지우개 도구</li>
-            <li>실행 취소/다시 실행</li>
-            <li>캔버스 클리어</li>
-            <li>그림 저장하기</li>
-          </ul>
+          <ReactSketchCanvas
+            ref={canvasRef}
+            width="600px"
+            height="400px"
+            strokeWidth={strokeWidth}
+            strokeColor={getActualColor(selectedColor)}
+            eraserWidth={eraserWidth}
+            canvasColor="white"
+            style={{
+              border: "none",
+            }}
+          />
         </div>
-      </div>
 
-      <div
-        style={{
-          marginTop: "1rem",
-          padding: "1rem",
-          backgroundColor: "#e7f3ff",
-          borderRadius: "8px",
-        }}
-      >
-        <p style={{ margin: 0, color: "#0066cc" }}>
-          💡 힌트: "{word}"와 관련된 것을 자유롭게 그려보세요!
-        </p>
+        <div
+          style={{
+            marginTop: "1rem",
+            fontSize: "0.9rem",
+            color: "#666",
+          }}
+        >
+          <p>
+            💡 팁: 좌측 사이드바에서 색상과 도구를 선택하고, 위의 도구들로
+            그리기를 조정하세요!
+          </p>
+        </div>
       </div>
     </div>
   );

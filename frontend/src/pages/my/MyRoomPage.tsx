@@ -80,33 +80,55 @@ const MyRoomPage: React.FC = () => {
 
   return (
     <div
-      className={styles.myRoomContainer}
-      style={{
-        backgroundImage: `url(${MyRoomBackground})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
+      className="my-room-page"
+      style={{ padding: "2rem", textAlign: "center" }}
     >
-      {/* 상단바 */}
-      <div className={styles.topBar}>
-        <button
-          onClick={() => setModalOpen(true)}
-          style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}
-        >
-          <img src={BtnLogout} alt="로그아웃" className={styles.iconBack} />
-        </button>
-        <h1 className={styles.title}>마이룸</h1>
-        <button
-          style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}
-          onClick={handleNotifyClick}
-        >
-          <img src={BtnNotifications} alt="알림" className={styles.iconNotif} />
-        </button>
-      </div>
+      <h1>내 방</h1>
+      <h2>아직 레이아웃 미정!!!</h2>
+      <h3>링크도 하드코딩된상태</h3>
 
-      {/* 명패 버튼 (닉네임방) */}
-      <div className={styles.profileBadge}>
-        <Link to="/my/profile"
+      <div
+        style={{
+          display: "grid",
+          gap: "1rem",
+          maxWidth: "600px",
+          margin: "2rem auto",
+          gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
+        }}
+      >
+        {/* 1. 단어 그리기 */}
+        <Link
+          to="/draw/select"
+          style={{
+            padding: "1.5rem",
+            backgroundColor: "#4CAF50",
+            color: "white",
+            textDecoration: "none",
+            borderRadius: "12px",
+            transition: "transform 0.2s, box-shadow 0.2s",
+            boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.transform = "translateY(-2px)";
+            e.currentTarget.style.boxShadow = "0 6px 16px rgba(0,0,0,0.15)";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.transform = "translateY(0)";
+            e.currentTarget.style.boxShadow = "0 4px 8px rgba(0,0,0,0.1)";
+          }}
+        >
+          <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>🎨</div>
+          <div style={{ fontSize: "1.2rem", fontWeight: "bold" }}>
+            단어 그리기
+          </div>
+          <div style={{ fontSize: "0.9rem", opacity: 0.9 }}>
+            재미있는 단어를 그려보세요
+          </div>
+        </Link>
+
+        {/* 2. 그림책 만들기 */}
+        <Link
+          to="/story/select/subject"
           style={{
             display: "flex",
             flexDirection: "column",

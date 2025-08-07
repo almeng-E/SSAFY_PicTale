@@ -5,15 +5,42 @@ import "./LoginButton.css";
 
 interface LoginButtonProps {
   label: string;
-  to: string;
-  type?: "filled" | "outlined";
+  to?: string;
+  type?: "submit" | "button";
+  buttonType?: "filled" | "outlined";
+  className?: string;
+  onClick?: () => void;
 }
 
-const LoginButton: React.FC<LoginButtonProps> = ({ label, to, type = "filled" }) => {
+const LoginButton: React.FC<LoginButtonProps> = ({ 
+  label, 
+  to, 
+  type = "button", 
+  buttonType = "filled",
+  className = "",
+  onClick 
+}) => {
+  // Link로 사용하는 경우
+  if (to) {
+    return (
+      <Link 
+        to={to} 
+        className={`login-button ${buttonType === "filled" ? "filled" : "outlined"} ${className}`}
+      >
+        {label}
+      </Link>
+    );
+  }
+
+  // 일반 버튼으로 사용하는 경우
   return (
-    <Link to={to} className={`login-button ${type === "filled" ? "filled" : "outlined"}`}>
+    <button
+      type={type}
+      onClick={onClick}
+      className={`login-button ${buttonType === "filled" ? "filled" : "outlined"} ${className}`}
+    >
       {label}
-    </Link>
+    </button>
   );
 };
 
