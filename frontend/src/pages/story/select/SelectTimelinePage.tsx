@@ -3,41 +3,55 @@ import { useNavigate } from "react-router-dom";
 import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
 import { useSelection } from "../../../hooks/useSelection";
+import { getStoryImageWithTimeline } from "../../../data/storyImages";
 
 const SelectTimelinePage: React.FC = () => {
   const navigate = useNavigate();
   const selection = useSelection();
 
-  // 시간대 배열 (낮/밤 2개만)
+  // 현재 선택된 배경 가져오기
+  const currentBackground = selection.state.currentSelections.background;
+  const backgroundPlaceName = currentBackground?.place_name || "";
+
+  // 시간대 배열 (낮/밤 2개, 현재 선택된 배경의 이미지 포함)
   const timeline_array = [
     {
       id: 1,
       text: "낮",
       emoji: "☀️",
       backgroundColor: "#FFF8DC",
-      image: null,
+      image: backgroundPlaceName
+        ? getStoryImageWithTimeline(backgroundPlaceName, "noon")
+        : null,
     },
     {
       id: 2,
       text: "밤",
       emoji: "🌙",
       backgroundColor: "#2F2F4F",
-      image: null,
+      image: backgroundPlaceName
+        ? getStoryImageWithTimeline(backgroundPlaceName, "night")
+        : null,
     },
   ];
 
-  // 시간대 선택 핸들러 - 상태 저장만
+  // 시간대 선택 핸들러 - 상태 저장과 배경 시간대 설정
   const handleTimelineSelect = (timelineText: string) => {
     const selectedTimeline = timeline_array.find(
       (t) => t.text === timelineText
     );
     if (selectedTimeline) {
+      // 기존 timeline 상태 저장
       selection.setTimeline({
         id: selectedTimeline.id,
         text: selectedTimeline.text,
         emoji: selectedTimeline.emoji,
         backgroundColor: selectedTimeline.backgroundColor,
       });
+
+      // 배경 이미지의 시간대 설정 (noon/night)
+      const backgroundTimelineType = timelineText === "낮" ? "noon" : "night";
+      selection.setBackgroundTimeline(backgroundTimelineType);
     }
   }; // 이전 단계로 이동 (배경 선택)
   const handlePrevStep = () => {
@@ -122,6 +136,32 @@ const SelectTimelinePage: React.FC = () => {
       <div style={{ padding: "2rem", textAlign: "center" }}>
         <h1>시간대 선택</h1>
         <p>이야기가 펼쳐질 시간대를 선택해주세요!</p>
+
+        {/* 배경 이미지가 있는 경우 미리보기 표시 */}
+        {backgroundPlaceName && (
+          <div
+            style={{
+              marginBottom: "2rem",
+              padding: "1rem",
+              backgroundColor: "#f8f9fa",
+              borderRadius: "10px",
+              textAlign: "center",
+            }}
+          >
+            <p
+              style={{
+                color: "#666",
+                fontSize: "0.9rem",
+                margin: "0 0 0.5rem 0",
+              }}
+            >
+              선택된 배경: <strong>{currentBackground?.place_name_kr}</strong>
+            </p>
+            <p style={{ color: "#888", fontSize: "0.8rem", margin: "0" }}>
+              시간대를 선택하면 해당 시간대의 배경 이미지가 적용됩니다
+            </p>
+          </div>
+        )}
 
         {/* 현재까지의 선택 상태 요약 표시 */}
         {selection.getSelectionsSummary().length > 0 && (

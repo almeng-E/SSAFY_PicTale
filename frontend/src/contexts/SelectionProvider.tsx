@@ -57,6 +57,18 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
     console.log("시간대 선택됨:", timeline.text);
   };
 
+  // 배경 이미지의 시간대 (noon/night) 설정
+  const setBackgroundTimeline = (timeline: "noon" | "night") => {
+    setState((prev) => ({
+      ...prev,
+      currentSelections: {
+        ...prev.currentSelections,
+        backgroundTimeline: timeline,
+      },
+    }));
+    console.log("배경 시간대 설정됨:", timeline);
+  };
+
   const setObject = (object: ObjectOption) => {
     setState((prev) => ({
       ...prev,
@@ -177,6 +189,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
         setCharacter,
         setBackground,
         setTimeline,
+        setBackgroundTimeline,
         setObject,
         setEmotion,
         setAction,

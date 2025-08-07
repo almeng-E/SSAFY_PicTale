@@ -33,6 +33,7 @@ export interface StorySelections {
   subject?: SubjectOption;
   character?: CharacterOption;
   background?: BackgroundOption;
+  backgroundTimeline?: "noon" | "night"; // 배경 이미지의 시간대
   timeline?: TimelineOption;
   object?: ObjectOption;
   emotion?: EmotionOption;
