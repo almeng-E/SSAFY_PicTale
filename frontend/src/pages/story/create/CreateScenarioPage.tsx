@@ -221,6 +221,7 @@ const CreateScenarioPage: React.FC = () => {
         {/* 책 정보 헤더 */}
         <div style={{ marginBottom: "2rem", textAlign: "center" }}>
           <h1>📖 {currentBook.title}</h1>
+          <h1>TODO : 디자인 맞추기, 배경화면 불러오기, </h1>
           <div style={{ marginTop: "1rem", color: "#666" }}>
             <p>
               <strong>주제:</strong> {currentBook.subject.label} |

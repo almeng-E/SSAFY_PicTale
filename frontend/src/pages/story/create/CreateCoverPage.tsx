@@ -116,6 +116,8 @@ const CreateCoverContent: React.FC<{ bookId: string }> = ({ bookId }) => {
         >
           💾 표지 저장하기
         </button>
+        <br />
+        <h1>TODO : 저장 후 리디렉팅, 디자인 수정하기, 이미지 크기 정하기</h1>
       </div>
 
       {/* 메인 캔버스 영역 */}
