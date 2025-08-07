@@ -1,6 +1,7 @@
 import React from "react";
 import DrawSelectLayout from "../../components/layouts/DrawSelectLayout.tsx";
 import CategoryCard from "../../components/atoms/CategoryCard.tsx";
+
 import "./DrawSelectPage.css";
 import CategoryCharacterImage from "../../assets/backgrounds/ui/CategoryCharacterImage.png";
 import CategoryEmotionImage from "../../assets/backgrounds/ui/CategoryEmotionImage.png";
@@ -58,7 +59,7 @@ const DrawSelectPage: React.FC = () => {
               key={category.id}
               id={category.id}
               label={category.label}
-              backgroundColor={category.backgroundColor}
+              // backgroundColor={category.backgroundColor}
               linkTo={category.path}
               image={category.image}
               // onClick={() => handleCategoryClick(category.id, category.path)}

@@ -1,6 +1,8 @@
 import React from "react";
+import BackgroundLayout from "./core-layouts/BackgroundLayout";
 import FocusLayout from "./core-layouts/FocusLayout";
 import { BackButton, HomeButton } from "../ui/HeaderButtons";
+import BasicBg from "../../assets/backgrounds/ui/BasicBackground.png";
 
 // DrawSelect 섹션 전용 Props
 type DrawSelectLayoutProps = {
@@ -24,15 +26,17 @@ function DrawSelectLayout({
   const headerRight = <HomeButton />;
 
   return (
-    <FocusLayout
-      headerLeft={headerLeft}
-      headerCenter={headerCenter}
-      headerRight={headerRight}
-      footerItems={footerItems}
-      hideFooter={true} // ✅ footer 숨김으로 설정
-    >
-      {children}
-    </FocusLayout>
+    <BackgroundLayout backgroundImage={BasicBg}>
+      <FocusLayout
+        headerLeft={headerLeft}
+        headerCenter={headerCenter}
+        headerRight={headerRight}
+        footerItems={footerItems}
+        hideFooter={true} // ✅ footer 숨김으로 설정
+      >
+        {children}
+      </FocusLayout>
+    </BackgroundLayout>
   );
 }
 
