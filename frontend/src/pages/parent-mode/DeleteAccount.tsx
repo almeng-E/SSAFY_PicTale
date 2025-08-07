@@ -1,55 +1,40 @@
 import React from "react";
 import ParentModeLayout from "../../components/layouts/ParentModeLayout";
+import { H1Modal, Subtitle2 } from "../../components/atoms/Typography";
+import TextButton from "../../components/atoms/TextButton";
+// import axios from "axios";
+// import { useNavigate } from "react-router-dom";
+
+const N = 0; // Replace with actual number of books and words
 
 const DeleteAccount: React.FC = () => {
+  // const navigate = useNavigate();
+
+  // const handleDeleteAccount = async () => {
+  //   try {
+  //     // API 호출로 회원 탈퇴 처리
+  //     await axios.delete('/api/user/delete'); // 실제 API 엔드포인트로 변경 필요
+  //     navigate('/onboarding/welcome'); // 탈퇴 후 홈으로 리다이렉트
+  //   } catch (error) {
+  //     console.error("회원 탈퇴 실패:", error);
+  //   }
+  // };
+
   return (
     <ParentModeLayout pageTitle="회원 탈퇴">
-      <div style={{ padding: "2rem", textAlign: "center" }}>
-        <h1>회원 탈퇴</h1>
-        <p>정말로 계정을 삭제하시겠습니까?</p>
-        <div
-          style={{
-            marginTop: "2rem",
-            padding: "1rem",
-            border: "1px dashed #dc3545",
-            borderRadius: "8px",
-            backgroundColor: "#fff5f5",
-          }}
-        >
-          <p style={{ color: "#dc3545", fontWeight: "bold" }}>⚠️ 주의사항</p>
-          <ul
-            style={{
-              textAlign: "left",
-              maxWidth: "400px",
-              margin: "0 auto",
-              color: "#666",
-            }}
-          >
-            <li>탈퇴시 모든 데이터가 삭제됩니다</li>
-            <li>작성한 그림책이 모두 사라집니다</li>
-            <li>복구가 불가능합니다</li>
-            <li>동일 계정으로 재가입 제한이 있을 수 있습니다</li>
-          </ul>
-        </div>
-        <div
-          style={{
-            marginTop: "2rem",
-            padding: "1rem",
-            border: "1px dashed #ccc",
-            borderRadius: "8px",
-          }}
-        >
-          <p>TODO: 회원탈퇴 기능 구현</p>
-          <ul
-            style={{ textAlign: "left", maxWidth: "400px", margin: "0 auto" }}
-          >
-            <li>본인 확인 (비밀번호 입력)</li>
-            <li>탈퇴 사유 선택</li>
-            <li>최종 확인 체크박스</li>
-            <li>탈퇴 처리 API 호출</li>
-            <li>Goodbye 페이지로 리다이렉트</li>
-          </ul>
-        </div>
+      <Subtitle2>정말 탈퇴할건가요?</Subtitle2>
+      <H1Modal>{N}개의 그림책과 {N}개의 단어그림이 사라집니다<br />탈퇴 후에는 복구할 수 없습니다.</H1Modal>
+      <div class name="button-container" style={{ alignItems: "center", display: "flex" }}>
+        <TextButton 
+          label="네!"
+          type="button"
+          // onClick={handleDeleteAccount}
+        />
+        <TextButton
+          label="아니요"
+          type="link"
+          to="/parent-mode"
+        />
       </div>
     </ParentModeLayout>
   );

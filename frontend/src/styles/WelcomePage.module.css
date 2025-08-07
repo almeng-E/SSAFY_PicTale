@@ -53,11 +53,11 @@
 }
 
 .btnGo {
-  width: 139px;
-  height: 71px;
-  background: #b568d5;
-  border: 4px solid #fff;
-  border-radius: 25px;
+  /* width: 139px; */
+  /* height: 71px; */
+  /* background: #b568d5; */
+  /* border: 4px solid #fff; */
+  /* border-radius: 25px; */
 
   /* 텍스트 중앙 정렬 */
   display: inline-flex;

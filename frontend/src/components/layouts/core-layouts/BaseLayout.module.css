@@ -98,7 +98,7 @@
 .content {
   flex: 6;
   min-width: 0;
-  background-color: #ffffff;
+  background-color: transparent;
   border-radius: 8px;
   padding: 1rem;
   padding-bottom: 0;
