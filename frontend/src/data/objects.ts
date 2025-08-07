@@ -1,12 +1,48 @@
 import type { ObjectData } from "./types";
 
 export const OBJECTS: ObjectData[] = [
-  { id: 1, text: "책", emoji: "📖", backgroundColor: "#F5F5DC" },
-  { id: 2, text: "공", emoji: "⚽", backgroundColor: "#E0F6FF" },
-  { id: 3, text: "꽃", emoji: "🌸", backgroundColor: "#FFE4E1" },
-  { id: 4, text: "자전거", emoji: "🚲", backgroundColor: "#E6FFE6" },
-  { id: 5, text: "모자", emoji: "👒", backgroundColor: "#FFF8DC" },
-  { id: 6, text: "가방", emoji: "🎒", backgroundColor: "#E0E6FF" },
-  { id: 7, text: "음식", emoji: "🍎", backgroundColor: "#FFE4E4" },
-  { id: 8, text: "장난감", emoji: "🧸", backgroundColor: "#FFE0B2" },
+  {
+    wordId: 1,
+    wordText: "책",
+    imgUrl: "/images/objects/book.png",
+    emoji: "",
+    backgroundColor: "",
+  },
+  { wordId: 2, wordText: "공", imgUrl: null, emoji: "", backgroundColor: "" },
+  {
+    wordId: 3,
+    wordText: "꽃",
+    imgUrl: "/images/objects/flower.png",
+    emoji: "",
+    backgroundColor: "",
+  },
+  {
+    wordId: 4,
+    wordText: "자전거",
+    imgUrl: null,
+    emoji: "",
+    backgroundColor: "",
+  },
+  {
+    wordId: 5,
+    wordText: "모자",
+    imgUrl: "/images/objects/hat.png",
+    emoji: "",
+    backgroundColor: "",
+  },
+  { wordId: 6, wordText: "가방", imgUrl: null, emoji: "", backgroundColor: "" },
+  {
+    wordId: 7,
+    wordText: "음식",
+    imgUrl: "/images/objects/food.png",
+    emoji: "",
+    backgroundColor: "",
+  },
+  {
+    wordId: 8,
+    wordText: "장난감",
+    imgUrl: null,
+    emoji: "",
+    backgroundColor: "",
+  },
 ];

@@ -2,16 +2,27 @@
 
 export { SUBJECTS } from "./subjects";
 export { BACKGROUNDS } from "./backgrounds";
+export type { BackgroundData } from "./backgrounds";
 export { CHARACTERS } from "./characters";
 export { OBJECTS } from "./objects";
 export { EMOTIONS } from "./emotions";
 export { ACTIONS } from "./actions";
 
+// 유틸리티 함수들
+export {
+  getUIProps,
+  applyUIProps,
+  getActionWithUI,
+  getCharacterWithUI,
+  getEmotionWithUI,
+  getObjectWithUI,
+} from "./utils";
+
 export type {
   SubjectData,
-  BackgroundData,
   CharacterData,
   ObjectData,
   EmotionData,
   ActionData,
+  WordData,
 } from "./types";

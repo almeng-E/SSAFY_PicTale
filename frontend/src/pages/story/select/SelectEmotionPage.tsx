@@ -4,7 +4,7 @@ import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
 import { useSelection } from "../../../hooks/useSelection";
 import { useBook } from "../../../hooks/useBook";
-import { EMOTIONS } from "../../../data";
+import { EMOTIONS, applyUIProps } from "../../../data";
 
 const SelectEmotionPage: React.FC = () => {
   const navigate = useNavigate();
@@ -21,7 +21,7 @@ const SelectEmotionPage: React.FC = () => {
 
   // 감정 선택 핸들러 - 단어 선택 모드와 일반 모드 구분
   const handleEmotionSelect = (emotionText: string) => {
-    const selectedEmotion = EMOTIONS.find((e) => e.text === emotionText);
+    const selectedEmotion = EMOTIONS.find((e) => e.wordText === emotionText);
     if (selectedEmotion) {
       // 단어 선택 모드인 경우
       if (selection.state.pendingWordSelection?.wordType === "emotion") {
@@ -93,7 +93,7 @@ const SelectEmotionPage: React.FC = () => {
             }}
           >
             ✅ 선택됨: {selection.state.currentSelections.emotion.emoji}{" "}
-            {selection.state.currentSelections.emotion.text}
+            {selection.state.currentSelections.emotion.wordText}
           </div>
         )}
 
@@ -111,12 +111,12 @@ const SelectEmotionPage: React.FC = () => {
             margin: "2rem auto",
           }}
         >
-          {EMOTIONS.map((emotion) => (
+          {applyUIProps(EMOTIONS).map((emotion) => (
             <WordCard
-              key={emotion.id}
-              text={`${emotion.emoji} ${emotion.text}`}
-              image={undefined}
-              onClick={() => handleEmotionSelect(emotion.text)}
+              key={emotion.wordId}
+              text={`${emotion.emoji} ${emotion.wordText}`}
+              image={emotion.imgUrl || undefined}
+              onClick={() => handleEmotionSelect(emotion.wordText)}
               size={100}
             />
           ))}

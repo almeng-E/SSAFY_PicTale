@@ -15,6 +15,7 @@ const SelectSubjectPage: React.FC = () => {
     if (selectedSubject) {
       selection.setSubject({
         id: selectedSubject.id,
+        subject_id: selectedSubject.subject_id,
         label: selectedSubject.label,
         backgroundColor: selectedSubject.backgroundColor,
         placeholder: selectedSubject.placeholder,

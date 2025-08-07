@@ -19,6 +19,7 @@ export interface SelectionContextType {
   setCharacter: (character: CharacterOption) => void;
   setBackground: (background: BackgroundOption) => void;
   setTimeline: (timeline: TimelineOption) => void;
+  setBackgroundTimeline: (timeline: "noon" | "night") => void; // 새로운 배경 시간대 설정
   setObject: (object: ObjectOption) => void;
   setEmotion: (emotion: EmotionOption) => void;
   setAction: (action: ActionOption) => void;

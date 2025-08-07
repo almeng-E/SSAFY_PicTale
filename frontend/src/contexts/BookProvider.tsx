@@ -397,7 +397,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
     if (!state.currentBook) return;
 
     const newWordId = generateId();
-    const wordText = selectedElement.text || "단어";
+    const wordText = selectedElement.wordText || "단어";
 
     setState((prev) => ({
       ...prev,

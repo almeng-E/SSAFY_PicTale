@@ -17,12 +17,12 @@ export const StoryProvider: React.FC<StoryProviderProps> = ({ children }) => {
 
   const setCharacter = (character: StorySelections["character"]) => {
     setSelections((prev) => ({ ...prev, character }));
-    console.log("등장인물 선택됨:", character?.text);
+    console.log("등장인물 선택됨:", character?.wordText);
   };
 
   const setBackground = (background: StorySelections["background"]) => {
     setSelections((prev) => ({ ...prev, background }));
-    console.log("배경 선택됨:", background?.text);
+    console.log("배경 선택됨:", background?.place_name_kr);
   };
 
   const setTimeline = (timeline: StorySelections["timeline"]) => {
@@ -32,12 +32,12 @@ export const StoryProvider: React.FC<StoryProviderProps> = ({ children }) => {
 
   const setObject = (object: StorySelections["object"]) => {
     setSelections((prev) => ({ ...prev, object }));
-    console.log("사물 선택됨:", object?.text);
+    console.log("사물 선택됨:", object?.wordText);
   };
 
   const setEmotion = (emotion: StorySelections["emotion"]) => {
     setSelections((prev) => ({ ...prev, emotion }));
-    console.log("감정 선택됨:", emotion?.text);
+    console.log("감정 선택됨:", emotion?.wordText);
   };
 
   const clearSelections = () => {
@@ -49,13 +49,14 @@ export const StoryProvider: React.FC<StoryProviderProps> = ({ children }) => {
     const summary: string[] = [];
     if (selections.subject) summary.push(`주제: ${selections.subject.label}`);
     if (selections.character)
-      summary.push(`등장인물: ${selections.character.text}`);
+      summary.push(`등장인물: ${selections.character.wordText}`);
     if (selections.background)
-      summary.push(`배경: ${selections.background.text}`);
+      summary.push(`배경: ${selections.background.place_name_kr}`);
     if (selections.timeline)
       summary.push(`시간대: ${selections.timeline.text}`);
-    if (selections.object) summary.push(`사물: ${selections.object.text}`);
-    if (selections.emotion) summary.push(`감정: ${selections.emotion.text}`);
+    if (selections.object) summary.push(`사물: ${selections.object.wordText}`);
+    if (selections.emotion)
+      summary.push(`감정: ${selections.emotion.wordText}`);
     return summary;
   };
 

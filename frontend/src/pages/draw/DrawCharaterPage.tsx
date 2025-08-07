@@ -1,7 +1,7 @@
 import React from "react";
 import DrawItemLayout from "../../components/layouts/DrawItemLayout";
 import WordCard from "../../components/atoms/WordCard";
-import { CHARACTERS } from "../../data";
+import { CHARACTERS, applyUIProps } from "../../data";
 
 const DrawCharaterPage: React.FC = () => {
   const handleDelete = () => {
@@ -34,13 +34,13 @@ const DrawCharaterPage: React.FC = () => {
             margin: "2rem auto",
           }}
         >
-          {CHARACTERS.map((wordItem) => (
+          {applyUIProps(CHARACTERS).map((wordItem) => (
             <WordCard
-              key={wordItem.id}
-              text={wordItem.text}
-              image={wordItem.image || undefined}
-              linkTo={`/draw/canvas/${wordItem.text}`}
-              onClick={() => handleCardClick(wordItem.text)}
+              key={wordItem.wordId}
+              text={wordItem.wordText}
+              image={wordItem.imgUrl || undefined}
+              linkTo={`/draw/canvas/${wordItem.wordText}`}
+              onClick={() => handleCardClick(wordItem.wordText)}
               size={100}
             />
           ))}

@@ -1,7 +1,7 @@
 import React from "react";
 import DrawItemLayout from "../../components/layouts/DrawItemLayout";
 import WordCard from "../../components/atoms/WordCard";
-import { ACTIONS } from "../../data";
+import { ACTIONS, applyUIProps } from "../../data";
 
 const DrawActionPage: React.FC = () => {
   const handleDelete = () => {
@@ -37,39 +37,16 @@ const DrawActionPage: React.FC = () => {
             margin: "2rem auto",
           }}
         >
-          {ACTIONS.map((wordItem) => (
+          {applyUIProps(ACTIONS).map((wordItem) => (
             <WordCard
-              key={wordItem.id}
-              text={`${wordItem.emoji} ${wordItem.text}`}
-              image={undefined}
-              linkTo={`/draw/canvas/${wordItem.text}`} // 캔버스 페이지로 이동
-              onClick={() => handleCardClick(wordItem.text)} // 추가 로직
+              key={wordItem.wordId}
+              text={`${wordItem.emoji} ${wordItem.wordText}`}
+              image={wordItem.imgUrl || undefined}
+              linkTo={`/draw/canvas/${wordItem.wordText}`} // 캔버스 페이지로 이동
+              onClick={() => handleCardClick(wordItem.wordText)} // 추가 로직
               size={100}
             />
           ))}
-        </div>
-
-        <div
-          style={{
-            marginTop: "2rem",
-            padding: "1rem",
-            border: "1px dashed #ccc",
-            borderRadius: "8px",
-          }}
-        >
-          <p>TODO: 액션 그리기 캔버스 구현</p>
-          <p>현재 {ACTIONS.length}개의 행동 단어가 있습니다.</p>
-          <p>각 카드를 클릭하면 해당 단어의 그리기 캔버스로 이동합니다.</p>
-          <ul
-            style={{ textAlign: "left", maxWidth: "400px", margin: "0 auto" }}
-          >
-            <li>뛰기 → /draw/canvas/뛰기</li>
-            <li>춤추기 → /draw/canvas/춤추기</li>
-            <li>점프 → /draw/canvas/점프</li>
-            <li>걷기 → /draw/canvas/걷기</li>
-            <li>달리기 → /draw/canvas/달리기</li>
-            <li>수영 → /draw/canvas/수영</li>
-          </ul>
         </div>
       </div>
     </DrawItemLayout>

@@ -38,7 +38,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       currentSelections: { ...prev.currentSelections, character },
     }));
-    console.log("등장인물 선택됨:", character.text);
+    console.log("등장인물 선택됨:", character.wordText);
   };
 
   const setBackground = (background: BackgroundOption) => {
@@ -46,7 +46,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       currentSelections: { ...prev.currentSelections, background },
     }));
-    console.log("배경 선택됨:", background.text);
+    console.log("배경 선택됨:", background.place_name_kr);
   };
 
   const setTimeline = (timeline: TimelineOption) => {
@@ -57,12 +57,24 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
     console.log("시간대 선택됨:", timeline.text);
   };
 
+  // 배경 이미지의 시간대 (noon/night) 설정
+  const setBackgroundTimeline = (timeline: "noon" | "night") => {
+    setState((prev) => ({
+      ...prev,
+      currentSelections: {
+        ...prev.currentSelections,
+        backgroundTimeline: timeline,
+      },
+    }));
+    console.log("배경 시간대 설정됨:", timeline);
+  };
+
   const setObject = (object: ObjectOption) => {
     setState((prev) => ({
       ...prev,
       currentSelections: { ...prev.currentSelections, object },
     }));
-    console.log("사물 선택됨:", object.text);
+    console.log("사물 선택됨:", object.wordText);
   };
 
   const setEmotion = (emotion: EmotionOption) => {
@@ -70,7 +82,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       currentSelections: { ...prev.currentSelections, emotion },
     }));
-    console.log("감정 선택됨:", emotion.text);
+    console.log("감정 선택됨:", emotion.wordText);
   };
 
   const setAction = (action: ActionOption) => {
@@ -78,7 +90,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       currentSelections: { ...prev.currentSelections, action },
     }));
-    console.log("행동 선택됨:", action.text);
+    console.log("행동 선택됨:", action.wordText);
   };
 
   // 단어 선택 플로우 관리
@@ -145,17 +157,17 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
     if (currentSelections.subject)
       summary.push(`주제: ${currentSelections.subject.label}`);
     if (currentSelections.character)
-      summary.push(`등장인물: ${currentSelections.character.text}`);
+      summary.push(`등장인물: ${currentSelections.character.wordText}`);
     if (currentSelections.background)
-      summary.push(`배경: ${currentSelections.background.text}`);
+      summary.push(`배경: ${currentSelections.background.place_name_kr}`);
     if (currentSelections.timeline)
       summary.push(`시간대: ${currentSelections.timeline.text}`);
     if (currentSelections.object)
-      summary.push(`사물: ${currentSelections.object.text}`);
+      summary.push(`사물: ${currentSelections.object.wordText}`);
     if (currentSelections.emotion)
-      summary.push(`감정: ${currentSelections.emotion.text}`);
+      summary.push(`감정: ${currentSelections.emotion.wordText}`);
     if (currentSelections.action)
-      summary.push(`행동: ${currentSelections.action.text}`);
+      summary.push(`행동: ${currentSelections.action.wordText}`);
 
     return summary;
   };
@@ -177,6 +189,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
         setCharacter,
         setBackground,
         setTimeline,
+        setBackgroundTimeline,
         setObject,
         setEmotion,
         setAction,

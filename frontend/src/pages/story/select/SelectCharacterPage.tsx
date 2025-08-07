@@ -4,7 +4,7 @@ import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
 import { useSelection } from "../../../hooks/useSelection";
 import { useBook } from "../../../hooks/useBook";
-import { CHARACTERS } from "../../../data";
+import { CHARACTERS, applyUIProps } from "../../../data";
 
 const SelectCharacterPage: React.FC = () => {
   const navigate = useNavigate();
@@ -21,7 +21,7 @@ const SelectCharacterPage: React.FC = () => {
 
   // 등장인물 선택 핸들러 - 단어 선택 모드와 일반 모드 구분
   const handleCharacterSelect = (character: string) => {
-    const selectedCharacter = CHARACTERS.find((c) => c.text === character);
+    const selectedCharacter = CHARACTERS.find((c) => c.wordText === character);
     if (selectedCharacter) {
       // 단어 선택 모드인 경우
       if (selection.state.pendingWordSelection?.wordType === "character") {
@@ -170,7 +170,7 @@ const SelectCharacterPage: React.FC = () => {
               fontSize: "0.9rem",
             }}
           >
-            ✅ 선택됨: {selection.state.currentSelections.character.text}
+            ✅ 선택됨: {selection.state.currentSelections.character.wordText}
           </div>
         )}
 
@@ -188,12 +188,12 @@ const SelectCharacterPage: React.FC = () => {
             margin: "2rem auto",
           }}
         >
-          {CHARACTERS.map((character) => (
+          {applyUIProps(CHARACTERS).map((character) => (
             <WordCard
-              key={character.id}
-              text={character.text}
-              image={character.image || undefined}
-              onClick={() => handleCharacterSelect(character.text)}
+              key={character.wordId}
+              text={character.wordText}
+              image={character.imgUrl || undefined}
+              onClick={() => handleCharacterSelect(character.wordText)}
               size={100}
             />
           ))}

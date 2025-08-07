@@ -48,7 +48,19 @@ const WordCard: React.FC<WordCardProps> = ({
         }}
       >
         {image ? (
-          <img src={image} alt={text} className="word-card__img" />
+          <img
+            src={image}
+            alt={text}
+            className="word-card__img"
+            onError={(e) => {
+              console.error(`❌ 이미지 로딩 실패: ${image}`);
+              // 실패한 이미지 요소 숨기기
+              e.currentTarget.style.display = "none";
+            }}
+            onLoad={() => {
+              console.log(`✅ 이미지 로딩 성공: ${image}`);
+            }}
+          />
         ) : (
           // 기본 보라색 플레이스홀더
           <div className="word-card__placeholder">
