@@ -30,18 +30,13 @@ function CommunityLayout({
   // 헤더 중앙 - 페이지 제목
   const headerCenter = pageTitle;
 
-  // 친구추가 + 마이홈 버튼
+  // 마이룸 버튼
   const headerRight = (
     <ButtonGroup>
-      <AddFriendButton
-        onClick={() => {
-          // TODO: 친구추가 기능 구현
-          console.log("친구추가 버튼 클릭");
-        }}
-      />
-      <HomeButton label="마이홈" />
+      <HomeButton label="마이룸" />
     </ButtonGroup>
-  );
+);
+
 
   return (
     <BaseLayout
