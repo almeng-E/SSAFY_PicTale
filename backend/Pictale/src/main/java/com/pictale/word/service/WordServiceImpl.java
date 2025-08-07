@@ -3,7 +3,6 @@ package com.pictale.word.service;
 import com.pictale.common.exception.ErrorCode;
 import com.pictale.common.exception.NotFoundException;
 import com.pictale.word.domain.Word;
-import com.pictale.word.dto.response.WordDetailListResponseDto;
 import com.pictale.word.dto.response.WordDetailResponseDto;
 import com.pictale.word.dto.response.WordResponseDto;
 import com.pictale.word.repository.WordRepository;
@@ -26,36 +25,36 @@ public class WordServiceImpl implements WordService {
     private final WordImageRepository wordImageRepository;
 
     @Override
-    public WordDetailListResponseDto getAllWords() {
+    public List<WordDetailResponseDto> getAllWords(Long userId) {
         List<Word> words = wordRepository.findAll();
-        return WordDetailListResponseDto.of(words.stream()
-                .map(this::toDetailDto)
-                .toList());
+        return words.stream()
+                .map((Word word) -> toDetailDto(word,userId))
+                .toList();
     }
 
     @Override
-    public WordDetailListResponseDto getWordsByGroupId(Long groupId) {
+    public List<WordDetailResponseDto> getWordsByGroupId(Long groupId, Long userId) {
         List<Word> words = wordRepository.findAllByWordGroup_WordGroupId(groupId);
-        return WordDetailListResponseDto.of(words.stream()
-                .map(this::toDetailDto)
-                .toList());
+        return words.stream()
+                .map((Word word) -> toDetailDto(word,userId))
+                .toList();
     }
 
     @Override
-    public WordDetailListResponseDto getWordsBySubjectId(Long subjectId) {
+    public List<WordDetailResponseDto> getWordsBySubjectId(Long subjectId, Long userId) {
         List<Word> words = wordRepository.findAllBySubjectId(subjectId);
-        return WordDetailListResponseDto.of(words.stream()
-                .map(this::toDetailDto)
-                .toList());
+        return words.stream()
+                .map((Word word) -> toDetailDto(word,userId))
+                .toList();
     }
 
     @Override
-    public WordDetailListResponseDto getWordsBySubjectAndGroup(Long subjectId, Long groupId) {
+    public List<WordDetailResponseDto> getWordsBySubjectAndGroup(Long subjectId, Long groupId, Long userId) {
         List<Word> words = wordRepository
                 .findAllBySubjectIdAndGroupId(subjectId, groupId);
-        return WordDetailListResponseDto.of(words.stream()
-                .map(this::toDetailDto)
-                .toList());
+        return words.stream()
+                .map((Word word) -> toDetailDto(word,userId))
+                .toList();
     }
     @Override
     public WordResponseDto getWordById(Long id) {
@@ -76,9 +75,9 @@ public class WordServiceImpl implements WordService {
         return WordDetailResponseDto.of(word, image);
     }
 
-    private WordDetailResponseDto toDetailDto(Word word) {
+    private WordDetailResponseDto toDetailDto(Word word, Long userId) {
         Optional<WordImage> firstImage = wordImageRepository
-                .findFirstByWord_WordIdOrderByWordImageIdAsc(word.getWordId());
+                .findFirstByWord_WordIdAndUser_UserIdOrderByWordImageIdAsc(word.getWordId(),userId);
         return WordDetailResponseDto.of(word, firstImage.orElse(null));
     }
 }

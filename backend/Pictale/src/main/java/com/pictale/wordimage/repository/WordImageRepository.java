@@ -8,6 +8,8 @@ import java.util.Optional;
 public interface WordImageRepository extends JpaRepository<WordImage, Long> {
 
     Optional<WordImage> findByWordImageIdAndUser_UserId(Long wordImageId, Long userId);
-    Optional<WordImage> findFirstByWord_WordIdOrderByWordImageIdAsc(Long wordId);
+    Optional<WordImage>
+    findFirstByWord_WordIdAndUser_UserIdOrderByWordImageIdAsc(Long wordId,
+                                                              Long userId);
 
 }
