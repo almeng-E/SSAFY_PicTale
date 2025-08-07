@@ -1,14 +1,15 @@
 // Typography 변형 타입 (PicTale 디자인 시스템 기반)
 export type TypographyVariant =
   // Titles - 메인 타이틀
-  | "titleL" // 대형 타이틀 (128px, Cafe24 Moyamoya)
-  | "titleM" // 중형 타이틀 (96px, Cafe24 Moyamoya)
-
-  // Subtitles - 서브타이틀
-  | "subtitle1" // 그라디언트 서브타이틀 (48px, Cafe24 Ssurround)
-  | "subtitle2" // 흰색 서브타이틀 (48px, Cafe24 Ssurround)
-  | "subtitle3" // 보더가 있는 서브타이틀 (48px, Cafe24 Ssurround + 보더)
-
+  | 'titleL'      // 대형 타이틀 (128px, Cafe24 Moyamoya)
+  | 'titleM'      // 중형 타이틀 (96px, Cafe24 Moyamoya)
+  | 'titleS'      // 소형 타이틀 (64px, Cafe24 Ssurround)
+  
+  // Subtitles - 서브타이틀  
+  | 'subtitle1'   // 그라디언트 서브타이틀 (48px, Cafe24 Ssurround)
+  | 'subtitle2'   // 흰색 서브타이틀 (48px, Cafe24 Ssurround)
+  | 'subtitle3'   // 보더가 있는 서브타이틀 (48px, Cafe24 Ssurround + 보더)
+  
   // Headings - 제목들
   | "h1Modal" // 모달용 H1 (40px, Cafe24 Ssurround)
   | "h1Alarm" // 알람용 H1 (40px, Cafe24 Ssurround)
@@ -75,9 +76,10 @@ export const TYPOGRAPHY_TAG_MAP: Record<
   keyof JSX.IntrinsicElements
 > = {
   // Titles
-  titleL: "h1",
-  titleM: "h1",
-
+  titleL: 'h1',
+  titleM: 'h1',
+  titleS: 'h1',
+  
   // Subtitles
   subtitle1: "h2",
   subtitle2: "h2",
@@ -105,28 +107,27 @@ export const TYPOGRAPHY_TAG_MAP: Record<
 };
 
 // Typography 변형별 기본 색상 매핑
-export const TYPOGRAPHY_DEFAULT_COLORS: Partial<
-  Record<TypographyVariant, TypographyColor>
-> = {
-  titleL: "gradient",
-  titleM: "white",
-  subtitle1: "gradient",
-  subtitle2: "white",
-  subtitle3: "white",
-  h1Modal: "white",
-  h1Alarm: "white",
-  h2: "white",
-  h2Menu: "white",
-  h3: "white",
-  h4Black: "black",
-  h4White: "white",
-  body: "primary",
-  helper: "white",
-  label: "black",
-  caption: "white",
-  captionAlarm: "black",
-  captionCover: "white",
-  badge: "white",
+export const TYPOGRAPHY_DEFAULT_COLORS: Partial<Record<TypographyVariant, TypographyColor>> = {
+  titleL: 'gradient',
+  titleM: 'white',
+  titleS: 'white',
+  subtitle1: 'gradient',
+  subtitle2: 'white',
+  subtitle3: 'white',
+  h1Modal: 'white',
+  h1Alarm: 'white',
+  h2: 'white',
+  h2Menu: 'white',
+  h3: 'white',
+  h4Black: 'black',
+  h4White: 'white',
+  body: 'primary',
+  helper: 'white',
+  label: 'black',
+  caption: 'white',
+  captionAlarm: 'black',
+  captionCover: 'white',
+  badge: 'white',
 };
 
 // Typography 변형별 기본 정렬 매핑

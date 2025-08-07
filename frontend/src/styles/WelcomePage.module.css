@@ -1,0 +1,71 @@
+/* src/pages/WelcomePage.module.css */
+
+.container {
+  /* position: relative; */
+  /* width: 100vw;
+  height: 100vh; */
+  display: flex;              /* flexbox 적용 */
+  align-items: center;        /* 수직 중앙 정렬 */
+  justify-content: center;    /* 수평 중앙 정렬 */
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* background: rgba(0, 0, 0, 0.15); */
+}
+
+.content {
+  position: absolute;
+  /* 디자인에 맞춰 센터 + 위로 살짝 올리기 */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* -60%를 -50%로 변경하여 완전 중앙 정렬 */
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px; /* 요소 간격 조정 */
+}
+
+.title {
+  line-height: 157px;
+  font-weight: 400;
+}
+
+.subtitle {
+  font-size: 48px;
+  line-height: 62px;
+  font-weight: 700;
+  /* margin-bottom: 128px; 버튼까지 거리 맞춰줌 */
+  
+  /* 추가: 고정 높이로 일관성 확보 */
+  min-height: 124px; /* 2줄 기준 고정 높이 (62px * 2) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.btnGo {
+  width: 139px;
+  height: 71px;
+  background: #b568d5;
+  border: 4px solid #fff;
+  border-radius: 25px;
+
+  /* 텍스트 중앙 정렬 */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #fff;
+  cursor: pointer;
+
+  margin: 0 auto;
+}

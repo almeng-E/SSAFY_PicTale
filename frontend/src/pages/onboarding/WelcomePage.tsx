@@ -1,15 +1,29 @@
 import React from "react";
 import OnboardingLayout from "../../components/layouts/OnboardingLayout";
+import { Subtitle1, TitleL } from "../../components/atoms/Typography";
+import TextButton from "../../components/atoms/TextButton";
+import styles from "../../styles/WelcomePage.module.css";
 
 const WelcomePage: React.FC = () => {
   return (
     <OnboardingLayout>
-      <div className="welcome-page">
-        <h1>환영합니다!</h1>
-        <p>이곳은 Welcome 페이지입니다.</p>
-        {/* TODO: Welcome 페이지 내용 구현 */}
+      <div
+        className={styles.container}
+      >
+        <div className={styles.overlay} />
+        <div className={styles.content}>
+          <TitleL className={styles.title}>PicTale</TitleL>
+          <Subtitle1 className={styles.subtitle}>
+            내 마음대로 그리는 그림책 세상
+          </Subtitle1>
+          <TextButton
+          label="출발!"
+          type="link"
+          to="/onboarding/login"
+          className={styles.btnGo} />
+        </div>
       </div>
-    </OnboardingLayout>
+    </OnboardingLayout>  
   );
 };
 

@@ -4,6 +4,7 @@ import './TextButton.css'
 
 interface TextButtonProps {
   label: string
+  className?: string
   type?: 'button' | 'link'
   to?: string
   onClick?: () => void

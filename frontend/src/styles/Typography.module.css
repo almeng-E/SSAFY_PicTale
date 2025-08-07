@@ -106,6 +106,15 @@
   mix-blend-mode: lighten;
 }
 
+.titleS {
+  font-family: var(--font-ssurround);
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 83px;
+  color: var(--color-white);
+  mix-blend-mode: lighten;
+}
+
 /* ==============================================
    Subtitles - 서브타이틀 스타일
    ============================================== */
