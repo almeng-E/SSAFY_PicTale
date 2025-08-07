@@ -19,4 +19,14 @@ public class SentenceResponseDto {
         this.sentenceSeq = sentence.getSentenceSeq();
         this.elements = elements;
     }
+
+    public SentenceResponseDto(Long sentenceSeq, List<ElementResponseDto> elements) {
+        this.sentenceSeq = sentenceSeq;
+        this.elements = elements;
+    }
+
+    public SentenceResponseDto(Long sentenceId, Long sentenceSeq) {
+        this.sentenceId = sentenceId;
+        this.sentenceSeq = sentenceSeq;
+    }
 }
