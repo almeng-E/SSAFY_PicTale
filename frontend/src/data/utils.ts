@@ -1,4 +1,4 @@
-import type { WordData } from "./types";
+import type { WordData } from "../types/words";
 
 // imgUrl 여부에 따라 emoji와 backgroundColor를 계산하는 유틸리티 함수
 export const getUIProps = (wordData: WordData) => {

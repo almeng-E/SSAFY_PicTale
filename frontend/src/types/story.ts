@@ -5,7 +5,7 @@ import type {
   ObjectData,
   EmotionData,
   ActionData,
-} from "../data/types";
+} from "./words";
 import type { BackgroundData } from "../data/backgrounds";
 
 // ===== 선택 옵션 타입들 (기존 UI 컴포넌트용) =====

@@ -1,6 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import DrawSelectPage from "../pages/draw/DrawSelectPage";
-import DrawCharaterPage from "../pages/draw/DrawCharaterPage";
+import DrawCharaterPage from "../pages/draw/DrawCharacterPage";
 import DrawObjectPage from "../pages/draw/DrawObjectPage";
 import DrawActionPage from "../pages/draw/DrawActionPage";
 import DrawEmotionPage from "../pages/draw/DrawEmotionPage";

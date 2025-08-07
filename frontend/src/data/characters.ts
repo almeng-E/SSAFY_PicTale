@@ -1,4 +1,4 @@
-import type { CharacterData } from "./types";
+import type { CharacterData } from "../types/words";
 
 export const CHARACTERS: CharacterData[] = [
   {

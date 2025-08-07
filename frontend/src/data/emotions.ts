@@ -1,4 +1,4 @@
-import type { EmotionData } from "./types";
+import type { EmotionData } from "../types/words";
 
 export const EMOTIONS: EmotionData[] = [
   {

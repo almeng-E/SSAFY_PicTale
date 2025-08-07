@@ -25,4 +25,4 @@ export type {
   EmotionData,
   ActionData,
   WordData,
-} from "./types";
+} from "../types/words";

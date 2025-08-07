@@ -1,4 +1,4 @@
-import type { ActionData } from "./types";
+import type { ActionData } from "../types/words";
 
 export const ACTIONS: ActionData[] = [
   {

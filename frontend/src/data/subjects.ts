@@ -1,4 +1,4 @@
-import type { SubjectData } from "./types";
+import type { SubjectData } from "../types/words";
 
 export const SUBJECTS: SubjectData[] = [
   {
