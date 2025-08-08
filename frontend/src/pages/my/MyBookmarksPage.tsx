@@ -16,10 +16,10 @@ import kindergardenNoon from "../../assets/backgrounds/stories/kindergarden_noon
 import lakeNight from "../../assets/backgrounds/stories/lake_night.png";
 import libraryNightDark from "../../assets/backgrounds/stories/library_night_dark.png";
 
-// 더미 데이터 생성(5페이지/20개)
 const images = [chosunNight, kindergardenNoon, lakeNight, libraryNightDark];
 const authors = ["허재은", "공윤서", "오혜윤", "최원민"];
 const dummyCards = Array.from({ length: 20 }, (_, idx) => ({
+  bookId: idx + 1,
   imageUrl: images[idx % images.length],
   title: "해적선을 타자",
   date: "2025년 7월 24일",
@@ -32,19 +32,14 @@ const topics = ["일상", "자연", "판타지", "과학·기술", "모험"];
 
 const MyBookmarksPage: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(0);
-
-  // 주제별 토글만 남김
   const [topicFilterOpen, setTopicFilterOpen] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
 
-  const handlePageClick = (event: { selected: number }) => {
-    setCurrentPage(event.selected);
-  };
+  const handlePageClick = (event: { selected: number }) => setCurrentPage(event.selected);
 
   const goToPrev = () => setCurrentPage((prev) => Math.max(prev - 1, 0));
   const goToNext = () => setCurrentPage((prev) => Math.min(prev + 1, PAGE_COUNT - 1));
 
-  // 주제 필터
   const filteredCards = selectedTopic
     ? dummyCards.filter((_, idx) => idx % topics.length === topics.indexOf(selectedTopic))
     : dummyCards;
@@ -57,10 +52,8 @@ const MyBookmarksPage: React.FC = () => {
   return (
     <BackgroundLayout backgroundImage={BasicBackground} overlay overlayOpacity={0.2}>
       <div className={styles.FeedsPageContainer}>
-
-
         <CommunityLayout
-          pageTitle={<Label>책갈피</Label>}
+          pageTitle={<Label>내 그림책 방</Label>}
           leftSidebar={
             <button
               onClick={goToPrev}
@@ -126,7 +119,6 @@ const MyBookmarksPage: React.FC = () => {
               marginBottom: 32,
             }}
           >
-            {/* 전체(주제별) 토글 */}
             <div style={{ position: "relative" }}>
               <button
                 onClick={() => setTopicFilterOpen((o) => !o)}
@@ -135,7 +127,6 @@ const MyBookmarksPage: React.FC = () => {
                 <span className={styles.topicLabel}>
                   {selectedTopic ?? "전체"}
                 </span>
-                {/* ▼ 모양 (아래 삼각형) */}
                 <svg
                   width="27"
                   height="19"
@@ -179,13 +170,12 @@ const MyBookmarksPage: React.FC = () => {
           <div className={styles.grid}>
             {currentCards.map((card, idx) => (
               <FeedCard
-                key={idx}
+                key={card.bookId}
                 imageUrl={card.imageUrl}
                 title={card.title}
                 date={card.date}
                 author={card.author}
-                width={426}
-                height={284}
+                bookId={card.bookId}
               />
             ))}
           </div>

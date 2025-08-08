@@ -1,0 +1,44 @@
+/* src\components\atoms\FeedCard.module.css */
+
+.FeedCard {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 10px;
+  transition: box-shadow 0.15s, transform 0.1s;
+  overflow: hidden;
+  position: relative;
+}
+.FeedCard:hover {
+  box-shadow: 0 4px 24px rgba(123, 85, 194, 0.18);
+  transform: translateY(-3px) scale(1.02);
+}
+.FeedCardImage {
+  border-radius: 10px 10px 0 0;
+  background: #e0e0e0;
+  /* width/height는 인라인에서 지정 */
+}
+
+.FeedCardInfo {
+  padding: 12px;
+  background: #fff;
+  border-radius: 0 0 10px 10px;
+  /* 정보 표시 숨김 방지 */
+}
+
+.FeedCardTitle {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.FeedCardMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #888;
+}
+
+.FeedCardAuthor {
+  font-weight: 600;
+}

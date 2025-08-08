@@ -1,3 +1,5 @@
+// src/pages/my/MyBookmarksPage.tsx
+
 import React, { useState } from "react";
 import CommunityLayout from "../../components/layouts/CommunityLayout";
 import BackgroundLayout from "../../components/layouts/core-layouts/BackgroundLayout";
@@ -16,26 +18,30 @@ import kindergardenNoon from "../../assets/backgrounds/stories/kindergarden_noon
 import lakeNight from "../../assets/backgrounds/stories/lake_night.png";
 import libraryNightDark from "../../assets/backgrounds/stories/library_night_dark.png";
 
-// 더미 데이터 생성(5페이지/20개)
+// 더미 데이터 (책갈피 예시 20개)
 const images = [chosunNight, kindergardenNoon, lakeNight, libraryNightDark];
 const authors = ["허재은", "공윤서", "오혜윤", "최원민"];
 const dummyCards = Array.from({ length: 20 }, (_, idx) => ({
   imageUrl: images[idx % images.length],
-  title: "해적선을 타자",
+  title: "내 책갈피 " + (idx + 1),
   date: "2025년 7월 24일",
   author: authors[idx % authors.length],
 }));
 
 const PAGE_SIZE = 4;
-const PAGE_COUNT = Math.ceil(dummyCards.length / PAGE_SIZE);
 const topics = ["일상", "자연", "판타지", "과학·기술", "모험"];
 
 const MyBookmarksPage: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(0);
-
-  // 주제별 토글만 남김
   const [topicFilterOpen, setTopicFilterOpen] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
+
+  // 주제별 필터링
+  const filteredCards = selectedTopic
+    ? dummyCards.filter((_, idx) => idx % topics.length === topics.indexOf(selectedTopic))
+    : dummyCards;
+
+  const PAGE_COUNT = Math.ceil(filteredCards.length / PAGE_SIZE);
 
   const handlePageClick = (event: { selected: number }) => {
     setCurrentPage(event.selected);
@@ -43,11 +49,6 @@ const MyBookmarksPage: React.FC = () => {
 
   const goToPrev = () => setCurrentPage((prev) => Math.max(prev - 1, 0));
   const goToNext = () => setCurrentPage((prev) => Math.min(prev + 1, PAGE_COUNT - 1));
-
-  // 주제 필터
-  const filteredCards = selectedTopic
-    ? dummyCards.filter((_, idx) => idx % topics.length === topics.indexOf(selectedTopic))
-    : dummyCards;
 
   const currentCards = filteredCards.slice(
     currentPage * PAGE_SIZE,
@@ -57,10 +58,8 @@ const MyBookmarksPage: React.FC = () => {
   return (
     <BackgroundLayout backgroundImage={BasicBackground} overlay overlayOpacity={0.2}>
       <div className={styles.FeedsPageContainer}>
-
-
         <CommunityLayout
-          pageTitle={<Label>내 그림책 방</Label>}
+          pageTitle={<Label>내 책갈피</Label>}
           leftSidebar={
             <button
               onClick={goToPrev}
@@ -99,7 +98,7 @@ const MyBookmarksPage: React.FC = () => {
               previousLabel={""}
               nextLabel={""}
               breakLabel={""}
-              pageCount={Math.ceil(filteredCards.length / PAGE_SIZE)}
+              pageCount={PAGE_COUNT}
               marginPagesDisplayed={1}
               pageRangeDisplayed={5}
               onPageChange={handlePageClick}
@@ -115,7 +114,7 @@ const MyBookmarksPage: React.FC = () => {
             />,
           ]}
         >
-          {/* 상단: 주제별 토글만 (오른쪽 정렬) */}
+          {/* 상단: 주제별 토글(전체) 오른쪽 정렬 */}
           <div
             style={{
               display: "flex",
@@ -140,7 +139,7 @@ const MyBookmarksPage: React.FC = () => {
                   width="27"
                   height="19"
                   viewBox="0 0 27 19"
-                  style={{ marginLeft: 8, transform: "rotate(90deg)" }}
+                  style={{ marginLeft: 8 }}
                 >
                   <polygon
                     points="0,0 27,0 13.5,19"
