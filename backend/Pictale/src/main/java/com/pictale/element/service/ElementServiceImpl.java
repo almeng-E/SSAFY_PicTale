@@ -40,16 +40,17 @@ public class ElementServiceImpl implements ElementService {
 
         Word word = wordRepository.findById(requestDto.getWordId())
                 .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 단어입니다."));
+        
+        // TODO  : 선택한 단어 ID에 맞춰서 단어 이미지 ID가 있으면 DB에 포함, 없으면 NULL로 저장 (WordServiceImpl - getWordDetail)
 
-        // 현재 문장에 등록된 요소 개수 → 다음 word_seq 결정
-        Long nextSeq = elementRepository.findBySentenceIdOrderByWordSeq(requestDto.getSentenceId())
-                .stream()
-                .mapToLong(Element::getWordSeq)
-                .max()
-                .orElse(0L) + 1;
+        // wordSeq 자동 할당 (기존 max + 1)
+        Long maxSeq = elementRepository.findMaxWordSeqBySentenceId(requestDto.getSentenceId());
+        Long nextSeq = (maxSeq == null) ? 1L : maxSeq + 1;
 
         Element element = new Element(sentence, word, nextSeq);
-        return elementRepository.save(element).getElementId();
+        elementRepository.save(element);
+
+        return element.getElementId();
     }
 
     // #2. 문장요소 조회하기 (가져오기)
@@ -73,23 +74,18 @@ public class ElementServiceImpl implements ElementService {
     // #3. 문장요소 순서 수정하기
     @Override
     public void updateElementSeq(ElementUpdateRequestDto requestDto) {
-        // 1. 수정 대상 요소 조회
         Element targetElement = elementRepository.findById(requestDto.getElementId())
                 .orElseThrow(ElementNotFoundException::new);
 
-        // 2. 대상 요소의 문장 ID로 같은 문장의 모든 요소 조회 (순서대로)
         List<Element> elements = elementRepository.findBySentenceIdOrderByWordSeq(
                 targetElement.getSentence().getSentenceId());
 
-        // 3. 리스트에서 대상 요소 제거
         elements.removeIf(e -> e.getElementId().equals(targetElement.getElementId()));
 
-        // 4. 새 순서에 삽입
         int insertIndex = Math.toIntExact(requestDto.getWordSeq() - 1);
         insertIndex = Math.max(0, Math.min(insertIndex, elements.size()));
         elements.add(insertIndex, targetElement);
 
-        // 5. 순서 재정렬 (1부터 시작)
         for (int i = 0; i < elements.size(); i++) {
             elements.get(i).updateWordSeq((long) (i + 1));
         }
@@ -97,11 +93,22 @@ public class ElementServiceImpl implements ElementService {
 
     // #4. 문장요소 삭제하기
     @Override
+    @Transactional
     public void deleteElement(ElementDeleteRequestDto requestDto) {
-        Element element = elementRepository.findById(requestDto.getElementId())
+        Element target = elementRepository.findById(requestDto.getElementId())
                 .orElseThrow(ElementNotFoundException::new);
 
-        elementRepository.delete(element);
+        Long sentenceId = target.getSentence().getSentenceId();
+        Long deletedSeq = target.getWordSeq();
+
+        elementRepository.delete(target);
+
+        List<Element> elementsToUpdate =
+                elementRepository.findBySentence_SentenceIdAndWordSeqGreaterThanOrderByWordSeqAsc(sentenceId, deletedSeq);
+
+        for (Element element : elementsToUpdate) {
+            element.updateWordSeq(element.getWordSeq() - 1);
+        }
     }
 
 }

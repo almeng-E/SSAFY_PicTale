@@ -1,6 +1,9 @@
 package com.pictale.scenario.service;
 
 import com.pictale.auth.exception.UserNotFoundException;
+import com.pictale.element.domain.Element;
+import com.pictale.element.dto.response.ElementResponseDto;
+import com.pictale.element.repository.ElementRepository;
 import com.pictale.scenario.domain.Scenario;
 import com.pictale.scenario.dto.request.ScenarioCreateRequestDto;
 import com.pictale.scenario.dto.request.ScenarioDeleteRequestDto;
@@ -15,6 +18,9 @@ import com.pictale.subject.domain.Subject;
 import com.pictale.subject.repository.SubjectRepository;
 import com.pictale.user.domain.User;
 import com.pictale.user.repository.UserRepository;
+import com.pictale.word.domain.Word;
+import com.pictale.word.dto.response.WordDetailResponseDto;
+import com.pictale.wordimage.domain.WordImage;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
@@ -31,6 +37,7 @@ public class ScenarioServiceImpl implements ScenarioService {
     private final ScenarioRepository scenarioRepository;
     private final SubjectRepository subjectRepository;
     private final UserRepository userRepository;
+    private final ElementRepository elementRepository;
 
     @Override
     public Long createScenario(ScenarioCreateRequestDto requestDto, Long userId) {
@@ -58,9 +65,21 @@ public class ScenarioServiceImpl implements ScenarioService {
             List<SentenceResponseDto> sentenceDtos = new ArrayList<>();
 
             for (Sentence sentence : scene.getSentences()) {
+                List<Element> elementList = elementRepository.findBySentenceIdOrderByWordSeq(sentence.getSentenceId());
+
+                List<ElementResponseDto> elementResponseDtos = elementList.stream()
+                        .map(element -> {
+                            Word word = element.getWord();
+                            WordImage wordImage = element.getWordImage();
+                            WordDetailResponseDto wordDto = WordDetailResponseDto.of(word, wordImage);
+                            return new ElementResponseDto(wordDto, element.getWordSeq());
+                        })
+                        .toList();
+
                 sentenceDtos.add(new SentenceResponseDto(
                         sentence.getSentenceId(),
-                        sentence.getSentenceSeq()
+                        sentence.getSentenceSeq(),
+                        elementResponseDtos
                 ));
             }
 

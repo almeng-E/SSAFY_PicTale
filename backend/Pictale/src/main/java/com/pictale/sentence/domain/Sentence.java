@@ -41,4 +41,8 @@ public class Sentence {
         this.sentenceSeq = newSeq;
     }
 
+    public void setSentenceSeq(Long sentenceSeq) {
+        this.sentenceSeq = sentenceSeq;
+    }
+
 }

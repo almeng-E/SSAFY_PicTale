@@ -47,7 +47,7 @@ public class SentenceServiceImpl implements SentenceService{
 
         List<SentenceResponseDto> responseList = sentenceList.stream()
                 .map(sentence -> {
-                    List<Element> elements = sentence.getElements(); // ★ 이건 Sentence 엔티티에 getElements()가 있어야 함
+                    List<Element> elements = sentence.getElements();
                     List<ElementResponseDto> elementDtos = elements.stream()
                             .map(e -> new ElementResponseDto(e.getWord(), e.getWordSeq()))
                             .toList();
@@ -80,9 +80,19 @@ public class SentenceServiceImpl implements SentenceService{
 
     @Override
     public void deleteSentence(SentenceDeleteRequestDto requestDto) {
-        Sentence sentence = sentenceRepository.findById(requestDto.getSentenceId())
-                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 sentence_id입니다."));
+        Sentence target = sentenceRepository.findById(requestDto.getSentenceId())
+                .orElseThrow(() -> new IllegalArgumentException("해당 문장이 존재하지 않습니다."));
 
-        sentenceRepository.delete(sentence);
+        Long sceneId = target.getScene().getSceneId();
+        Long deletedSeq = target.getSentenceSeq();
+
+        sentenceRepository.delete(target);
+
+        List<Sentence> sentencesToUpdate = sentenceRepository
+                .findByScene_SceneIdAndSentenceSeqGreaterThanOrderBySentenceSeqAsc(sceneId, deletedSeq);
+
+        for (Sentence sentence : sentencesToUpdate) {
+            sentence.setSentenceSeq(sentence.getSentenceSeq() - 1);
+        }
     }
 }

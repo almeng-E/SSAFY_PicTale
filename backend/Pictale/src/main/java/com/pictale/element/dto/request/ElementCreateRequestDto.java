@@ -16,4 +16,6 @@ public class ElementCreateRequestDto {
     @NotNull(message = "단어 ID는 필수입니다.")
     private Long wordId;
 
+    private Long wordImgId;
+
 }
