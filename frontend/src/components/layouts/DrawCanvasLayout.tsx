@@ -22,6 +22,10 @@ import BrushSizeIcon from "../../assets/icons/Btn_BrushSize.svg";
 import EraserIcon from "../../assets/icons/Btn_Eraser.svg";
 import DeleteIcon from "../../assets/icons/Btn_Delete.svg";
 
+// BackgroundLayout을 사용하여 배경 설정
+import BackgroundLayout from "./core-layouts/BackgroundLayout";
+import BasicBg from "../../assets/backgrounds/ui/BasicBackground.png";
+
 // Canvas 섹션 전용 Props
 type CanvasLayoutProps = {
   children: React.ReactNode;
@@ -254,16 +258,18 @@ function CanvasLayout({
   );
 
   return (
-    <BaseLayout
-      headerLeft={headerLeft}
-      headerCenter={headerCenter}
-      headerRight={headerRight}
-      leftSidebar={leftSidebar}
-      rightSidebar={rightSidebar || defaultRightSidebar} // props로 받은 것이 없으면 기본 도구 사이드바 사용
-      hideFooter={true} // ✅ footer 숨김으로 설정
-    >
-      {children}
-    </BaseLayout>
+    <BackgroundLayout backgroundImage={BasicBg}>
+      <BaseLayout
+        headerLeft={headerLeft}
+        headerCenter={headerCenter}
+        headerRight={headerRight}
+        leftSidebar={leftSidebar}
+        rightSidebar={rightSidebar || defaultRightSidebar} // props로 받은 것이 없으면 기본 도구 사이드바 사용
+        hideFooter={true} // ✅ footer 숨김으로 설정
+      >
+        {children}
+      </BaseLayout>
+    </BackgroundLayout>
   );
 }
 

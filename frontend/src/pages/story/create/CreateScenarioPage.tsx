@@ -16,7 +16,7 @@ const CreateScenarioPage: React.FC = () => {
     // 아직 책이 없고, 기본 선택사항이 모두 있으면 책 생성
     if (!book.state.currentBook && subject && background && timeline) {
       book.createBook(subject, background, timeline);
-      console.log("새 책이 생성되었습니다!");
+      // ...existing code...
     }
   }, [selection.state.currentSelections, book]);
 
@@ -140,7 +140,7 @@ const CreateScenarioPage: React.FC = () => {
 
     if (confirmDelete) {
       book.deleteWord(pageId, sentenceId, wordId);
-      console.log(`단어 삭제됨: ${wordText}`);
+      // ...existing code...
     }
   };
 

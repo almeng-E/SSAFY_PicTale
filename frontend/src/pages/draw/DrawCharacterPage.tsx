@@ -5,15 +5,15 @@ import { CHARACTERS, applyUIProps } from "../../data";
 
 const DrawCharaterPage: React.FC = () => {
   const handleDelete = () => {
-    console.log("캐릭터 그림 삭제");
+    // ...existing code...
     if (window.confirm("정말로 삭제하시겠습니까?")) {
       // 삭제 API 호출k
     }
   };
 
-  const handleCardClick = (word: string) => {
-    console.log(`${word} 캐릭터 카드 클릭됨 - 캔버스로 이동`);
-  };
+  // const handleCardClick = (word: string) => {
+  //   // ...existing code...
+  // };
 
   return (
     <DrawItemLayout pageTitle="등장인물 그리기" onDelete={handleDelete}>
@@ -40,7 +40,7 @@ const DrawCharaterPage: React.FC = () => {
               text={wordItem.wordText}
               image={wordItem.imgUrl || undefined}
               linkTo={`/draw/canvas/${wordItem.wordText}`}
-              onClick={() => handleCardClick(wordItem.wordText)}
+              // onClick={() => handleCardClick(wordItem.wordText)}
               size={100}
             />
           ))}

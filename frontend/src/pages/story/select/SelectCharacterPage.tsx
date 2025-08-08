@@ -13,10 +13,7 @@ const SelectCharacterPage: React.FC = () => {
 
   // 페이지 진입 시 단어 선택 모드인지 확인
   useEffect(() => {
-    console.log(
-      "Character 페이지 진입 - pending:",
-      selection.state.pendingWordSelection
-    );
+    // ...existing code...
   }, [selection.state.pendingWordSelection]);
 
   // 등장인물 선택 핸들러 - 단어 선택 모드와 일반 모드 구분

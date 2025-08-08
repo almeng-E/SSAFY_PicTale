@@ -6,16 +6,16 @@ import { ACTIONS, applyUIProps } from "../../data";
 const DrawActionPage: React.FC = () => {
   const handleDelete = () => {
     // TODO: 액션 그림 삭제 로직
-    console.log("액션 그림 삭제");
+    // ...existing code...
     if (window.confirm("정말로 삭제하시겠습니까?")) {
       // 삭제 API 호출
     }
   };
 
   // 카드 클릭 핸들러 (추가 로직이 필요한 경우)
-  const handleCardClick = (word: string) => {
-    console.log(`${word} 카드 클릭됨 - 캔버스로 이동`);
-  };
+  // const handleCardClick = (word: string) => {
+  //   // ...existing code...
+  // };
 
   return (
     <DrawItemLayout pageTitle="행동 그리기" onDelete={handleDelete}>
@@ -43,7 +43,7 @@ const DrawActionPage: React.FC = () => {
               text={`${wordItem.emoji} ${wordItem.wordText}`}
               image={wordItem.imgUrl || undefined}
               linkTo={`/draw/canvas/${wordItem.wordText}`} // 캔버스 페이지로 이동
-              onClick={() => handleCardClick(wordItem.wordText)} // 추가 로직
+              // onClick={() => handleCardClick(wordItem.wordText)} // 추가 로직
               size={100}
             />
           ))}
