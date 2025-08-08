@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import CommunityLayout from "../../components/layouts/CommunityLayout";
 import BackgroundLayout from "../../components/layouts/core-layouts/BackgroundLayout";
 import BasicBackground from "../../assets/backgrounds/ui/BasicBackground.png";
@@ -10,51 +10,81 @@ import "../../styles/Paginate.css";
 import ReactPaginate from "react-paginate";
 import styles from "../../styles/FeedsPage.module.css";
 
-// 이미지 import
-import chosunNight from "../../assets/backgrounds/stories/chosun_night.png";
-import kindergardenNoon from "../../assets/backgrounds/stories/kindergarden_noon.png";
-import lakeNight from "../../assets/backgrounds/stories/lake_night.png";
-import libraryNightDark from "../../assets/backgrounds/stories/library_night_dark.png";
+// 주제 id/label 매핑 (API 쿼리 참고)
+const topics = [
+  { id: 1, label: "일상" },
+  { id: 2, label: "자연" },
+  { id: 3, label: "판타지" },
+  { id: 4, label: "과학·기술" },
+  { id: 5, label: "모험" }
+];
 
-// 더미 데이터 생성(5페이지/20개)
-const images = [chosunNight, kindergardenNoon, lakeNight, libraryNightDark];
-const authors = ["허재은", "공윤서", "오혜윤", "최원민"];
-const dummyCards = Array.from({ length: 20 }, (_, idx) => ({
-  imageUrl: images[idx % images.length],
-  title: "해적선을 타자",
-  date: "2025년 7월 24일",
-  author: authors[idx % authors.length],
-}));
+// 정렬 옵션
+const sortTabs = [
+  { value: "following", label: "친구책" },
+  { value: "popular", label: "인기순" },
+  { value: "latest", label: "최신순" }
+];
 
 const PAGE_SIZE = 4;
-const PAGE_COUNT = Math.ceil(dummyCards.length / PAGE_SIZE);
-const topics = ["일상", "자연", "판타지", "과학·기술", "모험"];
+
+interface TaleItem {
+  tale_id: number;
+  tale_title: string;
+  tale_cover: string; // 이미지 url
+  publish: boolean;
+  tale_summary: string;
+  tale_date: string;
+  subject_name: string;
+  nickname: string;
+}
 
 const FeedsPage: React.FC = () => {
+  // 페이지 관련 상태
   const [currentPage, setCurrentPage] = useState(0);
+  const [pageCount, setPageCount] = useState(1);
 
-  // 정렬탭: 인기순/최신순/친구책
-  const [sortTab, setSortTab] = useState("친구책");
-  // 주제별 토글
+  // 정렬탭/주제 필터
+  const [sortTab, setSortTab] = useState("following"); // "친구책" 디폴트
   const [topicFilterOpen, setTopicFilterOpen] = useState(false);
-  const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
+  const [selectedTopic, setSelectedTopic] = useState<number | null>(null);
 
-  const handlePageClick = (event: { selected: number }) => {
-    setCurrentPage(event.selected);
-  };
+  // 데이터 상태
+  const [cards, setCards] = useState<TaleItem[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
+  // 데이터 패칭
+  useEffect(() => {
+    setLoading(true);
+    setError(null);
+    const params = new URLSearchParams();
+    params.append("sort", sortTab);
+    params.append("page", String(currentPage + 1)); // API는 page=1부터 시작
+    params.append("size", String(PAGE_SIZE));
+    if (selectedTopic) params.append("subject_id", String(selectedTopic));
+    // 실제 API 주소에 맞게 변경!
+    fetch(`/api/v1/tales?${params.toString()}`)
+      .then((res) => {
+        if (!res.ok) throw new Error("데이터 로드 실패");
+        return res.json();
+      })
+      .then((data) => {
+        // 전체 목록: { tales: [ ... ] }, 또는 { tales: [], totalPages: n } 등 구조에 맞게 수정
+        setCards(data.tales || []);
+        // pageCount 계산 (백엔드가 totalPages, totalCount 등 같이 주면 반영)
+        if (data.totalPages) setPageCount(data.totalPages);
+        else setPageCount(Math.ceil((data.totalCount || cards.length) / PAGE_SIZE));
+      })
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+    // eslint-disable-next-line
+  }, [sortTab, selectedTopic, currentPage]);
+
+  // 페이지 이동
+  const handlePageClick = (event: { selected: number }) => setCurrentPage(event.selected);
   const goToPrev = () => setCurrentPage((prev) => Math.max(prev - 1, 0));
-  const goToNext = () => setCurrentPage((prev) => Math.min(prev + 1, PAGE_COUNT - 1));
-
-  // 주제 필터(여기서는 더미, 실제로는 필터링 구현)
-  const filteredCards = selectedTopic
-    ? dummyCards.filter((_, idx) => idx % topics.length === topics.indexOf(selectedTopic))
-    : dummyCards;
-
-  const currentCards = filteredCards.slice(
-    currentPage * PAGE_SIZE,
-    currentPage * PAGE_SIZE + PAGE_SIZE
-  );
+  const goToNext = () => setCurrentPage((prev) => Math.min(prev + 1, pageCount - 1));
 
   return (
     <BackgroundLayout backgroundImage={BasicBackground} overlay overlayOpacity={0.2}>
@@ -79,14 +109,14 @@ const FeedsPage: React.FC = () => {
         rightSidebar={
           <button
             onClick={goToNext}
-            disabled={currentPage === PAGE_COUNT - 1}
+            disabled={currentPage === pageCount - 1}
             aria-label="다음 페이지"
             style={{
               background: "none",
               border: "none",
               padding: 0,
-              cursor: currentPage === PAGE_COUNT - 1 ? "default" : "pointer",
-              opacity: currentPage === PAGE_COUNT - 1 ? 0.3 : 1,
+              cursor: currentPage === pageCount - 1 ? "default" : "pointer",
+              opacity: currentPage === pageCount - 1 ? 0.3 : 1,
             }}
           >
             <img src={BtnNextIcon} alt="다음" style={{ width: 80, height: 80 }} />
@@ -98,7 +128,7 @@ const FeedsPage: React.FC = () => {
             previousLabel={""}
             nextLabel={""}
             breakLabel={""}
-            pageCount={Math.ceil(filteredCards.length / PAGE_SIZE)}
+            pageCount={pageCount}
             marginPagesDisplayed={1}
             pageRangeDisplayed={5}
             onPageChange={handlePageClick}
@@ -118,13 +148,16 @@ const FeedsPage: React.FC = () => {
         <div className={styles.topBar}>
           {/* 정렬탭 */}
           <div className={styles.tabs}>
-            {["친구책", "인기순", "최신순"].map((tab) => (
+            {sortTabs.map((tab) => (
               <button
-                key={tab}
-                onClick={() => setSortTab(tab)}
-                className={`${styles.tabBtn} ${sortTab === tab ? styles.selected : ""}`}
+                key={tab.value}
+                onClick={() => {
+                  setSortTab(tab.value);
+                  setCurrentPage(0);
+                }}
+                className={`${styles.tabBtn} ${sortTab === tab.value ? styles.selected : ""}`}
               >
-                {tab}
+                {tab.label}
               </button>
             ))}
           </div>
@@ -135,19 +168,15 @@ const FeedsPage: React.FC = () => {
               className={styles.topicToggleBtn}
             >
               <span className={styles.topicLabel}>
-                {selectedTopic ?? "전체"}
+                {selectedTopic ? topics.find((t) => t.id === selectedTopic)?.label : "전체"}
               </span>
-              {/* ▼ 모양 (아래 삼각형) */}
               <svg
                 width="27"
                 height="19"
                 viewBox="0 0 27 19"
                 style={{ marginLeft: 8, transform: "rotate(90deg)" }}
               >
-                <polygon
-                  points="0,0 27,0 13.5,19"
-                  fill="rgba(0,0,0,0.5)"
-                />
+                <polygon points="0,0 27,0 13.5,19" fill="rgba(0,0,0,0.5)" />
               </svg>
             </button>
             {topicFilterOpen && (
@@ -156,6 +185,7 @@ const FeedsPage: React.FC = () => {
                   onClick={() => {
                     setSelectedTopic(null);
                     setTopicFilterOpen(false);
+                    setCurrentPage(0);
                   }}
                   className={`${styles.topicOption} ${!selectedTopic ? styles.selected : ""}`}
                 >
@@ -163,34 +193,46 @@ const FeedsPage: React.FC = () => {
                 </div>
                 {topics.map((topic) => (
                   <div
-                    key={topic}
+                    key={topic.id}
                     onClick={() => {
-                      setSelectedTopic(topic);
+                      setSelectedTopic(topic.id);
                       setTopicFilterOpen(false);
+                      setCurrentPage(0);
                     }}
-                    className={`${styles.topicOption} ${selectedTopic === topic ? styles.selected : ""}`}
+                    className={`${styles.topicOption} ${selectedTopic === topic.id ? styles.selected : ""}`}
                   >
-                    {topic}
+                    {topic.label}
                   </div>
                 ))}
               </div>
             )}
           </div>
         </div>
+
         {/* 카드 그리드 */}
-        <div className={styles.grid}>
-          {currentCards.map((card, idx) => (
-            <FeedCard
-              key={idx}
-              imageUrl={card.imageUrl}
-              title={card.title}
-              date={card.date}
-              author={card.author}
-              width={426}
-              height={284}
-            />
-          ))}
-        </div>
+        {loading ? (
+          <div style={{ textAlign: "center", marginTop: 40 }}>로딩 중...</div>
+        ) : error ? (
+          <div style={{ color: "red", textAlign: "center" }}>{error}</div>
+        ) : (
+          <div className={styles.grid}>
+            {cards.length === 0 ? (
+              <div style={{ textAlign: "center", width: "100%" }}>피드가 없습니다.</div>
+            ) : (
+              cards.map((card) => (
+                <FeedCard
+                  key={card.tale_id}
+                  imageUrl={card.tale_cover}
+                  title={card.tale_title}
+                  date={card.tale_date}
+                  author={card.nickname}
+                  width={426}
+                  height={284}
+                />
+              ))
+            )}
+          </div>
+        )}
       </CommunityLayout>
     </BackgroundLayout>
   );

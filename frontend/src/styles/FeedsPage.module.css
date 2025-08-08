@@ -1,5 +1,14 @@
 /* src/pages/community/FeedsPage.module.css */
 
+.FeedsPageContainer {
+  width: 1280px;
+  height: 800px;
+  position: relative;
+  margin: 0 auto;
+  background: transparent;
+  overflow: hidden;
+}
+
 /* 상단 정렬 탭 영역 */
 .tabs {
   display: flex;
