@@ -1,85 +1,162 @@
-import React from "react";
-import CommunityLayout from "../../components/layouts/CommunityLayout";
+import React, { useEffect, useRef, useState } from "react";
+import MyProfileLayout from "../../components/layouts/MyProfileLayout";
+import ParentModeIcon from "../../assets/icons/Btn_ParentMode.svg";
+import { H4Black, Label } from "../../components/atoms/Typography.tsx";
+import "../../styles/ProfilePage.module.css";
+import ActionButton from "../../components/atoms/ActionButton.tsx";
+import { useNavigate } from 'react-router-dom';
+import { HomeButton } from '../../components/ui/HeaderButtons';
 
-interface UserProfilePageProps {
-  nickname?: string; // 프로필 주인의 닉네임
-}
+// 부모모드 버튼 컴포넌트
+const ParentModeButton: React.FC = () => {
+  const navigate = useNavigate();
 
-const UserProfilePage: React.FC<UserProfilePageProps> = ({
-  nickname = "사용자", // 기본값
-}) => {
   return (
-    <CommunityLayout pageTitle={`${nickname}의 프로필`}>
+    <button
+      onClick={() => navigate("/parent-mode")}
+      style={{
+            background: "none",
+            border: "none",
+            cursor: "pointer",
+            marginTop: "1rem",
+      }}
+    >
+      <img src={ParentModeIcon} alt="부모모드" style={{ width: "200px", height: "200px" }} />
+    </button>
+  );
+};
+
+type Profile = {
+  nickname: string;
+  name: string;
+  followers: number;
+  birthday: string; // ISO string 예: "2020-05-10"
+  age: number;
+  posts: number;
+  photoUrl: string;
+};
+
+const MyProfilePage: React.FC = () => {
+  const headerRight = (
+    <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+      <ParentModeButton />
+      <HomeButton />
+    </div>
+  );
+  const [profile, setProfile] = useState<Profile>({
+    nickname: "별명입니다",
+    name: "이름입니다",
+    followers: 123,
+    birthday: "2020-05-05",
+    age: 5,
+    posts: 42,
+    photoUrl:
+      "https://d2phebdq64jyfk.cloudfront.net/media/article/45fec5cca31e4b1f816f54a9af0f0146.png", //임시 사진 URL
+  });
+
+  // 실제로는 여기서 API 호출해서 setProfile 하면 됨
+  useEffect(() => {
+    // (예시)
+    // fetch("/api/v1/profile/me").then(r => r.json()).then(setProfile);
+  }, []);
+
+  const stage: React.CSSProperties = {
+    position: "relative",
+    width: "100%",
+    minHeight: 720,        // 레이아웃 높이에 맞게 조절
+    overflow: "hidden",
+  };
+
+  // 사진 변경 (미리보기까지)
+  const fileRef = useRef<HTMLInputElement | null>(null);
+  const onClickChangePic = () => fileRef.current?.click();
+  const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    const url = URL.createObjectURL(f);
+    setProfile((p) => ({ ...p, photoUrl: url }));
+    // TODO: 업로드 API 호출
+    // const form = new FormData();
+    // form.append("file", f);
+    // await fetch("/api/v1/profile/photo", { method: "POST", body: form });
+  };
+
+  return (
+    <MyProfileLayout pageTitle="나의 프로필" headerRight={headerRight} >
       <div style={{ padding: "2rem", textAlign: "center" }}>
-        <h1>{nickname}의 프로필</h1>
-        <p>{nickname}님의 상세 프로필을 확인해보세요!</p>
-
-        <div
-          style={{
-            marginTop: "2rem",
-            padding: "2rem",
-            border: "2px solid #6c5ce7",
-            borderRadius: "12px",
-            backgroundColor: "#f8f7ff",
-          }}
-        >
-          <div style={{ marginBottom: "1.5rem" }}>
-            <div
-              style={{
-                width: "80px",
-                height: "80px",
-                borderRadius: "50%",
-                backgroundColor: "#ddd",
-                margin: "0 auto 1rem",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: "2rem",
-              }}
-            >
-              👤
-            </div>
-            <h2 style={{ color: "#6c5ce7", margin: "0.5rem 0" }}>{nickname}</h2>
-            <p style={{ color: "#666", margin: 0 }}>활발한 그림책 작가</p>
-          </div>
-        </div>
-
+        <Label>{profile.nickname} 방</Label>
         <div
           style={{
             marginTop: "2rem",
             padding: "1rem",
             border: "1px dashed #ccc",
             borderRadius: "8px",
+            display: "flex",
+            flexDirection: "row", // 가로 정렬
+            justifyContent: "space-around", // 요소들 사이의 간격을 균등하게
           }}
         >
-          <p>TODO: 프로필 기능 구현</p>
-          <ul
-            style={{ textAlign: "left", maxWidth: "400px", margin: "0 auto" }}
-          >
-            <li>프로필 이미지 업로드</li>
-            <li>자기소개 편집</li>
-            <li>작품 갤러리</li>
-            <li>활동 통계</li>
-            <li>배지 시스템</li>
-            <li>친구 관계 설정</li>
-          </ul>
-        </div>
+          <div 
+            className="profile-stage"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',  // 세로 정렬
+              gap: '20px',             // 요소들 사이의 간격
+              alignItems: 'center',    // 가로 중앙 정렬
+              position: 'relative',    // 자식 요소의 absolute 포지셔닝을 위해
+              height: '500px'         // 적절한 높이 설정
+            }}>
+              {/* 프로필 사진 */}
+              <img
+                src={profile.photoUrl}
+                alt="profile"
+                className="profile-photo"
+                draggable={false}
+                style={{ 
+                  width: '278px',
+                  height: '370px',
+                  objectFit: 'cover',
+                  borderRadius: '10px',
+                  backgroundColor: '#000'
+                }}
+              />
 
-        <div
-          style={{
-            marginTop: "1rem",
-            padding: "1rem",
-            backgroundColor: "#fff0f8",
-            borderRadius: "8px",
-          }}
-        >
-          <p style={{ margin: 0, color: "#d63384" }}>
-            ✨ {nickname}님의 창작 여정을 함께 응원해요!
-          </p>
+              {/* 사진 바꾸기 버튼 */}
+              <ActionButton 
+                label="친구의 동화책 보기" 
+                to="/feeds/:userId" 
+                fontSize={24}
+              />
+          </div>
+          {/* 텍스트 정보 */}
+          <div className="info-grid">
+            <div className="info-item" style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
+              <H4Black className="label">이름: </H4Black>
+              <H4Black className="value">{profile.name}</H4Black>
+            </div>
+            <div className="info-item" style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
+              <H4Black className="label">친구들: </H4Black>
+              <H4Black className="value">{profile.followers.toLocaleString()} 명</H4Black>
+            </div>
+            <div className="info-item" style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
+              <H4Black className="label">생일: </H4Black>
+              <H4Black className="value">
+                {new Date(profile.birthday).toLocaleDateString()}
+              </H4Black>
+            </div>
+            <div className="info-item" style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
+              <H4Black className="label">나이: </H4Black>
+              <H4Black className="value">{profile.age} 살</H4Black>
+            </div>
+            <div className="info-item" style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
+              <H4Black className="label">친구가 만든 그림책: </H4Black>
+              <H4Black className="value">{profile.posts}</H4Black>
+            </div>
+          </div>
         </div>
       </div>
-    </CommunityLayout>
+    </MyProfileLayout>
   );
 };
 
-export default UserProfilePage;
+export default MyProfilePage;
