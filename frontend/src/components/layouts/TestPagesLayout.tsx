@@ -1,14 +1,14 @@
 // src/components/layouts/TestPagesLayout.tsx
 import React from "react";
 import { Link } from "react-router-dom";
-import BaseLayout from "./coreLayouts/BaseLayout";
+import BaseLayout from "./core-layouts/BaseLayout";
 
 // TestPages 섹션 전용 Props (BaseLayout을 확장)
 type TestPagesLayoutProps = {
   children: React.ReactNode;
+  pageTitle?: string; // 헤더 중앙에 표시될 제목
   // 필요시 오버라이드할 수 있는 헤더 슬롯들
   headerLeft?: React.ReactNode;
-  headerCenter?: React.ReactNode;
   headerRight?: React.ReactNode; // 커스텀하고 싶으면 전달, 아니면 기본값 사용
   // 사이드바와 푸터도 오버라이드 가능
   leftSidebar?: React.ReactNode;
@@ -18,13 +18,16 @@ type TestPagesLayoutProps = {
 
 function TestPagesLayout({
   children,
+  pageTitle,
   headerLeft,
-  headerCenter = "🧪 테스트 페이지", // 섹션 기본값
   headerRight, // 커스텀 전달되면 사용, 아니면 기본 네비게이션
   leftSidebar,
   rightSidebar,
   footerItems,
 }: TestPagesLayoutProps) {
+  // 헤더 중앙
+  const headerCenter = pageTitle || "🧪 테스트 페이지";
+
   // 섹션 공통 기본 네비게이션 (headerRight가 없으면 사용)
   const defaultHeaderRight = (
     <div style={{ display: "flex", gap: "0.5rem" }}>

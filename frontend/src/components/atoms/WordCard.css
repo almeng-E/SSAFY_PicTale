@@ -1,0 +1,90 @@
+.word-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 0.5rem;
+}
+
+.word-card:hover {
+  transform: translateY(-3px);
+}
+
+.word-card:active {
+  transform: translateY(0);
+}
+
+/* 이미지 영역 */
+.word-card__image {
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.word-card:hover .word-card__image {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  transform: scale(1.05);
+}
+
+/* 실제 이미지 */
+.word-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 플레이스홀더 (보라색 원) */
+.word-card__placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #b568d5 0%, #9d4fc2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* 플러스 아이콘 */
+.word-card__plus {
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  opacity: 0.8;
+}
+
+/* 텍스트 영역 */
+.word-card__text {
+  background-color: #b568d5;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-family: "KoPubWorldDotum", sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+  min-width: 60px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.word-card:hover .word-card__text {
+  background-color: #9d4fc2;
+  transform: scale(1.05);
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .word-card__text {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .word-card__plus {
+    font-size: 1.5rem;
+  }
+}

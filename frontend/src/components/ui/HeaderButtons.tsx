@@ -1,0 +1,173 @@
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import HeaderImageButton from "../atoms/HeaderImageButton";
+
+// 아이콘 import (기존 경로 참조)
+import BackIcon from "../../assets/icons/Btn_Back.svg";
+import MyRoomIcon from "../../assets/icons/Btn_MyRoom.svg";
+import DeleteIcon from "../../assets/icons/Btn_Delete.svg";
+
+// 뒤로가기 버튼 컴포넌트
+export const BackButton: React.FC = () => {
+  const navigate = useNavigate();
+
+  const handleBack = () => {
+    navigate(-1); // 이전 페이지로
+  };
+
+  return (
+    <HeaderImageButton
+      icon={BackIcon}
+      alt="뒤로가기"
+      onClick={handleBack}
+      variant="back"
+      size={80}
+    />
+  );
+};
+
+// 마이룸/마이홈 버튼 컴포넌트
+interface HomeButtonProps {
+  label?: "마이룸" | "마이홈";
+  path?: string; // 커스텀 경로
+}
+
+export const HomeButton: React.FC<HomeButtonProps> = ({
+  label = "마이룸",
+  path = "/my/room",
+}) => {
+  const navigate = useNavigate();
+
+  const handleHome = () => {
+    navigate(path);
+  };
+
+  return (
+    <HeaderImageButton
+      icon={MyRoomIcon}
+      alt={label}
+      onClick={handleHome}
+      variant="home"
+      size={80}
+    />
+  );
+};
+
+// 삭제하기 버튼 컴포넌트 (이미지 버전)
+interface DeleteImageButtonProps {
+  onDelete?: () => void;
+  label?: string;
+}
+
+export const DeleteImageButton: React.FC<DeleteImageButtonProps> = ({
+  onDelete,
+  label = "삭제하기",
+}) => {
+  const handleDelete = () => {
+    if (onDelete) {
+      onDelete();
+    } else {
+      // 기본 삭제 로직
+      if (window.confirm("정말 삭제하시겠습니까?")) {
+        console.log("삭제 실행");
+      }
+    }
+  };
+
+  return (
+    <HeaderImageButton
+      icon={DeleteIcon}
+      alt={label}
+      onClick={handleDelete}
+      variant="delete"
+      size={80}
+    />
+  );
+};
+
+// 기존 텍스트 기반 버튼들 (호환성 유지)
+interface AddFriendButtonProps {
+  onClick?: () => void;
+}
+
+export const AddFriendButton: React.FC<AddFriendButtonProps> = ({
+  onClick = () => console.log("친구추가 버튼 클릭"),
+}) => {
+  return (
+    <button
+      style={{
+        color: "white",
+        padding: "0.5rem 1rem",
+        borderRadius: "4px",
+        background: "rgba(40, 167, 69, 0.8)",
+        border: "none",
+        cursor: "pointer",
+        textDecoration: "none",
+        transition: "background-color 0.2s",
+        display: "flex",
+        alignItems: "center",
+        gap: "0.25rem",
+      }}
+      onClick={onClick}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.backgroundColor = "rgba(40, 167, 69, 1)";
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.backgroundColor = "rgba(40, 167, 69, 0.8)";
+      }}
+    >
+      👥 친구추가
+    </button>
+  );
+};
+
+// 텍스트 기반 삭제 버튼 (기존 호환성 유지)
+interface DeleteButtonProps {
+  onDelete?: () => void;
+  label?: string;
+}
+
+export const DeleteButton: React.FC<DeleteButtonProps> = ({
+  onDelete,
+  label = "삭제하기",
+}) => {
+  return (
+    <button
+      style={{
+        color: "white",
+        padding: "0.5rem 1rem",
+        borderRadius: "4px",
+        background: "rgba(220, 53, 69, 0.8)",
+        border: "none",
+        cursor: "pointer",
+        textDecoration: "none",
+        transition: "background-color 0.2s",
+        display: "flex",
+        alignItems: "center",
+        gap: "0.25rem",
+      }}
+      onClick={onDelete}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.backgroundColor = "rgba(220, 53, 69, 1)";
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.backgroundColor = "rgba(220, 53, 69, 0.8)";
+      }}
+    >
+      🗑️ {label}
+    </button>
+  );
+};
+
+// 버튼 그룹 컴포넌트
+interface ButtonGroupProps {
+  children: React.ReactNode;
+  gap?: string;
+}
+
+export const ButtonGroup: React.FC<ButtonGroupProps> = ({
+  children,
+  gap = "0.5rem",
+}) => {
+  return <div style={{ display: "flex", gap }}>{children}</div>;
+};

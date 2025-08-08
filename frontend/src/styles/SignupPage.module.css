@@ -1,0 +1,88 @@
+/* SignupPage.module.css */
+.container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.form {
+  width: 100%;
+  max-width: 450px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* SignupPage에서만 이메일 입력 필드 넓이 줄이기 */
+.content :global(.input-field.email-input) {
+  width: 150px;
+}
+
+/* 반응형 */
+@media (max-width: 480px) {
+  .title {
+    font-size: 36px;
+    margin-bottom: 12px;
+  }
+  
+  .form {
+    max-width: 90%;
+    gap: 6px;
+  }  
+}
+
+/* 이메일과 중복확인 버튼을 가로로 배치하는 컨테이너 */
+.horizontalSection {
+  justify-content: center;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+/* 이메일 입력 그룹 (라벨 + 인풋) */
+.emailInputGroup {
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* 남은 공간 차지 */
+  gap: 8px;
+}
+
+/* 중복확인 버튼 */
+.duplicateCheckButton {
+  flex-shrink: 0; /* 버튼 크기 고정 */
+  height: fit-content;
+  align-self: flex-end; /* 입력 필드와 맞춤 */
+}
+
+/* 비밀번호 섹션들 */
+.passwordSection,
+.PasswordConfirmSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+  width: 100%;
+}
