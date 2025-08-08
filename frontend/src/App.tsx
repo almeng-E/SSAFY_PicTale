@@ -8,6 +8,7 @@ import {
   StoryRoutes,
   ParentModeRoutes,
   CommunityRoutes,
+  UserManagementRoutes,
 } from "./routes";
 
 function App() {
@@ -35,6 +36,9 @@ function App() {
 
         {/* 커뮤니티 페이지들 */}
         <Route path="/community/*" element={<CommunityRoutes />} />
+
+        {/* 사용자 관리 페이지들 */}
+        <Route path="/user-management/*" element={<UserManagementRoutes />} />
       </Routes>
     </BrowserRouter>
   );

@@ -1,0 +1,70 @@
+package com.pictale.user.service;
+
+import com.pictale.auth.exception.UserNotFoundException;
+import com.pictale.user.domain.Follow;
+import com.pictale.user.domain.User;
+import com.pictale.user.dto.response.GetFollowListResponseDto;
+import com.pictale.user.exception.FollowNotFoundException;
+import com.pictale.user.repository.FollowRepository;
+import com.pictale.user.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+@Transactional
+public class FollowerServiceImpl implements FollowService{
+    private final UserRepository userRepository;
+    private final FollowRepository followRepository;
+    @Override
+    public int countUserFollowers(String email) {
+        User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
+        return followRepository.countByFollowee(user);
+    }
+
+    @Override
+    public void follow(String followerEmail, String followeeEmail) {
+        User followerUser = userRepository.findByEmail(followerEmail).orElseThrow(UserNotFoundException::new);
+        User followeeUser = userRepository.findByEmail(followeeEmail).orElseThrow(UserNotFoundException::new);
+
+        if(!followRepository.existsByFollowerAndFollowee(followerUser,followeeUser)){
+            followRepository.save(Follow.of(followerUser,followeeUser));
+        }
+
+    }
+
+    @Override
+    public void deleteFollow(String followerEmail, String followeeEmail) {
+        User follower = userRepository.findByEmail(followerEmail)
+                .orElseThrow(UserNotFoundException::new);
+        User followee = userRepository.findByEmail(followeeEmail)
+                .orElseThrow(UserNotFoundException::new);
+
+        Follow follow = followRepository.findByFollowerAndFollowee(follower, followee)
+                .orElseThrow(FollowNotFoundException::new);
+
+        followRepository.delete(follow);
+    }
+
+    public List<GetFollowListResponseDto> getFollowList(String email){
+        User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
+        List<Follow> followList = followRepository.findAllWithFolloweeByFollower(user);
+
+        List<GetFollowListResponseDto> followListResponseDtos = new ArrayList<>();
+
+        for(Follow follow: followList){
+            String followEmail = follow.getFollowee().getEmail();
+            String followNickName = follow.getFollowee().getNickname();
+
+            GetFollowListResponseDto responseDto = new GetFollowListResponseDto(followEmail,followNickName);
+            followListResponseDtos.add(responseDto);
+        }
+
+        return followListResponseDtos;
+
+    }
+}
