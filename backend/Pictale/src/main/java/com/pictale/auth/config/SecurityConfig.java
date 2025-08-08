@@ -51,6 +51,7 @@ public class SecurityConfig {
                                 "api/v1/users",
                                 "api/v1/images/**",
                                 "api/v1/**"
+
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
