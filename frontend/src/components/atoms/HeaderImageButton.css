@@ -1,0 +1,94 @@
+/* 공통 헤더 버튼 스타일 */
+.header-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: transparent;
+  padding: 0.5rem;
+  font-family: "KoPubWorldDotum", sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.header-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: scale(1.05);
+}
+
+.header-button:active {
+  transform: scale(0.95);
+}
+
+/* 아이콘 스타일 */
+.header-button__icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 라벨 스타일 */
+.header-button__label {
+  color: white;
+  white-space: nowrap;
+}
+
+.header-button--delete:hover {
+  background-color: rgba(255, 0, 0, 0.1);
+}
+
+/* 공통 헤더 이미지 버튼 스타일 */
+.header-image-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: transparent;
+  padding: 0.5rem;
+  text-decoration: none;
+}
+
+.header-image-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+.header-image-button:active {
+  transform: scale(0.95);
+}
+
+/* 아이콘 스타일 */
+.header-image-button__icon {
+  display: block;
+  object-fit: contain;
+}
+
+/* 버튼 타입별 스타일 */
+.header-image-button--back:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.header-image-button--home:hover {
+  background-color: rgba(0, 123, 255, 0.1);
+}
+
+.header-image-button--delete:hover {
+  background-color: rgba(255, 0, 0, 0.1);
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .header-button {
+    font-size: 0.8rem;
+  }
+
+  .header-image-button {
+    padding: 0.3rem;
+  }
+}

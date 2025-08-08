@@ -1,0 +1,36 @@
+/*
+용도: 확인, 친구의 동화책 보기 등 주요 액션용 라운드 버튼
+폰트: Cafe24 Ssurround
+링크로 구성 (a 태그)
+*/
+
+/* 사용 예시 (TSX)
+// 링크 컴포넌트로 사용 (Route 이동)
+<ActionButton label="확 인" to="/confirm" fontSize={36} />
+<ActionButton label="친구의 동화책 보기" to="/friend-books" fontSize={24} />
+
+// 버튼 컴포넌트로 사용 (동작 실행)
+<ActionButton label="사진 바꾸기" onClick={handleClick} fontSize={24} />
+*/
+
+@import url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2104@1.0/Cafe24Ssurround.css');
+
+.action-link-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  height: 48px;
+  padding: 0 16px;
+
+  border-radius: 16px;
+  background: #EADDFF;
+  box-shadow: 0px 4px 8px 3px rgba(0, 0, 0, 0.15), 0px 1px 3px rgba(0, 0, 0, 0.3);
+
+  color: #000000;
+  text-decoration: none;
+  font-family: 'Cafe24 Ssurround', sans-serif;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+}

@@ -1,0 +1,207 @@
+import React, { useState } from "react";
+import type { ReactNode } from "react";
+import { SelectionContext } from "./SelectionContext";
+import type {
+  SelectionState,
+  SubjectOption,
+  CharacterOption,
+  BackgroundOption,
+  TimelineOption,
+  ObjectOption,
+  EmotionOption,
+  ActionOption,
+} from "../types/story";
+
+interface SelectionProviderProps {
+  children: ReactNode;
+}
+
+export const SelectionProvider: React.FC<SelectionProviderProps> = ({
+  children,
+}) => {
+  const [state, setState] = useState<SelectionState>({
+    currentSelections: {},
+    pendingWordSelection: undefined,
+  });
+
+  // 기본 선택 액션들
+  const setSubject = (subject: SubjectOption) => {
+    setState((prev) => ({
+      ...prev,
+      currentSelections: { ...prev.currentSelections, subject },
+    }));
+    console.log("주제 선택됨:", subject.label);
+  };
+
+  const setCharacter = (character: CharacterOption) => {
+    setState((prev) => ({
+      ...prev,
+      currentSelections: { ...prev.currentSelections, character },
+    }));
+    console.log("등장인물 선택됨:", character.wordText);
+  };
+
+  const setBackground = (background: BackgroundOption) => {
+    setState((prev) => ({
+      ...prev,
+      currentSelections: { ...prev.currentSelections, background },
+    }));
+    console.log("배경 선택됨:", background.place_name_kr);
+  };
+
+  const setTimeline = (timeline: TimelineOption) => {
+    setState((prev) => ({
+      ...prev,
+      currentSelections: { ...prev.currentSelections, timeline },
+    }));
+    console.log("시간대 선택됨:", timeline.text);
+  };
+
+  // 배경 이미지의 시간대 (noon/night) 설정
+  const setBackgroundTimeline = (timeline: "noon" | "night") => {
+    setState((prev) => ({
+      ...prev,
+      currentSelections: {
+        ...prev.currentSelections,
+        backgroundTimeline: timeline,
+      },
+    }));
+    console.log("배경 시간대 설정됨:", timeline);
+  };
+
+  const setObject = (object: ObjectOption) => {
+    setState((prev) => ({
+      ...prev,
+      currentSelections: { ...prev.currentSelections, object },
+    }));
+    console.log("사물 선택됨:", object.wordText);
+  };
+
+  const setEmotion = (emotion: EmotionOption) => {
+    setState((prev) => ({
+      ...prev,
+      currentSelections: { ...prev.currentSelections, emotion },
+    }));
+    console.log("감정 선택됨:", emotion.wordText);
+  };
+
+  const setAction = (action: ActionOption) => {
+    setState((prev) => ({
+      ...prev,
+      currentSelections: { ...prev.currentSelections, action },
+    }));
+    console.log("행동 선택됨:", action.wordText);
+  };
+
+  // 단어 선택 플로우 관리
+  const startWordSelection = (
+    pageId: string,
+    sentenceId: string,
+    wordId: string,
+    wordType: "character" | "object" | "emotion" | "action",
+    returnPath: string
+  ) => {
+    setState((prev) => ({
+      ...prev,
+      pendingWordSelection: {
+        pageId,
+        sentenceId,
+        wordId,
+        wordType,
+        returnPath,
+      },
+    }));
+    console.log(`단어 선택 시작: ${wordType} (${wordId})`);
+  };
+
+  const completeWordSelection = (
+    selectedElement:
+      | CharacterOption
+      | ObjectOption
+      | EmotionOption
+      | ActionOption
+  ) => {
+    if (!state.pendingWordSelection) return;
+
+    console.log("단어 선택 완료:", selectedElement);
+
+    // BookContext에서 실제 단어 업데이트는 별도로 처리됨
+    // 여기서는 선택 완료만 처리
+    setState((prev) => ({
+      ...prev,
+      pendingWordSelection: undefined,
+    }));
+  };
+
+  const cancelWordSelection = () => {
+    setState((prev) => ({
+      ...prev,
+      pendingWordSelection: undefined,
+    }));
+    console.log("단어 선택 취소됨");
+  };
+
+  // 유틸리티 함수들
+  const clearSelections = () => {
+    setState({
+      currentSelections: {},
+      pendingWordSelection: undefined,
+    });
+    console.log("모든 선택 초기화됨");
+  };
+
+  const getSelectionsSummary = (): string[] => {
+    const { currentSelections } = state;
+    const summary: string[] = [];
+
+    if (currentSelections.subject)
+      summary.push(`주제: ${currentSelections.subject.label}`);
+    if (currentSelections.character)
+      summary.push(`등장인물: ${currentSelections.character.wordText}`);
+    if (currentSelections.background)
+      summary.push(`배경: ${currentSelections.background.place_name_kr}`);
+    if (currentSelections.timeline)
+      summary.push(`시간대: ${currentSelections.timeline.text}`);
+    if (currentSelections.object)
+      summary.push(`사물: ${currentSelections.object.wordText}`);
+    if (currentSelections.emotion)
+      summary.push(`감정: ${currentSelections.emotion.wordText}`);
+    if (currentSelections.action)
+      summary.push(`행동: ${currentSelections.action.wordText}`);
+
+    return summary;
+  };
+
+  const isReadyToCreateBook = (): boolean => {
+    const { currentSelections } = state;
+    return !!(
+      currentSelections.subject &&
+      currentSelections.background &&
+      currentSelections.timeline
+    );
+  };
+
+  return (
+    <SelectionContext.Provider
+      value={{
+        state,
+        setSubject,
+        setCharacter,
+        setBackground,
+        setTimeline,
+        setBackgroundTimeline,
+        setObject,
+        setEmotion,
+        setAction,
+        startWordSelection,
+        completeWordSelection,
+        cancelWordSelection,
+        clearSelections,
+        getSelectionsSummary,
+        isReadyToCreateBook,
+      }}
+    >
+      {children}
+    </SelectionContext.Provider>
+  );
+};

@@ -1,0 +1,33 @@
+.page-arrow-button {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  background: rgba(0, 0, 0, 0.2);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-arrow-button .arrow-body {
+  width: 24px;
+  height: 33.85px;
+  background: rgba(255, 255, 255, 0.5);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.page-arrow-button.left .arrow-body {
+  transform: rotate(180deg);
+}
+
+.page-arrow-button.right .arrow-body {
+  transform: none;
+}
+
+/* ✅ 사용 예시 (TSX)
+<PageArrowButton direction="left" onClick={goToPreviousPage} />
+<PageArrowButton direction="right" onClick={goToNextPage} />
+*/

@@ -1,0 +1,48 @@
+.crayon-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 크기 제한 없음 */
+}
+
+.crayon-button:hover {
+  transform: scale(1.02);
+  background-color: rgba(0, 123, 255, 0.1);
+}
+
+.crayon-button:active {
+  transform: scale(0.98);
+}
+
+/* 선택된 상태 스타일 */
+.crayon-button.selected {
+  background-color: rgba(0, 123, 255, 0.2);
+  box-shadow: 0 0 0 2px #007bff;
+  transform: scale(1.05);
+}
+
+.crayon-button.selected:hover {
+  background-color: rgba(0, 123, 255, 0.3);
+}
+
+.crayon-button-icon {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+/* 사용 예시 (TSX)
+<CrayonButton 
+  buttonIndex={0} 
+  icon={BlueButtonIcon} 
+  onClick={handleCrayonClick} 
+  size={60} // 높이 60px, 가로는 자동으로 180px
+/>
+*/

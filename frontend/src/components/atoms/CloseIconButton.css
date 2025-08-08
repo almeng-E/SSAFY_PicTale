@@ -1,0 +1,41 @@
+/* 기본 닫기 버튼 스타일 */
+.close-icon-button {
+  position: absolute;
+  width: 27px;
+  height: 47px;
+  border: none;
+  background: none;
+  color: #b568d5;
+  font-family: 'Cafe24 Ssurround', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* 
+  큰 X 버튼 (팝업 닫기용 등)
+  사용 예시:
+    <CloseIconButton size="large" />
+  위치: left: 1736px; top: 94px;
+*/
+.close-icon-button.large {
+  font-size: 80px;
+  line-height: 104px;
+  left: 1736px;
+  top: 94px;
+}
+
+/* 
+  작은 X 버튼 (항목 삭제 등)
+  사용 예시:
+    <CloseIconButton size="small" />
+  위치: left: 1838px; top: 92px;
+*/
+.close-icon-button.small {
+  font-size: 48px;
+  line-height: 62px;
+  left: 1838px;
+  top: 92px;
+}

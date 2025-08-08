@@ -1,0 +1,52 @@
+/* src/components/atoms/MyButton.module.css */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7em 2em;
+  border-radius: 24px;
+  background: linear-gradient(90deg, #b568d5 0%, #8f59b7 100%);
+  color: #fff;
+  font-family: 'Cafe24 Ssurround', 'GangwonEduPower', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 2px 12px #b568d522;
+  transition: background 0.2s, transform 0.12s, box-shadow 0.18s;
+}
+
+.btn:hover,
+.btn:focus {
+  background: linear-gradient(90deg, #be79d7 0%, #a46deb 100%);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 4px 18px #b568d544;
+}
+
+.btn:active {
+  background: #8f59b7;
+  box-shadow: 0 1px 4px #b568d540;
+  transform: scale(0.97);
+}
+
+.btn--outline {
+  background: transparent;
+  border: 2px solid #b568d5;
+  color: #b568d5;
+  box-shadow: none;
+}
+
+.btn--outline:hover,
+.btn--outline:focus {
+  background: #f8edff;
+  color: #7710a2;
+  border-color: #7710a2;
+}
+
+.btn--disabled,
+.btn:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  filter: grayscale(0.3);
+}
