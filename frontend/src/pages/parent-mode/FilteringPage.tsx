@@ -1,120 +1,96 @@
-import React, { useEffect, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import ParentModeLayout from "../../components/layouts/ParentModeLayout";
-import { Caption, Label } from "../../components/atoms/Typography";
-import { ForbiddenWordInput } from "../../components/atoms/Input";
-// import axios from "axios";
+import { Label, Caption } from "../../components/atoms/Typography";
+import "../../styles/FilteringPage.Module.css";
 
 
 const FilteringPage: React.FC = () => {
-  const [input, setInput] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [hoveredIndex, setHoveredIndex] = useState(null);
+  const initial = useMemo<string[]>(
+    () => ["바보", "멍청이", "별로야", "싫어", "왜요?", "내가요?"],
+    []
+  );
 
-  // 금칙어 목록 불러오기
-  useEffect(() => {
-    const fetchBadwords = async () => {
-      try {
-        // const res = await axios.get("/api/badwords"); // 실제 API 엔드포인트로 수정
-        // setBadwords(res.data);
-        setBadwords(["바보", "멍청이", "별로야", "싫어", "왜요?", "내가요?"]); // 임시 데이터
-      } catch (e) {
-        setBadwords([]);
-      }
-    };
-    fetchBadwords();
-  }, []);
+  const [words, setWords] = useState<string[]>(initial);
+  const [input, setInput] = useState<string>("");
+  const [toast, setToast] = useState<string>("");
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // 금칙어 추가
-  const handleAdd = async () => {
-    if (!input.trim()) return;
-    
-    if (badwords.includes(input.trim())) {
-      alert("이미 등록된 금칙어입니다.");
+  const addWord = () => {
+    const v = input.trim();
+    if (!v) return;
+    if (words.includes(v)) {
+      flashToast("이미 목록에 있어요");
       return;
     }
-
-    setIsLoading(true);
-    try {
-      // await axios.post("/api/badwords", { word: input });
-      await new Promise(resolve => setTimeout(resolve, 500));
-      setBadwords(prev => [...prev, input.trim()]);
-      setInput("");
-    } catch (e) {
-      alert("등록 실패");
-    } finally {
-      setIsLoading(false);
-    }
+    setWords((prev) => [...prev, v]);
+    setInput("");
+    flashToast("추가되었습니다.");
   };
 
-    // 금칙어 삭제
-  const handleDelete = async (word) => {
-    if (!window.confirm(`"${word}"를 삭제하시겠습니까?`)) return;
-    
-    setIsLoading(true);
-    try {
-      // await axios.delete(`/api/badwords/${word}`);
-      await new Promise(resolve => setTimeout(resolve, 300));
-      setBadwords(prev => prev.filter(w => w !== word));
-    } catch (e) {
-      alert("삭제 실패");
-    } finally {
-      setIsLoading(false);
-    }
+  const removeWord = (w: string) => {
+    setWords((prev) => prev.filter((x) => x !== w));
   };
 
-  // Enter 키로 추가
-  const handleKeyPress = (e) => {
-    if (e.key === 'Enter') {
-      handleAdd();
-    }
+  const flashToast = (msg: string) => {
+    setToast(msg);
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(""), 1500);
   };
 
-  const [isInputFocused, setIsInputFocused] = useState(false);
-  const [isAddButtonHovered, setIsAddButtonHovered] = useState(false);
-  const [isCompleteButtonHovered, setIsCompleteButtonHovered] = useState(false);
+  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") addWord();
+  };
 
   return (
     <ParentModeLayout pageTitle="금칙어 설정">
-      <div style={{ padding: "2rem", textAlign: "center" }}>
+      <div className="filtering-canvas">
         <Label>금칙어 설정</Label>
-        <div
-          style={{
-            marginTop: "2rem",
-            padding: "1rem",
-            borderRadius: "8px",
-          }}
-        >
-          <div className="filtering-inventory" style={{ alignItems: "center", display: "flex" }}>
-            <Caption>금칙어<br />목록</Caption>
-            <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-              {badwords.length === 0 ? (
-                <li style={{ color: "#aaa" }}>금칙어가 없습니다.</li>
-              ) : (
-                badwords.map((word, idx) => (
-                  <li key={idx} style={{ padding: "2px 0" }}>
-                    {word}
-                  </li>
-                ))
-              )}
-            </ul>
-          </div>
-          <ul
-            style={{
-              textAlign: "left",
-              maxWidth: "400px",
-              margin: "0 auto",
-            }}
-          >
-            <ForbiddenWordInput />
-          </ul>
-          
-          {/* 안내 메시지 */}
-          <div style={styles.infoBox}>
-            <p style={styles.infoText}>
-              💡 금칙어로 등록된 단어는 채팅에서 자동으로 필터링됩니다
-            </p>
-          </div>
+        {/* 왼쪽 세로 라벨들 */}
+        <div className="label label-list">
+          <Caption>금칙어</Caption>
+          <Caption>목록</Caption>
         </div>
+        <div className="label label-input">
+          <Caption>금칙어</Caption>
+          <Caption>입력</Caption>
+        </div>
+
+        {/* 스크롤 가능한 목록 박스 */}
+        <div className="forbidden-box">
+          <ul className="word-list">
+            {words.map((w) => (
+              <li key={w} className="word-item">
+                <span className="dot" aria-hidden />
+                <span className="word">{w}</span>
+                <button
+                  className="chip-remove"
+                  onClick={() => removeWord(w)}
+                  aria-label={`${w} 삭제`}
+                  title="삭제"
+                >
+                  ×
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* 입력 + 추가 버튼 */}
+        <div className="input-box">
+          <input
+            className="text-input"
+            placeholder="금칙어를 입력하세요"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={onKeyDown}
+          />
+          <button className="add-btn" onClick={addWord}>
+            추가
+          </button>
+        </div>
+
+        {/* 안내 텍스트 */}
+        <div className="hint">{toast || "\u00A0"}</div>
       </div>
     </ParentModeLayout>
   );
