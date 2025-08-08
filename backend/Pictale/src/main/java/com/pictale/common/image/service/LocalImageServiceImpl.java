@@ -31,9 +31,9 @@ public class LocalImageServiceImpl implements ImageService {
         ImageValidator.validate(file, imageProperties);
         String ext = StringUtils.getFilenameExtension(file.getOriginalFilename());
         String uniqueName = UUID.randomUUID() + "." + ext;
+
         String saveDir = imageProperties.getBasePath() + fileType.getSubDirectory();
         File dir = new File(saveDir);
-
         if (!dir.exists()) {
             dir.mkdirs();
         }
