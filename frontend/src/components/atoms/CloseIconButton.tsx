@@ -1,20 +1,20 @@
-import React from 'react';
-import './CloseIconButton.css';
+import React from "react";
+import "./CloseIconButton.css";
 
-interface CloseIconButtonProps {
-  size?: 'large' | 'small';
+interface Props {
   onClick?: () => void;
+  size?: "large" | "small";
 }
 
-const CloseIconButton: React.FC<CloseIconButtonProps> = ({ size = 'large', onClick }) => {
-  return (
-    <button
-      className={`close-icon-button ${size}`}
-      onClick={onClick}
-    >
-      ×
-    </button>
-  );
-};
+const CloseIconButton: React.FC<Props> = ({ onClick, size = "large" }) => (
+  <button
+    className={`close-icon-button ${size}`}
+    onClick={onClick}
+    aria-label="닫기"
+    type="button"
+  >
+    ×
+  </button>
+);
 
 export default CloseIconButton;

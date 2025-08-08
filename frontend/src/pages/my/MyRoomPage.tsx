@@ -16,6 +16,7 @@ import BtnFeedMenu from "../../assets/icons/Btn_FeedMenu.svg";
 // 모달 import
 import ConfirmLogoutModal from "../../components/modals/ConfirmLogoutModal";
 import DoneLogoutModal from "../../components/modals/DoneLogoutModal";
+import NewsModal from "../../components/modals/NewsModal"; // 새로 추가
 
 const nickname = "홍길동"; // 나중에 백엔드 연동
 
@@ -23,6 +24,7 @@ const MyRoomPage: React.FC = () => {
   const navigate = useNavigate();
   const [modalOpen, setModalOpen] = useState(false);
   const [doneModalOpen, setDoneModalOpen] = useState(false);
+  const [newsModalOpen, setNewsModalOpen] = useState(false); // 소식함 모달
 
   // 로그아웃 동작 (네! 누르면 실행)
   const handleLogout = () => {
@@ -58,7 +60,7 @@ const MyRoomPage: React.FC = () => {
         <h1 className={styles.title}>마이룸</h1>
         <button
           style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}
-          onClick={() => alert("알림 클릭")}
+          onClick={() => setNewsModalOpen(true)} // 알림 클릭 시 소식함 열기
         >
           <img src={BtnNotifications} alt="알림" className={styles.iconNotif} />
         </button>
@@ -117,6 +119,11 @@ const MyRoomPage: React.FC = () => {
       <DoneLogoutModal
         isOpen={doneModalOpen}
         onClose={handleDoneClose}
+      />
+      {/* 소식함(알림) 모달 */}
+      <NewsModal
+        isOpen={newsModalOpen}
+        onClose={() => setNewsModalOpen(false)}
       />
     </div>
   );
