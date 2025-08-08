@@ -1,5 +1,6 @@
 // src/pages/UserManagement/index.tsx
-import React, { useState, ChangeEvent } from 'react'
+import React, { useState } from 'react'
+import type { ChangeEvent } from 'react';
 import './UserManagement.css'
 import Button from '../../components/atoms/UserManagement/Button'
 // import { UserRecord } from '../../types/UserManagement'

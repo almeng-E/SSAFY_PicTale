@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { InputHTMLAttributes, ReactNode } from 'react';
+import type { InputHTMLAttributes, ReactNode } from 'react';
 import '../../styles/Input.css'; // CSS 파일 import
 import { Caption } from './Typography';
 // 기본 Input Props 인터페이스
