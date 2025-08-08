@@ -72,12 +72,11 @@ public class UserController {
             @AuthenticationPrincipal UserDetails userDetails,
             @RequestParam("file")MultipartFile file
             ){
-        System.out.println(file.getSize());
         if(userDetails == null){
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("인증된 사용자가 아닙니다.");
         }
 
-        if (file == null || file.isEmpty()) {
+        if (file.isEmpty()) {
             return ResponseEntity.badRequest().body("파일이 업로드되지 않았습니다.");
         }
 
