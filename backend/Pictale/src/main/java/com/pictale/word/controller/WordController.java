@@ -2,6 +2,7 @@ package com.pictale.word.controller;
 
 import com.pictale.user.repository.UserRepository;
 import com.pictale.word.dto.response.WordDetailResponseDto;
+import com.pictale.word.dto.response.WordDetailsResponseDto;
 import com.pictale.word.service.WordService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -44,11 +45,13 @@ public class WordController {
     }
 
     @GetMapping("/{wordId}")
-    public ResponseEntity<WordDetailResponseDto> getWordDetail(
+    public ResponseEntity<WordDetailsResponseDto> getWordDetail(
             @PathVariable Long wordId,
-            @RequestParam(required = false) Long wordImageId) {
+            @AuthenticationPrincipal UserDetails userDetails) {
+
+        Long userId = userRepository.findByEmail(userDetails.getUsername()).get().getUserId();
         return ResponseEntity.ok(
-                wordService.getWordDetail(wordId, wordImageId)
+                wordService.getWordDetails(wordId, userId)
         );
     }
 }
