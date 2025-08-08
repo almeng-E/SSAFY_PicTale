@@ -12,6 +12,5 @@ public class SceneCreateRequestDto {
     private Long scenarioId;
     private Long placeId;
     private Long timezoneId;
-    private Long sceneSeq;
 
 }

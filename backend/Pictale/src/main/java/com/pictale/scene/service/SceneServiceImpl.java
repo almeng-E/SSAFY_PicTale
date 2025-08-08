@@ -45,7 +45,7 @@ public class SceneServiceImpl implements SceneService {
     private final ScenarioRepository scenarioRepository;
 
     @Override
-    public void createScene(SceneCreateRequestDto requestDto) {
+    public Long createScene(SceneCreateRequestDto requestDto) {
         Scenario scenario = scenarioRepository.findById(requestDto.getScenarioId())
                 .orElseThrow(() -> new IllegalArgumentException("해당 시나리오가 존재하지 않습니다."));
 
@@ -55,14 +55,12 @@ public class SceneServiceImpl implements SceneService {
         Timezone timezone = timezoneRepository.findById(requestDto.getTimezoneId())
                 .orElseThrow(() -> new IllegalArgumentException("해당 시간대가 존재하지 않습니다."));
 
-        Scene scene = new Scene(
-                requestDto.getSceneSeq(),
-                timezone,
-                place,
-                scenario
-        );
+        Long maxSeq = sceneRepository.findMaxSceneSeqByScenarioId(scenario.getScenarioId());
+        Long newSceneSeq = (maxSeq == null) ? 1L : maxSeq + 1;
 
+        Scene scene = new Scene(scenario, place, timezone, newSceneSeq);
         sceneRepository.save(scene);
+        return scene.getSceneId();
     }
 
     @Override
@@ -112,10 +110,21 @@ public class SceneServiceImpl implements SceneService {
 
     @Override
     public void deleteScene(SceneDeleteRequestDto requestDto) {
-        Scene scene = sceneRepository.findById(requestDto.getSceneId())
-                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 장면입니다."));
+        Scene target = sceneRepository.findById(requestDto.getSceneId())
+                .orElseThrow(SceneNotFoundException::new);
 
-        sceneRepository.delete(scene);
+        Long scenarioId = target.getScenario().getScenarioId();
+        Long deletedSeq = target.getSceneSeq();
+
+        sceneRepository.delete(target);
+
+        // 삭제한 장면 이후의 scene_seq 모두 -1 처리
+        List<Scene> scenesToUpdate = sceneRepository
+                .findByScenario_ScenarioIdAndSceneSeqGreaterThanOrderBySceneSeqAsc(scenarioId, deletedSeq);
+
+        for (Scene scene : scenesToUpdate) {
+            scene.setSceneSeq(scene.getSceneSeq() - 1);
+        }
     }
 
 }

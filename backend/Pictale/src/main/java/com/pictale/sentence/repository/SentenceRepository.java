@@ -13,4 +13,6 @@ public interface SentenceRepository extends JpaRepository<Sentence, Long> {
     Optional<Long> findMaxSentenceSeqBySceneId(@Param("sceneId") Long sceneId);
 
     List<Sentence> findByScene_SceneIdOrderBySentenceSeqAsc(Long sceneId);
+
+    List<Sentence> findByScene_SceneIdAndSentenceSeqGreaterThanOrderBySentenceSeqAsc(Long sceneId, Long sentenceSeq);
 }
