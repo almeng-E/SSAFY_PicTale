@@ -39,18 +39,12 @@ const ScrollFadeContainer: React.FC<ScrollFadeContainerProps> = ({
 
   return (
     <div
-      className={`scroll-fade-container ${
-        hideTop ? "scroll-fade--hide-top" : ""
-      } ${hideBottom ? "scroll-fade--hide-bottom" : ""} ${className ?? ""}`}
-      ref={ref}
-      onScroll={update}
-      style={{
-        maxHeight: typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight,
-        ...(direction === "horizontal" ? { whiteSpace: "nowrap" } : {}),
-        ...style,
-      }}
+      className={`scroll-fade-outer ${hideTop ? "scroll-fade--hide-top" : ""} ${
+        hideBottom ? "scroll-fade--hide-bottom" : ""
+      } ${className ?? ""}`}
+      style={style}
     >
-      {/* 페이드 오버레이 */}
+      {/* 페이드 오버레이 (outer에 고정) */}
       {direction === "vertical" ? (
         <>
           <div className="scroll-fade__top" />
@@ -58,8 +52,19 @@ const ScrollFadeContainer: React.FC<ScrollFadeContainerProps> = ({
         </>
       ) : null}
 
-      {/* 콘텐츠 */}
-      {children}
+      {/* 스크롤 영역 */}
+      <div
+        className="scroll-fade-container"
+        ref={ref}
+        onScroll={update}
+        style={{
+          maxHeight:
+            typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight,
+          ...(direction === "horizontal" ? { whiteSpace: "nowrap" } : {}),
+        }}
+      >
+        {children}
+      </div>
     </div>
   );
 };
