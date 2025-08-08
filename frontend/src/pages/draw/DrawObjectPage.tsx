@@ -2,6 +2,7 @@ import React from "react";
 import DrawItemLayout from "../../components/layouts/DrawItemLayout";
 import WordCard from "../../components/atoms/WordCard";
 import { useWords } from "../../hooks/useWords";
+import ScrollFadeContainer from "../../components/ui/ScrollFadeContainer";
 
 const DrawObjectPage: React.FC = () => {
   const handleDelete = () => {
@@ -31,30 +32,31 @@ const DrawObjectPage: React.FC = () => {
           </div>
         )}
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            gap: "2rem",
-            marginTop: "2rem",
-            marginBottom: "2rem",
-            flexWrap: "wrap",
-            maxWidth: "800px",
-            margin: "2rem auto",
-          }}
+        <ScrollFadeContainer
+          maxHeight={520}
+          style={{ margin: "2rem auto", maxWidth: 900 }}
         >
-          {data.map((wordItem) => (
-            <WordCard
-              key={wordItem.wordId}
-              text={`${wordItem.emoji} ${wordItem.wordText}`}
-              image={wordItem.imgUrl || undefined}
-              linkTo={`/draw/canvas/${wordItem.wordText}`}
-              // onClick={() => handleCardClick(wordItem.wordText)}
-              size={100}
-            />
-          ))}
-        </div>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: "2rem",
+              flexWrap: "wrap",
+              paddingBottom: "2rem",
+            }}
+          >
+            {data.map((wordItem) => (
+              <WordCard
+                key={wordItem.wordId}
+                text={`${wordItem.emoji} ${wordItem.wordText}`}
+                image={wordItem.imgUrl || undefined}
+                linkTo={`/draw/canvas/${wordItem.wordText}`}
+                size={100}
+              />
+            ))}
+          </div>
+        </ScrollFadeContainer>
       </div>
     </DrawItemLayout>
   );

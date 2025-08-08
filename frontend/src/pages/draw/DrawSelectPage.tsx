@@ -3,10 +3,10 @@ import DrawSelectLayout from "../../components/layouts/DrawSelectLayout.tsx";
 import CategoryCard from "../../components/atoms/CategoryCard.tsx";
 
 import "./DrawSelectPage.css";
-import CategoryCharacterImage from "../../assets/backgrounds/ui/CategoryCharacterImage.png";
-import CategoryEmotionImage from "../../assets/backgrounds/ui/CategoryEmotionImage.png";
-import CategoryObjectImage from "../../assets/backgrounds/ui/CategoryObjectImage.png";
-import CategoryActionImage from "../../assets/backgrounds/ui/CategoryActionImage.png";
+import CategoryCharacterImage from "../../assets/categoryCardImages/CategoryCharacterImage.png";
+import CategoryEmotionImage from "../../assets/categoryCardImages/CategoryEmotionImage.png";
+import CategoryObjectImage from "../../assets/categoryCardImages/CategoryObjectImage.png";
+import CategoryActionImage from "../../assets/categoryCardImages/CategoryActionImage.png";
 
 const DrawSelectPage: React.FC = () => {
   // 카테고리 데이터
