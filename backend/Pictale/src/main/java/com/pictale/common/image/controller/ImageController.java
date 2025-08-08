@@ -19,7 +19,8 @@ public class ImageController {
     public ResponseEntity<ImageUploadResponse> uploadImage(
             @RequestParam("file") MultipartFile file,
             @RequestParam("type") FileType type) {
-
+        System.out.println("POST 호출");
+        System.out.println(file.getSize());
         ImageUploadResponse response = imageService.uploadImage(file, type);
         return ResponseEntity.ok(response);
     }
