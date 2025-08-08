@@ -1,7 +1,7 @@
 import React from "react";
 import DrawItemLayout from "../../components/layouts/DrawItemLayout";
 import WordCard from "../../components/atoms/WordCard";
-import { ACTIONS, applyUIProps } from "../../data";
+import { useWords } from "../../hooks/useWords";
 
 const DrawActionPage: React.FC = () => {
   const handleDelete = () => {
@@ -17,11 +17,21 @@ const DrawActionPage: React.FC = () => {
   //   // ...existing code...
   // };
 
+  const { data, loading, error, refetch } = useWords({ wordGroupId: 4 });
+
   return (
     <DrawItemLayout pageTitle="행동 그리기" onDelete={handleDelete}>
       <div style={{ padding: "2rem", textAlign: "center" }}>
         <h1>행동 그리기</h1>
         <p>그리고 싶은 행동을 선택해주세요!</p>
+
+        {loading && <p>불러오는 중...</p>}
+        {error && (
+          <div>
+            <p style={{ color: "red" }}>불러오기에 실패했어요: {error}</p>
+            <button onClick={() => refetch()}>다시 시도</button>
+          </div>
+        )}
 
         {/* WordCard 배열 렌더링 */}
         <div
@@ -37,7 +47,7 @@ const DrawActionPage: React.FC = () => {
             margin: "2rem auto",
           }}
         >
-          {applyUIProps(ACTIONS).map((wordItem) => (
+          {data.map((wordItem) => (
             <WordCard
               key={wordItem.wordId}
               text={`${wordItem.emoji} ${wordItem.wordText}`}
