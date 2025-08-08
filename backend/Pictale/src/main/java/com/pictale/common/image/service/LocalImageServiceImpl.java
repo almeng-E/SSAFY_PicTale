@@ -28,19 +28,12 @@ public class LocalImageServiceImpl implements ImageService {
 
     @Override
     public ImageUploadResponse uploadImage(MultipartFile file, FileType fileType) {
-        System.out.println("유효성 검사 전 ");
         ImageValidator.validate(file, imageProperties);
-        System.out.println("유효성 검사 후 ");
         String ext = StringUtils.getFilenameExtension(file.getOriginalFilename());
-        System.out.println(ext);
         String uniqueName = UUID.randomUUID() + "." + ext;
-        System.out.println(uniqueName);
-
 
         String saveDir = imageProperties.getBasePath() + fileType.getSubDirectory();
-        System.out.println("저장 위치 " + saveDir);
         File dir = new File(saveDir);
-        System.out.println("파일 만듦");
         if (!dir.exists()) {
             dir.mkdirs();
         }
