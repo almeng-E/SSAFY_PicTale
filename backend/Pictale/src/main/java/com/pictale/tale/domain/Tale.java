@@ -13,7 +13,6 @@ import java.time.LocalDateTime;
 @Table(name = "tales")
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@Builder
 public class Tale {
 
     @Id
@@ -57,7 +56,32 @@ public class Tale {
     @Column(name = "reaction_count",nullable = false)
     private Long reactionCount;
 
+    public Tale(Scenario scenario, String taleTitle, String taleCover, Boolean publish,
+                String taleSummary, LocalDateTime taleDate, Subject subject, User user,
+                String reactionImg, Boolean taleState, Long reactionCount) {
+        this.scenario = scenario;
+        this.taleTitle = taleTitle;
+        this.taleCover = taleCover;
+        this.publish = publish;
+        this.taleSummary = taleSummary;
+        this.taleDate = taleDate;
+        this.subject = subject;
+        this.user = user;
+        this.reactionImg = reactionImg;
+        this.taleState = taleState;
+        this.reactionCount = reactionCount;
+    }
+
+    public void updateTale(String title, String cover, Boolean publish, String summary, LocalDateTime date) {
+        this.taleTitle = title;
+        this.taleCover = cover;
+        this.publish = publish;
+        this.taleSummary = summary;
+        this.taleDate = date;
+    }
+
     public void increaseReactionCount(){
         this.reactionCount += 1;
     }
+
 }

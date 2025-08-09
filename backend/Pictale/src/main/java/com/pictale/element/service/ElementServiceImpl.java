@@ -10,6 +10,7 @@ import com.pictale.element.exception.ElementNotFoundException;
 import com.pictale.element.repository.ElementRepository;
 
 import com.pictale.sentence.domain.Sentence;
+import com.pictale.sentence.exception.SentenceNotFoundException;
 import com.pictale.sentence.repository.SentenceRepository;
 
 import com.pictale.word.domain.Word;
@@ -36,7 +37,7 @@ public class ElementServiceImpl implements ElementService {
     @Override
     public Long createElement(ElementCreateRequestDto requestDto) {
         Sentence sentence = sentenceRepository.findById(requestDto.getSentenceId())
-                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 문장입니다."));
+                .orElseThrow(SentenceNotFoundException::new);
 
         Word word = wordRepository.findById(requestDto.getWordId())
                 .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 단어입니다."));
