@@ -18,24 +18,27 @@ import java.time.LocalDate;
 @Service
 @RequiredArgsConstructor
 @Transactional
-public class UserServiceImpl implements UserService{
+public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final FollowService followService;
+
     @Override
     public void registerUser(UserRegisterRequestDto userRegisterRequestDto) {
-        //todo : 재가입자 처리
         String email = userRegisterRequestDto.getEmail();
         String password = userRegisterRequestDto.getPassword();
         String userName = userRegisterRequestDto.getUserName();
         String nickname = userRegisterRequestDto.getNickname();
         LocalDate birthDay = userRegisterRequestDto.getBirthday();
 
-        userRepository.findByEmail(email).ifPresent(user ->{
-            throw new EmailAlreadyExistsException();
+
+        userRepository.findByEmail(email).ifPresent(user -> {
+            if (user.isState()) {
+                throw new EmailAlreadyExistsException();
+            }
         });
 
-        userRepository.findByNickname(nickname).ifPresent(user ->{
+        userRepository.findByNickname(nickname).ifPresent(user -> {
             throw new NicknameAlreadyExistsException();
         });
         String encodedPassword = passwordEncoder.encode(password);
@@ -45,18 +48,18 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
-    public void updateUser(String email,UserUpdateRequestDto userUpdateRequestDto) {
-        String userName= userUpdateRequestDto.getUserName();
-        LocalDate birthday=userUpdateRequestDto.getBirthday();
-        String nickname=userUpdateRequestDto.getNickname();
-        
+    public void updateUser(String email, UserUpdateRequestDto userUpdateRequestDto) {
+        String userName = userUpdateRequestDto.getUserName();
+        LocalDate birthday = userUpdateRequestDto.getBirthday();
+        String nickname = userUpdateRequestDto.getNickname();
+
         User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
 
         user.updateUserInfo(userName, birthday, nickname);
 
     }
 
-    public void deleteUser(String email){
+    public void deleteUser(String email) {
         User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
 
         if (!user.isState()) {
@@ -70,17 +73,17 @@ public class UserServiceImpl implements UserService{
     public UserMyInfoResponseDto getMyInfo(String email) {
         User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
         int followerCount = followService.countUserFollowers(user.getEmail());
-        return UserMyInfoResponseDto.of(user,followerCount);
+        return UserMyInfoResponseDto.of(user, followerCount);
     }
 
     @Override
-    public void updateUserProfileImage(String profileImageUrl,String email){
+    public void updateUserProfileImage(String profileImageUrl, String email) {
         User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
         user.updateUserProfileImage(profileImageUrl);
     }
 
     @Override
-    public void updatePassword(String email,UpdatePasswordRequestDto updatePasswordRequestDto) {
+    public void updatePassword(String email, UpdatePasswordRequestDto updatePasswordRequestDto) {
         User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
 
         String newEncodedPassword = passwordEncoder.encode(updatePasswordRequestDto.getNewPassword());
@@ -95,14 +98,12 @@ public class UserServiceImpl implements UserService{
         GetUserByEmailResponseDto getUserByEmailResponseDto;
 
         if (!user.isState()) {
-            // 삭제된 사용자 처리
             return GetUserByEmailResponseDto.deletedUser();
         }
 
-        if(user.isPublish()){
-            getUserByEmailResponseDto = GetUserByEmailResponseDto.of(user,followersCount);
-        }
-        else{
+        if (user.isPublish()) {
+            getUserByEmailResponseDto = GetUserByEmailResponseDto.of(user, followersCount);
+        } else {
             getUserByEmailResponseDto = new GetUserByEmailResponseDto(
                     "비공개",
                     user.getNickname(),

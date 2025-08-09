@@ -70,7 +70,7 @@ public class ReactionServiceImpl implements ReactionService{
         Reaction reaction = Reaction.of(sticker,user,tale);
         reactionRepository.save(reaction);
         tale.increaseReactionCount();
-        //todo
+        //todo : tale서비스 완료되면 해당 tale의 reaction image 주소 저장
 //        tale.updateReactionImagePath(outputPath);
 //        taleRepository.save(tale);
     }

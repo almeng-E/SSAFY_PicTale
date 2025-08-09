@@ -33,7 +33,6 @@ public class ReactionController {
             @AuthenticationPrincipal UserDetails userDetails,
             @RequestBody AddStickerRequestDto addStickerRequestDto
             ){
-        //todo:같은 사용자가 같은 tale에 반응여러개 안되게 막기
         if(userDetails == null){
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("인증된 사용자가 아닙니다.");
         }
