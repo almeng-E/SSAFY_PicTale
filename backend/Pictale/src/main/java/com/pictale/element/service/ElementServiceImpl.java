@@ -4,6 +4,7 @@ import com.pictale.element.domain.Element;
 import com.pictale.element.dto.request.ElementCreateRequestDto;
 import com.pictale.element.dto.request.ElementDeleteRequestDto;
 import com.pictale.element.dto.request.ElementUpdateRequestDto;
+import com.pictale.element.dto.response.ElementCreateResponseDto;
 import com.pictale.element.dto.response.ElementListResponseDto;
 import com.pictale.element.dto.response.ElementResponseDto;
 import com.pictale.element.exception.ElementNotFoundException;
@@ -13,11 +14,15 @@ import com.pictale.sentence.domain.Sentence;
 import com.pictale.sentence.exception.SentenceNotFoundException;
 import com.pictale.sentence.repository.SentenceRepository;
 
+import com.pictale.auth.exception.UserNotFoundException;
+import com.pictale.user.repository.UserRepository;
 import com.pictale.word.domain.Word;
 import com.pictale.word.dto.response.WordDetailResponseDto;
 import com.pictale.word.repository.WordRepository;
 
+import com.pictale.word.service.WordService;
 import com.pictale.wordimage.domain.WordImage;
+import com.pictale.wordimage.repository.WordImageRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -32,26 +37,56 @@ public class ElementServiceImpl implements ElementService {
     private final ElementRepository elementRepository;
     private final SentenceRepository sentenceRepository;
     private final WordRepository wordRepository;
+    private final WordImageRepository wordImageRepository;
+    private final UserRepository userRepository;
+    private final WordService wordService;
 
     // #1. 문장요소 생성하기
     @Override
-    public Long createElement(ElementCreateRequestDto requestDto) {
+    public ElementCreateResponseDto createElement(String email, ElementCreateRequestDto requestDto) {
+        Long currentUserId = userRepository.findByEmail(email)
+                .orElseThrow(UserNotFoundException::new)
+                .getUserId();
+
         Sentence sentence = sentenceRepository.findById(requestDto.getSentenceId())
                 .orElseThrow(SentenceNotFoundException::new);
 
-        Word word = wordRepository.findById(requestDto.getWordId())
-                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 단어입니다."));
-        
-        // TODO  : 선택한 단어 ID에 맞춰서 단어 이미지 ID가 있으면 DB에 포함, 없으면 NULL로 저장 (WordServiceImpl - getWordDetail)
+        WordDetailResponseDto wordDto = wordService.getWordDetail(
+                requestDto.getWordId(),
+                requestDto.getWordImgId()
+        );
+
+        wordService.getWordDetail(requestDto.getWordId(), requestDto.getWordImgId());
+
+        WordImage image = null;
+        if (requestDto.getWordImgId() != null) {
+            image = wordImageRepository
+                    .findByWordImageIdAndUser_UserId(requestDto.getWordImgId(), currentUserId)
+                    .orElseThrow(() -> new IllegalArgumentException(
+                            "해당 단어 이미지는 현재 사용자 소유가 아닙니다. wordImgId=" + requestDto.getWordImgId()
+                    ));
+        } else {
+            image = wordImageRepository
+                    .findFirstByWord_WordIdAndUser_UserIdOrderByWordImageIdAsc(
+                            requestDto.getWordId(), currentUserId
+                    ).orElse(null);
+        }
 
         // wordSeq 자동 할당 (기존 max + 1)
         Long maxSeq = elementRepository.findMaxWordSeqBySentenceId(requestDto.getSentenceId());
         Long nextSeq = (maxSeq == null) ? 1L : maxSeq + 1;
 
-        Element element = new Element(sentence, word, nextSeq);
+        Word wordRef = wordRepository.getReferenceById(requestDto.getWordId());
+        Element element = new Element(sentence, wordRef, nextSeq, image);
         elementRepository.save(element);
 
-        return element.getElementId();
+        return new ElementCreateResponseDto(
+                element.getElementId(),
+                "문장요소 생성이 완료되었습니다.",
+                wordDto.getWordId(),
+                wordDto.getWord(),
+                (wordDto.getWordImage() != null) ? wordDto.getWordImage().getImg() : null
+        );
     }
 
     // #2. 문장요소 조회하기 (가져오기)
