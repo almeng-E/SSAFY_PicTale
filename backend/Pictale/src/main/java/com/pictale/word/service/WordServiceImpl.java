@@ -4,6 +4,7 @@ import com.pictale.common.exception.ErrorCode;
 import com.pictale.common.exception.NotFoundException;
 import com.pictale.word.domain.Word;
 import com.pictale.word.dto.response.WordDetailResponseDto;
+import com.pictale.word.dto.response.WordDetailsResponseDto;
 import com.pictale.word.dto.response.WordResponseDto;
 import com.pictale.word.repository.WordRepository;
 import com.pictale.wordimage.domain.WordImage;
@@ -73,6 +74,14 @@ public class WordServiceImpl implements WordService {
                     .orElseThrow(() -> new NotFoundException(ErrorCode.INVALID_INPUT_VALUE));
         }
         return WordDetailResponseDto.of(word, image);
+    }
+
+    @Override
+    public WordDetailsResponseDto getWordDetails(Long wordId, Long userId) {
+        Word word = wordRepository.findById(wordId)
+                .orElseThrow(() -> new NotFoundException(ErrorCode.INVALID_INPUT_VALUE));
+        List<WordImage> images = wordImageRepository.findAllByWord_WordIdAndUser_UserIdOrderByWordImageIdAsc(wordId, userId);
+        return WordDetailsResponseDto.of(word, images);
     }
 
     private WordDetailResponseDto toDetailDto(Word word, Long userId) {

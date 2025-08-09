@@ -1,5 +1,6 @@
 package com.pictale.wordimage.controller;
 
+import com.pictale.word.dto.response.WordDetailResponseDto;
 import com.pictale.wordimage.dto.request.WordImageDeleteRequestDto;
 import com.pictale.wordimage.service.WordImageService;
 import jakarta.validation.Valid;
@@ -39,6 +40,13 @@ public class WordImageController {
         wordImageService.deleteWordImage(wordImageDeleteRequestDto, email);
 
         return ResponseEntity.status(HttpStatus.OK).build();
+    }
+
+    @GetMapping("/{wordImgId}")
+    public ResponseEntity<WordDetailResponseDto> getWordImage(
+            @PathVariable Long wordImgId
+    ){
+        return ResponseEntity.ok(wordImageService.getWordImage(wordImgId));
     }
 
 }
