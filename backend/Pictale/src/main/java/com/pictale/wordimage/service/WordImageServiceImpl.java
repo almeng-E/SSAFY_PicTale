@@ -108,7 +108,8 @@ public class WordImageServiceImpl implements WordImageService {
 
             Map<String, Object> imagePart = Map.of(
                     "type", "image_url",
-                    "image_url", Map.of("url", uploadResp.getFileUrl())
+                    "image_url", Map.of("url", uploadResp.getFileUrl(), "detail", "low")
+
             );
 
             Map<String, Object> body = Map.of(
@@ -126,7 +127,7 @@ public class WordImageServiceImpl implements WordImageService {
                                     )
                             )
                     ),
-                    "max_tokens", 10
+                    "max_tokens", 300
             );
 
             try {
