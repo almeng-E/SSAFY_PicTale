@@ -28,7 +28,7 @@ public class Element {
     private Word word;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "word_img_id", nullable = true)
+    @JoinColumn(name = "word_img_id")
     private WordImage wordImage;
 
     @Column(name = "word_seq", nullable = false)
@@ -38,10 +38,6 @@ public class Element {
         this.sentence = sentence;
         this.word = word;
         this.wordSeq = wordSeq;
-        this.wordImage = wordImage;
-    }
-
-    public void setWordImage(@Nullable WordImage wordImage) {
         this.wordImage = wordImage;
     }
 

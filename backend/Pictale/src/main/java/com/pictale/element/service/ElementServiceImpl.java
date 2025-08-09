@@ -58,7 +58,7 @@ public class ElementServiceImpl implements ElementService {
 
         wordService.getWordDetail(requestDto.getWordId(), requestDto.getWordImgId());
 
-        WordImage image = null;
+        WordImage image;
         if (requestDto.getWordImgId() != null) {
             image = wordImageRepository
                     .findByWordImageIdAndUser_UserId(requestDto.getWordImgId(), currentUserId)
