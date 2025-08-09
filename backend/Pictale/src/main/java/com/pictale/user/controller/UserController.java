@@ -24,24 +24,24 @@ public class UserController {
     private final UserService userService;
     private final ImageService imageService;
 
-    @PostMapping()
-    public ResponseEntity<?> register(@RequestBody @Valid UserRegisterRequestDto userRegisterRequestDto){
+    @PostMapping
+    public ResponseEntity<String> register(@RequestBody @Valid UserRegisterRequestDto userRegisterRequestDto){
         userService.registerUser(userRegisterRequestDto);
-        return ResponseEntity.ok("회원가입 성공");
+        return ResponseEntity.status(HttpStatus.CREATED).body("회원가입 성공");
     }
 
     @GetMapping("/mypage")
-    public ResponseEntity<?> getMyInfo(@AuthenticationPrincipal UserDetails userDetails){
+    public ResponseEntity<UserMyInfoResponseDto> getMyInfo(@AuthenticationPrincipal UserDetails userDetails){
         if(userDetails == null){
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("인증된 사용자가 아닙니다.");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
         UserMyInfoResponseDto userMyInfoResponseDto = userService.getMyInfo(userDetails.getUsername());
         return ResponseEntity.ok(userMyInfoResponseDto);
     }
 
-    @PutMapping()
-    public ResponseEntity<?> updateMyInfo(
+    @PutMapping
+    public ResponseEntity<String> updateMyInfo(
             @AuthenticationPrincipal UserDetails userDetails,
             @RequestBody @Valid UserUpdateRequestDto userUpdateRequestDto
     ){
@@ -54,8 +54,8 @@ public class UserController {
         return ResponseEntity.ok("회원수정 성공");
     }
 
-    @DeleteMapping()
-    public ResponseEntity<?> deleteUser(
+    @DeleteMapping
+    public ResponseEntity<String> deleteUser(
             @AuthenticationPrincipal UserDetails userDetails
     ){
         if(userDetails == null){
@@ -68,7 +68,7 @@ public class UserController {
     }
 
     @PutMapping("/profile-image")
-    public ResponseEntity<?> updateMyProfileImage(
+    public ResponseEntity<String> updateMyProfileImage(
             @AuthenticationPrincipal UserDetails userDetails,
             @RequestParam("file")MultipartFile file
             ){
@@ -88,7 +88,7 @@ public class UserController {
     }
 
     @PutMapping("/password-update")
-    public ResponseEntity<?> updatePassword(
+    public ResponseEntity<String> updatePassword(
             @AuthenticationPrincipal UserDetails userDetails,
             @RequestBody @Valid UpdatePasswordRequestDto updatePasswordRequestDto
 
@@ -102,14 +102,14 @@ public class UserController {
     }
 
     @GetMapping("/{email}")
-    public ResponseEntity<?> getUserByEmail(@PathVariable String email){
+    public ResponseEntity<GetUserByEmailResponseDto> getUserByEmail(@PathVariable String email){
         GetUserByEmailRequestDto getUserByEmailRequestDto = new GetUserByEmailRequestDto(email);
         GetUserByEmailResponseDto getUserByEmailResponseDto = userService.getUserByEmail(getUserByEmailRequestDto);
         return ResponseEntity.ok(getUserByEmailResponseDto);
     }
 
     @PostMapping("/check-nickname")
-    public ResponseEntity<?> checkExistNickname(
+    public ResponseEntity<Boolean> checkExistNickname(
             @RequestBody @Valid CheckExistNicknameReqeustDto checkExistNicknameReqeustDto
             ){
         return ResponseEntity.ok(userService.checkExistNickname(checkExistNicknameReqeustDto));

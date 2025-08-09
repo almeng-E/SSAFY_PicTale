@@ -18,7 +18,7 @@ public class ReactionController {
 
     private final ReactionService reactionService;
     @GetMapping("/{taleId}")
-    public ResponseEntity<?> getReactionTable(
+    public ResponseEntity<GetReactionTableResponseDto> getReactionTable(
             @PathVariable Long taleId
     ){
         GetReactionTableRequestDto getReactionTableRequestDto = new GetReactionTableRequestDto(taleId);
@@ -29,7 +29,7 @@ public class ReactionController {
     }
 
     @PostMapping
-    public ResponseEntity<?> addStickerToReactionTalbe(
+    public ResponseEntity<String> addStickerToReactionTalbe(
             @AuthenticationPrincipal UserDetails userDetails,
             @RequestBody AddStickerRequestDto addStickerRequestDto
             ){

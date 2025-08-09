@@ -20,7 +20,7 @@ public class FollowController {
     private final FollowService followService;
 
     @PostMapping
-    public ResponseEntity<?> follow(
+    public ResponseEntity<String> follow(
             @AuthenticationPrincipal UserDetails userDetails,
             @RequestBody @Valid FollowRequestDto followRequestDto
             ){
@@ -34,7 +34,7 @@ public class FollowController {
     }
 
     @DeleteMapping
-    public ResponseEntity<?> deleteFollow(
+    public ResponseEntity<String> deleteFollow(
             @AuthenticationPrincipal UserDetails userDetails,
             @RequestBody @Valid FollowRequestDto followRequestDto
     ){
@@ -46,11 +46,11 @@ public class FollowController {
     }
 
     @GetMapping
-    public  ResponseEntity<?> getFollowList(
+    public  ResponseEntity<List<GetFollowListResponseDto>> getFollowList(
             @AuthenticationPrincipal UserDetails userDetails
     ){
         if(userDetails == null){
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("인증된 사용자가 아닙니다.");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
         String email = userDetails.getUsername();
         List< GetFollowListResponseDto> getFollowListResponseDtos = followService.getFollowList(email);
