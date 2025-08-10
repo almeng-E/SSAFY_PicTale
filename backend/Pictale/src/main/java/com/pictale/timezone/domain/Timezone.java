@@ -1,6 +1,6 @@
 package com.pictale.timezone.domain;
 
-import com.pictale.timezone.dto.TimezoneRequestDto;
+import com.pictale.timezone.dto.request.TimezoneRequestDto;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
