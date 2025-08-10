@@ -3,7 +3,7 @@ package com.pictale.wordsubject.service;
 import com.pictale.subject.domain.Subject;
 import com.pictale.subject.repository.SubjectRepository;
 import com.pictale.word.dto.response.WordResponseDto;
-import com.pictale.wordgroup.dto.WordGroupResponseDto;
+import com.pictale.wordgroup.dto.response.WordGroupResponseDto;
 import com.pictale.wordsubject.domain.WordSubject;
 import com.pictale.wordsubject.dto.WordSubjectResponseDto;
 import com.pictale.wordsubject.repository.WordSubjectRepository;
