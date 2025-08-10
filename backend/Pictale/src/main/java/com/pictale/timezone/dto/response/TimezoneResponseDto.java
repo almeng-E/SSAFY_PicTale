@@ -13,10 +13,10 @@ public class TimezoneResponseDto {
     @Schema(name = "timezoneId", description = "시간대 ID", example = "1")
     private final Long timezoneId;
 
-    @Schema(name = "timezoneName", description = "시간대 영문명", example = "Morning")
+    @Schema(name = "timezoneName", description = "시간대 영문명", example = "noon")
     private final String timezoneName;
 
-    @Schema(name = "timezoneNameKr", description = "시간대 한글명", example = "아침")
+    @Schema(name = "timezoneNameKr", description = "시간대 한글명", example = "낮")
     private final String timezoneNameKr;
 
     public static TimezoneResponseDto of(final Timezone timezone){
