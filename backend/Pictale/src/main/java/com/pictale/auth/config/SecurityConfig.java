@@ -65,7 +65,7 @@ public class SecurityConfig {
                                 "/auth/login",
                                 "/oauth/kakao/**",
                                 "/validate-email/**",
-                                "/users/check-nickname",
+                                "/users/check-nickname"
                         ).permitAll()
 
                         // --- USER or ADMIN 권한이 필요한 생성(POST) 리소스 ---
