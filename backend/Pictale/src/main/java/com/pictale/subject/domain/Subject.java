@@ -1,6 +1,6 @@
 package com.pictale.subject.domain;
 
-import com.pictale.subject.dto.SubjectRequestDto;
+import com.pictale.subject.dto.request.SubjectRequestDto;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
