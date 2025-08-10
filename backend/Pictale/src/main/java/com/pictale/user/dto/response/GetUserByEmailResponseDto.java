@@ -15,17 +15,17 @@ public class GetUserByEmailResponseDto {
     private LocalDate birthday;
     private boolean state;
     private int followerCount ;
-    //    private int taleCount;
+        private int taleCount;
     //todo: tale service완성되면 가져오기
-    public static GetUserByEmailResponseDto of(User user, int followerCount) {
+    public static GetUserByEmailResponseDto of(User user, int followerCount,int taleCount) {
         return new GetUserByEmailResponseDto(
                 user.getUserName(),
                 user.getNickname(),
                 user.getProfileImage(),
                 user.getBirthday(),
                 user.isState(),
-                followerCount
-//                taleCount
+                followerCount,
+                taleCount
         );
     }
 
@@ -36,6 +36,7 @@ public class GetUserByEmailResponseDto {
                 null,
                 null,
                 false,
+                0,
                 0
         );
     }

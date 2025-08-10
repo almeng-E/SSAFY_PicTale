@@ -73,4 +73,13 @@ public interface TaleRepository extends JpaRepository<Tale, Long> {
     """)
     Optional<TaleResponseDto> findTaleDetailById(@Param("taleId") Long taleId);
 
+    @Query("""
+        SELECT COUNT(t)
+        FROM Tale t
+        WHERE t.user.userId = :userId
+        AND t.publish = true
+    """)
+    int countPublishedTalesByUserId(@Param("userId") Long userId);
+
+
 }

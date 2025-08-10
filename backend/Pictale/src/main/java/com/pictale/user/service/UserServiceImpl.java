@@ -1,6 +1,7 @@
 package com.pictale.user.service;
 
 import com.pictale.auth.exception.UserNotFoundException;
+import com.pictale.tale.repository.TaleRepository;
 import com.pictale.user.domain.User;
 import com.pictale.user.dto.request.*;
 import com.pictale.user.dto.response.GetUserByEmailResponseDto;
@@ -22,6 +23,7 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final FollowService followService;
+    private final TaleRepository taleRepository;
 
     @Override
     public void registerUser(UserRegisterRequestDto userRegisterRequestDto) {
@@ -73,7 +75,8 @@ public class UserServiceImpl implements UserService {
     public UserMyInfoResponseDto getMyInfo(String email) {
         User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
         int followerCount = followService.countUserFollowers(user.getEmail());
-        return UserMyInfoResponseDto.of(user, followerCount);
+        int taleCount = taleRepository.countPublishedTalesByUserId(user.getUserId());
+        return UserMyInfoResponseDto.of(user, followerCount,taleCount);
     }
 
     @Override
@@ -95,6 +98,7 @@ public class UserServiceImpl implements UserService {
     public GetUserByEmailResponseDto getUserByEmail(GetUserByEmailRequestDto getUserByEmailRequestDto) {
         User user = userRepository.findByEmail(getUserByEmailRequestDto.getEmail()).orElseThrow(UserNotFoundException::new);
         int followersCount = followService.countUserFollowers(user.getEmail());
+        int taleCount = taleRepository.countPublishedTalesByUserId(user.getUserId());
         GetUserByEmailResponseDto getUserByEmailResponseDto;
 
         if (!user.isState()) {
@@ -102,7 +106,7 @@ public class UserServiceImpl implements UserService {
         }
 
         if (user.isPublish()) {
-            getUserByEmailResponseDto = GetUserByEmailResponseDto.of(user, followersCount);
+            getUserByEmailResponseDto = GetUserByEmailResponseDto.of(user, followersCount,taleCount);
         } else {
             getUserByEmailResponseDto = new GetUserByEmailResponseDto(
                     "비공개",
@@ -110,7 +114,8 @@ public class UserServiceImpl implements UserService {
                     user.getProfileImage(),
                     user.getBirthday(),
                     true,
-                    followersCount
+                    followersCount,
+                    taleCount
             );
         }
 
