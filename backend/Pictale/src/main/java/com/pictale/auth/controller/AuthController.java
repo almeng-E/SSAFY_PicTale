@@ -19,14 +19,14 @@ public class AuthController {
 
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody LoginRequestDto loginRequestDto){
+    public ResponseEntity<LoginResponseDto> login(@RequestBody LoginRequestDto loginRequestDto){
         LoginResponseDto loginResponseDto = authService.login(loginRequestDto);
 
         return ResponseEntity.ok(loginResponseDto);
     }
 
     @PostMapping("/reissue")
-    public ResponseEntity<?> reissue(@RequestBody TokenReissueRequestDto tokenReissueRequestDto){
+    public ResponseEntity<JwtTokenResponseDto> reissue(@RequestBody TokenReissueRequestDto tokenReissueRequestDto){
         JwtTokenResponseDto jwtTokenResponseDto = authService.reissue(tokenReissueRequestDto);
 
         return ResponseEntity.ok(jwtTokenResponseDto);

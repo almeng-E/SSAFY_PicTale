@@ -19,7 +19,7 @@ public class EmailController {
     private final EmailService emailService;
 
     @PostMapping
-    public ResponseEntity<?> requestEmailVerification(
+    public ResponseEntity<String> requestEmailVerification(
             @RequestBody @Valid EmailRequestDto emailRequestDto
             ){
         String email = emailRequestDto.getEmail();
@@ -28,7 +28,7 @@ public class EmailController {
     }
 
     @PostMapping("/verify")
-    public ResponseEntity<?> verifyEmail(
+    public ResponseEntity<String> verifyEmail(
             @RequestBody @Valid EmailVerificationRequestDto emailVerificationRequestDto
             ){
         emailService.verifyEmailToken(emailVerificationRequestDto);

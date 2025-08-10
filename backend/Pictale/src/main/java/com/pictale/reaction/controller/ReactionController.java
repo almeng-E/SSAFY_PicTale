@@ -18,7 +18,7 @@ public class ReactionController {
 
     private final ReactionService reactionService;
     @GetMapping("/{taleId}")
-    public ResponseEntity<?> getReactionTable(
+    public ResponseEntity<GetReactionTableResponseDto> getReactionTable(
             @PathVariable Long taleId
     ){
         GetReactionTableRequestDto getReactionTableRequestDto = new GetReactionTableRequestDto(taleId);
@@ -29,11 +29,10 @@ public class ReactionController {
     }
 
     @PostMapping
-    public ResponseEntity<?> addStickerToReactionTalbe(
+    public ResponseEntity<String> addStickerToReactionTalbe(
             @AuthenticationPrincipal UserDetails userDetails,
             @RequestBody AddStickerRequestDto addStickerRequestDto
             ){
-        //todo:같은 사용자가 같은 tale에 반응여러개 안되게 막기
         if(userDetails == null){
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("인증된 사용자가 아닙니다.");
         }

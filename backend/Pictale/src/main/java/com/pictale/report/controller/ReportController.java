@@ -1,6 +1,8 @@
 package com.pictale.report.controller;
 
 import com.pictale.report.dto.request.RegistReportReqeustDto;
+import com.pictale.report.dto.response.GetReportByTaleIdResponseDto;
+import com.pictale.report.dto.response.GetReportResponseListDto;
 import com.pictale.report.service.ReportService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -9,6 +11,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/reports")
 @AllArgsConstructor
@@ -16,7 +20,7 @@ public class ReportController {
     private final ReportService reportService;
 
     @PostMapping
-    public ResponseEntity<?> doReport(
+    public ResponseEntity<String> doReport(
             @AuthenticationPrincipal UserDetails userDetails,
             @RequestBody RegistReportReqeustDto registReportReqeustDto
             ){
@@ -29,14 +33,16 @@ public class ReportController {
     }
 
     @GetMapping
-    public ResponseEntity<?> getReports(){
-        return ResponseEntity.ok(reportService.getReportList());
+    public ResponseEntity<List<GetReportResponseListDto>> getReports(){
+        List<GetReportResponseListDto> reportLists = reportService.getReportList();
+        return ResponseEntity.ok(reportLists);
     }
 
     @GetMapping("/{taleId}")
-    public ResponseEntity<?> getReportByTaleId(
+    public ResponseEntity<List<GetReportByTaleIdResponseDto>> getReportByTaleId(
             @PathVariable Long taleId
     ){
-        return ResponseEntity.ok(reportService.getReportByTaleId(taleId));
+        List<GetReportByTaleIdResponseDto> reportByTaleIdResponseDtos = reportService.getReportByTaleId(taleId);
+        return ResponseEntity.ok(reportByTaleIdResponseDtos);
     }
 }

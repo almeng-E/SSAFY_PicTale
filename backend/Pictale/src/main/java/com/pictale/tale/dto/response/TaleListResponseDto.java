@@ -1,12 +1,13 @@
-package com.pictale.tale.dto;
+package com.pictale.tale.dto.response;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
 import java.time.LocalDateTime;
 
 @Getter
 @AllArgsConstructor
-@RequiredArgsConstructor()
 public class TaleListResponseDto {
+    private Long taleId;
     private String taleTitle;
     private String taleCover;
     private Boolean publish;

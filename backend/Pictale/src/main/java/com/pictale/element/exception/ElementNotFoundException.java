@@ -1,11 +1,8 @@
 package com.pictale.element.exception;
 
-import com.pictale.common.exception.CustomException;
-import com.pictale.common.exception.ErrorCode;
-
-public class ElementNotFoundException extends CustomException {
+public class ElementNotFoundException extends RuntimeException {
 
     public ElementNotFoundException() {
-        super(ErrorCode.ELEMENT_NOT_FOUND);
+        super("존재하지 않는 문장 요소입니다.");
     }
 }

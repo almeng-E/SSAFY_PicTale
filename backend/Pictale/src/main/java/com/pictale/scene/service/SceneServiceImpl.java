@@ -3,6 +3,7 @@ package com.pictale.scene.service;
 import com.pictale.element.domain.Element;
 import com.pictale.element.dto.response.ElementResponseDto;
 import com.pictale.element.repository.ElementRepository;
+import com.pictale.scenario.exception.ScenarioNotFoundException;
 import com.pictale.scene.domain.Scene;
 import com.pictale.scene.dto.request.SceneCreateRequestDto;
 import com.pictale.scene.dto.request.SceneDeleteRequestDto;
@@ -47,7 +48,7 @@ public class SceneServiceImpl implements SceneService {
     @Override
     public Long createScene(SceneCreateRequestDto requestDto) {
         Scenario scenario = scenarioRepository.findById(requestDto.getScenarioId())
-                .orElseThrow(() -> new IllegalArgumentException("해당 시나리오가 존재하지 않습니다."));
+                .orElseThrow(ScenarioNotFoundException::new);
 
         Place place = placeRepository.findById(requestDto.getPlaceId())
                 .orElseThrow(() -> new IllegalArgumentException("해당 장소가 존재하지 않습니다."));

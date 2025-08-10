@@ -1,13 +1,18 @@
 package com.pictale.element.controller;
 
+import com.pictale.auth.exception.UserNotFoundException;
 import com.pictale.element.dto.request.ElementDeleteRequestDto;
 import com.pictale.element.dto.request.ElementCreateRequestDto;
 import com.pictale.element.dto.request.ElementUpdateRequestDto;
+import com.pictale.element.dto.response.ElementCreateResponseDto;
 import com.pictale.element.dto.response.ElementListResponseDto;
 import com.pictale.element.service.ElementService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -19,9 +24,18 @@ public class ElementController {
 
     // #1. 문장요소 생성하기
     @PostMapping
-    public ResponseEntity<Long> createElement(@RequestBody @Valid ElementCreateRequestDto requestDto) {
-        Long elementId = elementService.createElement(requestDto);
-        return ResponseEntity.status(201).body(elementId);
+    public ResponseEntity<ElementCreateResponseDto> createElement(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @RequestBody @Valid ElementCreateRequestDto requestDto
+    ) {
+        if (userDetails == null) {
+            throw new UserNotFoundException();
+        }
+
+        String email = userDetails.getUsername();
+        ElementCreateResponseDto response = elementService.createElement(email, requestDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+
     }
     
     // #2. 문장요소 조회하기 (가져오기)

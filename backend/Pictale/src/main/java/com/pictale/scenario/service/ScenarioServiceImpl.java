@@ -9,6 +9,7 @@ import com.pictale.scenario.dto.request.ScenarioCreateRequestDto;
 import com.pictale.scenario.dto.request.ScenarioDeleteRequestDto;
 import com.pictale.scenario.dto.request.ScenarioUpdateRequestDto;
 import com.pictale.scenario.dto.response.ScenarioResponseDto;
+import com.pictale.scenario.exception.ScenarioNotFoundException;
 import com.pictale.scenario.repository.ScenarioRepository;
 import com.pictale.scene.domain.Scene;
 import com.pictale.scene.dto.response.SceneResponseDto;
@@ -119,7 +120,7 @@ public class ScenarioServiceImpl implements ScenarioService {
     // 시나리오 유효성 및 사용자 접근 권한 검증 메서드
     private Scenario getOwnedScenarioOrThrow(Long scenarioId, Long userId) {
         Scenario scenario = scenarioRepository.findById(scenarioId)
-                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 시나리오입니다."));
+                .orElseThrow(ScenarioNotFoundException::new);
 
         if (!scenario.getUser().getUserId().equals(userId)) {
             throw new AccessDeniedException("접근 권한이 없습니다.");

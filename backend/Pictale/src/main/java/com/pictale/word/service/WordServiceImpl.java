@@ -67,12 +67,20 @@ public class WordServiceImpl implements WordService {
     @Override
     public WordDetailResponseDto getWordDetail(Long wordId, @Nullable Long wordImageId) {
         Word word = wordRepository.findById(wordId)
-                .orElseThrow(() -> new NotFoundException(ErrorCode.INVALID_INPUT_VALUE));
+                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 단어입니다. wordId=" + wordId));
+
         WordImage image = null;
         if (wordImageId != null) {
             image = wordImageRepository.findById(wordImageId)
-                    .orElseThrow(() -> new NotFoundException(ErrorCode.INVALID_INPUT_VALUE));
+                    .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 단어 이미지입니다. wordImageId=" + wordImageId));
+
+            if (!image.getWord().getWordId().equals(wordId)) {
+                throw new IllegalArgumentException(
+                        "단어 이미지가 해당 단어에 속하지 않습니다. wordId=" + wordId + ", wordImageId=" + wordImageId
+                );
+            }
         }
+
         return WordDetailResponseDto.of(word, image);
     }
 
