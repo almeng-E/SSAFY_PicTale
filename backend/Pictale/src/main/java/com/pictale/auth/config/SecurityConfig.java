@@ -50,6 +50,7 @@ public class SecurityConfig {
                                 "/auth/reissue",
                                 "/users",
                                 "/images/**",
+                                "/docs/**",
                                 "/**"
                         ).permitAll()
                         .anyRequest().authenticated()
