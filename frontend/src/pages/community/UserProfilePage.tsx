@@ -1,32 +1,79 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import MyProfileLayout from "../../components/layouts/MyProfileLayout";
-import ParentModeIcon from "../../assets/icons/Btn_ParentMode.svg";
+import FollowIcon from "../../assets/icons/Btn_Follow.svg";
+import UnfollowIcon from "../../assets/icons/Btn_Unfollow.svg";
 import { H4Black, Label } from "../../components/atoms/Typography.tsx";
 import "../../styles/ProfilePage.module.css";
 import ActionButton from "../../components/atoms/ActionButton.tsx";
-import { useNavigate } from 'react-router-dom';
-import { HomeButton } from '../../components/ui/HeaderButtons';
+import { HomeButton} from '../../components/ui/HeaderButtons';
 
-// 부모모드 버튼 컴포넌트
-const ParentModeButton: React.FC = () => {
-  const navigate = useNavigate();
+// 친구하기 버튼 컴포넌트
+const FollowButton: React.FC<{ userId: string }> = ({ userId }) => {
+  const [isFollowing, setIsFollowing] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
+  // 초기 팔로우 상태 확인
+  useEffect(() => {
+    const checkFollowStatus = async () => {
+      try {
+        const response = await fetch(`/api/v1/follows/check/${userId}`);
+        const { isFollowing } = await response.json();
+        setIsFollowing(isFollowing);
+      } catch (error) {
+        console.error('팔로우 상태 확인 실패:', error);
+      }
+    };
+    checkFollowStatus();
+  }, [userId]);
+
+  const handleFollow = async () => {
+    if (isLoading) return;
+    
+    setIsLoading(true);
+    try {
+      const response = await fetch(`/api/v1/follows/${userId}`, {
+        method: isFollowing ? 'DELETE' : 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+
+      if (response.ok) {
+        setIsFollowing(!isFollowing);
+        // 프로필 정보 업데이트를 위한 콜백
+        // onFollowChange && onFollowChange(!isFollowing);
+      }
+    } catch (error) {
+      console.error('팔로우 처리 실패:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <button
-      onClick={() => navigate("/parent-mode")}
+      onClick={handleFollow}
+      disabled={isLoading}
       style={{
-            background: "none",
-            border: "none",
-            cursor: "pointer",
-            marginTop: "1rem",
+        background: "none",
+        border: "none",
+        cursor: isLoading ? "wait" : "pointer",
+        marginTop: "1rem",
+        opacity: isLoading ? 0.7 : 1,
+        transition: "opacity 0.2s",
       }}
     >
-      <img src={ParentModeIcon} alt="부모모드" style={{ width: "200px", height: "200px" }} />
+      <img 
+        src={isFollowing ? UnfollowIcon : FollowIcon} 
+        alt={isFollowing ? "친구 끊기" : "친구하기"} 
+        style={{ width: "60px", height: "112px" }} 
+      />
     </button>
   );
 };
 
 type Profile = {
+  id: string;  // id 필드
   nickname: string;
   name: string;
   followers: number;
@@ -36,29 +83,63 @@ type Profile = {
   photoUrl: string;
 };
 
-const MyProfilePage: React.FC = () => {
+const UserProfilePage: React.FC = () => {
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        setIsLoading(true);
+        setError(null);
+        
+        // 임시 테스트 데이터로 시작
+        const mockProfile: Profile = {
+          id: "test-id-123",
+          nickname: "테스트계정",
+          name: "홍길동",
+          followers: 42,
+          birthday: "2020-05-05",
+          age: 5,
+          posts: 10,
+          photoUrl: "https://d2phebdq64jyfk.cloudfront.net/media/article/45fec5cca31e4b1f816f54a9af0f0146.png",
+        };
+
+        // API 호출을 시뮬레이션
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        setProfile(mockProfile);
+
+      } catch (error) {
+        console.error('프로필 로딩 실패:', error);
+        setError('프로필을 불러오는데 실패했습니다.');
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchProfile();
+  }, []);
+
+  if (isLoading) {
+    return <div>로딩 중...</div>;
+  }
+
+  if (error) {
+    return <div>에러: {error}</div>;
+  }
+
+  if (!profile) {
+    return <div>프로필을 찾을 수 없습니다.</div>;
+  }
+
+  // profile이 있을 때만 렌더링
   const headerRight = (
     <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-      <ParentModeButton />
+      <FollowButton userId={profile.id} />
       <HomeButton />
     </div>
   );
-  const [profile, setProfile] = useState<Profile>({
-    nickname: "별명입니다",
-    name: "이름입니다",
-    followers: 123,
-    birthday: "2020-05-05",
-    age: 5,
-    posts: 42,
-    photoUrl:
-      "https://d2phebdq64jyfk.cloudfront.net/media/article/45fec5cca31e4b1f816f54a9af0f0146.png", //임시 사진 URL
-  });
-
-  // 실제로는 여기서 API 호출해서 setProfile 하면 됨
-  useEffect(() => {
-    // (예시)
-    // fetch("/api/v1/profile/me").then(r => r.json()).then(setProfile);
-  }, []);
 
   const stage: React.CSSProperties = {
     position: "relative",
@@ -67,22 +148,10 @@ const MyProfilePage: React.FC = () => {
     overflow: "hidden",
   };
 
-  // 사진 변경 (미리보기까지)
-  const fileRef = useRef<HTMLInputElement | null>(null);
-  const onClickChangePic = () => fileRef.current?.click();
-  const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0];
-    if (!f) return;
-    const url = URL.createObjectURL(f);
-    setProfile((p) => ({ ...p, photoUrl: url }));
-    // TODO: 업로드 API 호출
-    // const form = new FormData();
-    // form.append("file", f);
-    // await fetch("/api/v1/profile/photo", { method: "POST", body: form });
-  };
-
   return (
-    <MyProfileLayout pageTitle="나의 프로필" headerRight={headerRight} >
+    <MyProfileLayout 
+      pageTitle={<Label>{profile.nickname} 방</Label>}
+      headerRight={headerRight} >
       <div style={{ padding: "2rem", textAlign: "center" }}>
         <Label>{profile.nickname} 방</Label>
         <div
@@ -158,4 +227,4 @@ const MyProfilePage: React.FC = () => {
   );
 };
 
-export default MyProfilePage;
+export default UserProfilePage;
