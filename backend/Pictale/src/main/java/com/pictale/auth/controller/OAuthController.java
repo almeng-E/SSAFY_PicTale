@@ -33,7 +33,7 @@ public class OAuthController {
     private final UserService userService;
     @PostMapping("/kakao/login")
     @Operation(summary = "카카오 연동 로그인", description = "카카오 로그인 정보로 로그인 합니다.")
-    @ApiResponse(responseCode = "200", content = @Content(schema = @Schema(implementation = KakaoUserRegistResponseDto.class)))
+    @ApiResponse(responseCode = "200")
     public ResponseEntity<Object> kakoLogin(
             @RequestBody @Valid KakaoOAuthLoginRequestDto kakaoOAuthLoginRequestDto
             ){
