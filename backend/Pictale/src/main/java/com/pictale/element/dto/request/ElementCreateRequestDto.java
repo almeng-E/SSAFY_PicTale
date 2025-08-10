@@ -4,6 +4,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.springframework.lang.Nullable;
 
 @Getter
 @NoArgsConstructor
@@ -16,6 +17,7 @@ public class ElementCreateRequestDto {
     @NotNull(message = "단어 ID는 필수입니다.")
     private Long wordId;
 
+    @Nullable
     private Long wordImgId;
 
 }
