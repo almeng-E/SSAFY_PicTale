@@ -56,7 +56,8 @@ public class SecurityConfig {
                                 "/places",
                                 "/timezones",
                                 "/notices/**",
-                                "/words/subject/*"
+                                "/words/subject/*",
+                                "/docs/**"
                         ).permitAll()
 
                         .requestMatchers(HttpMethod.POST,
