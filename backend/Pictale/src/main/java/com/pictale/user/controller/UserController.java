@@ -35,7 +35,7 @@ public class UserController {
             summary = "사용자 회원가입",
             description = "새로운 사용자를 생성합니다.",
             responses = {
-                    @ApiResponse(responseCode = "200", description = "사용자 생성 성공")
+                    @ApiResponse(responseCode = "201", description = "사용자 생성 성공")
             }
     )
     public ResponseEntity<String> register(@RequestBody @Valid UserRegisterRequestDto userRegisterRequestDto){
@@ -170,7 +170,7 @@ public class UserController {
                             description = "조회 성공",
                             content = @Content(schema = @Schema(implementation = GetUserByEmailResponseDto.class))
                     ),
-                    @ApiResponse(responseCode = "404", description = "사용자를 찾을 수 없음")
+                    @ApiResponse(responseCode = "400", description = "사용자를 찾을 수 없음")
             }
     )
     public ResponseEntity<GetUserByEmailResponseDto> getUserByEmail(@PathVariable String email){
