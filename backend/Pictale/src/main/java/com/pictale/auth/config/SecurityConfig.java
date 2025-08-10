@@ -6,6 +6,7 @@ import com.pictale.auth.service.CustomUserDetailsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -39,24 +40,98 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http)throws Exception{
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        String[] USER_ADMIN = {"USER", "ADMIN"};
+
         http
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-                .csrf(csrf ->  csrf.disable())
+                .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(
-                                "/auth/login",
-                                "/auth/reissue",
-                                "/users",
-                                "/images/**",
-                                "/**"
+
+                        // --- public endpoints ---
+                        .requestMatchers(HttpMethod.GET,
+                                "/tales/**",            // tales 전체 조회 공개
+                                "/reactions/**",
+                                "/places",
+                                "/timezones",
+                                "/notices/**",
+                                "/words/subject/*"
                         ).permitAll()
+
+                        .requestMatchers(HttpMethod.POST,
+                                "/users",               // 회원가입
+                                "/auth/login",
+                                "/oauth/kakao/**",
+                                "/validate-email/**",
+                                "/users/check-nickname"
+                        ).permitAll()
+
+                        // --- USER or ADMIN 권한이 필요한 생성(POST) 리소스 ---
+                        .requestMatchers(HttpMethod.POST,
+                                "/tales/**",
+                                "/scenarios/**",
+                                "/scenes/**",
+                                "/sentences/**",
+                                "/elements/**",
+                                "/reactions",       // POST /reactions (create)
+                                "/reports/**",
+                                "/words/**",
+                                "/follows/**",
+                                "/bookmarks/**",
+                                "/image/**"
+                        ).hasAnyRole(USER_ADMIN)
+
+                        // --- USER or ADMIN 권한이 필요한 수정(PUT) 리소스 ---
+                        .requestMatchers(HttpMethod.PUT,
+                                "/tales/**",
+                                "/scenarios/**",
+                                "/scenes/**",
+                                "/sentences/**",
+                                "/elements/**",
+                                "/words/**",
+                                "/users/**",                // includes /users (list) and profile updates
+                                "/users/profile-image",
+                                "/users/password-update"
+                        ).hasAnyRole(USER_ADMIN)
+
+                        // --- USER or ADMIN 권한이 필요한 삭제(DELETE) 리소스 ---
+                        .requestMatchers(HttpMethod.DELETE,
+                                "/tales/**",
+                                "/scenarios/**",
+                                "/scenes/**",
+                                "/sentences/**",
+                                "/elements/**",
+                                "/words/**",
+                                "/stickers/**",
+                                "/follows/**",
+                                "/bookmarks/**"
+                        ).hasAnyRole(USER_ADMIN)
+
+                        // --- 일부 조회는 인증 필요  ---
+                        .requestMatchers(HttpMethod.GET,
+                                "/scenarios/**",
+                                "/scenes/**",
+                                "/sentences/**",
+                                "/elements/**",
+                                "/reports/**",
+                                "/words/*"           // 단건 조회에 대해 인증 필요
+                        ).hasAnyRole(USER_ADMIN)
+
+                        // users 관련: list(GET /users) 는 인증 필요, 단일 사용자 조회(GET /users/{id})는 공개
+                        .requestMatchers(HttpMethod.GET, "/users").hasAnyRole(USER_ADMIN)
+                        .requestMatchers(HttpMethod.GET, "/users/*").permitAll()
+
+                        // notices: 작성은 ADMIN만
+                        .requestMatchers(HttpMethod.POST, "/notices/**").hasRole("ADMIN")
+
+                        // 기본: 그 외 요청은 인증 필요
                         .anyRequest().authenticated()
                 )
-                .addFilterBefore(new JwtAuthenticationFilter(jwtTokenProvider,customUserDetailsService), UsernamePasswordAuthenticationFilter.class);
-        return http.build();
+                .addFilterBefore(new JwtAuthenticationFilter(jwtTokenProvider, customUserDetailsService),
+                        UsernamePasswordAuthenticationFilter.class);
 
+        return http.build();
     }
 
     @Bean

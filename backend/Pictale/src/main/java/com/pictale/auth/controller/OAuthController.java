@@ -26,7 +26,7 @@ public class OAuthController {
     private final KakaoOAuthService kakaoOAuthService;
     private final UserService userService;
     @PostMapping("/kakao/login")
-    public ResponseEntity<?> kakoLogin(
+    public ResponseEntity<Object> kakoLogin(
             @RequestBody @Valid KakaoOAuthLoginRequestDto kakaoOAuthLoginRequestDto
             ){
 
@@ -52,7 +52,7 @@ public class OAuthController {
     }
 
     @PostMapping("/kakao/regist")
-    public ResponseEntity<?> kakaoUserRegist(
+    public ResponseEntity<LoginResponseDto> kakaoUserRegist(
             @RequestBody @Valid KakaoUserRegistReqeustDto kakaoUserRegistReqeustDto
             ){
         LoginResponseDto loginResponseDto = kakaoOAuthService.kakaoRegist(kakaoUserRegistReqeustDto);
