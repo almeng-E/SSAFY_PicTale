@@ -5,7 +5,7 @@ import { H4Black, Label } from "../../components/atoms/Typography.tsx";
 import "../../styles/ProfilePage.module.css";
 import ActionButton from "../../components/atoms/ActionButton.tsx";
 import { useNavigate } from 'react-router-dom';
-import { HomeButton } from '../../components/ui/HeaderButtons';
+import { HomeButton } from "../../components/ui/HeaderButtons.tsx";
 
 // 부모모드 버튼 컴포넌트
 const ParentModeButton: React.FC = () => {
@@ -15,13 +15,16 @@ const ParentModeButton: React.FC = () => {
     <button
       onClick={() => navigate("/parent-mode")}
       style={{
-            background: "none",
-            border: "none",
-            cursor: "pointer",
-            marginTop: "1rem",
+        background: "none",
+        border: "none",
+        cursor: "pointer",
+        padding: "4px",
+        display: "flex",
+        alignItems: "center",
+        height: "24px",
       }}
     >
-      <img src={ParentModeIcon} alt="부모모드" style={{ width: "200px", height: "200px" }} />
+      <img src={ParentModeIcon} alt="부모모드" style={{ width: "84px", height: "112px", objectFit: "contain" }} />
     </button>
   );
 };
@@ -37,12 +40,6 @@ type Profile = {
 };
 
 const MyProfilePage: React.FC = () => {
-  const headerRight = (
-    <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-      <ParentModeButton />
-      <HomeButton />
-    </div>
-  );
   const [profile, setProfile] = useState<Profile>({
     nickname: "별명입니다",
     name: "이름입니다",
@@ -53,6 +50,14 @@ const MyProfilePage: React.FC = () => {
     photoUrl:
       "https://d2phebdq64jyfk.cloudfront.net/media/article/45fec5cca31e4b1f816f54a9af0f0146.png", //임시 사진 URL
   });
+
+  // 헤더 오른쪽 영역 커스텀
+  const headerRight = (
+    <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+      <ParentModeButton />
+      <HomeButton />
+    </div>
+  );
 
   // 실제로는 여기서 API 호출해서 setProfile 하면 됨
   useEffect(() => {
@@ -82,14 +87,20 @@ const MyProfilePage: React.FC = () => {
   };
 
   return (
-    <MyProfileLayout pageTitle="나의 프로필" headerRight={headerRight} >
+    <MyProfileLayout
+      pageTitle={<Label>{profile.nickname} 방</Label>}
+      headerRight={
+        <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+          <ParentModeButton />
+          <HomeButton />
+        </div>
+      }
+      >
       <div style={{ padding: "2rem", textAlign: "center" }}>
-        <Label>{profile.nickname} 방</Label>
         <div
           style={{
             marginTop: "2rem",
             padding: "1rem",
-            border: "1px dashed #ccc",
             borderRadius: "8px",
             display: "flex",
             flexDirection: "row", // 가로 정렬

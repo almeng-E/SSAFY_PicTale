@@ -89,7 +89,6 @@ const MyProfilePage: React.FC = () => {
           style={{
             marginTop: "2rem",
             padding: "1rem",
-            border: "1px dashed #ccc",
             borderRadius: "8px",
             display: "flex",
             flexDirection: "row", // 가로 정렬
