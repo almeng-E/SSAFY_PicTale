@@ -2,7 +2,6 @@ package com.pictale.auth.controller;
 
 import com.pictale.auth.dto.request.KakaoOAuthLoginRequestDto;
 import com.pictale.auth.dto.request.KakaoUserRegistReqeustDto;
-import com.pictale.auth.dto.request.TokenReissueRequestDto;
 import com.pictale.auth.dto.response.KakaoLoginResponseDto;
 import com.pictale.auth.dto.response.KakaoUserInfoResponseDto;
 import com.pictale.auth.dto.response.KakaoUserRegistResponseDto;
