@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import MyProfileLayout from "../../components/layouts/MyProfileLayout";
 import ParentModeIcon from "../../assets/icons/Btn_ParentMode.svg";
 import { H4Black, Label } from "../../components/atoms/Typography.tsx";
-import "../../styles/ProfilePage.module.css";
+import styles from '../../styles/ProfilePage.module.css';
 import ActionButton from "../../components/atoms/ActionButton.tsx";
 import { useNavigate } from 'react-router-dom';
 import { HomeButton } from "../../components/ui/HeaderButtons.tsx";
@@ -163,28 +163,28 @@ const MyProfilePage: React.FC = () => {
                 />
             </div>
             {/* 텍스트 정보 */}
-            <div className="info-grid">
-              <div className="info-item" style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-                <H4Black className="label">이름: </H4Black>
-                <H4Black className="value">{profile.name}</H4Black>
+            <div className={styles.info_grid}>
+              <div className={styles.info_item}>
+                <H4Black className={styles.label}>이름: </H4Black>
+                <H4Black className={styles.value}>{profile.name}</H4Black>
               </div>
-              <div className="info-item" style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-                <H4Black className="label">친구들: </H4Black>
-                <H4Black className="value">{profile.followers.toLocaleString()} 명</H4Black>
+              <div className={styles.info_item}>
+                <H4Black className={styles.label}>친구들: </H4Black>
+                <H4Black className={styles.value}>{profile.followers.toLocaleString()} 명</H4Black>
               </div>
-              <div className="info-item" style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-                <H4Black className="label">생일: </H4Black>
-                <H4Black className="value">
+              <div className={styles.info_item}>
+                <H4Black className={styles.label}>생일: </H4Black>
+                <H4Black className={styles.value}>
                   {new Date(profile.birthday).toLocaleDateString()}
                 </H4Black>
               </div>
-              <div className="info-item" style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-                <H4Black className="label">나이: </H4Black>
-                <H4Black className="value">{profile.age} 살</H4Black>
+              <div className={styles.info_item}>
+                <H4Black className={styles.label}>나이: </H4Black>
+                <H4Black className={styles.value}>{profile.age} 살</H4Black>
               </div>
-              <div className="info-item" style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-                <H4Black className="label">내가 만든 그림책: </H4Black>
-                <H4Black className="value">{profile.posts}</H4Black>
+              <div className={styles.info_item}>
+                <H4Black className={styles.label}>내가 만든 그림책: </H4Black>
+                <H4Black className={styles.value}>{profile.posts}</H4Black>
               </div>
             </div>
           </div>

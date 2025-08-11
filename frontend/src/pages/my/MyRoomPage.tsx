@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import styles from "../../styles/MyRoomPage.module.css";
 
 // 아이콘 import
-import MyRoomBackground from "../../assets/backgrounds/ui/MyRoomBackGraound.png";
+import MyRoomBackground from "../../assets/backgrounds/ui/MyRoomBackground.svg";
 import BtnLogout from "../../assets/icons/Btn_Logout.svg";
 import BtnNotifications from "../../assets/icons/Btn_Notifications.svg";
 import BtnMyProfileMenu from "../../assets/icons/Btn_MyProfileMenu.svg";

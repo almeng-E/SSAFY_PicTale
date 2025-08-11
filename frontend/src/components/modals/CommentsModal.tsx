@@ -1,0 +1,281 @@
+// components/modals/PraiseStickerModal.tsx
+import React, { useState, useRef, useCallback } from "react";
+import styles from "../../styles/CommentsModal.module.css";
+
+interface Position {
+  x: number;
+  y: number;
+}
+
+interface Sticker {
+  id: string;
+  imageUrl: string;
+  name: string;
+}
+
+interface PlacedSticker extends Sticker {
+  position: Position;
+  tempId: string;
+}
+
+interface PraiseStickerModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  bookId: string;
+  stickerBoardImageUrl?: string;
+}
+
+// 더미 스티커 데이터 (실제로는 API에서 가져올 예정)
+const AVAILABLE_STICKERS: Sticker[] = [
+  { id: "heart", imageUrl: "/assets/stickers/heart.png", name: "하트" },
+  { id: "star", imageUrl: "/assets/stickers/star.png", name: "별" },
+  { id: "thumbsup", imageUrl: "/assets/stickers/thumbsup.png", name: "좋아요" },
+  { id: "clap", imageUrl: "/assets/stickers/clap.png", name: "박수" },
+  { id: "fire", imageUrl: "/assets/stickers/fire.png", name: "불타는" },
+  { id: "rainbow", imageUrl: "/assets/stickers/rainbow.png", name: "무지개" },
+];
+
+const PraiseStickerModal: React.FC<PraiseStickerModalProps> = ({
+  isOpen,
+  onClose,
+  bookId,
+  stickerBoardImageUrl,
+}) => {
+  const [currentView, setCurrentView] = useState<"board" | "selection">("board");
+  const [placedStickers, setPlacedStickers] = useState<PlacedSticker[]>([]);
+  const [selectedSticker, setSelectedSticker] = useState<Sticker | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragOffset, setDragOffset] = useState<Position>({ x: 0, y: 0 });
+  const stickerBoardRef = useRef<HTMLDivElement>(null);
+
+  const API_BASE = (import.meta as any).env?.VITE_API_BASE_URL?.replace(/\/$/, "") || "";
+
+  // 스티커판으로 이동
+  const goToStickerSelection = () => {
+    setCurrentView("selection");
+  };
+
+  // 스티커 선택 후 돌아가기
+  const selectStickerAndReturn = (sticker: Sticker) => {
+    setSelectedSticker(sticker);
+    setCurrentView("board");
+  };
+
+  // 스티커 배치
+  const handleBoardClick = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (!selectedSticker || !stickerBoardRef.current) return;
+
+    const rect = stickerBoardRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const newSticker: PlacedSticker = {
+      ...selectedSticker,
+      position: { x, y },
+      tempId: `temp-${Date.now()}-${Math.random()}`,
+    };
+
+    setPlacedStickers(prev => [...prev, newSticker]);
+    setSelectedSticker(null);
+  }, [selectedSticker]);
+
+  // 스티커 드래그 시작
+  const handleStickerMouseDown = (e: React.MouseEvent, sticker: PlacedSticker) => {
+    e.stopPropagation();
+    if (!stickerBoardRef.current) return;
+
+    const rect = stickerBoardRef.current.getBoundingClientRect();
+    setIsDragging(true);
+    setDragOffset({
+      x: e.clientX - rect.left - sticker.position.x,
+      y: e.clientY - rect.top - sticker.position.y,
+    });
+    setSelectedSticker(sticker);
+  };
+
+  // 스티커 드래그
+  const handleMouseMove = useCallback((e: MouseEvent) => {
+    if (!isDragging || !selectedSticker || !stickerBoardRef.current) return;
+
+    const rect = stickerBoardRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left - dragOffset.x;
+    const y = e.clientY - rect.top - dragOffset.y;
+
+    setPlacedStickers(prev =>
+      prev.map(s => 
+        s === selectedSticker 
+          ? { ...s, position: { x: Math.max(0, Math.min(x, rect.width - 60)), y: Math.max(0, Math.min(y, rect.height - 60)) } }
+          : s
+      )
+    );
+  }, [isDragging, selectedSticker, dragOffset]);
+
+  // 드래그 종료
+  const handleMouseUp = useCallback(() => {
+    setIsDragging(false);
+    setSelectedSticker(null);
+    setDragOffset({ x: 0, y: 0 });
+  }, []);
+
+  // 이벤트 리스너 등록/해제
+  React.useEffect(() => {
+    if (isDragging) {
+      document.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseup', handleMouseUp);
+      return () => {
+        document.removeEventListener('mousemove', handleMouseMove);
+        document.removeEventListener('mouseup', handleMouseUp);
+      };
+    }
+  }, [isDragging, handleMouseMove, handleMouseUp]);
+
+  // 완료 버튼 - 백엔드에 스티커 정보 전송
+  const handleComplete = async () => {
+    if (placedStickers.length === 0) {
+      alert("스티커를 먼저 붙여주세요!");
+      return;
+    }
+
+    try {
+      const stickerData = placedStickers.map(sticker => ({
+        stickerId: sticker.id,
+        x: sticker.position.x,
+        y: sticker.position.y,
+      }));
+
+      const response = await fetch(`${API_BASE}/api/v1/tales/${bookId}/stickers`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+        body: JSON.stringify({ stickers: stickerData }),
+      });
+
+      if (response.ok) {
+        alert("칭찬 스티커가 성공적으로 붙여졌습니다!");
+        onClose();
+        // 스티커판 이미지 새로고침을 위해 페이지 리로드 또는 상태 업데이트
+        window.location.reload();
+      } else {
+        throw new Error("스티커 저장에 실패했습니다.");
+      }
+    } catch (error) {
+      console.error("스티커 저장 오류:", error);
+      alert("스티커 저장 중 오류가 발생했습니다.");
+    }
+  };
+
+  const handleClose = () => {
+    setCurrentView("board");
+    setPlacedStickers([]);
+    setSelectedSticker(null);
+    onClose();
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <div className={styles.overlay}>
+      <div className={styles.modal}>
+        {currentView === "board" ? (
+          // 칭찬 스티커판 뷰
+          <>
+            <div className={styles.header}>
+              <h2>칭찬 스티커판</h2>
+              <button className={styles.backBtn} onClick={handleClose}>
+                X
+              </button>
+            </div>
+
+            <div 
+              ref={stickerBoardRef}
+              className={styles.stickerBoard} 
+              onClick={handleBoardClick}
+              style={{
+                backgroundImage: stickerBoardImageUrl ? `url(${stickerBoardImageUrl})` : 'none',
+                backgroundColor: stickerBoardImageUrl ? 'transparent' : '#f0e6ff',
+                cursor: selectedSticker ? 'crosshair' : 'default'
+              }}
+            >
+              {placedStickers.map((sticker) => (
+                <img
+                  key={sticker.tempId}
+                  src={sticker.imageUrl}
+                  alt={sticker.name}
+                  className={styles.placedSticker}
+                  style={{
+                    left: sticker.position.x,
+                    top: sticker.position.y,
+                    cursor: isDragging ? 'grabbing' : 'grab'
+                  }}
+                  onMouseDown={(e) => handleStickerMouseDown(e, sticker)}
+                  draggable={false}
+                />
+              ))}
+              
+              {selectedSticker && (
+                <div className={styles.instruction}>
+                  클릭하여 스티커를 붙여보세요!
+                </div>
+              )}
+            </div>
+
+            <div className={styles.actions}>
+              <button 
+                className={styles.stickerSelectionBtn}
+                onClick={goToStickerSelection}
+              >
+                칭찬 스티커판
+              </button>
+              <button 
+                className={styles.completeBtn}
+                onClick={handleComplete}
+                disabled={placedStickers.length === 0}
+              >
+                완료
+              </button>
+            </div>
+          </>
+        ) : (
+          // 스티커 선택 뷰
+          <>
+            <div className={styles.header}>
+              <button className={styles.backBtn} onClick={() => setCurrentView("board")}>
+                ← 뒤로가기
+              </button>
+              <h2>스티커 선택</h2>
+              <button className={styles.homeBtn} onClick={() => {}}>
+                🏠 마이룸
+              </button>
+            </div>
+
+            <div className={styles.stickerGrid}>
+              {AVAILABLE_STICKERS.map((sticker) => (
+                <button
+                  key={sticker.id}
+                  className={styles.stickerItem}
+                  onClick={() => selectStickerAndReturn(sticker)}
+                >
+                  <img src={sticker.imageUrl} alt={sticker.name} />
+                  <span>{sticker.name}</span>
+                </button>
+              ))}
+            </div>
+
+            <div className={styles.actions}>
+              <button 
+                className={styles.stickerBtn}
+                onClick={() => setCurrentView("board")}
+              >
+                스티커 붙이기
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default PraiseStickerModal;

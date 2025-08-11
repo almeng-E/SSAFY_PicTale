@@ -24,6 +24,7 @@ import BtnRemake from "../../assets/icons/Btn_Remake.svg";
 /* 모달 */
 import ConfirmDeleteModal from "../../components/modals/ConfirmDeleteModal";
 import DoneDeleteModal from "../../components/modals/DoneDeleteModal";
+import CommentsModal from "../../components/modals/CommentsModal";
 
 type TalePage = { imageUrl?: string | null; text?: string | null };
 type TaleDetail = {
@@ -33,6 +34,7 @@ type TaleDetail = {
   summary?: string;
   cover?: string | null;
   totalPages: number; // 본문 페이지 수(1..N). 0은 표지
+  stickerBoardUrl?: string; // 칭찬 스티커판 이미지 URL
 };
 
 type Variant = "community" | "myfeeds" | "bookmarks";
@@ -89,6 +91,7 @@ const BookDetailPage: React.FC = () => {
           summary: raw.taleSummary ?? raw.summary ?? "",
           cover: raw.cover ?? raw.coverImageUrl ?? null,
           totalPages: raw.totalPages ?? raw.pageCount ?? 0,
+          stickerBoardUrl: raw.stickerBoardUrl ?? null, // 스티커판 URL
         };
         if (!live) return;
         setDetail(mapped);
@@ -102,6 +105,7 @@ const BookDetailPage: React.FC = () => {
           cover:
             "https://images.unsplash.com/photo-1526312426976-593c128eea49?q=80&w=1200&auto=format&fit=crop",
           totalPages: 7,
+          stickerBoardUrl: null, // 기본값
         });
         setCurrentPage(0);
       } finally {
@@ -191,6 +195,21 @@ const BookDetailPage: React.FC = () => {
     setShowDoneDelete(false);
     // 삭제는 '내 피드'에서만 보이므로 완료 후 목록으로 복귀
     navigate("/my/feeds");
+  };
+
+  // 칭찬하기 모달 상태 추가
+  const [showCommentsModal, setShowCommentsModal] = useState(false);
+
+  // 칭찬하기 버튼 클릭 핸들러 수정
+  const handlePraiseClick = () => {
+    setShowCommentsModal(true);
+  };
+
+  // 칭찬 스티커 모달 닫기 핸들러
+  const handleClosePraiseStickerModal = () => {
+    setShowPraiseStickerModal(false);
+    // 스티커가 추가된 후 데이터를 새로고침하려면 여기에 추가 로직 작성
+    // 예: detail 데이터 다시 fetch
   };
 
   // ---------- 헤더 오른쪽 (variant 별) ----------
@@ -316,7 +335,7 @@ const BookDetailPage: React.FC = () => {
               />
             </button>
           )}
-          <button className={styles.iconBtn} aria-label="칭찬하기" onClick={() => {}}>
+          <button className={styles.iconBtn} aria-label="칭찬하기" onClick={() => setShowCommentsModal(true)}>
             <img src={BtnComments} alt="칭찬하기" width={82} height={82} />
           </button>
         </div>
@@ -347,6 +366,14 @@ const BookDetailPage: React.FC = () => {
         onConfirm={onConfirmDelete}
       />
       <DoneDeleteModal isOpen={showDoneDelete} onClose={onCloseDoneDelete} />
+
+      {/* 칭찬하기 모달 */}
+      <CommentsModal
+        isOpen={showCommentsModal}
+        onClose={() => setShowCommentsModal(false)}
+        bookId={String(detail?.taleId)}
+        stickerBoardImageUrl={detail?.stickerBoardUrl}
+      />
     </>
   );
 };
