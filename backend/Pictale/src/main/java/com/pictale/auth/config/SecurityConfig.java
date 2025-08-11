@@ -127,6 +127,8 @@ public class SecurityConfig {
 
                         // 기본: 그 외 요청은 인증 필요
                         .anyRequest().authenticated()
+
+
                 )
                 .addFilterBefore(new JwtAuthenticationFilter(jwtTokenProvider, customUserDetailsService),
                         UsernamePasswordAuthenticationFilter.class);
