@@ -98,4 +98,9 @@ public class Tale {
 
     public void updateCustomCover(String path) { this.customCover = path; }
 
+
+    public void updateReactionImagePath(String outputPath) {
+        this.reactionImg = outputPath;
+    }
+
 }
