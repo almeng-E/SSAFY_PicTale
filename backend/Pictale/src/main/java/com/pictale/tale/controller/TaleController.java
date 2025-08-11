@@ -79,7 +79,7 @@ public class TaleController {
             }
     )
     @Parameters({
-            @Parameter(name = "sort", description = "정렬 기준(popular|recent)", example = "popular"),
+            @Parameter(name = "sort", description = "정렬 기준(popular|latest)", example = "popular"),
             @Parameter(name = "subject_id", description = "주제 ID(0이면 전체)", example = "0"),
             @Parameter(name = "page", description = "페이지(1부터 시작)", example = "1"),
             @Parameter(name = "size", description = "페이지 크기", example = "4")
