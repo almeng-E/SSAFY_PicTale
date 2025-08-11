@@ -99,49 +99,260 @@ const CreateScenarioPage: React.FC = () => {
       leftSidebar={leftSidebarContent}
       rightSidebar={rightSidebarContent}
     >
+      {" "}
+      <div style={{ textAlign: "center", color: "#666" }}>
+        <strong>주제:</strong> {currentBook!.subject.label} |{" "}
+        <strong>배경:</strong> {currentBook!.background.place_name_kr} |{" "}
+        <strong>시간대:</strong> {currentBook!.timeline.text}
+        <br />
+        <span style={{ fontSize: "0.9rem" }}>
+          <strong>진행상황:</strong> {progress.totalPages}페이지 중{" "}
+          {progress.completedPages}페이지 완성 ({progress.completedSentences}
+          문장 작성됨)
+        </span>
+      </div>
+      {/* 2x2 그리드 컨테이너 */}
       <div
         style={{
-          position: "relative",
+          display: "grid",
+          gridTemplateColumns: "80px 1fr", // 얇은 leftSidebar + 메인 영역
+          gridTemplateRows: "60px 1fr", // 얇은 헤더 + 메인 영역
           width: "100%",
-          height: "100%",
-          overflow: "hidden",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
+          // height: "100%",
+          // gap: "8px",
         }}
       >
-        {/* 중앙 컬럼: 헤더 + 메인 콘텐츠 */}
+        {/* 그리드 셀 1: 좌상단 (빈 공간 또는 로고) */}
         <div
           style={{
+            gridColumn: "1",
+            gridRow: "1",
+            backgroundColor: "rgba(0, 123, 255, 0.1)",
             display: "flex",
-            flexDirection: "column",
             alignItems: "center",
-            justifyContent: "flex-start",
-            width: "100%",
-            height: "100%",
+            justifyContent: "center",
+            borderRadius: "4px",
+            fontSize: "0.8rem",
+            color: "#666",
+          }}
+        ></div>
+
+        {/* 그리드 셀 2: 상단 헤더 */}
+        <div
+          style={{
+            gridColumn: "2",
+            gridRow: "1",
+            backgroundColor: "rgba(102, 102, 102, 0.1)",
+            // padding: "0.5rem 1rem",
+            display: "flex",
+            alignItems: "end",
+            justifyContent: "space-between",
+            borderRadius: "4px",
             gap: "1rem",
           }}
         >
-          {/* 헤더: 책 정보 */}
-          <div
-            style={{
-              textAlign: "center",
-              color: "#666",
-              padding: "0.5rem 1rem",
-            }}
-          >
-            <h3>
-              <strong>주제:</strong> {currentBook!.subject.label} |
-              <strong> 배경:</strong> {currentBook!.background.place_name_kr} |
-              <strong> 시간대:</strong> {currentBook!.timeline.text}
-            </h3>
-            <p>
-              <strong>진행상황:</strong> {progress.totalPages}페이지 중{" "}
-              {progress.completedPages}페이지 완성 (
-              {progress.completedSentences}문장 작성됨)
-            </p>
+          {/* 페이지 & 문장 관리 버튼들 */}
+          <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
+            <button
+              onClick={handlers.addPage}
+              style={{
+                padding: "0.5rem 1rem",
+                fontSize: "0.9rem",
+                backgroundColor: "#007bff",
+                color: "white",
+                border: "none",
+                borderRadius: "4px",
+                cursor: "pointer",
+              }}
+            >
+              ➕ 페이지
+            </button>
+
+            <button
+              onClick={handlers.addSentence}
+              disabled={!currentPage}
+              style={{
+                padding: "0.5rem 1rem",
+                fontSize: "0.9rem",
+                backgroundColor: currentPage ? "#28a745" : "#6c757d",
+                color: "white",
+                border: "none",
+                borderRadius: "4px",
+                cursor: currentPage ? "pointer" : "not-allowed",
+              }}
+            >
+              ✏️ 문장
+            </button>
           </div>
 
+          {/* 책 완성 버튼 */}
+          <button
+            onClick={handlers.completeBook}
+            style={{
+              padding: "0.5rem 1.5rem",
+              fontSize: "0.9rem",
+              backgroundColor: "#28a745",
+              color: "white",
+              border: "none",
+              borderRadius: "4px",
+              cursor: "pointer",
+              fontWeight: "bold",
+            }}
+          >
+            📚 완성
+          </button>
+        </div>
+
+        {/* 그리드 셀 3: 좌측 사이드바 */}
+        <div
+          style={{
+            gridColumn: "1",
+            gridRow: "2",
+            backgroundColor: "rgba(255, 193, 7, 0.1)",
+            // padding: "0.5rem",
+            borderRadius: "4px",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "end",
+            gap: "0.5rem",
+          }}
+        >
+          {/* 배경 선택 버튼 (추가) */}
+          <button
+            style={{
+              width: "60px",
+              height: "40px",
+              fontSize: "0.7rem",
+              backgroundColor: "#6c757d",
+              color: "white",
+              border: "none",
+              borderRadius: "4px",
+              cursor: "pointer",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "2px",
+            }}
+          >
+            🖼️
+            <span style={{ fontSize: "0.6rem" }}>배경</span>
+          </button>
+
+          {/* 등장인물 선택 */}
+          <button
+            onClick={() => handlers.startWordSelection("character")}
+            disabled={!selectedSentenceId}
+            style={{
+              width: "60px",
+              height: "40px",
+              fontSize: "0.7rem",
+              backgroundColor: selectedSentenceId ? "#e74c3c" : "#bdc3c7",
+              color: "white",
+              border: "none",
+              borderRadius: "4px",
+              cursor: selectedSentenceId ? "pointer" : "not-allowed",
+              opacity: selectedSentenceId ? 1 : 0.6,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "2px",
+            }}
+          >
+            👤
+            <span style={{ fontSize: "0.6rem" }}>인물</span>
+          </button>
+
+          {/* 사물 선택 */}
+          <button
+            onClick={() => handlers.startWordSelection("object")}
+            disabled={!selectedSentenceId}
+            style={{
+              width: "60px",
+              height: "40px",
+              fontSize: "0.7rem",
+              backgroundColor: selectedSentenceId ? "#3498db" : "#bdc3c7",
+              color: "white",
+              border: "none",
+              borderRadius: "4px",
+              cursor: selectedSentenceId ? "pointer" : "not-allowed",
+              opacity: selectedSentenceId ? 1 : 0.6,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "2px",
+            }}
+          >
+            📦
+            <span style={{ fontSize: "0.6rem" }}>사물</span>
+          </button>
+
+          {/* 감정 선택 */}
+          <button
+            onClick={() => handlers.startWordSelection("emotion")}
+            disabled={!selectedSentenceId}
+            style={{
+              width: "60px",
+              height: "40px",
+              fontSize: "0.7rem",
+              backgroundColor: selectedSentenceId ? "#9b59b6" : "#bdc3c7",
+              color: "white",
+              border: "none",
+              borderRadius: "4px",
+              cursor: selectedSentenceId ? "pointer" : "not-allowed",
+              opacity: selectedSentenceId ? 1 : 0.6,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "2px",
+            }}
+          >
+            😊
+            <span style={{ fontSize: "0.6rem" }}>감정</span>
+          </button>
+
+          {/* 행동 선택 */}
+          <button
+            onClick={() => handlers.startWordSelection("action")}
+            disabled={!selectedSentenceId}
+            style={{
+              width: "60px",
+              height: "40px",
+              fontSize: "0.7rem",
+              backgroundColor: selectedSentenceId ? "#f39c12" : "#bdc3c7",
+              color: "white",
+              border: "none",
+              borderRadius: "4px",
+              cursor: selectedSentenceId ? "pointer" : "not-allowed",
+              opacity: selectedSentenceId ? 1 : 0.6,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "2px",
+            }}
+          >
+            🏃
+            <span style={{ fontSize: "0.6rem" }}>행동</span>
+          </button>
+        </div>
+
+        {/* 그리드 셀 4: 메인 콘텐츠 영역 A */}
+        <div
+          style={{
+            gridColumn: "2",
+            gridRow: "2",
+            position: "relative",
+            overflow: "hidden",
+            // display: "flex",
+            // alignItems: "center",
+            // justifyContent: "center",
+            borderRadius: "4px",
+          }}
+        >
           {/* 메인 콘텐츠 배경 래퍼 */}
           <div
             style={{
@@ -416,200 +627,6 @@ const CreateScenarioPage: React.FC = () => {
                       )}
                     </div>
                   )}
-
-                  {/* 버튼 그룹 1: 페이지/문장 관리 */}
-                  <div
-                    style={{
-                      marginBottom: "2rem",
-                      padding: "1.5rem",
-                      border: "2px solid #007bff",
-                      borderRadius: "8px",
-                      backgroundColor: "#f0f8ff",
-                    }}
-                  >
-                    <h3>📝 페이지 & 문장 관리</h3>
-                    <div
-                      style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}
-                    >
-                      <button
-                        onClick={handlers.addPage}
-                        style={{
-                          padding: "1rem 1.5rem",
-                          fontSize: "1rem",
-                          backgroundColor: "#007bff",
-                          color: "white",
-                          border: "none",
-                          borderRadius: "6px",
-                          cursor: "pointer",
-                        }}
-                      >
-                        ➕ 새 페이지 추가
-                      </button>
-
-                      <button
-                        onClick={handlers.addSentence}
-                        disabled={!currentPage}
-                        style={{
-                          padding: "1rem 1.5rem",
-                          fontSize: "1rem",
-                          backgroundColor: currentPage ? "#28a745" : "#6c757d",
-                          color: "white",
-                          border: "none",
-                          borderRadius: "6px",
-                          cursor: currentPage ? "pointer" : "not-allowed",
-                        }}
-                      >
-                        ✏️ 문장 추가
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* 버튼 그룹 2: 단어 선택 */}
-                  <div
-                    style={{
-                      marginBottom: "2rem",
-                      padding: "1.5rem",
-                      border: "2px solid #fd7e14",
-                      borderRadius: "8px",
-                      backgroundColor: "#fff8f0",
-                    }}
-                  >
-                    <h3>🎭 단어 선택 (문장 완성용)</h3>
-                    <p style={{ color: "#666", marginBottom: "1rem" }}>
-                      {selectedSentenceId
-                        ? "선택된 문장에 특별한 단어를 추가하세요"
-                        : "먼저 위에서 문장을 선택한 후 단어를 추가하세요"}
-                    </p>
-                    {!selectedSentenceId && (
-                      <div
-                        style={{
-                          padding: "0.8rem",
-                          marginBottom: "1rem",
-                          backgroundColor: "#fff3cd",
-                          border: "1px solid #ffeaa7",
-                          borderRadius: "6px",
-                          fontSize: "0.9rem",
-                        }}
-                      >
-                        ⚠️ 문장을 먼저 선택해주세요!
-                      </div>
-                    )}
-                    <div
-                      style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}
-                    >
-                      <button
-                        onClick={() => handlers.startWordSelection("character")}
-                        disabled={!selectedSentenceId}
-                        style={{
-                          padding: "1rem 1.5rem",
-                          fontSize: "1rem",
-                          backgroundColor: selectedSentenceId
-                            ? "#e74c3c"
-                            : "#bdc3c7",
-                          color: "white",
-                          border: "none",
-                          borderRadius: "6px",
-                          cursor: selectedSentenceId
-                            ? "pointer"
-                            : "not-allowed",
-                          opacity: selectedSentenceId ? 1 : 0.6,
-                        }}
-                      >
-                        👤 등장인물 선택
-                      </button>
-
-                      <button
-                        onClick={() => handlers.startWordSelection("object")}
-                        disabled={!selectedSentenceId}
-                        style={{
-                          padding: "1rem 1.5rem",
-                          fontSize: "1rem",
-                          backgroundColor: selectedSentenceId
-                            ? "#3498db"
-                            : "#bdc3c7",
-                          color: "white",
-                          border: "none",
-                          borderRadius: "6px",
-                          cursor: selectedSentenceId
-                            ? "pointer"
-                            : "not-allowed",
-                          opacity: selectedSentenceId ? 1 : 0.6,
-                        }}
-                      >
-                        📦 사물 선택
-                      </button>
-
-                      <button
-                        onClick={() => handlers.startWordSelection("emotion")}
-                        disabled={!selectedSentenceId}
-                        style={{
-                          padding: "1rem 1.5rem",
-                          fontSize: "1rem",
-                          backgroundColor: selectedSentenceId
-                            ? "#9b59b6"
-                            : "#bdc3c7",
-                          color: "white",
-                          border: "none",
-                          borderRadius: "6px",
-                          cursor: selectedSentenceId
-                            ? "pointer"
-                            : "not-allowed",
-                          opacity: selectedSentenceId ? 1 : 0.6,
-                        }}
-                      >
-                        😊 감정 선택
-                      </button>
-
-                      <button
-                        onClick={() => handlers.startWordSelection("action")}
-                        disabled={!selectedSentenceId}
-                        style={{
-                          padding: "1rem 1.5rem",
-                          fontSize: "1rem",
-                          backgroundColor: selectedSentenceId
-                            ? "#f39c12"
-                            : "#bdc3c7",
-                          color: "white",
-                          border: "none",
-                          borderRadius: "6px",
-                          cursor: selectedSentenceId
-                            ? "pointer"
-                            : "not-allowed",
-                          opacity: selectedSentenceId ? 1 : 0.6,
-                        }}
-                      >
-                        🏃 행동 선택
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* 버튼 그룹 3: 책 완성 */}
-                  <div
-                    style={{
-                      padding: "1.5rem",
-                      border: "2px solid #28a745",
-                      borderRadius: "8px",
-                      backgroundColor: "#f0fff4",
-                      textAlign: "center",
-                    }}
-                  >
-                    <h3>🎯 책 마무리</h3>
-                    <button
-                      onClick={handlers.completeBook}
-                      style={{
-                        padding: "1.5rem 3rem",
-                        fontSize: "1.2rem",
-                        backgroundColor: "#28a745",
-                        color: "white",
-                        border: "none",
-                        borderRadius: "8px",
-                        cursor: "pointer",
-                        fontWeight: "bold",
-                      }}
-                    >
-                      📚 책 완성하기
-                    </button>
-                  </div>
 
                   {/* 디버그 정보 */}
                   <div
