@@ -26,9 +26,34 @@
   position: absolute;
   left: 700px;
   top: 240px;
-  display: grid;
-  grid-template-columns: repeat(2, 220px);
-  gap: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+.info_item {
+  display: flex;
+  flex-direction: row;     /* 가로 정렬 */
+  align-items: center;     /* 세로 중앙 정렬 */
+  gap: 12px;              /* label과 value 사이 간격 */
+  min-width: 300px;       /* 최소 너비 설정 */
+}
+
+.info_item .label,
+.info_item .value {
+  font-size: 32pt !important;  /* 기본 글씨 크기 유지 */
+  line-height: inherit !important;  /* 기본 줄 높이 유지 */
+}
+
+.info_item .label {
+  flex-shrink: 0;         /* label 너비 고정 */
+  white-space: nowrap;    /* label 텍스트 줄바꿈 방지 */
+}
+
+.info_item .value {
+  flex: 1;               /* 남은 공간 모두 차지 */
+  text-align: left;      /* value 텍스트 왼쪽 정렬 */
 }
 
 .info-item {
@@ -41,6 +66,9 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
 .label {
