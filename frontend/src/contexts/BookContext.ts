@@ -72,6 +72,17 @@ export interface BookContextType {
   ) => void;
   deleteWord: (pageId: string, sentenceId: string, wordId: string) => void;
 
+  // 페이지별 배경 관리
+  setPageBackground: (
+    pageId: string,
+    background: BackgroundOption,
+    timeline: TimelineOption
+  ) => void;
+  getPageBackground: (pageId: string) => {
+    background?: BackgroundOption;
+    timeline?: TimelineOption;
+  };
+
   // 유틸리티
   clearBook: () => void;
   getBookProgress: () => {

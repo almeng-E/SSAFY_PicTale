@@ -103,6 +103,19 @@ export const useCreateScenario = () => {
       navigate("/story/create/cover");
     },
 
+    startPageBackgroundSelection: () => {
+      if (!currentPage) {
+        alert("현재 페이지를 찾을 수 없습니다!");
+        return;
+      }
+
+      // 페이지별 배경 선택 시작
+      selection.startPageBackgroundSelection(currentPage.id, "/story/create");
+
+      // 배경 선택 페이지로 이동
+      navigate("/story/select/background");
+    },
+
     redirectToSelection: () => {
       navigate("/story/select/subject");
     },

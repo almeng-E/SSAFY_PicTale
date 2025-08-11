@@ -3,12 +3,17 @@ import { useNavigate } from "react-router-dom";
 import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
 import { useSelection } from "../../../hooks/useSelection";
+import { useBook } from "../../../hooks/useBook";
 import { getStoryImageWithTimeline } from "../../../data/storyImages";
 import NavArrowButton from "../../../components/atoms/NavArrowButton";
 
 const SelectTimelinePage: React.FC = () => {
   const navigate = useNavigate();
   const selection = useSelection();
+  const book = useBook();
+
+  // 페이지별 배경 선택 모드인지 확인
+  const isPageBackgroundMode = !!selection.state.pendingPageBackgroundSelection;
 
   // 현재 선택된 배경 가져오기
   const currentBackground = selection.state.currentSelections.background;
@@ -53,12 +58,36 @@ const SelectTimelinePage: React.FC = () => {
       // 배경 이미지의 시간대 설정 (noon/night)
       const backgroundTimelineType = timelineText === "낮" ? "noon" : "night";
       selection.setBackgroundTimeline(backgroundTimelineType);
+
+      // 페이지별 배경 선택 모드라면 해당 페이지에 배경 설정 후 복귀
+      if (isPageBackgroundMode) {
+        const pendingSelection = selection.state.pendingPageBackgroundSelection;
+        const selectedBackground = selection.state.currentSelections.background;
+
+        if (pendingSelection && selectedBackground) {
+          // 페이지에 배경과 시간대 설정
+          book.setPageBackground(pendingSelection.pageId, selectedBackground, {
+            id: selectedTimeline.id,
+            text: selectedTimeline.text,
+            emoji: selectedTimeline.emoji,
+            backgroundColor: selectedTimeline.backgroundColor,
+          });
+
+          // 페이지별 배경 선택 완료
+          selection.completePageBackgroundSelection();
+
+          // 원래 페이지로 복귀
+          navigate(pendingSelection.returnPath);
+          return;
+        }
+      }
     }
-    // 선택 즉시 다음 단계로 이동
+
+    // 일반 모드에서는 책 생성 페이지로 이동
     navigate("/story/create");
   }; // 이전 단계로 이동 (배경 선택)
 
-  // 좌측 사이드바 - 이전 페이지 이동
+  // 좌측 사이드바 - 페이지 배경 모드에서는 배경 선택으로, 일반 모드에서는 배경 선택으로
   const leftSidebarContent = (
     <div
       style={{
@@ -72,8 +101,8 @@ const SelectTimelinePage: React.FC = () => {
     </div>
   );
 
-  // 우측 사이드바 - 다음 페이지 이동
-  const rightSidebarContent = (
+  // 우측 사이드바 - 페이지 배경 모드에서는 숨김, 일반 모드에서는 다음 페이지 이동
+  const rightSidebarContent = isPageBackgroundMode ? undefined : (
     <div
       style={{
         height: "100%",

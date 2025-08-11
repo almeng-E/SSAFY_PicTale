@@ -11,6 +11,9 @@ const SelectBackgroundPage: React.FC = () => {
   const navigate = useNavigate();
   const selection = useSelection();
 
+  // 페이지별 배경 선택 모드인지 확인
+  const isPageBackgroundMode = !!selection.state.pendingPageBackgroundSelection;
+
   // 선택된 subject_id에 따라 배경 필터링
   const filteredBackgrounds = React.useMemo(() => {
     const currentSubject = selection.state.currentSelections.subject;
@@ -22,7 +25,7 @@ const SelectBackgroundPage: React.FC = () => {
     );
   }, [selection.state.currentSelections.subject]);
 
-  // 배경 선택 핸들러 - 상태 저장만
+  // 배경 선택 핸들러 - 상태 저장 후 시간대 선택으로 이동
   const handleBackgroundSelect = (backgroundName: string) => {
     const selectedBackground = filteredBackgrounds.find(
       (b) => b.place_name_kr === backgroundName
@@ -30,14 +33,14 @@ const SelectBackgroundPage: React.FC = () => {
     if (selectedBackground) {
       // BackgroundData 구조 그대로 사용
       selection.setBackground(selectedBackground);
+      // 선택 후 시간대 선택으로 이동
+      navigate("/story/select/timeline");
     }
-    // 선택 즉시 다음 단계로 이동
-    navigate("/story/select/timeline");
   }; // 이전 단계로 이동 (주제 선택)
   // NavArrowButton으로 사이드 이동 처리
 
-  // 좌측 사이드바 - 이전 페이지 이동
-  const leftSidebarContent = (
+  // 좌측 사이드바 - 페이지 배경 모드에서는 숨김, 일반 모드에서는 이전 페이지
+  const leftSidebarContent = isPageBackgroundMode ? undefined : (
     <div
       style={{
         height: "100%",
