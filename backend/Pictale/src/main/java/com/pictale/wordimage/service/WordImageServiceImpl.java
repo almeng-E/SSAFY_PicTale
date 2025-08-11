@@ -79,7 +79,7 @@ public class WordImageServiceImpl implements WordImageService {
         try {
             uploadResp = imageService.uploadImage(file, FileType.WORD);
         } catch (Exception e) {
-            throw new AiException("이미지 업로드에 실패했습니다.", e);
+            throw new NotFoundException(ErrorCode.IMAGE_UPLOAD_ERROR);
         }
 
         User user = userRepository.findByEmail(userEmail)
