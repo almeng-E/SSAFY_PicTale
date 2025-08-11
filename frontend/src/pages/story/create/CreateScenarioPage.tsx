@@ -1,7 +1,9 @@
 import React from "react";
 import CreateScenarioLayout from "../../../components/layouts/StoryCreateScenarioLayout";
 import NavArrowButton from "../../../components/atoms/NavArrowButton";
+import ScrollFadeContainer from "../../../components/ui/ScrollFadeContainer";
 import { useCreateScenario } from "../../../hooks/useCreateScenario";
+import { getStoryImageWithTimeline } from "../../../data/storyImages";
 import CreateBookBgUrl from "../../../assets/backgrounds/ui/CreateBookBg.svg?url";
 
 // 버튼 이미지 imports
@@ -25,7 +27,6 @@ const CreateScenarioPage: React.FC = () => {
     canGoPrevious,
     canGoNext,
     handlers,
-    debugInfo,
   } = useCreateScenario();
 
   // 기본 선택사항이 없으면 선택 페이지로 리다이렉트
@@ -68,7 +69,7 @@ const CreateScenarioPage: React.FC = () => {
   }
 
   // 네비게이션 사이드바
-  const leftSidebarContent = (
+  const leftSidebarContent = canGoPrevious ? (
     <div
       style={{
         height: "100%",
@@ -84,9 +85,9 @@ const CreateScenarioPage: React.FC = () => {
         disabled={!canGoPrevious}
       />
     </div>
-  );
+  ) : null;
 
-  const rightSidebarContent = (
+  const rightSidebarContent = canGoNext ? (
     <div
       style={{
         height: "100%",
@@ -102,7 +103,7 @@ const CreateScenarioPage: React.FC = () => {
         disabled={!canGoNext}
       />
     </div>
-  );
+  ) : null;
 
   return (
     <CreateScenarioLayout
@@ -378,7 +379,7 @@ const CreateScenarioPage: React.FC = () => {
               maxHeight: "85vh",
             }}
           >
-            {/* 배경 이미지 */}
+            {/* 책 이미지 */}
             <img
               src={CreateBookBgUrl}
               alt=""
@@ -414,15 +415,50 @@ const CreateScenarioPage: React.FC = () => {
               <div
                 style={{
                   height: "calc(100% - 5vh)",
-                  overflowY: "auto",
+                  display: "flex",
+                  flexDirection: "column",
                   WebkitOverflowScrolling: "touch",
                 }}
               >
+                {/* 고정 영역 - 페이지 제목과 정보 */}
                 <div
                   style={{
-                    padding: "1.5rem",
+                    padding: "1.5rem 1.5rem 0 1.5rem",
                     maxWidth: "800px",
                     margin: "0 auto",
+                    width: "100%",
+                    flexShrink: 0, // 고정 크기 유지
+                  }}
+                >
+                  {/* 페이지 제목과 정보 */}
+                  <div style={{ textAlign: "center", marginBottom: "1rem" }}>
+                    <h3 style={{ margin: "0 0 0.5rem 0" }}>
+                      📄 {currentPage?.pageNumber}페이지
+                    </h3>
+                    <p
+                      style={{
+                        margin: "0",
+                        fontSize: "0.9rem",
+                        color: "#666",
+                      }}
+                    >
+                      <strong>문장 수:</strong>{" "}
+                      {currentPage?.sentences.length || 0}개 |{" "}
+                      <strong>전체:</strong> {currentBook!.pages.length}
+                      페이지
+                    </p>
+                  </div>
+                </div>
+
+                {/* 스크롤 가능 영역 - 현재 페이지 정보부터 */}
+                <ScrollFadeContainer
+                  maxHeight="45vh"
+                  style={{
+                    flex: 1,
+                    padding: "0 1.5rem 1.5rem 1.5rem",
+                    maxWidth: "800px",
+                    margin: "0 auto",
+                    width: "100%",
                   }}
                 >
                   {/* 현재 페이지 정보 */}
@@ -434,95 +470,67 @@ const CreateScenarioPage: React.FC = () => {
                         border: "2px solid #e0e0e0",
                         borderRadius: "8px",
                         backgroundColor: "#f8f9fa",
+                        // 현재 페이지의 배경 이미지 적용
+                        backgroundImage: (() => {
+                          const currentBackground =
+                            currentPage.background || currentBook?.background;
+                          const currentTimeline =
+                            currentPage.timeline || currentBook?.timeline;
+                          if (currentBackground && currentTimeline) {
+                            const backgroundImageUrl =
+                              getStoryImageWithTimeline(
+                                currentBackground.place_name,
+                                currentTimeline.text === "낮" ? "noon" : "night"
+                              );
+                            return `linear-gradient(rgba(248, 249, 250, 0.2), rgba(248, 249, 250, 0.6)), url("${backgroundImageUrl}")`;
+                          }
+                          return "none";
+                        })(),
+                        backgroundSize: "contain",
+                        backgroundPosition: "top",
+                        // backgroundRepeat: "no-repeat",
                       }}
                     >
-                      {/* 페이지 제목과 정보 */}
-                      <div
-                        style={{ textAlign: "center", marginBottom: "1rem" }}
-                      >
-                        <h3 style={{ margin: "0 0 0.5rem 0" }}>
-                          📄 {currentPage.pageNumber}페이지
-                        </h3>
-                        <p
-                          style={{
-                            margin: "0",
-                            fontSize: "0.9rem",
-                            color: "#666",
-                          }}
-                        >
-                          <strong>문장 수:</strong>{" "}
-                          {currentPage.sentences.length}개 |{" "}
-                          <strong>전체:</strong> {currentBook!.pages.length}
-                          페이지
-                        </p>
-                      </div>
-
                       {/* 문장 목록 */}
                       {currentPage.sentences.length > 0 && (
                         <div style={{ marginTop: "1rem" }}>
-                          <h4>작성된 문장들:</h4>
-                          <p
-                            style={{
-                              fontSize: "0.8rem",
-                              color: "#666",
-                              marginBottom: "1rem",
-                            }}
-                          >
-                            💡 문장을 클릭하여 선택한 후 단어를 추가할 수
-                            있습니다
-                            <br />
-                            🗑️ 추가된 단어를 클릭하면 삭제할 수 있습니다
-                          </p>
-                          {currentPage.sentences.map((sentence) => (
+                          {currentPage.sentences.map((sentence, index) => (
                             <div
                               key={sentence.id}
                               onClick={() =>
                                 handlers.selectSentence(sentence.id)
                               }
                               style={{
-                                padding: "0.8rem",
-                                margin: "0.5rem 0",
-                                backgroundColor: "white",
-                                borderRadius: "4px",
+                                padding: "1.2rem",
+                                margin: "0.8rem 0",
+                                minHeight: "120px",
+                                backgroundColor:
+                                  selectedSentenceId === sentence.id
+                                    ? "rgba(255, 255, 255, 0.5)"
+                                    : "rgba(255, 255, 255, 0.2)",
+                                borderRadius: "8px",
                                 border:
                                   selectedSentenceId === sentence.id
-                                    ? "2px solid #9b59b6"
-                                    : "1px solid #ddd",
+                                    ? "3px solid #9b59b6"
+                                    : "1px solid rgba(221, 221, 221, 0.6)",
                                 cursor: "pointer",
                                 transition: "all 0.2s ease",
                                 boxShadow:
                                   selectedSentenceId === sentence.id
-                                    ? "0 2px 8px rgba(155, 89, 182, 0.2)"
-                                    : "none",
+                                    ? "0 2px 8px hsla(283, 39%, 53%, 0.20)"
+                                    : "0 1px 3px rgba(0, 0, 0, 0.1)",
                               }}
                             >
+                              {/* 문장 번호 표시 */}
                               <div
                                 style={{
-                                  display: "flex",
-                                  justifyContent: "space-between",
-                                  alignItems: "center",
+                                  fontSize: "0.9rem",
+                                  fontWeight: "600",
+                                  color: "#666",
+                                  marginBottom: "0.8rem",
                                 }}
                               >
-                                <div
-                                  style={{
-                                    position: "relative",
-                                    width: "100%",
-                                    height: "100%",
-                                  }}
-                                ></div>
-                                <span
-                                  style={{
-                                    fontSize: "0.8rem",
-                                    color: sentence.isComplete
-                                      ? "green"
-                                      : "orange",
-                                    fontWeight: "bold",
-                                  }}
-                                >
-                                  {sentence.isComplete
-                                    ? "✅ 완성"
-                                    : "⏳ 작성중"}
-                                </span>
+                                {index + 1}번 문장
                               </div>
 
                               {/* 단어 표시 영역 */}
@@ -623,9 +631,9 @@ const CreateScenarioPage: React.FC = () => {
                             textAlign: "center",
                             padding: "2rem",
                             color: "#666",
-                            backgroundColor: "white",
+                            backgroundColor: "rgba(248, 249, 250, 0.5)",
                             borderRadius: "8px",
-                            border: "2px dashed #ddd",
+                            border: "2px solid #ddd",
                           }}
                         >
                           <p style={{ margin: "0", fontSize: "1.1rem" }}>
@@ -643,38 +651,7 @@ const CreateScenarioPage: React.FC = () => {
                       )}
                     </div>
                   )}
-
-                  {/* 디버그 정보 */}
-                  <div
-                    style={{
-                      marginTop: "2rem",
-                      padding: "1rem",
-                      backgroundColor: "#f8f9fa",
-                      borderRadius: "4px",
-                      fontSize: "0.9rem",
-                      color: "#666",
-                    }}
-                  >
-                    <h4>🔧 개발 정보</h4>
-                    <p>
-                      <strong>현재 책 ID:</strong> {debugInfo.currentBookId}
-                    </p>
-                    <p>
-                      <strong>현재 페이지 ID:</strong>{" "}
-                      {debugInfo.currentPageId || "없음"}
-                    </p>
-                    <p>
-                      <strong>생성 중:</strong>{" "}
-                      {debugInfo.isCreating ? "예" : "아니오"}
-                    </p>
-                    <p>
-                      <strong>선택 대기 중:</strong>{" "}
-                      {debugInfo.pendingWordSelection
-                        ? `${debugInfo.pendingWordSelection.wordType} 선택 중`
-                        : "없음"}
-                    </p>
-                  </div>
-                </div>
+                </ScrollFadeContainer>
               </div>
             </div>
           </div>

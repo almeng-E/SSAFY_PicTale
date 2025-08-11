@@ -2,10 +2,10 @@ import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
+import ScrollFadeContainer from "../../../components/ui/ScrollFadeContainer";
 import { useSelection } from "../../../hooks/useSelection";
 import { useBook } from "../../../hooks/useBook";
 import { OBJECTS, applyUIProps } from "../../../data";
-import NavArrowButton from "../../../components/atoms/NavArrowButton";
 
 const SelectObjectPage: React.FC = () => {
   const navigate = useNavigate();
@@ -44,55 +44,21 @@ const SelectObjectPage: React.FC = () => {
     }
   };
 
-  // 좌측/우측 사이드바 버튼
-  const leftSidebarContent = (
-    <div style={{ padding: "1rem", textAlign: "center" }}>
-      <NavArrowButton variant="prev" to="/story/select/character" />
-    </div>
-  );
-
-  const rightSidebarContent = (
-    <div style={{ padding: "1rem", textAlign: "center" }}>
-      <NavArrowButton variant="next" to="/story/select/emotion" />
-    </div>
-  );
-
   return (
-    <MakeStoryLayout
-      pageTitle="사물을 선택해주세요"
-      leftSidebar={leftSidebarContent}
-      rightSidebar={rightSidebarContent}
-    >
-      <div style={{ padding: "2rem", textAlign: "center" }}>
-        <h1>사물 선택</h1>
-        <p>이야기에 등장할 중요한 사물을 선택해주세요!</p>
-
-        {/* 현재까지의 선택 상태 요약 표시 */}
-        {selection.getSelectionsSummary().length > 0 && (
-          <div
-            style={{
-              marginBottom: "1rem",
-              padding: "1rem",
-              backgroundColor: "#f0f8ff",
-              borderRadius: "10px",
-              fontSize: "0.9rem",
-              color: "#333",
-            }}
-          >
-            <strong>현재 선택:</strong>
-            <ul
-              style={{
-                margin: "0.5rem 0 0 0",
-                padding: "0",
-                listStyle: "none",
-              }}
-            >
-              {selection.getSelectionsSummary().map((item, index) => (
-                <li key={index}>• {item}</li>
-              ))}
-            </ul>
-          </div>
-        )}
+    <MakeStoryLayout pageTitle="사물을 선택해주세요">
+      <div
+        style={{
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          padding: "2rem",
+          textAlign: "center",
+        }}
+      >
+        {/* 설명: 상단 고정 */}
+        <h3 style={{ margin: 0, paddingBottom: "1rem" }}>
+          이야기에 등장할 중요한 사물을 선택해주세요!
+        </h3>
 
         {/* 현재 선택된 사물 표시 */}
         {selection.state.currentSelections.object && (
@@ -112,81 +78,40 @@ const SelectObjectPage: React.FC = () => {
           </div>
         )}
 
-        {/* WordCard 그리드 (8개 사물) */}
+        {/* 카드 영역: 페이지 중앙 정렬 */}
         <div
           style={{
+            flex: 1,
             display: "flex",
-            justifyContent: "center",
             alignItems: "center",
-            gap: "2rem",
-            marginTop: "2rem",
-            marginBottom: "2rem",
-            flexWrap: "wrap",
-            maxWidth: "1000px",
-            margin: "2rem auto",
+            justifyContent: "center",
+            width: "100%",
           }}
         >
-          {applyUIProps(OBJECTS).map((object) => (
-            <WordCard
-              key={object.wordId}
-              text={`${object.emoji} ${object.wordText}`}
-              image={object.imgUrl || undefined}
-              onClick={() => handleObjectSelect(object.wordText)}
-              size={100}
-            />
-          ))}
-        </div>
-
-        {/* 선택 안내 메시지 */}
-        <div
-          style={{
-            marginTop: "3rem",
-            padding: "1.5rem",
-            border: "2px dashed #32cd32",
-            borderRadius: "15px",
-            backgroundColor: "rgba(50, 205, 50, 0.05)",
-            maxWidth: "800px",
-            margin: "3rem auto",
-          }}
-        >
-          <p style={{ color: "#666", fontSize: "1rem", margin: "0" }}>
-            💡 사물을 선택하여 이야기를 더욱 풍부하게 만들어보세요
-          </p>
-          <div
-            style={{
-              marginTop: "1rem",
-              fontSize: "0.9rem",
-              color: "#555",
-              display: "grid",
-              gridTemplateColumns: "repeat(2, 1fr)",
-              gap: "0.5rem",
-            }}
-          >
-            <p style={{ margin: "0.2rem 0" }}>
-              📖 <strong>책</strong>: 지식과 상상의 세계
-            </p>
-            <p style={{ margin: "0.2rem 0" }}>
-              ⚽ <strong>공</strong>: 활동적이고 즐거운 놀이
-            </p>
-            <p style={{ margin: "0.2rem 0" }}>
-              🌸 <strong>꽃</strong>: 아름다움과 자연의 선물
-            </p>
-            <p style={{ margin: "0.2rem 0" }}>
-              🚲 <strong>자전거</strong>: 모험과 이동의 수단
-            </p>
-            <p style={{ margin: "0.2rem 0" }}>
-              👒 <strong>모자</strong>: 멋스러운 패션 아이템
-            </p>
-            <p style={{ margin: "0.2rem 0" }}>
-              🎒 <strong>가방</strong>: 소중한 물건을 담는 공간
-            </p>
-            <p style={{ margin: "0.2rem 0" }}>
-              🍎 <strong>음식</strong>: 맛있고 영양가 있는 먹거리
-            </p>
-            <p style={{ margin: "0.2rem 0" }}>
-              🧸 <strong>장난감</strong>: 함께 놀고 싶은 친구
-            </p>
-          </div>
+          <ScrollFadeContainer maxHeight="60vh" style={{ width: "100%" }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: "2rem",
+                flexWrap: "wrap",
+                padding: "0 1rem 2rem",
+                maxWidth: "1000px",
+                margin: "0 auto",
+              }}
+            >
+              {applyUIProps(OBJECTS).map((object) => (
+                <WordCard
+                  key={object.wordId}
+                  text={`${object.emoji} ${object.wordText}`}
+                  image={object.imgUrl || undefined}
+                  onClick={() => handleObjectSelect(object.wordText)}
+                  size={150}
+                />
+              ))}
+            </div>
+          </ScrollFadeContainer>
         </div>
       </div>
     </MakeStoryLayout>
