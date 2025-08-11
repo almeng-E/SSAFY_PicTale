@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import Modal from './Modal';
 
 // 이미지 import
-import CalculatorBg from '../../assets/backgrounds/ui/Calculator.png';
+import CalculatorBg from '../../assets/backgrounds/ui/Calculator.svg';
 import Button0 from '../../assets/icons/Btn_0.svg';
 import Button1 from '../../assets/icons/Btn_1.svg';
 import Button2 from '../../assets/icons/Btn_2.svg';
