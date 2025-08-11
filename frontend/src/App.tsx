@@ -10,6 +10,7 @@ import {
   CommunityRoutes,
   UserManagementRoutes,
 } from "./routes";
+import BookRoutes from "./routes/BookRoutes";
 
 function App() {
   return (
@@ -39,6 +40,10 @@ function App() {
 
         {/* 사용자 관리 페이지들 */}
         <Route path="/user-management/*" element={<UserManagementRoutes />} />
+
+        {/* 책 상세페이지들 */}
+        <Route path="/book/*" element={<BookRoutes />} />
+
       </Routes>
     </BrowserRouter>
   );
