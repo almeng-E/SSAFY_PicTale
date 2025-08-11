@@ -5,6 +5,7 @@ import WordCard from "../../../components/atoms/WordCard";
 import { useSelection } from "../../../hooks/useSelection";
 import { BACKGROUNDS } from "../../../data";
 import NavArrowButton from "../../../components/atoms/NavArrowButton";
+import ScrollFadeContainer from "../../../components/ui/ScrollFadeContainer";
 
 const SelectBackgroundPage: React.FC = () => {
   const navigate = useNavigate();
@@ -59,7 +60,11 @@ const SelectBackgroundPage: React.FC = () => {
         justifyContent: "center",
       }}
     >
-      <NavArrowButton variant="next" to="/story/select/timeline" />
+      <NavArrowButton
+        variant="next"
+        to="/story/select/timeline"
+        disabled={!selection.state.currentSelections.background}
+      />
     </div>
   );
 
@@ -79,8 +84,9 @@ const SelectBackgroundPage: React.FC = () => {
         }}
       >
         {/* 설명: 상단 고정 */}
-        <h3 style={{ margin: 0 }}>이야기가 펼쳐질 배경을 선택해주세요!</h3>
-
+        <h3 style={{ margin: 0, paddingBottom: "1rem" }}>
+          이야기가 펼쳐질 배경을 선택해주세요!
+        </h3>
         {/* 카드 영역: 페이지 중앙 정렬 */}
         <div
           style={{
@@ -88,28 +94,35 @@ const SelectBackgroundPage: React.FC = () => {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
+            width: "100%",
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              gap: "2rem",
-              flexWrap: "wrap",
-              maxWidth: "1000px",
-            }}
-          >
-            {filteredBackgrounds.map((background) => (
-              <WordCard
-                key={background.place_id}
-                text={background.place_name_kr}
-                image={background.img}
-                onClick={() => handleBackgroundSelect(background.place_name_kr)}
-                size={150}
-              />
-            ))}
-          </div>
+          <ScrollFadeContainer maxHeight="60vh" style={{ width: "100%" }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: "2rem",
+                flexWrap: "wrap",
+                padding: "0 1rem 2rem",
+                maxWidth: "1000px",
+                margin: "0 auto",
+              }}
+            >
+              {filteredBackgrounds.map((background) => (
+                <WordCard
+                  key={background.place_id}
+                  text={background.place_name_kr}
+                  image={background.img}
+                  onClick={() =>
+                    handleBackgroundSelect(background.place_name_kr)
+                  }
+                  size={150}
+                />
+              ))}
+            </div>
+          </ScrollFadeContainer>
         </div>
       </div>
     </MakeStoryLayout>

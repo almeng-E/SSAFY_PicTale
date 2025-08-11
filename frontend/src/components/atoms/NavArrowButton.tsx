@@ -17,6 +17,7 @@ interface NavArrowButtonProps {
   size?: Size; // 버튼 크기
   className?: string;
   style?: React.CSSProperties;
+  disabled?: boolean;
 }
 
 const NavArrowButton: React.FC<NavArrowButtonProps> = ({
@@ -25,17 +26,22 @@ const NavArrowButton: React.FC<NavArrowButtonProps> = ({
   size = "md",
   className,
   style,
+  disabled = false,
 }) => {
   const navigate = useNavigate();
   const iconUrl = variant === "next" ? nextIconUrl : prevIconUrl;
 
-  const onClick = () => navigate(to);
+  const onClick = () => {
+    if (disabled) return;
+    navigate(to);
+  };
 
   return (
     <button
       className={`nav-arrow-btn nav-arrow-btn--${size} ${className ?? ""}`}
       onClick={onClick}
       style={style}
+      disabled={disabled}
     >
       <img
         className="nav-arrow-btn__icon"

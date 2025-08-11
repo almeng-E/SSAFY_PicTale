@@ -82,7 +82,11 @@ const SelectTimelinePage: React.FC = () => {
         justifyContent: "center",
       }}
     >
-      <NavArrowButton variant="next" to="/story/create" />
+      <NavArrowButton
+        variant="next"
+        to="/story/create"
+        disabled={!selection.state.currentSelections.timeline}
+      />
     </div>
   );
 

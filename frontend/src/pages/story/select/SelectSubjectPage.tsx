@@ -37,7 +37,11 @@ const SelectSubjectPage: React.FC = () => {
         padding: "0",
       }}
     >
-      <NavArrowButton variant="next" to="/story/select/background" />
+      <NavArrowButton
+        variant="next"
+        to="/story/select/background"
+        disabled={!selection.state.currentSelections.subject}
+      />
     </div>
   );
 
