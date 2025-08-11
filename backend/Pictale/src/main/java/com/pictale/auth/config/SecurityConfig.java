@@ -66,6 +66,7 @@ public class SecurityConfig {
                                 "/users",               // 회원가입
                                 "/auth/login",
                                 "/oauth/kakao/**",
+                                "/oauth/google/**",
                                 "/validate-email/**",
                                 "/users/check-nickname"
                         ).permitAll()
@@ -130,8 +131,6 @@ public class SecurityConfig {
 
                         // 기본: 그 외 요청은 인증 필요
                         .anyRequest().authenticated()
-
-
                 )
                 .addFilterBefore(new JwtAuthenticationFilter(jwtTokenProvider, customUserDetailsService),
                         UsernamePasswordAuthenticationFilter.class);
