@@ -4,6 +4,7 @@ import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import CategoryCard from "../../../components/atoms/CategoryCard";
 import { useSelection } from "../../../hooks/useSelection";
 import { SUBJECTS } from "../../../data";
+import NavArrowButton from "../../../components/atoms/NavArrowButton";
 
 const SelectSubjectPage: React.FC = () => {
   const navigate = useNavigate();
@@ -23,43 +24,12 @@ const SelectSubjectPage: React.FC = () => {
       // 선택 즉시 다음 단계로 이동
       navigate("/story/select/background");
     }
-  }; // 다음 단계로 이동하는 핸들러
-  const handleNextStep = () => {
-    navigate("/story/select/background");
   };
 
   // 우측 사이드바 컨텐츠
   const rightSidebarContent = (
     <div style={{ padding: "1rem", textAlign: "center" }}>
-      <h3 style={{ fontSize: "1rem", marginBottom: "1rem", color: "#333" }}>
-        선택 진행상황
-      </h3>
-      <div style={{ fontSize: "0.9rem", color: "#666", marginBottom: "1rem" }}>
-        <div>1. 주제 선택 ← 현재</div>
-        <div>2. 배경 선택</div>
-        <div>3. 시간대 선택</div>
-        <div>4. 책 만들기</div>
-      </div>
-
-      {selection.state.currentSelections.subject && (
-        <button
-          onClick={handleNextStep}
-          style={{
-            width: "100%",
-            padding: "0.8rem 1rem",
-            backgroundColor: "#007bff",
-            color: "white",
-            border: "none",
-            borderRadius: "8px",
-            fontSize: "0.9rem",
-            fontWeight: "bold",
-            cursor: "pointer",
-            transition: "background-color 0.2s",
-          }}
-        >
-          배경 선택 →
-        </button>
-      )}
+      <NavArrowButton variant="next" to="/story/select/background" />
     </div>
   );
 

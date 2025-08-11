@@ -4,6 +4,7 @@ import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
 import { useSelection } from "../../../hooks/useSelection";
 import { getStoryImageWithTimeline } from "../../../data/storyImages";
+import NavArrowButton from "../../../components/atoms/NavArrowButton";
 
 const SelectTimelinePage: React.FC = () => {
   const navigate = useNavigate();
@@ -56,76 +57,18 @@ const SelectTimelinePage: React.FC = () => {
     // 선택 즉시 다음 단계로 이동
     navigate("/story/create");
   }; // 이전 단계로 이동 (배경 선택)
-  const handlePrevStep = () => {
-    navigate("/story/select/background");
-  };
-
-  // 다음 단계로 이동 (책 만들기)
-  const handleNextStep = () => {
-    navigate("/story/create");
-  };
 
   // 좌측 사이드바 - 이전 페이지 이동
   const leftSidebarContent = (
     <div style={{ padding: "1rem", textAlign: "center" }}>
-      <h3 style={{ fontSize: "1rem", marginBottom: "1rem", color: "#333" }}>
-        이전 단계
-      </h3>
-      <button
-        onClick={handlePrevStep}
-        style={{
-          width: "100%",
-          padding: "0.8rem 1rem",
-          backgroundColor: "#6c757d",
-          color: "white",
-          border: "none",
-          borderRadius: "8px",
-          fontSize: "0.9rem",
-          fontWeight: "bold",
-          cursor: "pointer",
-          transition: "background-color 0.2s",
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.backgroundColor = "#5a6268";
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.backgroundColor = "#6c757d";
-        }}
-      >
-        ← 배경 선택
-      </button>
+      <NavArrowButton variant="prev" to="/story/select/background" />
     </div>
   );
 
   // 우측 사이드바 - 다음 페이지 이동
   const rightSidebarContent = (
     <div style={{ padding: "1rem", textAlign: "center" }}>
-      <h3 style={{ fontSize: "1rem", marginBottom: "1rem", color: "#333" }}>
-        다음 단계
-      </h3>
-      <button
-        onClick={handleNextStep}
-        style={{
-          width: "100%",
-          padding: "0.8rem 1rem",
-          backgroundColor: "#28a745",
-          color: "white",
-          border: "none",
-          borderRadius: "8px",
-          fontSize: "0.9rem",
-          fontWeight: "bold",
-          cursor: "pointer",
-          transition: "background-color 0.2s",
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.backgroundColor = "#218838";
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.backgroundColor = "#28a745";
-        }}
-      >
-        책 만들기 →
-      </button>
+      <NavArrowButton variant="next" to="/story/create" />
     </div>
   );
 

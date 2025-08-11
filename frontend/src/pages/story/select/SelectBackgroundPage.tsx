@@ -38,9 +38,6 @@ const SelectBackgroundPage: React.FC = () => {
   // 좌측 사이드바 - 이전 페이지 이동
   const leftSidebarContent = (
     <div style={{ padding: "1rem", textAlign: "center" }}>
-      <h3 style={{ fontSize: "1rem", marginBottom: "1rem", color: "#333" }}>
-        이전 단계
-      </h3>
       <NavArrowButton variant="prev" to="/story/select/subject" />
     </div>
   );
@@ -48,9 +45,6 @@ const SelectBackgroundPage: React.FC = () => {
   // 우측 사이드바 - 다음 페이지 이동
   const rightSidebarContent = (
     <div style={{ padding: "1rem", textAlign: "center" }}>
-      <h3 style={{ fontSize: "1rem", marginBottom: "1rem", color: "#333" }}>
-        다음 단계
-      </h3>
       <NavArrowButton variant="next" to="/story/select/timeline" />
     </div>
   );

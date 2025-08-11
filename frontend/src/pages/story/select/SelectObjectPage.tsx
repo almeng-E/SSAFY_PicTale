@@ -5,6 +5,7 @@ import WordCard from "../../../components/atoms/WordCard";
 import { useSelection } from "../../../hooks/useSelection";
 import { useBook } from "../../../hooks/useBook";
 import { OBJECTS, applyUIProps } from "../../../data";
+import NavArrowButton from "../../../components/atoms/NavArrowButton";
 
 const SelectObjectPage: React.FC = () => {
   const navigate = useNavigate();
@@ -43,8 +44,25 @@ const SelectObjectPage: React.FC = () => {
     }
   };
 
+  // 좌측/우측 사이드바 버튼
+  const leftSidebarContent = (
+    <div style={{ padding: "1rem", textAlign: "center" }}>
+      <NavArrowButton variant="prev" to="/story/select/character" />
+    </div>
+  );
+
+  const rightSidebarContent = (
+    <div style={{ padding: "1rem", textAlign: "center" }}>
+      <NavArrowButton variant="next" to="/story/select/emotion" />
+    </div>
+  );
+
   return (
-    <MakeStoryLayout pageTitle="사물을 선택해주세요">
+    <MakeStoryLayout
+      pageTitle="사물을 선택해주세요"
+      leftSidebar={leftSidebarContent}
+      rightSidebar={rightSidebarContent}
+    >
       <div style={{ padding: "2rem", textAlign: "center" }}>
         <h1>사물 선택</h1>
         <p>이야기에 등장할 중요한 사물을 선택해주세요!</p>

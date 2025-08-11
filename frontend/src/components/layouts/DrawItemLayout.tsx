@@ -6,6 +6,7 @@ import {
   DeleteImageButton,
   ButtonGroup,
 } from "../ui/HeaderButtons";
+import { Label } from "../atoms/Typography";
 
 import BackgroundLayout from "./core-layouts/BackgroundLayout";
 import BasicBg from "../../assets/backgrounds/ui/BasicBackground.png";
@@ -47,7 +48,7 @@ function DrawItemLayout({
     <BackgroundLayout backgroundImage={BasicBg}>
       <BaseLayout
         headerLeft={headerLeft}
-        headerCenter={headerCenter}
+        headerCenter={<Label>{headerCenter}</Label>}
         headerRight={headerRight}
         leftSidebar={leftSidebar}
         rightSidebar={rightSidebar}
