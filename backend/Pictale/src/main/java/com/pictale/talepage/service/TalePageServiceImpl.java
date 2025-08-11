@@ -1,6 +1,5 @@
 package com.pictale.talepage.service;
 
-import com.pictale.tale.domain.Tale;
 import com.pictale.tale.exception.TaleNotFoundException;
 import com.pictale.tale.repository.TaleRepository;
 import com.pictale.talepage.domain.TalePage;
