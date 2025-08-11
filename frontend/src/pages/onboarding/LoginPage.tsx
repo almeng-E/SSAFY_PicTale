@@ -13,9 +13,13 @@ const LoginPage: React.FC = () => {
         <div className={styles.content}>
           <TitleM className={styles.title}>PicTale</TitleM>
           
-          <form className={styles.form}>
+          <form
+            style={{
+              margin:0
+            }}
+           className={styles.form}>
             <LoginIdInput />
-            <LoginPasswordInput />
+            <LoginPasswordInput/>
             
             {/* 소셜 로그인과 비밀번호 찾기를 가로 배치 */}
             <div className={styles.socialAndPassword}>

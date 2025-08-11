@@ -51,24 +51,27 @@
     gap: 6px;
   }  
 }
+/* 전체컨테이너 */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* 컴포넌트 간 간격 */
+  width: 100%;
+  max-width: 2000px; /* 적당한 최대 너비 */
+  margin: 0 auto; /* 가운데 정렬 */
+  padding: 12px 16px; /* 안쪽 여백 */
+  box-sizing: border-box;
+}
 
 /* 이메일과 중복확인 버튼을 가로로 배치하는 컨테이너 */
 .horizontalSection {
-  justify-content: center;
+  /* justify-content: center; */
   display: flex;
   align-items: flex-end;
   gap: 16px;
-  margin-bottom: 24px;
   width: 100%;
 }
 
-/* 이메일 입력 그룹 (라벨 + 인풋) */
-.emailInputGroup {
-  display: flex;
-  flex-direction: column;
-  flex: 1; /* 남은 공간 차지 */
-  gap: 8px;
-}
 
 /* 중복확인 버튼 */
 .duplicateCheckButton {
@@ -77,12 +80,46 @@
   align-self: flex-end; /* 입력 필드와 맞춤 */
 }
 
-/* 비밀번호 섹션들 */
-.passwordSection,
-.PasswordConfirmSection {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 24px;
-  width: 100%;
+.rowContainer {
+    max-width: 600px;
+    margin: 0px;
+    padding: 0px;
+}
+
+.row {
+    display: flex;
+}
+
+.cellSmall {
+    flex: 0 0 120px;
+    padding: 20px 0px 20px 20px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cellLarge {
+    flex: 3;
+    padding: 10px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+}
+
+.cellSmall:hover, .cellLarge:hover {
+    cursor: pointer;
+}
+
+.cellContent {
+    font-size: 14px;
+}
+
+.duplicateText{
+  align-items: center;
+  text-align: left;
+  padding-left:100px;
+  margin-top: -20px;
+  margin-bottom: 20px;
 }

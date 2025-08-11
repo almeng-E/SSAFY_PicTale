@@ -28,7 +28,7 @@
 
 .form {
   width: 100%;
-  max-width: 450px;
+  max-width: 510px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -38,16 +38,21 @@
 .socialAndPassword {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  margin: 10px 0;
+  align-items: stretch;
+  height: 80px;
+
+  margin-left: 20px;   /* 왼쪽 여백 */
+  margin-right: 20px;  /* 오른쪽 여백 */
+  margin-bottom: 0;    /* 하단 여백 0으로 */
+  margin-top: 0;       /* 상단 여백 0으로 */
 }
+
 
 /* 소셜 로그인 */
 .socialLogin {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
 }
 
 .socialLoginLabel {
@@ -87,7 +92,9 @@
 
 /* 비밀번호 찾기 */
 .forgotPassword {
-  text-align: right;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
 .forgotPassword a {

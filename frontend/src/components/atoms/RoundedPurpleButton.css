@@ -1,6 +1,6 @@
 /* 기본 버튼 스타일: '중복 확인', '추가' 전용 */
 .rounded-purple-button {
-  width: 141px;                /* 기본 너비: 중복 확인, 추가 */
+  width: 100px;                /* 기본 너비: 중복 확인, 추가 */
   height: 71px;
   background: #b568d5;
   border: none;

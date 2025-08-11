@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import OnboardingLayout from "../../components/layouts/OnboardingLayout";
-import { Caption, TitleS } from "../../components/atoms/Typography";
+import { Caption, TitleL, TitleS } from "../../components/atoms/Typography";
 import styles from "../../styles/SignupPage.module.css";
 import {
   SignupEmailInput,
@@ -12,50 +12,63 @@ import NextButton from "../../assets/icons/Btn_NextStep.svg";
 
 const SignupPage: React.FC = () => {
   return (
-    <OnboardingLayout
-      pageTitle={<TitleS>회원가입</TitleS>}>
+    <OnboardingLayout>
       <div className={styles.container}>
-        <div className={styles.overlay} />
+        <div className={styles.overlay}/>
         <div className={styles.content}>
-
-          {/* 이메일과 중복확인 버튼을 가로로 배치 */}
-          <div
-            className={styles.horizontalSection}
-            style={{ alignItems: "center", display: "flex" }}
-          >
-            <Caption className={styles.SignupEmailInput}>이메일</Caption>
-            <SignupEmailInput style={{ width: "349px" }} />
-            <RoundedPurpleButton
-              label="중복 확인"
-              type="button"
-              className={styles.duplicateCheckButton}
-            />
-          </div>
-
-          {/* 비밀번호 입력 */}
-          <div
-            className={styles.horizontalSection}
-            style={{ alignItems: "center", display: "flex" }}
-          >
-            <Caption className={styles.SignupPasswordInput}>비밀번호</Caption>
-            <SignupPasswordInput />
-          </div>
-
-          {/* 비밀번호 확인 입력 */}
-          <div
-            className={styles.horizontalSection}
-            style={{ alignItems: "center", display: "flex" }}
-          >
-            <Caption className={styles.PasswordConfirmInput}>
-              비밀번호
-              <br />
-              확인
-            </Caption>
-            <div className={styles.passwordConfirmInputGroup}>
-              <PasswordConfirmInput />
+          
+        <div>
+          <TitleS className={styles.title}>회원가입</TitleS>
+        <div className={styles.rowContainer}>
+            <div className={styles.row}>
+                <div className={styles.cellSmall}>
+                      <Caption className={styles.SignupEmailInput}
+                      style={{ fontSize: '20px' }}
+                      >이메일</Caption>
+                </div>
+                <div className={styles.cellLarge}>
+                      <SignupEmailInput/>
+                </div>
+                <div className={styles.cellSmall}>
+                      <RoundedPurpleButton
+                        label="중복 확인"
+                        type="button"
+                        className={styles.duplicateCheckButton}
+                      />
+                </div>
             </div>
-          </div>
-
+            <div className={styles.row}>
+                <div className={styles.cellSmall}>
+                    <Caption
+                      className={styles.PasswordConfirmInput}
+                      style={{ fontSize: '20px' }}
+                    >비밀번호</Caption>
+                </div>
+                <div className={styles.cellLarge} style={{flex: 4}}>
+                    <SignupPasswordInput style={{ 
+                      justifyContent:"center"
+                      }}/>
+                </div>
+            </div>
+            <div className={styles.row}>
+                <div className={styles.cellSmall}>
+                    <div className={styles.cellContent}>
+                      <Caption className={styles.PasswordConfirmInput}
+                      style={{ fontSize: '20px' }}>
+                        비밀번호
+                        <br />
+                        확인
+                      </Caption>
+                    </div>
+                </div>
+                <div className={styles.cellLarge} style={{flex: 4}}>
+                    <SignupPasswordInput style={{ 
+                      justifyContent:"center"
+                      }}/>
+                </div>
+            </div>
+        </div>
+        </div>
           <button
             type="submit"
             onClick={() => (window.location.href = "/onboarding/register")}

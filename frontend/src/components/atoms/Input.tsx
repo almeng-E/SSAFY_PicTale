@@ -106,6 +106,7 @@ export const SignupPasswordInput = (props: Omit<BaseInputProps, 'type'>) => {
       type="password"
       placeholder="비밀번호를 입력하세요"
       autoComplete="new-password"
+      className="password-input"
     />
   );
 };
@@ -128,7 +129,7 @@ export const NameInput = (props: Omit<BaseInputProps, 'type'>) => {
     <Input
       {...props}
       type="text"
-      placeholder="이름을 입력하세요"
+      placeholder="이름"
       autoComplete="name"
       className="small-input"
     />
@@ -141,7 +142,7 @@ export const NicknameInput = (props: Omit<BaseInputProps, 'type'>) => {
     <Input
       {...props}
       type="text"
-      placeholder="별명을 입력하세요"
+      placeholder="별명"
       autoComplete="nickname"
       className="small-input"
     />

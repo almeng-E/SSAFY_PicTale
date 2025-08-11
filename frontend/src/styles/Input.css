@@ -11,7 +11,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-bottom: 20px;
+  /* margin-bottom: 20px; */
   position: relative;
 }
 
@@ -56,8 +56,14 @@
 }
 
 /* 이메일 Input - 중간 사이즈 */
-.input-field.email-input {
-  width: 349px;
+.input-group.email-input .input-field {
+  width: 310px;
+  height: 71px;
+}
+
+/* password Input - 중간 사이즈 */
+.input-group.password-input .input-field {
+  width: 450px;
   height: 71px;
 }
 
@@ -76,7 +82,7 @@
   font-size: 16px;
   background: rgba(255, 255, 255, 0.1);
   border: 4px solid #ffffff;
-  border-radius: 20px;
+  border-radius: 30px;
   color: #ffffff;
   cursor: pointer;
   transition: all 0.3s ease;
