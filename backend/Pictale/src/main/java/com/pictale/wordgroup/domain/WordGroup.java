@@ -1,6 +1,6 @@
 package com.pictale.wordgroup.domain;
 
-import com.pictale.wordgroup.dto.WordGroupResponseDto;
+import com.pictale.wordgroup.dto.response.WordGroupResponseDto;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

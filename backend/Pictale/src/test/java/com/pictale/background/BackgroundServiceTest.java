@@ -3,8 +3,8 @@ package com.pictale.background;
 import com.pictale.background.dto.response.BackgroundResponseDto;
 import com.pictale.background.service.BackgroundService;
 import com.pictale.place.dto.response.PlaceResponseDto;
-import com.pictale.subject.dto.SubjectResponseDto;
-import com.pictale.timezone.dto.TimezoneResponseDto;
+import com.pictale.subject.dto.response.SubjectResponseDto;
+import com.pictale.timezone.dto.response.TimezoneResponseDto;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

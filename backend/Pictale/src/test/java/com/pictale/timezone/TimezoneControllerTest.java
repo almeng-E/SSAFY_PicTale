@@ -1,7 +1,7 @@
 package com.pictale.timezone;
 
 import com.pictale.timezone.controller.TimezoneController;
-import com.pictale.timezone.dto.TimezoneResponseDto;
+import com.pictale.timezone.dto.response.TimezoneResponseDto;
 import com.pictale.timezone.service.TimezoneServiceImpl;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

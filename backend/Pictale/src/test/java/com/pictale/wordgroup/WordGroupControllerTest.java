@@ -1,7 +1,7 @@
 package com.pictale.wordgroup;
 
 import com.pictale.wordgroup.controller.WordGroupController;
-import com.pictale.wordgroup.dto.WordGroupResponseDto;
+import com.pictale.wordgroup.dto.response.WordGroupResponseDto;
 import com.pictale.wordgroup.service.WordGroupService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

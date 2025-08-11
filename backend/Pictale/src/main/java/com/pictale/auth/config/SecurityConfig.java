@@ -56,7 +56,10 @@ public class SecurityConfig {
                                 "/places",
                                 "/timezones",
                                 "/notices/**",
-                                "/words/subject/*"
+                                "/words/subject/*",
+                                "/docs/**",
+                                "/v3/api-docs/**",
+                                "/swagger-ui/**"
                         ).permitAll()
 
                         .requestMatchers(HttpMethod.POST,
