@@ -18,6 +18,7 @@ interface NavArrowButtonProps {
   className?: string;
   style?: React.CSSProperties;
   disabled?: boolean;
+  onClick?: () => void; // 내부 동작을 위한 클릭 핸들러 (있으면 이걸 우선 사용)
 }
 
 const NavArrowButton: React.FC<NavArrowButtonProps> = ({
@@ -27,19 +28,21 @@ const NavArrowButton: React.FC<NavArrowButtonProps> = ({
   className,
   style,
   disabled = false,
+  onClick,
 }) => {
   const navigate = useNavigate();
   const iconUrl = variant === "next" ? nextIconUrl : prevIconUrl;
 
-  const onClick = () => {
+  const handleClick = () => {
     if (disabled) return;
+    if (onClick) return onClick();
     navigate(to);
   };
 
   return (
     <button
       className={`nav-arrow-btn nav-arrow-btn--${size} ${className ?? ""}`}
-      onClick={onClick}
+      onClick={handleClick}
       style={style}
       disabled={disabled}
     >
