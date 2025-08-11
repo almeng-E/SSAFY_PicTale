@@ -84,4 +84,7 @@ public class Tale {
         this.reactionCount += 1;
     }
 
+    public void updateReactionImagePath(String outputPath) {
+        this.reactionImg = outputPath;
+    }
 }
