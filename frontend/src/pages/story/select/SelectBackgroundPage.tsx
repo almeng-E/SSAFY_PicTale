@@ -29,6 +29,8 @@ const SelectBackgroundPage: React.FC = () => {
       // BackgroundData 구조 그대로 사용
       selection.setBackground(selectedBackground);
     }
+    // 선택 즉시 다음 단계로 이동
+    navigate("/story/select/timeline");
   }; // 이전 단계로 이동 (주제 선택)
   const handlePrevStep = () => {
     navigate("/story/select/subject");

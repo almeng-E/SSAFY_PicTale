@@ -20,6 +20,8 @@ const SelectSubjectPage: React.FC = () => {
         backgroundColor: selectedSubject.backgroundColor,
         placeholder: selectedSubject.placeholder,
       });
+      // 선택 즉시 다음 단계로 이동
+      navigate("/story/select/background");
     }
   }; // 다음 단계로 이동하는 핸들러
   const handleNextStep = () => {

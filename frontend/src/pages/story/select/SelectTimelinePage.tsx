@@ -53,6 +53,8 @@ const SelectTimelinePage: React.FC = () => {
       const backgroundTimelineType = timelineText === "낮" ? "noon" : "night";
       selection.setBackgroundTimeline(backgroundTimelineType);
     }
+    // 선택 즉시 다음 단계로 이동
+    navigate("/story/create");
   }; // 이전 단계로 이동 (배경 선택)
   const handlePrevStep = () => {
     navigate("/story/select/background");
