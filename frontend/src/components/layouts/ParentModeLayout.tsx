@@ -1,6 +1,7 @@
 import React from "react";
 import BaseLayout from "./core-layouts/BaseLayout";
 import { BackButton, HomeButton } from "../ui/HeaderButtons";
+import OnboardingBackground from "../../assets/backgrounds/ui/OnboardingBackground.png";
 
 // ParentMode 섹션 전용 Props
 type ParentModeLayoutProps = {
@@ -14,7 +15,7 @@ type ParentModeLayoutProps = {
 
 function ParentModeLayout({
   children,
-  pageTitle = "보호자 모드", // 기본값
+  pageTitle = "보호자 모드",
   leftSidebar,
   rightSidebar,
   footerItems,
@@ -29,16 +30,25 @@ function ParentModeLayout({
   const headerRight = <HomeButton />;
 
   return (
-    <BaseLayout
-      headerLeft={headerLeft}
-      headerCenter={headerCenter}
-      headerRight={headerRight}
-      leftSidebar={leftSidebar}
-      rightSidebar={rightSidebar}
-      footerItems={footerItems}
-    >
-      {children}
-    </BaseLayout>
+    <div
+      style={{
+        backgroundImage: `url(${OnboardingBackground})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
+      className="parent-mode-background">
+      <BaseLayout
+        headerLeft={headerLeft}
+        headerCenter={headerCenter}
+        headerRight={headerRight}
+        leftSidebar={leftSidebar}
+        rightSidebar={rightSidebar}
+        footerItems={footerItems}
+        hideFooter={true} // 부모 모드에서는 푸터 숨김
+      >
+        {children}
+      </BaseLayout>
+    </div>
   );
 }
 
