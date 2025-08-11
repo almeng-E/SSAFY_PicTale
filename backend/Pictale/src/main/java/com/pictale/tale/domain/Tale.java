@@ -30,6 +30,9 @@ public class Tale {
     @Column(name = "tale_cover")
     private String taleCover;
 
+    @Column(name = "custom_cover")
+    private String customCover;
+
     @Column(name = "publish", columnDefinition = "TINYINT(1) DEFAULT 1", nullable = false)
     private Boolean publish;
 
@@ -72,16 +75,27 @@ public class Tale {
         this.reactionCount = reactionCount;
     }
 
-    public void updateTale(String title, String cover, Boolean publish, String summary, LocalDateTime date) {
+    public Tale(Scenario scenario, String title,
+                Subject subject, User user, String reactionImg) {
+        this.scenario = scenario;
         this.taleTitle = title;
-        this.taleCover = cover;
+        this.subject = subject;
+        this.user = user;
+        this.reactionImg = reactionImg;
+    }
+
+    public void setTaleTitle(String taleTitle) {
+        this.taleTitle = taleTitle;
+    }
+
+    public void setPublish(Boolean publish) {
         this.publish = publish;
-        this.taleSummary = summary;
-        this.taleDate = date;
     }
 
     public void increaseReactionCount(){
         this.reactionCount += 1;
     }
+
+    public void updateCustomCover(String path) { this.customCover = path; }
 
 }

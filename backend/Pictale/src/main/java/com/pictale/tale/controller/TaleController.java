@@ -5,6 +5,7 @@ import com.pictale.tale.dto.request.TaleCreateRequestDto;
 import com.pictale.tale.dto.request.TaleDeleteRequestDto;
 import com.pictale.tale.dto.request.TaleUpdateRequestDto;
 import com.pictale.tale.dto.response.TaleListResponseDto;
+import com.pictale.tale.dto.response.TaleReadResponseDto;
 import com.pictale.tale.dto.response.TaleResponseDto;
 import com.pictale.tale.service.TaleService;
 import com.pictale.user.repository.UserRepository;
@@ -21,10 +22,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -167,6 +170,30 @@ public class TaleController {
         role = role.replaceAll("[\\[\\]]", "");
 
         taleService.deleteTale(requestDto.getTaleId(), email, role);
+        return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/read/{taleId}")
+    public ResponseEntity<TaleReadResponseDto> readTale(
+            @PathVariable Long taleId,
+            @AuthenticationPrincipal UserDetails userDetails
+    ) {
+        Long currentUserId = null;
+        if (userDetails != null) {
+            currentUserId = userRepository.findByEmail(userDetails.getUsername())
+                    .orElseThrow(UserNotFoundException::new)
+                    .getUserId();
+        }
+        return ResponseEntity.ok(taleService.getTaleForRead(taleId, currentUserId));
+    }
+
+    @PostMapping(value = "/custom-cover/{taleId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<Void> uploadCustomCover(
+            @PathVariable Long taleId,
+            @RequestPart("file") MultipartFile file,
+            @AuthenticationPrincipal UserDetails userDetails
+    ) {
+        taleService.saveCustomCover(userDetails.getUsername(), taleId, file);
         return ResponseEntity.ok().build();
     }
 

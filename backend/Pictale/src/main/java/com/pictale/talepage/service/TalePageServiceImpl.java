@@ -29,8 +29,7 @@ public class TalePageServiceImpl implements TalePageService {
 
     @Override
     public List<TalePageResponseDto> getAllTalePages(Long taleId) {
-        Tale tale = taleRepository.findById(taleId)
-                .orElseThrow(TaleNotFoundException::new);
+        taleRepository.findById(taleId).orElseThrow(TaleNotFoundException::new);
 
         return talePageRepository.findAllByTale_TaleIdOrderBySceneSeqAsc(taleId)
                 .stream()

@@ -19,8 +19,11 @@ public class TaleResponseDto {
     @Schema(description = "그림책 제목", example = "바닷속 모험")
     private String taleTitle;
 
-    @Schema(description = "그림책 표지 이미지 URL", example = "https://example.com/cover.jpg")
+    @Schema(description = "그림책 표지 이미지 URL", example = "https://example.com/tale-cover.jpg")
     private String taleCover;
+
+    @Schema(description = "커스텀 표지 이미지 URL", example = "https://example.com/custom-cover.jpg")
+    private String customCover;
 
     @Schema(description = "그림책 공개 여부", example = "true")
     private Boolean publish;
