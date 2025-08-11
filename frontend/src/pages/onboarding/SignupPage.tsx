@@ -12,11 +12,11 @@ import NextButton from "../../assets/icons/Btn_NextStep.svg";
 
 const SignupPage: React.FC = () => {
   return (
-    <OnboardingLayout>
+    <OnboardingLayout
+      pageTitle={<TitleS>회원가입</TitleS>}>
       <div className={styles.container}>
         <div className={styles.overlay} />
         <div className={styles.content}>
-          <TitleS className={styles.title}>회원가입</TitleS>
 
           {/* 이메일과 중복확인 버튼을 가로로 배치 */}
           <div
