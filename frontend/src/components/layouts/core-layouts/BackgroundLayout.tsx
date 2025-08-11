@@ -3,78 +3,36 @@ import styles from "./BackgroundLayout.module.css";
 
 interface BackgroundLayoutProps {
   children: React.ReactNode;
-  backgroundImage?: string;
-  backgroundColor?: string;
-  overlay?: boolean;
-  overlayOpacity?: number;
-
-  // 투명 헤더 슬롯
-  headerLeft?: React.ReactNode;
-  headerCenter?: React.ReactNode; // ✅ 중앙 고정 제목
-  headerRight?: React.ReactNode;
-
-  // 투명 푸터 슬롯
-  footerLeft?: React.ReactNode;
-  footerRight?: React.ReactNode;
-
-  maxWidth?: number | string; // 기본 1200
+  backgroundImage?: string; // 배경 이미지 URL (선택사항)
+  backgroundColor?: string; // 기본 배경색 (선택사항)
+  overlay?: boolean; // 오버레이 사용 여부 (기본값: false)
+  overlayOpacity?: number; // 오버레이 투명도 (0-1, 기본값: 0.1)
 }
 
 const BackgroundLayout: React.FC<BackgroundLayoutProps> = ({
   children,
   backgroundImage,
-  backgroundColor = "transparent",
+  backgroundColor = "#667eea", // 체크용 기본 색상 (파란색)
   overlay = false,
-  overlayOpacity = 0,
-  headerLeft,
-  headerCenter,
-  headerRight,
-  footerLeft,
-  footerRight,
-  maxWidth = 1200,
+  overlayOpacity = 0.1,
 }) => {
   const backgroundStyle: React.CSSProperties = {
     backgroundColor,
-    ...(backgroundImage && { backgroundImage: `url(${backgroundImage})` }),
+    ...(backgroundImage && {
+      backgroundImage: `url(${backgroundImage})`,
+    }),
   };
 
   const overlayStyle: React.CSSProperties = overlay
-    ? { backgroundColor: `rgba(255, 255, 255, ${overlayOpacity})` }
+    ? {
+        backgroundColor: `rgba(255, 255, 255, ${overlayOpacity})`,
+      }
     : {};
 
   return (
     <div className={styles.backgroundLayout} style={backgroundStyle}>
       {overlay && <div className={styles.overlay} style={overlayStyle} />}
-
-      {(headerLeft || headerCenter || headerRight) && (
-        <header className={styles.header}>
-          <div className={styles.headerInner} style={{ maxWidth }}>
-            <div className={styles.headerLeft}>{headerLeft}</div>
-
-            {/* ✅ 화면 진짜 정중앙 고정 */}
-            <div className={styles.headerCenterWrapper}>
-              <div className={styles.headerCenter}>{headerCenter}</div>
-            </div>
-
-            <div className={styles.headerRight}>{headerRight}</div>
-          </div>
-        </header>
-      )}
-
-      <div className={styles.content}>
-        <main className={styles.container} style={{ maxWidth }}>
-          {children}
-        </main>
-      </div>
-
-      {(footerLeft || footerRight) && (
-        <footer className={styles.footer}>
-          <div className={styles.footerInner} style={{ maxWidth }}>
-            <div className={styles.footerLeft}>{footerLeft}</div>
-            <div className={styles.footerRight}>{footerRight}</div>
-          </div>
-        </footer>
-      )}
+      <div className={styles.content}>{children}</div>
     </div>
   );
 };
