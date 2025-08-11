@@ -155,7 +155,7 @@ const CreateCoverContent: React.FC<{ bookId: string }> = ({ bookId }) => {
         />
 
         {/* 전경 콘텐츠 (헤더/캔버스)를 위로 올림) */}
-        <div style={{ position: "relative", zIndex: 1 }}>
+        <div style={{ position: "relative", zIndex: 1, paddingTop: "4rem" }}>
           <div
             style={{
               border: "2px solid #ddd",
