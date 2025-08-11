@@ -1,0 +1,55 @@
+:root {
+  --white: #fff;
+  --text: #ffffff;
+  --ghost: rgba(255, 255, 255, 0.1);
+  --purple: #b06cf3;
+  --purple-press: #9a54e6;
+}
+
+/* 레이아웃 안에서 절대 배치 가능하도록 캔버스 확보 */
+.profile-canvas {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 100px); /* 레이아웃 헤더 높이에 맞춰 조절 */
+  color: var(--text);
+  background: transparent; /* 레이아웃 배경 사용 */
+  overflow: hidden;
+}
+
+
+.hidden-file {
+  display: none;
+}
+
+/* 오른쪽 정보 카드 그리드 */
+.info-grid {
+  position: absolute;
+  left: 700px;
+  top: 240px;
+  display: grid;
+  grid-template-columns: repeat(2, 220px);
+  gap: 20px;
+}
+
+.info-item {
+  box-sizing: border-box;
+  height: 86px;
+  background: var(--ghost);
+  border: 3px solid var(--white);
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.label {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.value {
+  margin-top: 6px;
+  font-size: 24px;
+  font-weight: 800;
+}

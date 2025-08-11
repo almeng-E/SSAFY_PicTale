@@ -10,6 +10,7 @@ type ProfileLayoutProps = {
   leftSidebar?: React.ReactNode;
   rightSidebar?: React.ReactNode;
   footerItems?: React.ReactNode[];
+  headerRight?: React.ReactNode; // headerRight prop 추가
 };
 
 function ProfileLayout({
@@ -18,6 +19,7 @@ function ProfileLayout({
   leftSidebar,
   rightSidebar,
   footerItems,
+  headerRight = <HomeButton />, // 기본값 설정
 }: ProfileLayoutProps) {
   // 뒤로가기 버튼
   const headerLeft = <BackButton />;
@@ -26,7 +28,7 @@ function ProfileLayout({
   const headerCenter = pageTitle;
 
   // 마이룸으로 가는 버튼
-  const headerRight = <HomeButton />;
+  // const headerRight = <HomeButton />;
 
   return (
     <BaseLayout
