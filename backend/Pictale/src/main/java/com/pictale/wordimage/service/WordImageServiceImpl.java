@@ -75,12 +75,14 @@ public class WordImageServiceImpl implements WordImageService {
 
     @Override
     public void createWordImage(Long wordId, String userEmail, MultipartFile file) {
+        System.out.println("서비스 호출");
         ImageUploadResponse uploadResp;
         try {
             uploadResp = imageService.uploadImage(file, FileType.WORD);
         } catch (Exception e) {
             throw new AiException("이미지 업로드에 실패했습니다.", e);
         }
+        System.out.println("이미지 저장");
 
         User user = userRepository.findByEmail(userEmail)
                 .orElseThrow(UserNotFoundException::new);
