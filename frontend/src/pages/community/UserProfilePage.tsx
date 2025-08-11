@@ -153,7 +153,6 @@ const UserProfilePage: React.FC = () => {
       pageTitle={<Label>{profile.nickname} 방</Label>}
       headerRight={headerRight} >
       <div style={{ padding: "2rem", textAlign: "center" }}>
-        <Label>{profile.nickname} 방</Label>
         <div
           style={{
             marginTop: "2rem",

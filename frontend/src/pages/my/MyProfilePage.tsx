@@ -23,7 +23,7 @@ const ParentModeButton: React.FC<{ onClick: () => void }> = ({ onClick }) => {
         height: "24px",
       }}
     >
-      <img src={ParentModeIcon} alt="부모모드" style={{ width: "60px", height: "112px", objectFit: "contain" }} />
+      <img src={ParentModeIcon} alt="부모모드" style={{ width: "60px", height: "112px" }} />
     </button>
   );
 };
