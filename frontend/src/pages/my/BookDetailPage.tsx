@@ -15,11 +15,15 @@ import BtnPrevious from "../../assets/icons/Btn_Previous.svg";
 import BtnNext from "../../assets/icons/Btn_Next.svg";
 
 /* variant에 따라 달라지는 아이콘 */
-import BtnReport from "../../assets/icons/Btn_Report.svg";      // community/bookmarks
-import BtnBookmark from "../../assets/icons/Btn_Bookmark.svg";  // toggle off
-import BtnUnbookmark from "../../assets/icons/Btn_Unbookmark.svg"; // toggle on
-import BtnDelete from "../../assets/icons/Btn_Delete.svg";      // myfeeds
-import BtnRemake from "../../assets/icons/Btn_Remake.svg";      // myfeeds
+import BtnReport from "../../assets/icons/Btn_Report.svg";
+import BtnBookmark from "../../assets/icons/Btn_Bookmark.svg";
+import BtnUnbookmark from "../../assets/icons/Btn_Unbookmark.svg";
+import BtnDelete from "../../assets/icons/Btn_Delete.svg";
+import BtnRemake from "../../assets/icons/Btn_Remake.svg";
+
+/* 모달 */
+import ConfirmDeleteModal from "../../components/modals/ConfirmDeleteModal";
+import DoneDeleteModal from "../../components/modals/DoneDeleteModal";
 
 type TalePage = { imageUrl?: string | null; text?: string | null };
 type TaleDetail = {
@@ -49,13 +53,14 @@ const BookDetailPage: React.FC = () => {
     if (v.includes("my") && v.includes("feeds")) return "myfeeds";
     if (v.includes("bookmark")) return "bookmarks";
     if (v.includes("community")) return "community";
-    return "community"; // 기본
+    return "community";
   }, [rawFrom]);
 
   // ---------- 스테이지 스케일 ----------
   const [scale, setScale] = useState(1);
   useEffect(() => {
-    const onResize = () => setScale(Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H));
+    const onResize = () =>
+      setScale(Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H));
     onResize();
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
@@ -103,7 +108,9 @@ const BookDetailPage: React.FC = () => {
         setLoading(false);
       }
     })();
-    return () => { live = false; };
+    return () => {
+      live = false;
+    };
   }, [bookId]);
 
   const fetchScene = async (seq: number): Promise<TalePage | null> => {
@@ -169,15 +176,36 @@ const BookDetailPage: React.FC = () => {
   const goPrev = () => canPrev && setCurrentPage((p) => p - 1);
   const goNext = () => canNext && setCurrentPage((p) => p + 1);
 
+  // ---------- 삭제 모달 상태 ----------
+  const [showConfirmDelete, setShowConfirmDelete] = useState(false);
+  const [showDoneDelete, setShowDoneDelete] = useState(false);
+
+  // 실제 삭제 API는 추후 연결. 지금은 확인→완료 모달 흐름만.
+  const onDeleteClick = () => setShowConfirmDelete(true);
+  const onConfirmDelete = async () => {
+    // TODO: await fetch(DELETE ...)
+    setShowConfirmDelete(false);
+    setShowDoneDelete(true);
+  };
+  const onCloseDoneDelete = () => {
+    setShowDoneDelete(false);
+    // 삭제는 '내 피드'에서만 보이므로 완료 후 목록으로 복귀
+    navigate("/my/feeds");
+  };
+
   // ---------- 헤더 오른쪽 (variant 별) ----------
   const HeaderRight = () => {
     if (variant === "myfeeds") {
       return (
         <div style={{ position: "absolute", top: 0, right: 32, display: "flex", gap: 12 }}>
-          <button className={styles.iconBtn} aria-label="삭제하기" onClick={() => alert("삭제하기 연결 예정")}>
+          <button className={styles.iconBtn} aria-label="삭제하기" onClick={onDeleteClick}>
             <img src={BtnDelete} alt="삭제하기" width={82} height={112} />
           </button>
-          <button className={styles.iconBtn} aria-label="다시 만들기" onClick={() => alert("다시 만들기 연결 예정")}>
+          <button
+            className={styles.iconBtn}
+            aria-label="다시 만들기"
+            onClick={() => alert("다시 만들기 연결 예정")}
+          >
             <img src={BtnRemake} alt="다시 만들기" width={82} height={112} />
           </button>
           <button className={styles.iconBtn} aria-label="마이룸" onClick={() => navigate("/my/room")}>
@@ -189,7 +217,11 @@ const BookDetailPage: React.FC = () => {
     // community / bookmarks
     return (
       <div style={{ position: "absolute", top: 0, right: 32, display: "flex", gap: 12 }}>
-        <button className={styles.iconBtn} aria-label="신고하기" onClick={() => alert("신고하기 모달 연결 예정")}>
+        <button
+          className={styles.iconBtn}
+          aria-label="신고하기"
+          onClick={() => alert("신고하기 모달 연결 예정")}
+        >
           <img src={BtnReport} alt="신고하기" width={82} height={112} />
         </button>
         <button className={styles.iconBtn} aria-label="마이룸" onClick={() => navigate("/my/room")}>
@@ -227,7 +259,7 @@ const BookDetailPage: React.FC = () => {
             <img src={BtnBack} alt="뒤로가기" width={82} height={112} />
           </button>
 
-          <div className={styles.title}>{title}</div>
+        <div className={styles.title}>{title}</div>
 
           <HeaderRight />
         </div>
@@ -257,7 +289,7 @@ const BookDetailPage: React.FC = () => {
           <img className={styles.leftImage} src={imageUrl} alt="책 그림" draggable={false} />
         )}
 
-        {/* 닉네임은 있으면 표지 하단에 */}
+        {/* 닉네임은 표지(0페이지)일 때만 노출 */}
         {detail?.nickname && currentPage === 0 && (
           <div className={styles.author}>{`${detail.nickname}\n이야기 친구`}</div>
         )}
@@ -307,6 +339,14 @@ const BookDetailPage: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {/* ===== 삭제 플로우 모달 ===== */}
+      <ConfirmDeleteModal
+        isOpen={showConfirmDelete}
+        onClose={() => setShowConfirmDelete(false)}
+        onConfirm={onConfirmDelete}
+      />
+      <DoneDeleteModal isOpen={showDoneDelete} onClose={onCloseDoneDelete} />
     </>
   );
 };
