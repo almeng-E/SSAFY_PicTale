@@ -4,6 +4,7 @@ import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
 import { useSelection } from "../../../hooks/useSelection";
 import { BACKGROUNDS } from "../../../data";
+import NavArrowButton from "../../../components/atoms/NavArrowButton";
 
 const SelectBackgroundPage: React.FC = () => {
   const navigate = useNavigate();
@@ -32,14 +33,7 @@ const SelectBackgroundPage: React.FC = () => {
     // 선택 즉시 다음 단계로 이동
     navigate("/story/select/timeline");
   }; // 이전 단계로 이동 (주제 선택)
-  const handlePrevStep = () => {
-    navigate("/story/select/subject");
-  };
-
-  // 다음 단계로 이동 (시간대 선택)
-  const handleNextStep = () => {
-    navigate("/story/select/timeline");
-  };
+  // NavArrowButton으로 사이드 이동 처리
 
   // 좌측 사이드바 - 이전 페이지 이동
   const leftSidebarContent = (
@@ -47,29 +41,7 @@ const SelectBackgroundPage: React.FC = () => {
       <h3 style={{ fontSize: "1rem", marginBottom: "1rem", color: "#333" }}>
         이전 단계
       </h3>
-      <button
-        onClick={handlePrevStep}
-        style={{
-          width: "100%",
-          padding: "0.8rem 1rem",
-          backgroundColor: "#6c757d",
-          color: "white",
-          border: "none",
-          borderRadius: "8px",
-          fontSize: "0.9rem",
-          fontWeight: "bold",
-          cursor: "pointer",
-          transition: "background-color 0.2s",
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.backgroundColor = "#5a6268";
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.backgroundColor = "#6c757d";
-        }}
-      >
-        ← 주제 선택
-      </button>
+      <NavArrowButton variant="prev" to="/story/select/subject" />
     </div>
   );
 
@@ -79,29 +51,7 @@ const SelectBackgroundPage: React.FC = () => {
       <h3 style={{ fontSize: "1rem", marginBottom: "1rem", color: "#333" }}>
         다음 단계
       </h3>
-      <button
-        onClick={handleNextStep}
-        style={{
-          width: "100%",
-          padding: "0.8rem 1rem",
-          backgroundColor: "#6c757d",
-          color: "white",
-          border: "none",
-          borderRadius: "8px",
-          fontSize: "0.9rem",
-          fontWeight: "bold",
-          cursor: "pointer",
-          transition: "background-color 0.2s",
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.backgroundColor = "#5a6268";
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.backgroundColor = "#6c757d";
-        }}
-      >
-        시간대 선택 →
-      </button>
+      <NavArrowButton variant="next" to="/story/select/timeline" />
     </div>
   );
 
