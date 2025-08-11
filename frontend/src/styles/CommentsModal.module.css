@@ -14,7 +14,7 @@
 }
 
 .modal {
-  background: linear-gradient(135deg, #f5f0ff 0%, #e9d5ff 100%);
+  background: linear-gradient(135deg, #f5f0ff 0%, #F3EAF6 100%);
   border-radius: 20px;
   padding: 24px;
   width: 90vw;
@@ -24,16 +24,15 @@
   display: flex;
   flex-direction: column;
   box-shadow: 0 20px 60px rgba(147, 51, 234, 0.3);
-  border: 2px solid #c084fc;
 }
 
 .header {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  padding-bottom: 20px;
-  border-bottom: 2px solid #c084fc;
-  margin-bottom: 20px;
+  position: relative;  
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #c084fc;
 }
 
 .header h2 {
@@ -47,16 +46,14 @@
 
 .backBtn,
 .homeBtn {
-  background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
-  color: white;
   border: none;
-  padding: 10px 16px;
+  padding: 10px 10px;
   border-radius: 12px;
-  font-size: 14px;
-  font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
+  position: absolute;
+  right: 1rem;
 }
 
 .backBtn:hover,
@@ -145,47 +142,61 @@
 
 .actions {
   display: flex;
-  gap: 16px;
+  gap: 20px;
   justify-content: center;
+  align-items: center;
   padding-top: 20px;
   border-top: 2px solid #c084fc;
+  flex-wrap: wrap;
 }
 
 .stickerSelectionBtn,
 .completeBtn,
 .stickerBtn {
-  background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+  box-sizing: border-box;
+  width: 288px;
+  height: 71px;
+  background: #B569D5;
+  border: 4px solid #FFFFFF;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 20px;
   color: white;
-  border: none;
-  padding: 14px 28px;
-  border-radius: 50px;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
-  min-width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .stickerSelectionBtn:hover,
 .completeBtn:hover,
 .stickerBtn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(168, 85, 247, 0.4);
+  box-shadow: 0px 6px 6px rgba(0, 0, 0, 0.3);
+  background: #C47BE0;
+}
+
+.stickerSelectionBtn:active,
+.completeBtn:active,
+.stickerBtn:active {
+  transform: translateY(0);
+  box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.2);
 }
 
 .completeBtn:disabled {
   background: #d1d5db;
+  border: 4px solid #FFFFFF;
   cursor: not-allowed;
   transform: none;
-  box-shadow: none;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
 }
 
-.stickerSelectionBtn {
-  background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
-}
-
-.stickerSelectionBtn:hover {
-  box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
+.completeBtn:disabled:hover {
+  background: #d1d5db;
+  transform: none;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
 }
 
 /* 반응형 디자인 */
@@ -222,11 +233,30 @@
 
   .actions {
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
+  }
+
+  .stickerSelectionBtn,
+  .completeBtn,
+  .stickerBtn {
+    width: 100%;
+    max-width: 288px;
+    height: 60px;
+    font-size: 16px;
   }
 
   .placedSticker {
     width: 50px;
     height: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stickerSelectionBtn,
+  .completeBtn,
+  .stickerBtn {
+    width: 240px;
+    height: 56px;
+    font-size: 15px;
   }
 }

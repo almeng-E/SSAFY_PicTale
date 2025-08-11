@@ -227,21 +227,7 @@ const BookDetailPage: React.FC = () => {
     setShowDoneDelete(false);
     navigate("/my/feeds");
   };
-
-  // 칭찬하기 모달 상태 추가
-  const [showCommentsModal, setShowCommentsModal] = useState(false);
-
-  // 칭찬하기 버튼 클릭 핸들러 수정
-  const handlePraiseClick = () => {
-    setShowCommentsModal(true);
-  };
-
-  // 칭찬 스티커 모달 닫기 핸들러
-  const handleClosePraiseStickerModal = () => {
-    setShowPraiseStickerModal(false);
-    // 스티커가 추가된 후 데이터를 새로고침하려면 여기에 추가 로직 작성
-    // 예: detail 데이터 다시 fetch
-  };
+  
 
   // 칭찬하기 모달 상태 추가
   const [showCommentsModal, setShowCommentsModal] = useState(false);
@@ -404,9 +390,6 @@ const BookDetailPage: React.FC = () => {
           ) : (
             // 내 피드: 칭찬 + 같이보기/혼자보기
             <>
-              <button className={styles.iconBtn} aria-label="칭찬하기" onClick={() => {}}>
-                <img src={BtnComments} alt="칭찬하기" width={82} height={82} />
-              </button>
               <button
                 className={styles.iconBtn}
                 aria-label={isPublic ? "혼자보기로 전환" : "같이보기로 전환"}

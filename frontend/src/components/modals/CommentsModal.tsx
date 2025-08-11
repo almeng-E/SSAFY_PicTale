@@ -1,6 +1,7 @@
 // components/modals/PraiseStickerModal.tsx
 import React, { useState, useRef, useCallback } from "react";
 import styles from "../../styles/CommentsModal.module.css";
+import { H3, Subtitle2 } from "../atoms/Typography";
 
 interface Position {
   x: number;
@@ -182,9 +183,9 @@ const PraiseStickerModal: React.FC<PraiseStickerModalProps> = ({
           // 칭찬 스티커판 뷰
           <>
             <div className={styles.header}>
-              <h2>칭찬 스티커판</h2>
+              <H3>친구 칭찬하기</H3>
               <button className={styles.backBtn} onClick={handleClose}>
-                X
+                <Subtitle2>X</Subtitle2>
               </button>
             </div>
 
@@ -216,7 +217,7 @@ const PraiseStickerModal: React.FC<PraiseStickerModalProps> = ({
               
               {selectedSticker && (
                 <div className={styles.instruction}>
-                  클릭하여 스티커를 붙여보세요!
+                  스티커를 붙여보세요!
                 </div>
               )}
             </div>
@@ -226,14 +227,14 @@ const PraiseStickerModal: React.FC<PraiseStickerModalProps> = ({
                 className={styles.stickerSelectionBtn}
                 onClick={goToStickerSelection}
               >
-                칭찬 스티커판
+                <H3>스티커 고르기</H3>
               </button>
               <button 
                 className={styles.completeBtn}
                 onClick={handleComplete}
                 disabled={placedStickers.length === 0}
               >
-                완료
+                <H3>완료</H3>
               </button>
             </div>
           </>
@@ -241,12 +242,9 @@ const PraiseStickerModal: React.FC<PraiseStickerModalProps> = ({
           // 스티커 선택 뷰
           <>
             <div className={styles.header}>
+              <H3>칭찬 스티커판</H3>
               <button className={styles.backBtn} onClick={() => setCurrentView("board")}>
-                ← 뒤로가기
-              </button>
-              <h2>스티커 선택</h2>
-              <button className={styles.homeBtn} onClick={() => {}}>
-                🏠 마이룸
+                <Subtitle2>X</Subtitle2>
               </button>
             </div>
 
@@ -258,7 +256,7 @@ const PraiseStickerModal: React.FC<PraiseStickerModalProps> = ({
                   onClick={() => selectStickerAndReturn(sticker)}
                 >
                   <img src={sticker.imageUrl} alt={sticker.name} />
-                  <span>{sticker.name}</span>
+                  {/* <span>{sticker.name}</span> */}
                 </button>
               ))}
             </div>
@@ -268,7 +266,7 @@ const PraiseStickerModal: React.FC<PraiseStickerModalProps> = ({
                 className={styles.stickerBtn}
                 onClick={() => setCurrentView("board")}
               >
-                스티커 붙이기
+                <H3>스티커 붙이기</H3>
               </button>
             </div>
           </>
