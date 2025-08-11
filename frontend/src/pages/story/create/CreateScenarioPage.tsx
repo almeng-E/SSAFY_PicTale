@@ -26,6 +26,7 @@ const CreateScenarioPage: React.FC = () => {
     isBookReady,
     canGoPrevious,
     canGoNext,
+    canCompleteBook,
     handlers,
   } = useCreateScenario();
 
@@ -208,24 +209,55 @@ const CreateScenarioPage: React.FC = () => {
             />
           </div>
 
-          {/* 책 완성 버튼 */}
-          <img
-            src={BtnFinishIcon}
-            alt="책 완성하기"
-            onClick={handlers.completeBook}
-            style={{
-              width: "auto",
-              height: "40px",
-              cursor: "pointer",
-              transition: "transform 0.2s ease",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.transform = "scale(1.05)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform = "scale(1)";
-            }}
-          />
+          {/* 책 완성 버튼과 안내 */}
+          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <img
+              src={BtnFinishIcon}
+              alt="책 완성하기"
+              onClick={handlers.completeBook}
+              style={{
+                width: "auto",
+                height: "40px",
+                cursor: canCompleteBook ? "pointer" : "not-allowed",
+                opacity: canCompleteBook ? 1 : 0.5,
+                transition: "transform 0.2s ease, opacity 0.2s ease",
+                filter: canCompleteBook ? "none" : "grayscale(100%)",
+              }}
+              onMouseEnter={(e) => {
+                if (canCompleteBook) {
+                  e.currentTarget.style.transform = "scale(1.05)";
+                }
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = "scale(1)";
+              }}
+            />
+
+            <div
+              style={{
+                height: "40px",
+                padding: "0 0.75rem",
+                display: "flex",
+                alignItems: "center",
+                fontSize: "0.8rem",
+                color: canCompleteBook ? "transparent" : "#ff6b6b",
+                fontWeight: "500",
+                backgroundColor: canCompleteBook
+                  ? "transparent"
+                  : "rgba(255, 107, 107, 0.1)",
+                borderRadius: "6px",
+                border: canCompleteBook
+                  ? "none"
+                  : "1px solid rgba(255, 107, 107, 0.2)",
+                whiteSpace: "nowrap",
+                opacity: canCompleteBook ? 0 : 1,
+                transition: "all 0.3s ease",
+                pointerEvents: "none",
+              }}
+            >
+              책에 단어를 적어야해요
+            </div>
+          </div>
         </div>
 
         {/* 그리드 셀 3: 좌측 사이드바 */}
