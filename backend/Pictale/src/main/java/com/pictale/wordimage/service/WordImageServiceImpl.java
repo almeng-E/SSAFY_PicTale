@@ -89,6 +89,7 @@ public class WordImageServiceImpl implements WordImageService {
                 .orElseThrow(() -> new NotFoundException(ErrorCode.INVALID_INPUT_VALUE));
 
         String imageCaption = word.getWord();
+        System.out.println(uploadResp.getFileUrl());
         if ("등장인물".equals(word.getWordGroup().getWordGroup())) {
             WebClient client = webClientBuilder
                     .baseUrl("https://gms.ssafy.io/gmsapi/api.openai.com/v1")
