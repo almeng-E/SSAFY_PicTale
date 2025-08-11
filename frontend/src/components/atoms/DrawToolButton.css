@@ -12,7 +12,7 @@
 
 .tool-button:hover {
   transform: scale(1.05);
-  background-color: rgba(0, 123, 255, 0.1);
+  background-color: rgba(181, 104, 213, 0.2);
 }
 
 .tool-button:active {
@@ -21,13 +21,25 @@
 
 /* 선택된 상태 스타일 */
 .tool-button.selected {
-  background-color: rgba(0, 123, 255, 0.2);
-  box-shadow: 0 0 0 2px #007bff;
+  background: linear-gradient(
+    135deg,
+    rgba(181, 104, 213, 0.5),
+    rgba(181, 104, 213, 0.35)
+  );
+  border-radius: 12px;
   transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(181, 104, 213, 0.25),
+    0 2px 6px rgba(181, 104, 213, 0.15);
 }
 
 .tool-button.selected:hover {
-  background-color: rgba(0, 123, 255, 0.3);
+  background: linear-gradient(
+    135deg,
+    rgba(181, 104, 213, 0.6),
+    rgba(181, 104, 213, 0.45)
+  );
+  box-shadow: 0 6px 16px rgba(181, 104, 213, 0.3),
+    0 3px 8px rgba(181, 104, 213, 0.2);
 }
 
 .tool-button-icon {
