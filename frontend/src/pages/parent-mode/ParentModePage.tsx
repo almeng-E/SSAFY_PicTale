@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import ParentModeLayout from "../../components/layouts/ParentModeLayout";
-import { Caption, H4White, Label } from "../../components/atoms/Typography";
+import { Caption, H4White, TitleS } from "../../components/atoms/Typography";
 import OnOffButton from "../../components/atoms/OnOffButton";
 import SettingButton from "../../components/atoms/SettingButton";
 import "../../styles/ParentModePage.module.css";
@@ -51,9 +51,9 @@ const ParentModePage: React.FC = () => {
 
 
   return (
-    <ParentModeLayout pageTitle="보호자 모드">
+    <ParentModeLayout 
+    pageTitle={<TitleS>보호자 모드</TitleS>}>
       <div className="parent-mode-content" >
-        <Label className="page-title">보호자 모드</Label>
         {/* 사용자 정보 */}
         <section className="user-info-section">
           <div className="info-row" style={{ alignItems: "center", display: "flex" }}>

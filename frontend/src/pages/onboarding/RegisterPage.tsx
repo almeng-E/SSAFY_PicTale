@@ -8,11 +8,11 @@ import TextButton from "../../components/atoms/TextButton";
 
 const RegisterPage: React.FC = () => {
   return (
-    <OnboardingLayout>
+    <OnboardingLayout
+      pageTitle={<TitleS className={styles.pageTitle}>작가등록</TitleS>}>
       <div className={styles.container}>
         <div className={styles.overlay} />
         <div className={styles.content}>
-          <TitleS className={styles.title}>작가등록</TitleS>
 
           {/* 이메일과 중복확인 버튼을 가로로 배치 */}
           <div className={styles.horizontalSection} style={{ alignItems: "center", display: "flex" }}>

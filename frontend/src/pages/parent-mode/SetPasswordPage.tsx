@@ -8,11 +8,11 @@ import TextButton from "../../components/atoms/TextButton";
 
 const SetPasswordPage: React.FC = () => {
   return (
-    <ParentModeLayout pageTitle="비밀번호 재설정">
+    <ParentModeLayout 
+    pageTitle={<TitleS>비밀번호 재설정</TitleS>}>
       <div className={styles.container}>
         <div className={styles.overlay} />
         <div className={styles.content}>
-          <TitleS className={styles.title}>비밀번호 재설정</TitleS>
 
           {/* 이메일과 중복확인 버튼을 가로로 배치 */}
           <div className={styles.horizontalSection} style={{ alignItems: "center", display: "flex" }}>

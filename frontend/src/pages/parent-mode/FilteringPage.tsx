@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from "react";
 import ParentModeLayout from "../../components/layouts/ParentModeLayout";
-import { Label, Caption } from "../../components/atoms/Typography";
+import { Caption, TitleS } from "../../components/atoms/Typography";
 import "../../styles/FilteringPage.Module.css";
 
 
@@ -42,9 +42,9 @@ const FilteringPage: React.FC = () => {
   };
 
   return (
-    <ParentModeLayout pageTitle="금칙어 설정">
+    <ParentModeLayout 
+    pageTitle={<TitleS>금칙어 설정</TitleS>}>
       <div className="filtering-canvas">
-        <Label>금칙어 설정</Label>
         {/* 왼쪽 세로 라벨들 */}
         <div className="label label-list">
           <Caption>금칙어</Caption>
