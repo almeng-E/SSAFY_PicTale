@@ -1,0 +1,157 @@
+/* src/components/layouts/BaseLayout.module.css */
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  background-color: #d3d3d3;
+  overflow: hidden;
+}
+
+/* Header 영역 - 1 비율 */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #808080;
+  color: white;
+  padding: 0 1rem;
+  flex: 1; /* 1 비율 */
+  min-height: 60px;
+  position: relative; /* headerLocation의 absolute 위치 기준 */
+}
+
+.headerButton {
+  flex: 0 0 80px;
+  text-align: center;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  z-index: 2; /* headerLocation보다 위에 */
+}
+
+.headerButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.headerLocation {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: bold;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1; /* headerButton과 headerNav 아래에 */
+  pointer-events: none; /* 클릭 이벤트 방지 */
+}
+
+/* Header 네비게이션 */
+.headerNav {
+  display: flex;
+  gap: 0.5rem;
+  flex: 0 0 auto;
+  z-index: 2; /* headerLocation보다 위에 */
+}
+
+.navLink {
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  font-size: 0.9rem;
+}
+
+.navLink:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.navLink:active {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Main Content 영역 - 6 비율 (기본값) */
+.main {
+  flex: 6; /* 6 비율 - footer 있을 때 */
+  display: flex;
+  overflow: hidden;
+}
+
+/* Main Content 영역 - 7 비율 (footer 숨김 시) */
+.mainExpanded {
+  flex: 7; /* 7 비율 - footer 숨김 시 */
+}
+
+/* Left Sidebar - 1 */
+.leftSidebar {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebarContent {
+  width: 100%;
+  height: 100%;
+  background-color: #a9a9a9;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #666;
+}
+
+/* Main Content - 6 */
+.content {
+  flex: 6;
+  min-width: 0;
+  background-color: transparent;
+  border-radius: 8px;
+  padding: 1rem;
+  padding-bottom: 0;
+  padding-top: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Right Sidebar - 1 */
+.leftSidebar,
+.rightSidebar {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Footer (Control Bar) 영역 - 1 비율 */
+.controlBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background-color: transparent;
+  color: transparent;
+  flex: 1; /* 1 비율 */
+  min-height: 60px;
+}
+
+.controlItem {
+  flex: 1;
+  text-align: center;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border-radius: 4px;
+  margin: 0 0.25rem;
+}
+
+.controlItem:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.controlItem:active {
+  background-color: rgba(255, 255, 255, 0.2);
+}

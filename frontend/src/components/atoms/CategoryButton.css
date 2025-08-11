@@ -1,0 +1,24 @@
+.category-button {
+  width: 205px;
+  height: 71px;
+  background-color: #B568D5;
+  color: white;
+  border: 4px solid #FFFFFF;
+  border-radius: 25px;
+  font-family: 'Cafe24 Ssurround';
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 52px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* ✅ 사용 예시 (TSX)
+<CategoryButton label="등장인물" onClick={handleCharacter} />
+<CategoryButton label="감정" onClick={handleEmotion} />
+<CategoryButton label="사물" onClick={handleObject} />
+<CategoryButton label="행동" onClick={handleAction} />
+*/
