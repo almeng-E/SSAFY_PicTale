@@ -47,9 +47,10 @@ public class NoticeServiceImpl implements NoticeService {
     }
 
     @Override
-    public Notice getNotice(Long id) {
-        return noticeRepository.findById(id)
+    public NoticeResponseDto getNotice(Long id) {
+        Notice notice =  noticeRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Notice not found: " + id));
+        return NoticeResponseDto.of(notice);
     }
 
     @Override
