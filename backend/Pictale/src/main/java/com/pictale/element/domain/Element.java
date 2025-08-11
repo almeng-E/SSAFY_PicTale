@@ -6,6 +6,7 @@ import com.pictale.wordimage.domain.WordImage;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.springframework.lang.Nullable;
 
 @Entity
 @Getter
@@ -27,16 +28,17 @@ public class Element {
     private Word word;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "word_img_id", nullable = true)
+    @JoinColumn(name = "word_img_id")
     private WordImage wordImage;
 
     @Column(name = "word_seq", nullable = false)
     private Long wordSeq;
 
-    public Element(Sentence sentence, Word word, Long wordSeq) {
+    public Element(Sentence sentence, Word word, Long wordSeq, @Nullable WordImage wordImage) {
         this.sentence = sentence;
         this.word = word;
         this.wordSeq = wordSeq;
+        this.wordImage = wordImage;
     }
 
     public void updateWordSeq(Long wordSeq) {

@@ -60,7 +60,7 @@ public class ReactionServiceImpl implements ReactionService{
         graphics2D.drawImage(stickerBaseImage,x,y,null);
         graphics2D.dispose();
 
-        String outputPath = "C:/uploads/reaction"+tale.getTaleId()+".png";
+        String outputPath = "/data/uploads/reaction/reaction"+tale.getTaleId()+".png";
         try {
             ImageIO.write(ReactionBaseImage, "png", new File(outputPath));
         } catch (IOException e) {
@@ -70,9 +70,8 @@ public class ReactionServiceImpl implements ReactionService{
         Reaction reaction = Reaction.of(sticker,user,tale);
         reactionRepository.save(reaction);
         tale.increaseReactionCount();
-        //todo
-//        tale.updateReactionImagePath(outputPath);
-//        taleRepository.save(tale);
+        tale.updateReactionImagePath(outputPath);
+        taleRepository.save(tale);
     }
 
     @Override

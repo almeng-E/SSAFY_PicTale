@@ -1,7 +1,12 @@
 package com.pictale.report.controller;
 
 import com.pictale.report.dto.request.RegistReportReqeustDto;
+import com.pictale.report.dto.response.GetReportByTaleIdResponseDto;
+import com.pictale.report.dto.response.GetReportResponseListDto;
 import com.pictale.report.service.ReportService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -9,14 +14,24 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/reports")
 @AllArgsConstructor
+@Tag(name = "Report API", description = "신고 관련 API입니다.")
 public class ReportController {
     private final ReportService reportService;
 
     @PostMapping
-    public ResponseEntity<?> doReport(
+    @Operation(
+            summary = "신고 등록",
+            description = "사용자가 신고를 등록합니다.",
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "신고 성공")
+            }
+    )
+    public ResponseEntity<String> doReport(
             @AuthenticationPrincipal UserDetails userDetails,
             @RequestBody RegistReportReqeustDto registReportReqeustDto
             ){
@@ -29,14 +44,30 @@ public class ReportController {
     }
 
     @GetMapping
-    public ResponseEntity<?> getReports(){
-        return ResponseEntity.ok(reportService.getReportList());
+    @Operation(
+            summary = "신고 목록 조회",
+            description = "등록된 모든 신고를 조회합니다.",
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "신고 목록 조회 성공")
+            }
+    )
+    public ResponseEntity<List<GetReportResponseListDto>> getReports(){
+        List<GetReportResponseListDto> reportLists = reportService.getReportList();
+        return ResponseEntity.ok(reportLists);
     }
 
     @GetMapping("/{taleId}")
-    public ResponseEntity<?> getReportByTaleId(
+    @Operation(
+            summary = "특정 동화의 신고 목록 조회",
+            description = "taleId에 해당하는 동화의 모든 신고를 조회합니다.",
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "신고 조회 성공")
+            }
+    )
+    public ResponseEntity<List<GetReportByTaleIdResponseDto>> getReportByTaleId(
             @PathVariable Long taleId
     ){
-        return ResponseEntity.ok(reportService.getReportByTaleId(taleId));
+        List<GetReportByTaleIdResponseDto> reportByTaleIdResponseDtos = reportService.getReportByTaleId(taleId);
+        return ResponseEntity.ok(reportByTaleIdResponseDtos);
     }
 }

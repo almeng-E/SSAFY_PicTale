@@ -8,8 +8,11 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 
 public interface ElementRepository extends JpaRepository<Element, Long> {
+    @Query("SELECT MAX(e.wordSeq) FROM Element e WHERE e.sentence.sentenceId = :sentenceId")
+    Long findMaxWordSeqBySentenceId(@Param("sentenceId") Long sentenceId);
 
-    // 문장 ID로 모든 요소 조회
     @Query("SELECT e FROM Element e WHERE e.sentence.sentenceId = :sentenceId ORDER BY e.wordSeq")
     List<Element> findBySentenceIdOrderByWordSeq(@Param("sentenceId") Long sentenceId);
+
+    List<Element> findBySentence_SentenceIdAndWordSeqGreaterThanOrderByWordSeqAsc(Long sentenceId, Long wordSeq);
 }

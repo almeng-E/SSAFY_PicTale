@@ -11,6 +11,7 @@ import com.pictale.common.image.service.ImageService;
 import com.pictale.user.domain.User;
 import com.pictale.user.repository.UserRepository;
 import com.pictale.word.domain.Word;
+import com.pictale.word.dto.response.WordDetailResponseDto;
 import com.pictale.word.repository.WordRepository;
 import com.pictale.wordimage.domain.WordImage;
 import com.pictale.wordimage.dto.request.WordImageDeleteRequestDto;
@@ -62,6 +63,17 @@ public class WordImageServiceImpl implements WordImageService {
     }
 
     @Override
+    public WordDetailResponseDto getWordImage(Long wordImageId) {
+        if (wordImageId == null || wordImageId <= 0) {
+            throw new IllegalArgumentException("wordImageId must be a positive number.");
+        }
+
+        WordImage wordImage = wordImageRepository.findById(wordImageId)
+                .orElseThrow(() -> new NotFoundException(ErrorCode.INVALID_INPUT_VALUE));
+        return WordDetailResponseDto.of(wordImage.getWord(), wordImage);
+    }
+
+    @Override
     public void createWordImage(Long wordId, String userEmail, MultipartFile file) {
         ImageUploadResponse uploadResp;
         try {
@@ -76,7 +88,7 @@ public class WordImageServiceImpl implements WordImageService {
         Word word = wordRepository.findById(wordId)
                 .orElseThrow(() -> new NotFoundException(ErrorCode.INVALID_INPUT_VALUE));
 
-        String imageCaption = word.getWordGroup().getWordGroup();
+        String imageCaption = word.getWord();
         if ("등장인물".equals(word.getWordGroup().getWordGroup())) {
             WebClient client = webClientBuilder
                     .baseUrl("https://gms.ssafy.io/gmsapi/api.openai.com/v1")
@@ -96,7 +108,8 @@ public class WordImageServiceImpl implements WordImageService {
 
             Map<String, Object> imagePart = Map.of(
                     "type", "image_url",
-                    "image_url", Map.of("url", uploadResp.getFileUrl())
+                    "image_url", Map.of("url", uploadResp.getFileUrl(), "detail", "low")
+
             );
 
             Map<String, Object> body = Map.of(

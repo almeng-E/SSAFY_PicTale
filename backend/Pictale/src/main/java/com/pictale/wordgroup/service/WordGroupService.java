@@ -1,6 +1,6 @@
 package com.pictale.wordgroup.service;
 
-import com.pictale.wordgroup.dto.WordGroupResponseDto;
+import com.pictale.wordgroup.dto.response.WordGroupResponseDto;
 
 import java.util.List;
 

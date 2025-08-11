@@ -2,7 +2,7 @@ package com.pictale.wordsubject;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.pictale.word.dto.response.WordResponseDto;
-import com.pictale.wordgroup.dto.WordGroupResponseDto;
+import com.pictale.wordgroup.dto.response.WordGroupResponseDto;
 import com.pictale.wordsubject.controller.WordSubjectController;
 import com.pictale.wordsubject.dto.WordSubjectResponseDto;
 import com.pictale.wordsubject.service.WordSubjectService;

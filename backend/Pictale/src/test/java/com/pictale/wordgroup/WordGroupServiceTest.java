@@ -3,7 +3,7 @@ package com.pictale.wordgroup;
 import com.pictale.common.exception.ErrorCode;
 import com.pictale.common.exception.NotFoundException;
 import com.pictale.wordgroup.domain.WordGroup;
-import com.pictale.wordgroup.dto.WordGroupResponseDto;
+import com.pictale.wordgroup.dto.response.WordGroupResponseDto;
 import com.pictale.wordgroup.repository.WordGroupRepository;
 import com.pictale.wordgroup.service.WordGroupServiceImpl;
 import org.junit.jupiter.api.BeforeEach;

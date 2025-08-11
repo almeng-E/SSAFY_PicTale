@@ -39,7 +39,7 @@ public class Scene {
     @OneToMany(mappedBy = "scene", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Sentence> sentences = new ArrayList<>();
 
-    public Scene(Long sceneSeq, Timezone timezone, Place place, Scenario scenario) {
+    public Scene(Scenario scenario, Place place, Timezone timezone, Long sceneSeq) {
         this.sceneSeq = sceneSeq;
         this.timezone = timezone;
         this.place = place;
@@ -51,4 +51,9 @@ public class Scene {
         this.timezone = timezone;
         this.place = place;
     }
+
+    public void setSceneSeq(Long sceneSeq) {
+        this.sceneSeq = sceneSeq;
+    }
+
 }

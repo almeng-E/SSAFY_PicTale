@@ -3,7 +3,7 @@ package com.pictale.place;
 import com.pictale.place.controller.PlaceController;
 import com.pictale.place.dto.response.PlaceResponseDto;
 import com.pictale.place.service.PlaceServiceImpl;
-import com.pictale.subject.dto.SubjectResponseDto;
+import com.pictale.subject.dto.response.SubjectResponseDto;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
