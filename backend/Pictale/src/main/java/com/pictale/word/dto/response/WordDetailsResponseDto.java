@@ -16,10 +16,10 @@ import java.util.List;
 @Schema(description = "단어 상세 목록 응답 DTO (여러 이미지 포함)")
 public class WordDetailsResponseDto {
 
-    @Schema(description = "단어 ID", example = "1", requiredMode = Schema.RequiredMode.REQUIRED)
+    @Schema(description = "단어 ID", example = "204", requiredMode = Schema.RequiredMode.REQUIRED)
     private final Long wordId;
 
-    @Schema(description = "단어명", example = "사과", requiredMode = Schema.RequiredMode.REQUIRED)
+    @Schema(description = "단어명", example = "임금님", requiredMode = Schema.RequiredMode.REQUIRED)
     private final String word;
 
     @Schema(description = "단어 그룹 정보", requiredMode = Schema.RequiredMode.REQUIRED)
