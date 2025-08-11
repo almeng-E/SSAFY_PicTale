@@ -109,6 +109,13 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
     const newPageId = generateId();
     const newPageNumber = state.currentBook.pages.length + 1;
 
+    // 가장 최근 페이지(마지막 페이지)의 배경 정보를 가져옴
+    const lastPage =
+      state.currentBook.pages[state.currentBook.pages.length - 1];
+    const inheritedBackground =
+      lastPage?.background || state.currentBook.background;
+    const inheritedTimeline = lastPage?.timeline || state.currentBook.timeline;
+
     setState((prev) => ({
       ...prev,
       currentBook: prev.currentBook
@@ -121,9 +128,9 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
                 pageNumber: newPageNumber,
                 sentences: [],
                 isComplete: false,
-                // 새 페이지는 책의 기본 배경을 상속
-                background: prev.currentBook?.background,
-                timeline: prev.currentBook?.timeline,
+                // 새 페이지는 가장 최근 페이지의 배경을 상속
+                background: inheritedBackground,
+                timeline: inheritedTimeline,
               },
             ],
             updatedAt: new Date(),

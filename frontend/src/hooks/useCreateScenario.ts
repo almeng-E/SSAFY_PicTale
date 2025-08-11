@@ -34,6 +34,20 @@ export const useCreateScenario = () => {
   const isReadyToCreateBook = selection.isReadyToCreateBook();
   const isBookReady = !!currentBook;
 
+  // 책 완성 가능 여부 확인 (전체 책에서 최소 1개 이상의 단어 필요)
+  const canCompleteBook = (() => {
+    if (!currentBook) return false;
+
+    let totalWords = 0;
+    for (const page of currentBook.pages) {
+      for (const sentence of page.sentences) {
+        totalWords += sentence.words?.length || 0;
+      }
+    }
+
+    return totalWords > 0;
+  })();
+
   // 핸들러들
   const handlers = {
     addPage: () => book.addPage(),
@@ -98,6 +112,11 @@ export const useCreateScenario = () => {
     },
 
     completeBook: () => {
+      if (!canCompleteBook) {
+        alert("책을 완성하려면 최소 한 개 이상의 단어를 추가해주세요! ✏️");
+        return;
+      }
+
       book.completeBook();
       alert("책의 표지를 그려주세요! 🎨");
       navigate("/story/create/cover");
@@ -133,6 +152,7 @@ export const useCreateScenario = () => {
     isBookReady,
     canGoPrevious,
     canGoNext,
+    canCompleteBook,
 
     // 핸들러
     handlers,

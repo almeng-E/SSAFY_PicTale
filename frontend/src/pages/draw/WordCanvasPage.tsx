@@ -80,15 +80,53 @@ const WordCanvasContent: React.FC<{ word: string }> = ({ word }) => {
           flexWrap: "wrap",
         }}
       >
-        {/* 상태 표시 */}
-        <div style={{ fontSize: "18px", color: "#666" }}>
-          모드: {eraseMode ? "지우개" : "펜"} | 색상:{" "}
+        {/* 선택 상태 표시 */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "1rem",
+            fontSize: "16px",
+            color: "#666",
+          }}
+        >
           <span
-            style={{ color: getActualColor(selectedColor), fontWeight: "bold" }}
+            style={{
+              display: "inline-block",
+              minWidth: "100px",
+              textAlign: "start",
+            }}
           >
-            {selectedColor.toUpperCase()}
-          </span>{" "}
-          | 크기: {eraseMode ? eraserWidth : strokeWidth}px
+            모드: {eraseMode ? "지우기" : "그리기"}
+          </span>
+          <span
+            style={{
+              display: "inline-block",
+              minWidth: "120px",
+              textAlign: "start",
+            }}
+          >
+            색상:{" "}
+            <span
+              style={{
+                color: getActualColor(selectedColor),
+                fontWeight: "bold",
+                display: "inline-block",
+                minWidth: "70px",
+              }}
+            >
+              {selectedColor.toUpperCase()}
+            </span>
+          </span>
+          <span
+            style={{
+              display: "inline-block",
+              minWidth: "100px",
+              textAlign: "start",
+            }}
+          >
+            크기: {eraseMode ? eraserWidth : strokeWidth}px
+          </span>
         </div>
 
         {/* 저장 버튼 */}
@@ -155,7 +193,7 @@ const WordCanvasContent: React.FC<{ word: string }> = ({ word }) => {
         />
 
         {/* 전경 콘텐츠 (헤더/캔버스)를 위로 올림) */}
-        <div style={{ position: "relative", zIndex: 1, paddingTop: "4rem" }}>
+        <div style={{ position: "relative", zIndex: 1, paddingTop: "3rem" }}>
           <div
             style={{
               border: "2px solid #ddd",

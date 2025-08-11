@@ -128,6 +128,7 @@ function CanvasLayout({
         justifyContent: "center",
         alignItems: "end",
         overflow: "hidden",
+        paddingRight: "1rem",
       }}
     >
       {/* 크레용 버튼 8개 생성 */}

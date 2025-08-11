@@ -26,6 +26,7 @@ const CreateScenarioPage: React.FC = () => {
     isBookReady,
     canGoPrevious,
     canGoNext,
+    canCompleteBook,
     handlers,
   } = useCreateScenario();
 
@@ -208,24 +209,55 @@ const CreateScenarioPage: React.FC = () => {
             />
           </div>
 
-          {/* 책 완성 버튼 */}
-          <img
-            src={BtnFinishIcon}
-            alt="책 완성하기"
-            onClick={handlers.completeBook}
-            style={{
-              width: "auto",
-              height: "40px",
-              cursor: "pointer",
-              transition: "transform 0.2s ease",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.transform = "scale(1.05)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform = "scale(1)";
-            }}
-          />
+          {/* 책 완성 버튼과 안내 */}
+          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <img
+              src={BtnFinishIcon}
+              alt="책 완성하기"
+              onClick={handlers.completeBook}
+              style={{
+                width: "auto",
+                height: "40px",
+                cursor: canCompleteBook ? "pointer" : "not-allowed",
+                opacity: canCompleteBook ? 1 : 0.5,
+                transition: "transform 0.2s ease, opacity 0.2s ease",
+                filter: canCompleteBook ? "none" : "grayscale(100%)",
+              }}
+              onMouseEnter={(e) => {
+                if (canCompleteBook) {
+                  e.currentTarget.style.transform = "scale(1.05)";
+                }
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = "scale(1)";
+              }}
+            />
+
+            <div
+              style={{
+                height: "40px",
+                padding: "0 0.75rem",
+                display: "flex",
+                alignItems: "center",
+                fontSize: "0.8rem",
+                color: canCompleteBook ? "transparent" : "#ff6b6b",
+                fontWeight: "500",
+                backgroundColor: canCompleteBook
+                  ? "transparent"
+                  : "rgba(255, 107, 107, 0.1)",
+                borderRadius: "6px",
+                border: canCompleteBook
+                  ? "none"
+                  : "1px solid rgba(255, 107, 107, 0.2)",
+                whiteSpace: "nowrap",
+                opacity: canCompleteBook ? 0 : 1,
+                transition: "all 0.3s ease",
+                pointerEvents: "none",
+              }}
+            >
+              책에 단어를 적어야해요
+            </div>
+          </div>
         </div>
 
         {/* 그리드 셀 3: 좌측 사이드바 */}
@@ -452,7 +484,7 @@ const CreateScenarioPage: React.FC = () => {
 
                 {/* 스크롤 가능 영역 - 현재 페이지 정보부터 */}
                 <ScrollFadeContainer
-                  maxHeight="45vh"
+                  maxHeight="50vh"
                   style={{
                     flex: 1,
                     padding: "0 1.5rem 1.5rem 1.5rem",
@@ -486,9 +518,29 @@ const CreateScenarioPage: React.FC = () => {
                           }
                           return "none";
                         })(),
-                        backgroundSize: "contain",
-                        backgroundPosition: "top",
+                        backgroundSize: "100% auto", // width를 컨테이너에 맞게 고정
+                        // backgroundPosition: (() => {
+                        //   // 문장 수에 따라 배경 위치 조정
+                        //   const sentenceCount = currentPage.sentences.length;
+                        //   if (sentenceCount === 0) return "center top";
+
+                        //   // 문장이 많아질수록 아래쪽을 보여줌 (최대 80%까지)
+                        //   const maxOffset = 80;
+                        //   const offsetPercentage = Math.min(
+                        //     sentenceCount * 10,
+                        //     maxOffset
+                        //   );
+
+                        //   // 만약 offsetPercentage가 maxOffset에 도달하면 다시 위쪽으로 순환
+                        //   const cycleOffset =
+                        //     offsetPercentage > maxOffset
+                        //       ? Math.max(0, maxOffset - (sentenceCount - 8) * 5)
+                        //       : offsetPercentage;
+
+                        //   return `center ${cycleOffset}%`;
+                        // })(),
                         // backgroundRepeat: "no-repeat",
+                        // backgroundAttachment: "local", // 스크롤 시 배경도 함께 움직임
                       }}
                     >
                       {/* 문장 목록 */}
