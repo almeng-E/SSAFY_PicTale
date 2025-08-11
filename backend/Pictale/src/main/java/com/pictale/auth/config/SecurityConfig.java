@@ -66,6 +66,7 @@ public class SecurityConfig {
                                 "/users",               // 회원가입
                                 "/auth/login",
                                 "/oauth/kakao/**",
+                                "/oauth/google/**",
                                 "/validate-email/**",
                                 "/users/check-nickname"
                         ).permitAll()
