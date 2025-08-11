@@ -2,6 +2,7 @@ import React from "react";
 import BackgroundLayout from "./core-layouts/BackgroundLayout";
 import FocusLayout from "./core-layouts/FocusLayout";
 import { BackButton, HomeButton } from "../ui/HeaderButtons";
+import { Label } from "../atoms/Typography";
 import BasicBg from "../../assets/backgrounds/ui/BasicBackground.png";
 
 // DrawSelect 섹션 전용 Props
@@ -29,7 +30,7 @@ function DrawSelectLayout({
     <BackgroundLayout backgroundImage={BasicBg}>
       <FocusLayout
         headerLeft={headerLeft}
-        headerCenter={headerCenter}
+        headerCenter={<Label>{headerCenter}</Label>}
         headerRight={headerRight}
         footerItems={footerItems}
         hideFooter={true} // ✅ footer 숨김으로 설정

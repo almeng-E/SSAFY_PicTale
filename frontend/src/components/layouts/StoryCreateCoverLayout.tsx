@@ -1,6 +1,7 @@
 import React from "react";
 import BaseLayout from "./core-layouts/BaseLayout";
 import { BackButton, HomeButton } from "../ui/HeaderButtons";
+import { Label } from "../atoms/Typography";
 import CrayonButton from "../atoms/CrayonButton";
 import ToolButton from "../atoms/DrawToolButton.tsx";
 import { useDrawing } from "../../hooks/useDrawing.ts";
@@ -129,7 +130,7 @@ function CreateCoverLayout({
   return (
     <BaseLayout
       headerLeft={headerLeft}
-      headerCenter={headerCenter}
+      headerCenter={<Label>{headerCenter}</Label>}
       headerRight={headerRight}
       leftSidebar={leftSidebar}
       rightSidebar={rightSidebar || defaultRightSidebar} // props로 받은 것이 없으면 기본 도구 사이드바 사용

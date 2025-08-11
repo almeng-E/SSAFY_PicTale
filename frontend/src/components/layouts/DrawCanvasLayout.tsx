@@ -5,6 +5,7 @@ import CrayonButton from "../atoms/CrayonButton";
 import ToolButton from "../atoms/DrawToolButton.tsx";
 import { useDrawing } from "../../hooks/useDrawing.ts";
 import type { DrawingColor, DrawingTool } from "../../contexts/DrawingContext";
+import { Label } from "../atoms/Typography";
 
 // 도구 버튼 아이콘들
 import BlackButtonIcon from "../../assets/icons/Btn_CrayonBlack.svg";
@@ -261,7 +262,7 @@ function CanvasLayout({
     <BackgroundLayout backgroundImage={BasicBg}>
       <BaseLayout
         headerLeft={headerLeft}
-        headerCenter={headerCenter}
+        headerCenter={<Label>{headerCenter}</Label>}
         headerRight={headerRight}
         leftSidebar={leftSidebar}
         rightSidebar={rightSidebar || defaultRightSidebar} // props로 받은 것이 없으면 기본 도구 사이드바 사용

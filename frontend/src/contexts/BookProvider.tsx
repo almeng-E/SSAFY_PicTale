@@ -49,6 +49,9 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
           pageNumber: 1,
           sentences: [],
           isComplete: false,
+          // 첫 페이지에 기본 배경 설정
+          background,
+          timeline,
         },
       ],
       createdAt: new Date(),
@@ -118,6 +121,9 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
                 pageNumber: newPageNumber,
                 sentences: [],
                 isComplete: false,
+                // 새 페이지는 책의 기본 배경을 상속
+                background: prev.currentBook?.background,
+                timeline: prev.currentBook?.timeline,
               },
             ],
             updatedAt: new Date(),
@@ -494,6 +500,48 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
     return { totalPages, completedPages, completedSentences };
   };
 
+  // 페이지별 배경 관리
+  const setPageBackground = (
+    pageId: string,
+    background: BackgroundOption,
+    timeline: TimelineOption
+  ) => {
+    if (!state.currentBook) return;
+
+    setState((prev) => ({
+      ...prev,
+      currentBook: prev.currentBook
+        ? {
+            ...prev.currentBook,
+            pages: prev.currentBook.pages.map((page) =>
+              page.id === pageId
+                ? {
+                    ...page,
+                    background,
+                    timeline,
+                  }
+                : page
+            ),
+            updatedAt: new Date(),
+          }
+        : undefined,
+    }));
+
+    console.log(
+      `페이지 ${pageId}의 배경이 변경됨: ${background.place_name_kr} - ${timeline.text}`
+    );
+  };
+
+  const getPageBackground = (pageId: string) => {
+    if (!state.currentBook) return {};
+
+    const page = state.currentBook.pages.find((p) => p.id === pageId);
+    return {
+      background: page?.background,
+      timeline: page?.timeline,
+    };
+  };
+
   return (
     <BookContext.Provider
       value={{
@@ -516,6 +564,8 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
         addWordToSentence,
         updateWord,
         deleteWord,
+        setPageBackground,
+        getPageBackground,
         clearBook,
         getBookProgress,
       }}

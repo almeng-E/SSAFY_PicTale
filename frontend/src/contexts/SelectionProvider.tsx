@@ -141,11 +141,50 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
     console.log("단어 선택 취소됨");
   };
 
+  // 페이지별 배경 선택 플로우 관리
+  const startPageBackgroundSelection = (pageId: string, returnPath: string) => {
+    setState((prev) => ({
+      ...prev,
+      pendingPageBackgroundSelection: {
+        pageId,
+        returnPath,
+      },
+      // 현재 선택 상태 초기화 (새로운 배경 선택을 위해)
+      currentSelections: {
+        ...prev.currentSelections,
+        background: undefined,
+        timeline: undefined,
+      },
+    }));
+    console.log(`페이지 ${pageId}의 배경 선택 시작됨`);
+  };
+
+  const completePageBackgroundSelection = () => {
+    setState((prev) => ({
+      ...prev,
+      pendingPageBackgroundSelection: undefined,
+    }));
+  };
+
+  const cancelPageBackgroundSelection = () => {
+    setState((prev) => ({
+      ...prev,
+      pendingPageBackgroundSelection: undefined,
+      currentSelections: {
+        ...prev.currentSelections,
+        background: undefined,
+        timeline: undefined,
+      },
+    }));
+    console.log("페이지 배경 선택 취소됨");
+  };
+
   // 유틸리티 함수들
   const clearSelections = () => {
     setState({
       currentSelections: {},
       pendingWordSelection: undefined,
+      pendingPageBackgroundSelection: undefined,
     });
     console.log("모든 선택 초기화됨");
   };
@@ -196,6 +235,9 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
         startWordSelection,
         completeWordSelection,
         cancelWordSelection,
+        startPageBackgroundSelection,
+        completePageBackgroundSelection,
+        cancelPageBackgroundSelection,
         clearSelections,
         getSelectionsSummary,
         isReadyToCreateBook,

@@ -4,6 +4,7 @@ import CanvasLayout from "../../components/layouts/DrawCanvasLayout";
 import { DrawingProvider } from "../../contexts/DrawingContext";
 import { useDrawing } from "../../hooks/useDrawing.ts";
 import { ReactSketchCanvas } from "react-sketch-canvas";
+import SketchBookUrl from "../../assets/backgrounds/ui/SketchBook.svg?url";
 
 // 내부 컴포넌트 (Context를 사용)
 const WordCanvasContent: React.FC<{ word: string }> = ({ word }) => {
@@ -63,24 +64,24 @@ const WordCanvasContent: React.FC<{ word: string }> = ({ word }) => {
   };
 
   return (
-    <div style={{ padding: "2rem", textAlign: "center" }}>
+    <div style={{ textAlign: "center" }}>
       {/* 간소화된 캔버스 도구 툴바 */}
       <div
         style={{
-          marginBottom: "1rem",
-          padding: "1rem",
-          backgroundColor: "#ffffff",
-          borderRadius: "8px",
-          border: "1px solid #ddd",
+          marginBottom: "0.75rem",
+          padding: "0.75rem",
+          backgroundColor: "rgba(255, 255, 255, 0.3)",
+          borderRadius: "6px",
+          border: "1px solid rgba(0,0,0,0.06)",
           display: "flex",
-          gap: "1rem",
+          gap: "0.5rem",
           alignItems: "center",
           justifyContent: "center",
           flexWrap: "wrap",
         }}
       >
         {/* 상태 표시 */}
-        <div style={{ fontSize: "20px", color: "#666" }}>
+        <div style={{ fontSize: "18px", color: "#666" }}>
           모드: {eraseMode ? "지우개" : "펜"} | 색상:{" "}
           <span
             style={{ color: getActualColor(selectedColor), fontWeight: "bold" }}
@@ -94,23 +95,27 @@ const WordCanvasContent: React.FC<{ word: string }> = ({ word }) => {
         <button
           onClick={handleSaveDrawing}
           style={{
-            padding: "0.8rem 1.5rem",
-            backgroundColor: "#007bff",
-            color: "white",
-            border: "none",
+            padding: "0.6rem 1.2rem",
+            backgroundColor: "rgba(0,123,255,0.12)",
+            color: "#007bff",
+            border: "1px solid rgba(0,123,255,0.25)",
             borderRadius: "6px",
             cursor: "pointer",
-            fontSize: "16px",
-            fontWeight: "bold",
-            boxShadow: "0 2px 4px rgba(0,123,255,0.3)",
-            transition: "all 0.2s ease",
+            fontSize: "15px",
+            fontWeight: 600,
+            boxShadow: "none",
+            transition:
+              "background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease",
+            marginLeft: "1rem",
           }}
           onMouseOver={(e) => {
-            e.currentTarget.style.backgroundColor = "#0056b3";
-            e.currentTarget.style.transform = "translateY(-1px)";
+            e.currentTarget.style.backgroundColor = "rgba(0,123,255,0.22)";
+            e.currentTarget.style.borderColor = "rgba(0,123,255,0.35)";
+            e.currentTarget.style.transform = "translateY(-0.5px)";
           }}
           onMouseOut={(e) => {
-            e.currentTarget.style.backgroundColor = "#007bff";
+            e.currentTarget.style.backgroundColor = "rgba(0,123,255,0.12)";
+            e.currentTarget.style.borderColor = "rgba(0,123,255,0.25)";
             e.currentTarget.style.transform = "translateY(0)";
           }}
         >
@@ -122,49 +127,65 @@ const WordCanvasContent: React.FC<{ word: string }> = ({ word }) => {
       <div
         style={{
           padding: "1rem",
-          border: "2px solid #007bff",
+          // border: "2px solid #007bff",
           borderRadius: "12px",
-          backgroundColor: "#f8f9fa",
+          backgroundColor: "transparent",
+          position: "relative",
+          overflow: "hidden",
         }}
       >
-        <h2 style={{ color: "#007bff", marginBottom: "1rem" }}>
-          🎨 "{word}" 그리기 영역
-        </h2>
-
-        <div
+        {/* 절대 포지션 배경 레이어 (캔버스 뒤) */}
+        <img
+          src={SketchBookUrl}
+          alt="Canvas background"
           style={{
-            border: "2px solid #ddd",
-            borderRadius: "8px",
-            overflow: "hidden",
-            backgroundColor: "white",
-            display: "inline-block",
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "contain",
+            objectPosition: "center",
+            zIndex: 0,
+            pointerEvents: "none",
+            borderRadius: "12px",
           }}
-        >
-          <ReactSketchCanvas
-            ref={canvasRef}
-            width="600px"
-            height="400px"
-            strokeWidth={strokeWidth}
-            strokeColor={getActualColor(selectedColor)}
-            eraserWidth={eraserWidth}
-            canvasColor="white"
+        />
+
+        {/* 전경 콘텐츠 (헤더/캔버스)를 위로 올림) */}
+        <div style={{ position: "relative", zIndex: 1, paddingTop: "4rem" }}>
+          <div
             style={{
-              border: "none",
+              border: "2px solid #ddd",
+              borderRadius: "8px",
+              overflow: "hidden",
+              backgroundColor: "white",
+              display: "inline-block",
             }}
-          />
-        </div>
+          >
+            <ReactSketchCanvas
+              ref={canvasRef}
+              width="600px"
+              height="400px"
+              strokeWidth={strokeWidth}
+              strokeColor={getActualColor(selectedColor)}
+              eraserWidth={eraserWidth}
+              canvasColor="white"
+              style={{
+                border: "none",
+              }}
+            />
+          </div>
 
-        <div
-          style={{
-            marginTop: "1rem",
-            fontSize: "0.9rem",
-            color: "#666",
-          }}
-        >
-          <p>
-            💡 팁: 좌측 사이드바에서 색상과 도구를 선택하고, 위의 도구들로
-            그리기를 조정하세요!
-          </p>
+          <div
+            style={{
+              marginTop: "1rem",
+              fontSize: "0.9rem",
+              color: "#666",
+            }}
+          ></div>
         </div>
       </div>
     </div>
