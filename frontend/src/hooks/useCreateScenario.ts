@@ -1,0 +1,168 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useSelection } from "./useSelection";
+import { useBook } from "./useBook";
+
+export const useCreateScenario = () => {
+  const navigate = useNavigate();
+  const selection = useSelection();
+  const book = useBook();
+
+  const [selectedSentenceId, setSelectedSentenceId] = useState<string | null>(
+    null
+  );
+
+  // 페이지 진입 시 책 생성
+  useEffect(() => {
+    const { subject, background, timeline } = selection.state.currentSelections;
+
+    if (!book.state.currentBook && subject && background && timeline) {
+      book.createBook(subject, background, timeline);
+    }
+  }, [selection.state.currentSelections, book]);
+
+  // 계산된 상태들
+  const currentPage = book.getCurrentPage();
+  const currentBook = book.state.currentBook;
+  const progress = book.getBookProgress();
+  const currentPageIndex = book.getCurrentPageIndex();
+
+  const canGoPrevious = currentPageIndex > 0;
+  const canGoNext = currentPageIndex < (currentBook?.pages.length ?? 0) - 1;
+
+  // 준비 상태 확인
+  const isReadyToCreateBook = selection.isReadyToCreateBook();
+  const isBookReady = !!currentBook;
+
+  // 책 완성 가능 여부 확인 (전체 책에서 최소 1개 이상의 단어 필요)
+  const canCompleteBook = (() => {
+    if (!currentBook) return false;
+
+    let totalWords = 0;
+    for (const page of currentBook.pages) {
+      for (const sentence of page.sentences) {
+        totalWords += sentence.words?.length || 0;
+      }
+    }
+
+    return totalWords > 0;
+  })();
+
+  // 핸들러들
+  const handlers = {
+    addPage: () => book.addPage(),
+
+    addSentence: () => {
+      if (currentPage) {
+        book.addSentence(currentPage.id);
+      }
+    },
+
+    previousPage: () => book.goToPreviousPage(),
+
+    nextPage: () => book.goToNextPage(),
+
+    selectSentence: (sentenceId: string) => {
+      setSelectedSentenceId(
+        sentenceId === selectedSentenceId ? null : sentenceId
+      );
+    },
+
+    startWordSelection: (
+      wordType: "character" | "object" | "emotion" | "action"
+    ) => {
+      if (!currentPage || !selectedSentenceId) {
+        alert("먼저 단어를 추가할 문장을 선택해주세요!");
+        return;
+      }
+
+      const dummyWordId = `word-${Date.now()}`;
+
+      selection.startWordSelection(
+        currentPage.id,
+        selectedSentenceId,
+        dummyWordId,
+        wordType,
+        "/story/create"
+      );
+
+      const routeMap = {
+        character: "/story/select/character",
+        object: "/story/select/object",
+        emotion: "/story/select/emotion",
+        action: "/story/select/action",
+      } as const;
+
+      navigate(routeMap[wordType]);
+    },
+
+    deleteWord: (
+      pageId: string,
+      sentenceId: string,
+      wordId: string,
+      wordText: string
+    ) => {
+      const confirmDelete = window.confirm(
+        `"${wordText}" 단어를 삭제하시겠습니까?`
+      );
+
+      if (confirmDelete) {
+        book.deleteWord(pageId, sentenceId, wordId);
+      }
+    },
+
+    completeBook: () => {
+      if (!canCompleteBook) {
+        alert("책을 완성하려면 최소 한 개 이상의 단어를 추가해주세요! ✏️");
+        return;
+      }
+
+      book.completeBook();
+      alert("책의 표지를 그려주세요! 🎨");
+      navigate("/story/create/cover");
+    },
+
+    startPageBackgroundSelection: () => {
+      if (!currentPage) {
+        alert("현재 페이지를 찾을 수 없습니다!");
+        return;
+      }
+
+      // 페이지별 배경 선택 시작
+      selection.startPageBackgroundSelection(currentPage.id, "/story/create");
+
+      // 배경 선택 페이지로 이동
+      navigate("/story/select/background");
+    },
+
+    redirectToSelection: () => {
+      navigate("/story/select/subject");
+    },
+  };
+
+  return {
+    // 상태
+    currentBook,
+    currentPage,
+    selectedSentenceId,
+    progress,
+
+    // 계산된 상태
+    isReadyToCreateBook,
+    isBookReady,
+    canGoPrevious,
+    canGoNext,
+    canCompleteBook,
+
+    // 핸들러
+    handlers,
+
+    // 추가 정보 (디버깅용)
+    debugInfo: {
+      currentBookId: currentBook?.id,
+      currentPageId: book.state.currentPageId,
+      isCreating: book.state.isCreating,
+      pendingWordSelection: selection.state.pendingWordSelection,
+    },
+  };
+};

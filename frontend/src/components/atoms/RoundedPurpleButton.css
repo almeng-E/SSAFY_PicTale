@@ -1,0 +1,29 @@
+/* 기본 버튼 스타일: '중복 확인', '추가' 전용 */
+.rounded-purple-button {
+  width: 100px;                /* 기본 너비: 중복 확인, 추가 */
+  height: 71px;
+  background: #b568d5;
+  border: none;
+  border-radius: 30px;
+  font-family: 'KoPubWorldDotum', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 31px;
+  text-align: center;
+  color: #f9f9f9;
+  cursor: pointer;
+}
+
+/* 이메일 인증 버튼 사용 시 예외 처리 방법:
+   - 이메일 인증은 더 긴 너비가 필요하므로 아래처럼 style 속성 또는 클래스 확장 사용 가능
+
+   방법 1) style 속성으로 개별 적용:
+     <RoundedPurpleButton label="이메일 인증" style={{ width: "170px" }} />
+
+   방법 2) CSS 확장 클래스 예시:
+     .email-button {
+       width: 170px;
+     }
+     <button className="rounded-purple-button email-button">이메일 인증</button>
+*/

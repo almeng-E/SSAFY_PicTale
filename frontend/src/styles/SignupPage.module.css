@@ -1,0 +1,125 @@
+/* SignupPage.module.css */
+.container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.form {
+  width: 100%;
+  max-width: 450px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* SignupPage에서만 이메일 입력 필드 넓이 줄이기 */
+.content :global(.input-field.email-input) {
+  width: 150px;
+}
+
+/* 반응형 */
+@media (max-width: 480px) {
+  .title {
+    font-size: 36px;
+    margin-bottom: 12px;
+  }
+  
+  .form {
+    max-width: 90%;
+    gap: 6px;
+  }  
+}
+/* 전체컨테이너 */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* 컴포넌트 간 간격 */
+  width: 100%;
+  max-width: 2000px; /* 적당한 최대 너비 */
+  margin: 0 auto; /* 가운데 정렬 */
+  padding: 12px 16px; /* 안쪽 여백 */
+  box-sizing: border-box;
+}
+
+/* 이메일과 중복확인 버튼을 가로로 배치하는 컨테이너 */
+.horizontalSection {
+  /* justify-content: center; */
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  width: 100%;
+}
+
+
+/* 중복확인 버튼 */
+.duplicateCheckButton {
+  flex-shrink: 0; /* 버튼 크기 고정 */
+  height: fit-content;
+  align-self: flex-end; /* 입력 필드와 맞춤 */
+}
+
+.rowContainer {
+    max-width: 600px;
+    margin: 0px;
+    padding: 0px;
+}
+
+.row {
+    display: flex;
+}
+
+.cellSmall {
+    flex: 0 0 120px;
+    padding: 20px 0px 20px 20px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cellLarge {
+    flex: 3;
+    padding: 10px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+}
+
+.cellSmall:hover, .cellLarge:hover {
+    cursor: pointer;
+}
+
+.cellContent {
+    font-size: 14px;
+}
+
+.duplicateText{
+  align-items: center;
+  text-align: left;
+  padding-left:100px;
+  margin-top: -20px;
+  margin-bottom: 20px;
+}

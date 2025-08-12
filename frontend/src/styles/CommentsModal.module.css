@@ -1,0 +1,262 @@
+/* components/modals/PraiseStickerModal.module.css */
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: linear-gradient(135deg, #f5f0ff 0%, #F3EAF6 100%);
+  border-radius: 20px;
+  padding: 24px;
+  width: 90vw;
+  max-width: 800px;
+  height: 90vh;
+  max-height: 600px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(147, 51, 234, 0.3);
+}
+
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;  
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #c084fc;
+}
+
+.header h2 {
+  color: #7c3aed;
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  flex: 1;
+  margin: 0;
+}
+
+.backBtn,
+.homeBtn {
+  border: none;
+  padding: 10px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  position: absolute;
+  right: 1rem;
+}
+
+.backBtn:hover,
+.homeBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(168, 85, 247, 0.4);
+}
+
+.stickerBoard {
+  flex: 1;
+  background-size: cover;
+  background-position: center;
+  border: 3px dashed #c084fc;
+  border-radius: 16px;
+  position: relative;
+  margin: 20px 0;
+  min-height: 300px;
+  overflow: hidden;
+}
+
+.placedSticker {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  user-select: none;
+  transition: transform 0.1s ease;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.placedSticker:hover {
+  transform: scale(1.1);
+}
+
+.instruction {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(168, 85, 247, 0.9);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(168, 85, 247, 0.3);
+}
+
+.stickerGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 16px;
+  padding: 20px 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.stickerItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  background: white;
+  border: 2px solid #e9d5ff;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+  font-weight: 600;
+  color: #7c3aed;
+}
+
+.stickerItem:hover {
+  border-color: #a855f7;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(168, 85, 247, 0.2);
+}
+
+.stickerItem img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.actions {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 2px solid #c084fc;
+  flex-wrap: wrap;
+}
+
+.stickerSelectionBtn,
+.completeBtn,
+.stickerBtn {
+  box-sizing: border-box;
+  width: 288px;
+  height: 71px;
+  background: #B569D5;
+  border: 4px solid #FFFFFF;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 20px;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stickerSelectionBtn:hover,
+.completeBtn:hover,
+.stickerBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 6px 6px rgba(0, 0, 0, 0.3);
+  background: #C47BE0;
+}
+
+.stickerSelectionBtn:active,
+.completeBtn:active,
+.stickerBtn:active {
+  transform: translateY(0);
+  box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.2);
+}
+
+.completeBtn:disabled {
+  background: #d1d5db;
+  border: 4px solid #FFFFFF;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.completeBtn:disabled:hover {
+  background: #d1d5db;
+  transform: none;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .modal {
+    width: 95vw;
+    height: 95vh;
+    padding: 16px;
+  }
+
+  .header h2 {
+    font-size: 20px;
+  }
+
+  .backBtn,
+  .homeBtn {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+
+  .stickerGrid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 12px;
+  }
+
+  .stickerItem {
+    padding: 12px;
+  }
+
+  .stickerItem img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .stickerSelectionBtn,
+  .completeBtn,
+  .stickerBtn {
+    width: 100%;
+    max-width: 288px;
+    height: 60px;
+    font-size: 16px;
+  }
+
+  .placedSticker {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stickerSelectionBtn,
+  .completeBtn,
+  .stickerBtn {
+    width: 240px;
+    height: 56px;
+    font-size: 15px;
+  }
+}

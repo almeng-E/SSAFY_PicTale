@@ -1,0 +1,84 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inboxContainer {
+  position: relative;
+  width: 931px;
+  height: 673px;
+  background: #F3EAF6;
+  border-radius: 10px;
+  box-shadow: 0 4px 32px #0002;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0;
+}
+
+.closeButton {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  z-index: 10;
+}
+
+.title {
+  width: 100%;
+  text-align: center;
+  margin-top: 48px;
+  font-family: 'Cafe24 Ssurround', sans-serif;
+  font-size: 56px;
+  font-weight: 700;
+  color: #B568D5;
+  background: transparent;
+  padding: 12px 0;
+  border-radius: 18px;
+  letter-spacing: 2px;
+}
+
+.list {
+  width: 850px;
+  min-height: 497px;
+  background: #E0CAE2;
+  border-radius: 10px;
+  margin: 36px auto 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 36px 32px 28px 32px;
+  position: relative;
+}
+
+.newsItem {
+  background: #F3EAF6;
+  border-radius: 10px;
+  padding: 28px 36px 28px 36px;
+  width: 100%;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  font-size: 22px;
+  color: #000;
+  font-family: 'Cafe24 Ssurround', sans-serif;
+  font-weight: 700;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 10px #b568d530;
+  position: relative;
+}
+
+.itemCloseButton {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 2;
+}

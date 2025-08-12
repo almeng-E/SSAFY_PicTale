@@ -1,0 +1,351 @@
+/* 
+대형 (506px): 로그인 아이디/비밀번호, 비밀번호 확인, 인증번호
+중형 (349px): 이메일 입력
+중형 와이드 (447px): 금칙어 입력, 신고 TextArea
+소형 (153px): 이름, 별명, 생년월일 년도
+초소형 (91px): 생년월일 월/일 
+*/
+
+/* 기본 Input 그룹 */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* margin-bottom: 20px; */
+  position: relative;
+}
+
+/* 라벨 스타일 */
+.input-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 8px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.required-mark {
+  color: #ff6b6b;
+  margin-left: 4px;
+}
+
+/* 기본 Input 필드 - 큰 사이즈 (로그인, 회원가입 등) */
+.input-field {
+  box-sizing: border-box;
+  width: 506px;
+  height: 71px;
+  padding: 0 24px;
+  font-size: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 4px solid #ffffff;
+  border-radius: 30px;
+  color: #ffffff;
+  transition: all 0.3s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #ffffff;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.input-field::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+}
+
+/* 이메일 Input - 중간 사이즈 */
+.input-group.email-input .input-field {
+  width: 310px;
+  height: 71px;
+}
+
+/* password Input - 중간 사이즈 */
+.input-group.password-input .input-field {
+  width: 450px;
+  height: 71px;
+}
+
+/* 이름, 별명 Input - 작은 사이즈 */
+.input-field.small-input {
+  width: 153px;
+  height: 71px;
+  border-radius: 20px;
+}
+
+/* Select 필드 - 생년월일 드롭다운 */
+.select-field {
+  box-sizing: border-box;
+  height: 71px;
+  padding: 0 20px;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 4px solid #ffffff;
+  border-radius: 30px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px;
+}
+
+.select-field:focus {
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.select-field option {
+  background-color: #374151;
+  color: #ffffff;
+  padding: 8px;
+}
+
+/* 생년월일 year 선택 */
+.select-field.year-select {
+  width: 153px;
+}
+
+/* 생년월일 month, day 선택 */
+.select-field.month-select,
+.select-field.day-select {
+  width: 91px;
+}
+
+/* TextArea 필드 - 신고 내용 */
+.textarea-field {
+  box-sizing: border-box;
+  width: 447px;
+  height: 292px;
+  padding: 24px;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 4px solid #ffffff;
+  border-radius: 30px;
+  color: #ffffff;
+  resize: none;
+  font-family: inherit;
+  line-height: 1.6;
+  transition: all 0.3s ease;
+}
+
+.textarea-field:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.textarea-field::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+}
+
+/* 금칙어 Input - 중간 사이즈 */
+.input-field.forbidden-input {
+  width: 447px;
+  height: 71px;
+}
+
+/* 에러 상태 */
+.input-error {
+  border-color: #ff6b6b !important;
+  background: rgba(255, 107, 107, 0.1) !important;
+}
+
+.input-error:focus {
+  border-color: #ff6b6b !important;
+  box-shadow: 0 0 20px rgba(255, 107, 107, 0.4) !important;
+}
+
+/* 비활성화 상태 */
+.input-disabled {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+  cursor: not-allowed !important;
+}
+
+.input-disabled::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* 생년월일 컨테이너 */
+.birthdate-container {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+/* 인증번호 입력 컨테이너 */
+.auth-input-container {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.auth-input {
+  flex: 1;
+}
+
+.auth-button {
+  box-sizing: border-box;
+  height: 71px;
+  padding: 0 24px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+  border: 4px solid #ffffff;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  min-width: 120px;
+}
+
+.auth-button:hover:not(.auth-button-disabled) {
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.auth-button-disabled {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+  cursor: not-allowed !important;
+}
+
+/* 타이머 텍스트 */
+.timer-text {
+  font-size: 14px;
+  color: #ffffff;
+  margin-top: 8px;
+  margin-bottom: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  font-weight: 500;
+}
+
+/* 에러 메시지 */
+.error-message {
+  font-size: 14px;
+  color: #ff6b6b;
+  margin: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  font-weight: 500;
+}
+
+/* 도움말 텍스트 */
+.help-text {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* TextArea 하단 정보 */
+.textarea-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.textarea-error {
+  flex: 1;
+}
+
+.character-count {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .input-field {
+    width: 100%;
+    max-width: 506px;
+    font-size: 16px;
+  }
+  
+  .input-field.email-input {
+    width: 100%;
+    max-width: 349px;
+  }
+  
+  .input-field.small-input {
+    width: 100%;
+    max-width: 153px;
+  }
+  
+  .input-field.forbidden-input {
+    width: 100%;
+    max-width: 447px;
+  }
+  
+  .textarea-field {
+    width: 100%;
+    max-width: 447px;
+    height: 200px;
+  }
+  
+  .select-field.year-select {
+    width: 100%;
+    max-width: 153px;
+  }
+  
+  .select-field.month-select,
+  .select-field.day-select {
+    width: 100%;
+    max-width: 91px;
+  }
+  
+  .birthdate-container {
+    gap: 12px;
+  }
+  
+  .auth-input-container {
+    gap: 8px;
+  }
+  
+  .auth-button {
+    min-width: 80px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .input-field,
+  .input-field.email-input,
+  .input-field.forbidden-input,
+  .textarea-field {
+    width: 100%;
+  }
+  
+  .input-field.small-input,
+  .select-field.year-select,
+  .select-field.month-select,
+  .select-field.day-select {
+    width: 100%;
+  }
+  
+  .birthdate-container {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .auth-input-container {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .textarea-field {
+    height: 150px;
+  }
+}

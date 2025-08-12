@@ -1,0 +1,33 @@
+.onoff-button {
+  width: 153px;
+  height: 71px;
+  background-color: #ffffff;
+  border: 4px solid #ffffff;
+  border-radius: 20px;
+  font-family: 'Cafe24 Ssurround', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  color: #B569D5;
+  text-align: center;
+  line-height: 42px;
+  cursor: pointer;
+}
+.onoff-button {
+  width: 153px;
+  height: 71px;
+  background-color: #ffffff;
+  border: 4px solid #ffffff;
+  border-radius: 20px;
+  font-family: 'Cafe24 Ssurround', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  color: #B569D5;
+  text-align: center;
+  line-height: 42px;
+  cursor: pointer;
+}
+
+/* 사용 예시 (TSX)
+<OnOffButton label="ON" onClick={() => console.log('On Clicked')} />
+<OnOffButton label="OFF" onClick={() => console.log('Off Clicked')} />
+*/
