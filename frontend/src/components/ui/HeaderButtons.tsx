@@ -6,6 +6,8 @@ import HeaderImageButton from "../atoms/HeaderImageButton";
 import BackIcon from "../../assets/icons/Btn_Back.svg";
 import MyRoomIcon from "../../assets/icons/Btn_MyRoom.svg";
 import DeleteIcon from "../../assets/icons/Btn_Delete.svg";
+import EditIcon from "../../assets/icons/Btn_Edit.svg";
+import SaveIcon from "../../assets/icons/Btn_Save.svg";
 
 // 뒤로가기 버튼 컴포넌트
 export const BackButton: React.FC = () => {
@@ -47,6 +49,23 @@ export const HomeButton: React.FC<HomeButtonProps> = ({
       icon={MyRoomIcon}
       alt={label}
       onClick={handleHome}
+      variant="home"
+      size={80}
+    />
+  );
+};
+
+interface EditButtonProps {
+  isEditing: boolean;
+  onToggle: () => void;
+}
+
+export const EditButton: React.FC<EditButtonProps> = ({ isEditing, onToggle }) => {
+  return (
+    <HeaderImageButton
+      icon={isEditing ? SaveIcon : EditIcon}
+      alt={isEditing ? "저장하기" : "수정하기"}
+      onClick={onToggle}
       variant="home"
       size={80}
     />

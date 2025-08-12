@@ -3,7 +3,10 @@ import ParentModeLayout from "../../components/layouts/ParentModeLayout";
 import { Caption, H4White, TitleS } from "../../components/atoms/Typography";
 import OnOffButton from "../../components/atoms/OnOffButton";
 import SettingButton from "../../components/atoms/SettingButton";
-import "../../styles/ParentModePage.module.css";
+import styles from "../../styles/ParentModePage.module.css";
+import { BirthdateSelect, NameInput, NicknameInput } from "../../components/atoms/Input";
+import RoundedPurpleButton from "../../components/atoms/RoundedPurpleButton";
+import { useEdit } from "../../contexts/EditContext";
 
 interface UserInfo {
   name: string;
@@ -19,124 +22,131 @@ interface Settings {
   namePublic: boolean;
 }
 
-const ParentModePage: React.FC = () => {
-    const [settings, setSettings] = useState<Settings>({
+// This component must be rendered *inside* ParentModeLayout so useEdit() works.
+const ParentModePageContent: React.FC = () => {
+  const { isEditing } = useEdit();
+
+  const [settings, setSettings] = useState<Settings>({
     bgMusic: true,
     soundEffects: false,
-    namePublic: true
+    namePublic: true,
   });
 
   const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false);
 
-  // 임시 사용자 정보 (실제로는 props나 context에서 가져올 것)
+  // 임시 사용자 정보 (실제론 API/props로 가져오세요)
   const userInfo: UserInfo = {
-    name: 'ㅇㅇㅇ',
+    name: "ㅇㅇㅇ",
     birthYear: 2020,
     birthMonth: 5,
     birthDay: 5,
-    nickname: 'ㅇㅇ'
+    nickname: "ㅇㅇ",
   };
 
   const toggleSetting = (key: keyof Settings) => {
-    setSettings(prev => ({
-      ...prev,
-      [key]: !prev[key]
-    }));
+    setSettings((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
   const handleLogout = () => {
-    // 로그아웃 처리
-    console.log('로그아웃');
+    console.log("로그아웃");
   };
 
-
   return (
-    <ParentModeLayout 
-    pageTitle={<TitleS>보호자 모드</TitleS>}>
-      <div className="parent-mode-content" >
-        {/* 사용자 정보 */}
-        <section className="user-info-section">
-          <div className="info-row" style={{ alignItems: "center", display: "flex" }}>
-            <Caption className="info-label">이름</Caption>
-            <div className="info-value">{userInfo.name}</div>
-          </div>
+    <div className={styles.container}>
+      <div>
+        <TitleS className={styles.title}>보호자 모드</TitleS>
 
-          <div className="info-row" style={{ alignItems: "center", display: "flex" }}>
-            <Caption className="info-label">생년월일</Caption>
-            <div className="info-value">{userInfo.birthYear}</div>
-            <Caption className="info-label">년</Caption>
-            <div className="info-value">{userInfo.birthMonth}</div>
-            <Caption className="info-label">월</Caption>
-            <div className="info-value">{userInfo.birthDay}</div>
-            <Caption className="info-label">일</Caption>
-          </div>
-
-          <div className="info-row" style={{ alignItems: "center", display: "flex" }}>
-            <Caption className="info-label">별명</Caption>
-            <div className="info-value">{userInfo.nickname}</div>
-            <Caption className="info-label">이야기 친구</Caption>
-          </div>
-        </section>
-
-        {/* 설정 토글 버튼들 */}
-        <section className="settings-section">
-          <div className="toggle-group" style={{ alignItems: "center", display: "flex" }}>
-            <div className="toggle-item" style={{ alignItems: "center", display: "flex" }}>
-              <H4White className="toggle-label">배경음악</H4White>
-              <OnOffButton 
-                className={`toggle-btn ${settings.bgMusic ? 'on' : 'off'}`}
-                onClick={() => toggleSetting('bgMusic')}
-              >
-                {settings.bgMusic ? 'ON' : 'OFF'}
-              </OnOffButton>
+        <div className={styles.rowContainer}>
+          <div className={styles.row} style={{ marginBottom: 25, marginTop: 25 }}>
+            <div className={styles.cellSmall}>
+              <Caption>이름</Caption>
             </div>
-
-            <div className="toggle-item" style={{ alignItems: "center", display: "flex" }}>
-              <H4White className="toggle-label">효과음</H4White>
-              <OnOffButton 
-                className={`toggle-btn ${settings.soundEffects ? 'on' : 'off'}`}
-                onClick={() => toggleSetting('soundEffects')}
-              >
-                {settings.soundEffects ? 'ON' : 'OFF'}
-              </OnOffButton>
-            </div>
-
-            <div className="toggle-item" style={{ alignItems: "center", display: "flex" }}>
-              <H4White className="toggle-label">실명 공개</H4White>
-              <OnOffButton 
-                className={`toggle-btn ${settings.namePublic ? 'on' : 'off'}`}
-                onClick={() => toggleSetting('namePublic')}
-              >
-                {settings.namePublic ? 'ON' : 'OFF'}
-              </OnOffButton>
+            <div>
+              <NameInput style={{ width: "153px" }} disabled={!isEditing} />
             </div>
           </div>
-        </section>
 
-        {/* 하단 액션 버튼들 */}
-        <section className="action-buttons" style={{ alignItems: "center", display: "flex" }}>
-          <SettingButton 
-          label="금칙어 설정"
-          type="link"
-          to="/parent-mode/filtering"
-          className="action-btn" />
-          <SettingButton 
-          label="로그아웃"
-          className="action-btn"
-          onClick={handleLogout} />
-          <SettingButton 
-          label="비밀번호 재설정"
-          type="link"
-          to="/parent-mode/password"
-          className="action-btn" />
-          <SettingButton 
-          label="회원탈퇴"
-          type="link"
-          to="/parent-mode/delete-account"
-          className="action-btn" />
-        </section>
+          <div className={styles.row} style={{ marginBottom: 25, marginTop: 25 }}>
+            <div className={styles.cellSmall}>
+              <Caption>생년월일</Caption>
+            </div>
+            <div>
+              <BirthdateSelect disabled={!isEditing} />
+            </div>
+          </div>
 
+          <div className={styles.row} style={{ marginBottom: 25, marginTop: 25 }}>
+            <div className={styles.cellSmall}>
+              <Caption>별명</Caption>
+            </div>
+            <div>
+              <NicknameInput style={{ width: "153px" }} disabled={!isEditing} />
+            </div>
+
+            <div className={styles.cellLarge}>
+              <Caption>이야기 친구</Caption>
+            </div>
+
+            <RoundedPurpleButton
+              label="중복 확인"
+              type="button"
+              className={styles.duplicateCheckButton}
+              style={{
+                marginLeft: 30,
+                visibility: isEditing ? "visible" : "hidden",
+              }}
+            />
+          </div>
+
+          <div className={styles.duplicateText}>해당 별명은 이미 사용중입니다.</div>
+        </div>
       </div>
+
+      <section className="settings-section">
+        <div className="toggle-group" style={{ alignItems: "center", display: "flex" }}>
+          <div className="toggle-item" style={{ alignItems: "center", display: "flex" }}>
+            <H4White className="toggle-label">배경음악</H4White>
+            <OnOffButton
+              className={`toggle-btn ${settings.bgMusic ? "ON" : "OFF"}`}
+              onClick={() => toggleSetting("bgMusic")}
+              label={settings.bgMusic ? "ON" : "OFF"}
+            />
+          </div>
+
+          <div className="toggle-item" style={{ alignItems: "center", display: "flex" }}>
+            <H4White className="toggle-label">효과음</H4White>
+            <OnOffButton
+              className={`toggle-btn ${settings.soundEffects ? "ON" : "OFF"}`}
+              onClick={() => toggleSetting("soundEffects")}
+              label={settings.soundEffects ? "ON" : "OFF"}
+            />
+          </div>
+
+          <div className="toggle-item" style={{ alignItems: "center", display: "flex" }}>
+            <H4White className="toggle-label">실명 공개</H4White>
+            <OnOffButton
+              className={`toggle-btn ${settings.namePublic ? "ON" : "OFF"}`}
+              onClick={() => toggleSetting("namePublic")}
+              label={settings.namePublic ? "ON" : "OFF"}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="action-buttons" style={{ alignItems: "center", display: "flex" }}>
+        <SettingButton label="금칙어 설정" type="link" to="/parent-mode/filtering" className="action-btn" />
+        <SettingButton label="로그아웃" className="action-btn" onClick={handleLogout} />
+        <SettingButton label="비밀번호 재설정" type="link" to="/parent-mode/password" className="action-btn" />
+        <SettingButton label="회원탈퇴" type="link" to="/parent-mode/delete-account" className="action-btn" />
+      </section>
+    </div>
+  );
+};
+
+const ParentModePage: React.FC = () => {
+  return (
+    <ParentModeLayout pageTitle="">
+      <ParentModePageContent />
     </ParentModeLayout>
   );
 };
