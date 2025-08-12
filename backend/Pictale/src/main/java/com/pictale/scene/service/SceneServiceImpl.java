@@ -35,7 +35,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-@Transactional
+@Transactional(readOnly = true)
 public class SceneServiceImpl implements SceneService {
 
     private final SceneRepository sceneRepository;
@@ -46,6 +46,7 @@ public class SceneServiceImpl implements SceneService {
     private final ScenarioRepository scenarioRepository;
 
     @Override
+    @Transactional
     public Long createScene(SceneCreateRequestDto requestDto) {
         Scenario scenario = scenarioRepository.findById(requestDto.getScenarioId())
                 .orElseThrow(ScenarioNotFoundException::new);
@@ -65,7 +66,6 @@ public class SceneServiceImpl implements SceneService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public SceneResponseDto getScene(Long sceneId) {
         Scene scene = sceneRepository.findById(sceneId)
                 .orElseThrow(SceneNotFoundException::new);
@@ -96,6 +96,7 @@ public class SceneServiceImpl implements SceneService {
     }
 
     @Override
+    @Transactional
     public void updateScene(SceneUpdateRequestDto requestDto) {
         Scene scene = sceneRepository.findById(requestDto.getSceneId())
                 .orElseThrow(SceneNotFoundException::new);
@@ -110,22 +111,24 @@ public class SceneServiceImpl implements SceneService {
     }
 
     @Override
+    @Transactional
     public void deleteScene(SceneDeleteRequestDto requestDto) {
         Scene target = sceneRepository.findById(requestDto.getSceneId())
                 .orElseThrow(SceneNotFoundException::new);
 
+        Long sceneId   = target.getSceneId();
         Long scenarioId = target.getScenario().getScenarioId();
         Long deletedSeq = target.getSceneSeq();
 
-        sceneRepository.delete(target);
+        List<Long> sentenceIds = sentenceRepository.findIdsBySceneId(sceneId);
 
-        // 삭제한 장면 이후의 scene_seq 모두 -1 처리
-        List<Scene> scenesToUpdate = sceneRepository
-                .findByScenario_ScenarioIdAndSceneSeqGreaterThanOrderBySceneSeqAsc(scenarioId, deletedSeq);
-
-        for (Scene scene : scenesToUpdate) {
-            scene.setSceneSeq(scene.getSceneSeq() - 1);
+        if (!sentenceIds.isEmpty()) {
+            elementRepository.deleteBySentence_SentenceIdIn(sentenceIds);
+            sentenceRepository.deleteByScene_SceneId(sceneId);
         }
+
+        sceneRepository.delete(target);
+        sceneRepository.compactSeqAfterDelete(scenarioId, deletedSeq);
     }
 
 }

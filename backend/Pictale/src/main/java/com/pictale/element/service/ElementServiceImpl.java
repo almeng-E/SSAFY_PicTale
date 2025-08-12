@@ -30,7 +30,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
-@Transactional
+@Transactional(readOnly = true)
 @RequiredArgsConstructor
 public class ElementServiceImpl implements ElementService {
 
@@ -43,6 +43,7 @@ public class ElementServiceImpl implements ElementService {
 
     // #1. 문장요소 생성하기
     @Override
+    @Transactional
     public ElementCreateResponseDto createElement(String email, ElementCreateRequestDto requestDto) {
         Long currentUserId = userRepository.findByEmail(email)
                 .orElseThrow(UserNotFoundException::new)
@@ -86,7 +87,6 @@ public class ElementServiceImpl implements ElementService {
 
     // #2. 문장요소 조회하기 (가져오기)
     @Override
-    @Transactional(readOnly = true)
     public ElementListResponseDto getElementsBySentenceId(Long sentenceId) {
         List<Element> elements = elementRepository.findBySentenceIdOrderByWordSeq(sentenceId);
 
@@ -104,6 +104,7 @@ public class ElementServiceImpl implements ElementService {
 
     // #3. 문장요소 순서 수정하기
     @Override
+    @Transactional
     public void updateElementSeq(ElementUpdateRequestDto requestDto) {
         Element targetElement = elementRepository.findById(requestDto.getElementId())
                 .orElseThrow(ElementNotFoundException::new);
@@ -133,13 +134,7 @@ public class ElementServiceImpl implements ElementService {
         Long deletedSeq = target.getWordSeq();
 
         elementRepository.delete(target);
-
-        List<Element> elementsToUpdate =
-                elementRepository.findBySentence_SentenceIdAndWordSeqGreaterThanOrderByWordSeqAsc(sentenceId, deletedSeq);
-
-        for (Element element : elementsToUpdate) {
-            element.updateWordSeq(element.getWordSeq() - 1);
-        }
+        elementRepository.compactSeqAfterDelete(sentenceId, deletedSeq);
     }
 
 }

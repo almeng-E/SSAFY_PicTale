@@ -35,7 +35,8 @@ public class Scenario {
     @Column(name = "scenario_time", nullable = false)
     private LocalDateTime scenarioTime;
 
-    @OneToMany(mappedBy = "scenario", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "scenario", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @OrderBy("sceneSeq ASC")
     private List<Scene> scenes = new ArrayList<>();
 
     @PrePersist
