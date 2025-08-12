@@ -1,4 +1,3 @@
-// src/pages/my/BookDetailPage.tsx
 import React, { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import styles from "../../styles/BookDetailPage.module.css";
@@ -20,6 +19,7 @@ import BtnBookmark from "../../assets/icons/Btn_Bookmark.svg";
 import BtnUnbookmark from "../../assets/icons/Btn_Unbookmark.svg";
 import BtnDelete from "../../assets/icons/Btn_Delete.svg";
 import BtnRemake from "../../assets/icons/Btn_Remake.svg";
+
 /* 같이보기/혼자보기 */
 import BtnPublic from "../../assets/icons/Btn_Public.svg";
 import BtnPrivate from "../../assets/icons/Btn_Private.svg";
@@ -46,7 +46,7 @@ const STAGE_W = 1280;
 const STAGE_H = 800;
 
 const BookDetailPage: React.FC = () => {
-  const params = useParams<{ bookId?: string }>();
+  const params = useParams<{ bookId?: string; id?: string }>();
   const location = useLocation();
   const state = (location.state as any) || {};
   const navigate = useNavigate();
@@ -55,6 +55,7 @@ const BookDetailPage: React.FC = () => {
   /** ---- id/from 해석 ---- */
   const resolvedBookId =
     params.bookId ??
+    params.id ??
     state.bookId ??
     state.taleId ??
     state.id ??
@@ -112,7 +113,7 @@ const BookDetailPage: React.FC = () => {
           summary: raw.taleSummary ?? raw.summary ?? "",
           cover: raw.cover ?? raw.coverImageUrl ?? null,
           totalPages: raw.totalPages ?? raw.pageCount ?? 0,
-          stickerBoardUrl: raw.stickerBoardUrl ?? null, // 스티커판 URL
+          stickerBoardUrl: raw.stickerBoardUrl ?? null,
         };
         if (!live) return;
         setDetail(mapped);
@@ -126,7 +127,7 @@ const BookDetailPage: React.FC = () => {
           cover:
             "https://images.unsplash.com/photo-1526312426976-593c128eea49?q=80&w=1200&auto=format&fit=crop",
           totalPages: 7,
-          stickerBoardUrl: null, // 기본값
+          stickerBoardUrl: null,
         });
         setCurrentPage(0);
       } finally {
@@ -137,7 +138,7 @@ const BookDetailPage: React.FC = () => {
     return () => {
       live = false;
     };
-  }, [resolvedBookId]);
+  }, [resolvedBookId, API_BASE]);
 
   const fetchScene = async (seq: number): Promise<TalePage | null> => {
     if (!detail) return null;
@@ -185,14 +186,16 @@ const BookDetailPage: React.FC = () => {
     pageText = scene?.text ?? "";
   }
 
-  /** ---- 라우팅 ---- */
+  /** ---- 1) 뒤로가기 루프 방지: replace ---- */
   const handleBack = () => {
     const map: Record<string, string> = {
       community: "/community/feeds",
       myfeeds: "/my/feeds",
       bookmarks: "/my/bookmarks",
     };
-    navigate(map[variant] || -1);
+    const target = map[variant];
+    if (target) navigate(target, { replace: true });
+    else navigate(-1);
   };
 
   /** ---- 북마크 (community/bookmarks) ---- */
@@ -200,9 +203,7 @@ const BookDetailPage: React.FC = () => {
     variant === "bookmarks" || state.bookmarked === true || state.isBookmarked === true;
   const [bookmarked, setBookmarked] = useState<boolean>(initialBookmarked);
   useEffect(() => {
-    setBookmarked(
-      variant === "bookmarks" || state.bookmarked === true || state.isBookmarked === true
-    );
+    setBookmarked(variant === "bookmarks" || state.bookmarked === true || state.isBookmarked === true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [variant]);
 
@@ -227,27 +228,13 @@ const BookDetailPage: React.FC = () => {
     setShowDoneDelete(false);
     navigate("/my/feeds");
   };
-  
 
-  // 칭찬하기 모달 상태 추가
+  /** ---- 3) 칭찬하기 모달: 중복 제거 ---- */
   const [showCommentsModal, setShowCommentsModal] = useState(false);
 
-  // 칭찬하기 버튼 클릭 핸들러 수정
-  const handlePraiseClick = () => {
-    setShowCommentsModal(true);
-  };
-
-  // 칭찬 스티커 모달 닫기 핸들러
-  const handleClosePraiseStickerModal = () => {
-    setShowPraiseStickerModal(false);
-    // 스티커가 추가된 후 데이터를 새로고침하려면 여기에 추가 로직 작성
-    // 예: detail 데이터 다시 fetch
-  };
-
-  // 책갈피 해제(/my/bookmarks)
+  /** ---- 2) 책갈피 해제(/my/bookmarks) 플로우 ---- */
   const [showConfirmUnbookmark, setShowConfirmUnbookmark] = useState(false);
   const [showDoneUnbookmark, setShowDoneUnbookmark] = useState(false);
-  const openUnbookmarkFlow = () => setShowConfirmUnbookmark(true);
   const confirmUnbookmark = async () => {
     // TODO: DELETE /api/v1/bookmarks/{resolvedBookId}
     setShowConfirmUnbookmark(false);
@@ -256,6 +243,11 @@ const BookDetailPage: React.FC = () => {
   const closeUnbookmarkDone = () => {
     setShowDoneUnbookmark(false);
     setBookmarked(false);
+    // 해제 완료 후 목록으로 replace 복귀 + 제거된 id 전달
+    navigate("/my/bookmarks", {
+      replace: true,
+      state: { removedId: String(detail?.taleId) },
+    });
   };
 
   /** ---- 헤더 오른쪽 ---- */
@@ -371,25 +363,43 @@ const BookDetailPage: React.FC = () => {
                 className={styles.iconBtn}
                 aria-label="책갈피"
                 onClick={() => {
+                  // 책갈피 상세는 기본이 Unbookmark이며, 클릭 시 해제 플로우
                   if (
-                    (variant === "bookmarks" || state.bookmarked === true || state.isBookmarked === true) &&
+                    (variant === "bookmarks" ||
+                      state.bookmarked === true ||
+                      state.isBookmarked === true) &&
                     bookmarked
                   ) {
                     setShowConfirmUnbookmark(true);
                   } else {
+                    // TODO: POST/DELETE bookmark API
                     setBookmarked((v) => !v);
                   }
                 }}
               >
                 <img src={bookmarked ? BtnUnbookmark : BtnBookmark} alt="책갈피" width={82} height={82} />
               </button>
-              <button className={styles.iconBtn} aria-label="칭찬하기" onClick={() => {}}>
+
+              {/* 칭찬하기: 단 한 번만 표시 */}
+              <button
+                className={styles.iconBtn}
+                aria-label="칭찬하기"
+                onClick={() => setShowCommentsModal(true)}
+              >
                 <img src={BtnComments} alt="칭찬하기" width={82} height={82} />
               </button>
             </>
           ) : (
             // 내 피드: 칭찬 + 같이보기/혼자보기
             <>
+              <button
+                className={styles.iconBtn}
+                aria-label="칭찬하기"
+                onClick={() => setShowCommentsModal(true)}
+              >
+                <img src={BtnComments} alt="칭찬하기" width={82} height={82} />
+              </button>
+
               <button
                 className={styles.iconBtn}
                 aria-label={isPublic ? "혼자보기로 전환" : "같이보기로 전환"}
@@ -404,9 +414,6 @@ const BookDetailPage: React.FC = () => {
               </button>
             </>
           )}
-          <button className={styles.iconBtn} aria-label="칭찬하기" onClick={() => setShowCommentsModal(true)}>
-            <img src={BtnComments} alt="칭찬하기" width={82} height={82} />
-          </button>
         </div>
 
         <div className={styles.bottomRight}>
