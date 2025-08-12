@@ -2,6 +2,7 @@ import React from "react";
 import CreateScenarioLayout from "../../../components/layouts/StoryCreateScenarioLayout";
 import NavArrowButton from "../../../components/atoms/NavArrowButton";
 import ScrollFadeContainer from "../../../components/ui/ScrollFadeContainer";
+import SentenceElementCard from "../../../components/atoms/SentenceElementCard";
 import { useCreateScenario } from "../../../hooks/useCreateScenario";
 import { getStoryImageWithTimeline } from "../../../data/storyImages";
 import CreateBookBgUrl from "../../../assets/backgrounds/ui/CreateBookBg.svg?url";
@@ -169,24 +170,6 @@ const CreateScenarioPage: React.FC = () => {
           {/* 페이지 & 문장 관리 버튼들 */}
           <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
             <img
-              src={BtnAddPageIcon}
-              alt="페이지 추가"
-              onClick={handlers.addPage}
-              style={{
-                width: "auto",
-                height: "40px",
-                cursor: "pointer",
-                transition: "transform 0.2s ease",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "scale(1.05)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "scale(1)";
-              }}
-            />
-
-            <img
               src={BtnAddSentenceIcon}
               alt="문장 추가"
               onClick={handlers.addSentence}
@@ -202,6 +185,23 @@ const CreateScenarioPage: React.FC = () => {
                 if (currentPage) {
                   e.currentTarget.style.transform = "scale(1.05)";
                 }
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = "scale(1)";
+              }}
+            />
+            <img
+              src={BtnAddPageIcon}
+              alt="페이지 추가"
+              onClick={handlers.addPage}
+              style={{
+                width: "auto",
+                height: "40px",
+                cursor: "pointer",
+                transition: "transform 0.2s ease",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = "scale(1.05)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = "scale(1)";
@@ -603,10 +603,25 @@ const CreateScenarioPage: React.FC = () => {
                                     }}
                                   >
                                     {sentence.words.map((word) => (
-                                      <span
+                                      <SentenceElementCard
                                         key={word.id}
+                                        text={word.text}
+                                        image={
+                                          word.selectedElement?.imgUrl ||
+                                          undefined
+                                        }
+                                        userDrawnImage={
+                                          word.selectedElement
+                                            ?.userDrawnImage || undefined
+                                        }
+                                        size="small"
+                                        wordType={
+                                          word.type === "normal"
+                                            ? "normal"
+                                            : word.type
+                                        }
                                         onClick={(e) => {
-                                          e.stopPropagation();
+                                          e?.stopPropagation?.();
                                           handlers.deleteWord(
                                             currentPage.id,
                                             sentence.id,
@@ -614,49 +629,7 @@ const CreateScenarioPage: React.FC = () => {
                                             word.text
                                           );
                                         }}
-                                        style={{
-                                          padding: "0.2rem 0.5rem",
-                                          backgroundColor:
-                                            word.type === "normal"
-                                              ? "#e9ecef"
-                                              : word.type === "character"
-                                              ? "#ffebee"
-                                              : word.type === "object"
-                                              ? "#e3f2fd"
-                                              : word.type === "emotion"
-                                              ? "#f3e5f5"
-                                              : word.type === "action"
-                                              ? "#fff3e0"
-                                              : "#e9ecef",
-                                          borderRadius: "12px",
-                                          fontSize: "0.8rem",
-                                          border: "1px solid #ddd",
-                                          cursor: "pointer",
-                                          transition: "all 0.2s ease",
-                                          position: "relative",
-                                        }}
-                                        title={`"${word.text}" 클릭하여 삭제`}
-                                      >
-                                        {word.text}
-                                        {word.type !== "normal" && (
-                                          <span
-                                            style={{
-                                              marginLeft: "0.2rem",
-                                              fontSize: "0.7rem",
-                                            }}
-                                          >
-                                            {word.type === "character"
-                                              ? "👤"
-                                              : word.type === "object"
-                                              ? "📦"
-                                              : word.type === "emotion"
-                                              ? "😊"
-                                              : word.type === "action"
-                                              ? "🏃"
-                                              : ""}
-                                          </span>
-                                        )}
-                                      </span>
+                                      />
                                     ))}
                                   </div>
                                 ) : (

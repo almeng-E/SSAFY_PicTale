@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
 import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
@@ -23,36 +23,37 @@ const SelectObjectPage: React.FC = () => {
     wordGroupId: 3,
   });
 
-  // 페이지 진입 시 단어 선택 모드인지 확인
-  useEffect(() => {
-    // ...existing code...
-  }, [selection.state.pendingWordSelection]);
-
-  // 사물 선택 핸들러 - 단어 선택 모드와 일반 모드 구분
+  // 사물 선택 핸들러 - 이미지 여부만 체크
   const handleObjectSelect = (objectText: string) => {
     const selectedObject = objects.find((o) => o.wordText === objectText);
-    if (selectedObject) {
-      // 단어 선택 모드인 경우
-      if (selection.state.pendingWordSelection?.wordType === "object") {
-        // BookContext에서 실제 단어 추가
-        const pending = selection.state.pendingWordSelection;
-        book.addWordToSentence(
-          pending.pageId,
-          pending.sentenceId,
-          selectedObject,
-          "object"
-        );
+    if (!selectedObject) return;
 
-        // 선택 완료 처리
-        selection.completeWordSelection(selectedObject);
-
-        // 원래 페이지로 돌아가기
-        navigate(pending.returnPath);
-      } else {
-        // 일반 선택 모드
-        selection.setObject(selectedObject);
-      }
+    // 이미지가 없는 경우 그림 그리러 가기
+    if (!selectedObject.imgUrl && !selectedObject.userDrawnImage) {
+      navigate(`/draw/canvas/${selectedObject.wordId}`);
+      return;
     }
+
+    // 이미지가 있는 경우 선택 완료 후 스토리 생성으로
+    if (selection.state.pendingWordSelection?.wordType === "object") {
+      // BookContext에서 실제 단어 추가
+      const pending = selection.state.pendingWordSelection;
+      book.addWordToSentence(
+        pending.pageId,
+        pending.sentenceId,
+        selectedObject,
+        "object"
+      );
+
+      // 선택 완료 처리
+      selection.completeWordSelection(selectedObject);
+    } else {
+      // 일반 선택 모드
+      selection.setObject(selectedObject);
+    }
+
+    // 항상 스토리 생성 페이지로 이동
+    navigate("/story/create", { replace: true });
   };
 
   return (
@@ -85,23 +86,6 @@ const SelectObjectPage: React.FC = () => {
           <div>
             <p style={{ color: "red" }}>불러오기에 실패했어요: {error}</p>
             <button onClick={() => refetch()}>다시 시도</button>
-          </div>
-        )}
-
-        {/* 현재 선택된 사물 표시 */}
-        {selection.state.currentSelections.object && (
-          <div
-            style={{
-              marginBottom: "1rem",
-              padding: "0.5rem 1rem",
-              backgroundColor:
-                selection.state.currentSelections.object.backgroundColor,
-              borderRadius: "20px",
-              display: "inline-block",
-              fontSize: "0.9rem",
-            }}
-          >
-            ✅ 선택됨: {selection.state.currentSelections.object.wordText}
           </div>
         )}
 
