@@ -1,6 +1,11 @@
 import React from "react";
 import BaseLayout from "./core-layouts/BaseLayout";
-import { BackButton, HomeButton } from "../ui/HeaderButtons";
+import {
+  BackButton,
+  HomeButton,
+  ReportButton,
+  ButtonGroup,
+} from "../ui/HeaderButtons";
 import { Label } from "../atoms/Typography";
 
 import BackgroundLayout from "./core-layouts/BackgroundLayout";
@@ -10,6 +15,7 @@ import BlankBg from "../../assets/backgrounds/ui/MyProfileBgBlank.svg";
 type BookDetailLayoutProps = {
   children: React.ReactNode;
   pageTitle?: string; // 헤더 중앙에 표시될 제목
+  taleId?: string; // 신고할 동화의 ID
   // 필요시 오버라이드할 수 있는 다른 슬롯들
   leftSidebar?: React.ReactNode;
   rightSidebar?: React.ReactNode;
@@ -19,6 +25,7 @@ type BookDetailLayoutProps = {
 function BookDetailLayout({
   children,
   pageTitle,
+  taleId,
   leftSidebar,
   rightSidebar,
   footerItems,
@@ -29,8 +36,13 @@ function BookDetailLayout({
   // 헤더 중앙
   const headerCenter = pageTitle || "책 제목";
 
-  // 마이룸으로 가는 버튼
-  const headerRight = <HomeButton />;
+  // 마이룸으로 가는 버튼과 신고 버튼
+  const headerRight = (
+    <ButtonGroup>
+      {taleId && <ReportButton taleId={taleId} />}
+      <HomeButton />
+    </ButtonGroup>
+  );
 
   return (
     <BackgroundLayout backgroundImage={BlankBg}>

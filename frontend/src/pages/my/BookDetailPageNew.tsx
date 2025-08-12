@@ -5,7 +5,7 @@ import BookDetailLayout from "../../components/layouts/BookDetailLayout";
 const BookDetailPageNew: React.FC = () => {
   // 책 상세 정보 표시
   return (
-    <BookDetailLayout pageTitle={"책 정보"}>
+    <BookDetailLayout pageTitle={"책 정보"} taleId={"123"}>
       <div
         style={{
           padding: "2rem",

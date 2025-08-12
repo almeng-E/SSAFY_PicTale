@@ -17,5 +17,3 @@ export default function MyRoutes() {
     </Routes>
   );
 }
-
-
