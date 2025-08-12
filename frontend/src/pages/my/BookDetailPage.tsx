@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import styles from "../../styles/BookDetailPage.module.css";
 
-import MyProfileBackGround from "../../assets/backgrounds/ui/MyProfileBackGround.png";
+import MyProfileBackGround from "../../assets/backgrounds/ui/MyProfileBackGround.svg";
 
 /* 공통 아이콘 */
 import BtnBack from "../../assets/icons/Btn_Back.svg";

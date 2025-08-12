@@ -8,8 +8,8 @@
   font-size: 20px; /* 피그마 기준 크기 */
   white-space: pre-line; /* 줄바꿈 허용 */
   padding: 10px 20px;
-  width: 160px;
-  height: 100px;
+  width: 120px;
+  height: 80px;
 
   display: flex;
   align-items: center;

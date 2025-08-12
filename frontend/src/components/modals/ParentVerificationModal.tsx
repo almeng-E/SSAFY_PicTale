@@ -16,7 +16,6 @@ import Button8 from '../../assets/icons/Btn_8.svg';
 import Button9 from '../../assets/icons/Btn_9.svg';
 import ButtonErase from '../../assets/icons/Btn_Erase.svg';
 import ButtonC from '../../assets/icons/Btn_C.svg';
-import ActionButton from '../../components/atoms/ActionButton'
 
 type ParentVerificationModalProps = {
   isOpen: boolean;

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+
 import { useNavigate } from "react-router-dom";
 import HeaderImageButton from "../atoms/HeaderImageButton";
 import ReportModal from "../modals/ReportModal";
@@ -9,7 +10,12 @@ import MyRoomIcon from "../../assets/icons/Btn_MyRoom.svg";
 import DeleteIcon from "../../assets/icons/Btn_Delete.svg";
 import EditIcon from "../../assets/icons/Btn_Edit.svg";
 import SaveIcon from "../../assets/icons/Btn_Save.svg";
+
 import ReportIcon from "../../assets/icons/Btn_Report.svg";
+import NotificationIcon from "../../assets/icons/Btn_Notifications.svg";
+
+// modal
+import NewsModal from "../../components/modals/NewsModal"; // 새로 추가
 
 // 뒤로가기 버튼 컴포넌트
 export const BackButton: React.FC = () => {
@@ -29,7 +35,6 @@ export const BackButton: React.FC = () => {
     />
   );
 };
-
 // 마이룸/마이홈 버튼 컴포넌트
 interface HomeButtonProps {
   label?: "마이룸" | "마이홈";
@@ -54,6 +59,35 @@ export const HomeButton: React.FC<HomeButtonProps> = ({
       variant="home"
       size={80}
     />
+  );
+};
+
+interface NotificationProps {
+  label?: string;
+}
+
+export const NotificationsButton: React.FC<NotificationProps> = ({
+  label = "소식함",
+}) => {
+  const [newsModalOpen, setNewsModalOpen] = useState(false);
+
+  const handleNotification = () => {
+    setNewsModalOpen(true);
+  };
+
+  return (
+    <>
+      <HeaderImageButton
+        icon={NotificationIcon}
+        alt={label}
+        onClick={handleNotification}
+        variant="home"
+        size={80}
+      />
+      {newsModalOpen && (
+        <NewsModal isOpen={newsModalOpen} onClose={() => setNewsModalOpen(false)} />
+      )}
+    </>
   );
 };
 

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { createPortal } from "react-dom";
-import styles from "./NewsModal.module.css";
-import CloseIconButton from "../atoms/CloseIconButton";
+import styles from "../../styles/CommentsModal.module.css";
+import { CaptionAlarm, H3, Subtitle2 } from "../atoms/Typography";
 import FriendChoiceButton from "../atoms/FriendChoiceButton";
 
 const dummyNews = [
@@ -26,37 +26,47 @@ const NewsModal: React.FC<NewsModalProps> = ({ isOpen, onClose }) => {
 
   return createPortal(
     <div className={styles.overlay} onClick={handleOverlayClick}>
-      <div className={styles.inboxContainer}>
-        <div className={styles.closeButton}>
-          <CloseIconButton onClick={onClose} size="large" />
+      <div className={styles.modal}>
+        <div className={styles.header}>
+          <H3>소식함</H3>
+          <button className={styles.backBtn} onClick={onClose}>
+            <Subtitle2>×</Subtitle2>
+          </button>
         </div>
-        <div className={styles.title}>소식함</div>
-        <div className={styles.list}>
+
+        <div className={styles.newsContainer}>
           {newsList.length === 0 ? (
-            <div style={{ fontSize: 20, textAlign: "center" }}>새 소식이 없습니다.</div>
+            <div className={styles.emptyState}>
+              <CaptionAlarm>새 소식이 없습니다.</CaptionAlarm>
+            </div>
           ) : (
             newsList.map(news => (
               <div className={styles.newsItem} key={news.id}>
-                <span
-                  style={{
-                    fontFamily: "'Cafe24 Ssurround', sans-serif",
-                    fontWeight: 700,
-                    fontSize: 22,
-                    color: "#222",
-                    flex: 1,
-                  }}
-                >
-                  {news.message}
-                </span>
-                <button className={styles.itemCloseButton} onClick={() => removeItem(news.id)}>
-                  <CloseIconButton size="small" />
-                </button>
-                {news.type === "friend" && (
-                  <div style={{ display: "flex", gap: 8, marginLeft: 24 }}>
-                    <FriendChoiceButton label="친구할래요" onClick={() => alert("친구 수락")} />
-                    <FriendChoiceButton label="다음에할래요" onClick={() => removeItem(news.id)} />
-                  </div>
-                )}
+                <div className={styles.newsContent}>
+                  <CaptionAlarm align="left">{news.message}</CaptionAlarm>
+                </div>
+                
+                <div className={styles.newsActions}>
+                  {news.type === "friend" && (
+                    <div className={styles.friendActions}>
+                      <FriendChoiceButton 
+                        label={<>친구<br />할래요!</>}
+                        onClick={() => alert("친구 수락")} 
+                      />
+                      <FriendChoiceButton 
+                        label={<>다음에<br />할래요!</>}
+                        onClick={() => removeItem(news.id)} 
+                      />
+                    </div>
+                  )}
+                  
+                  <button 
+                    className={styles.removeBtn} 
+                    onClick={() => removeItem(news.id)}
+                  >
+                    <CaptionAlarm>×</CaptionAlarm>
+                  </button>
+                </div>
               </div>
             ))
           )}
