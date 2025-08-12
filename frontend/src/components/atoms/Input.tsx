@@ -98,6 +98,19 @@ export const SignupEmailInput = (props: Omit<BaseInputProps, 'type'>) => {
   );
 };
 
+// 비밀번호 재설정
+export const ResetPasswordInput = (props: Omit<BaseInputProps, 'type'>) => {
+  return (
+    <Input
+      {...props}
+      type="password"
+      placeholder="비밀번호를 입력하세요"
+      autoComplete="new-password"
+      className="reset-password-input"
+    />
+  );
+};
+
 // 회원가입용 - 비밀번호 입력
 export const SignupPasswordInput = (props: Omit<BaseInputProps, 'type'>) => {
   return (
