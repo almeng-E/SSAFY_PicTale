@@ -1,6 +1,7 @@
 .myRoomContainer {
-  width: 1280px;
-  height: 800px;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
   position: relative;
   margin: 0 auto;
   background: transparent;
@@ -43,80 +44,94 @@
 
 .profileBadge {
   position: absolute;
-  width: 208px;
-  height: 190.54px;
-  left: 158px;
-  top: 129px;
+  left: 13%;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 5;
+  transform: translateY(-10%);
+  width: 15%;
 }
 
 .profileBadgeImg {
-  width: 208px;
-  height: 190.54px;
-  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .profileBadgeText {
   position: absolute;
   left: 0; right: 0;
-  bottom: 40px;
+  bottom: 23%;
   text-align: center;
   color: #fff;
   font-family: 'Cafe24 Ssurround';
   font-weight: 700;
-  font-size: 40px;
+  font-size: 2.6vw;
   text-shadow: 0px 4px 4px rgba(0,0,0,0.3);
   background: transparent;
   pointer-events: none;
 }
+@media (min-width: 2000px) {
+  .profileBadgeText {
+    font-size: 1.7vw;
+  }
+}
 
 .menuBar {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  top: 0; left: 0;
-  z-index: 2;
-  pointer-events: none; /* 기본값 */
+  pointer-events: none;
 }
+
 .menuBar a {
   position: absolute;
-  display: block;
   pointer-events: auto;
+  display: block;
+  transform: translate(-50%, -50%);
 }
 
-/* 메뉴 SVG 각각의 위치 (피그마 좌표 기준) */
+.menuBar a[title="단어 그리기"] {
+  left: 55%;
+  top: 30%;
+  width: 20vw;
+}
+
 .menuBar a[title="단어 그리기"] img {
-  position: absolute;
-  left: 564px; top: 79px;
-  width: 314px; height: 291.09px;
-}
-.menuBar a[title="책갈피"] img {
-  position: absolute;
-  left: 1114px; top: 388px;
-  width: 97px; height: 70.05px;
-}
-.menuBar a[title="내 그림책방"] img {
-  position: absolute;
-  left: 169px; top: 528px;
-  width: 100px; height: 184.92px;
-}
-.menuBar a[title="시나리오"] img {
-  position: absolute;
-  left: 539px; top: 397px;
-  width: 252.44px; height: 322.95px;
-}
-.menuBar a[title="이야기 놀이터"] img {
-  position: absolute;
-  left: 904px; top: 558px;
-  width: 192.13px; height: 129.39px;
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-/* 이미지 그림자 효과 필요시 */
-.menuBar img,
-.profileBadgeImg {
+.menuBar a[title="책갈피"] {
+  left: 90%;
+  top: 60%;
+  width: clamp(60px, 5.0521vw, 120px);
+}
+
+.menuBar a[title="내 그림책방"] {
+  left: 25%;
+  top: 82%;
+  width: clamp(80px, 10vw, 180px);
+}
+
+.menuBar a[title="시나리오"] {
+  left: 50%;
+  top: 77%;
+  width: clamp(120px, 15vw, 320px);
+}
+
+.menuBar a[title="이야기 놀이터"] {
+  left: 75%;
+  top: 84%;
+  width: clamp(100px, 10.0068vw, 260px);
+}
+
+.menuBar a img {
+  position: static !important;
+  width: 100%;
+  height: auto;
+  display: block;
   filter: drop-shadow(4px 4px 4px rgba(0,0,0,0.25));
 }
-
