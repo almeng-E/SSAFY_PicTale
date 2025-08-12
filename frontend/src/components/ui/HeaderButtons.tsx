@@ -1,6 +1,8 @@
-import React,{useState} from "react";
+import React, { useState } from "react";
+
 import { useNavigate } from "react-router-dom";
 import HeaderImageButton from "../atoms/HeaderImageButton";
+import ReportModal from "../modals/ReportModal";
 
 // 아이콘 import (기존 경로 참조)
 import BackIcon from "../../assets/icons/Btn_Back.svg";
@@ -8,6 +10,8 @@ import MyRoomIcon from "../../assets/icons/Btn_MyRoom.svg";
 import DeleteIcon from "../../assets/icons/Btn_Delete.svg";
 import EditIcon from "../../assets/icons/Btn_Edit.svg";
 import SaveIcon from "../../assets/icons/Btn_Save.svg";
+
+import ReportIcon from "../../assets/icons/Btn_Report.svg";
 import NotificationIcon from "../../assets/icons/Btn_Notifications.svg";
 
 // modal
@@ -92,7 +96,10 @@ interface EditButtonProps {
   onToggle: () => void;
 }
 
-export const EditButton: React.FC<EditButtonProps> = ({ isEditing, onToggle }) => {
+export const EditButton: React.FC<EditButtonProps> = ({
+  isEditing,
+  onToggle,
+}) => {
   return (
     <HeaderImageButton
       icon={isEditing ? SaveIcon : EditIcon}
@@ -101,6 +108,40 @@ export const EditButton: React.FC<EditButtonProps> = ({ isEditing, onToggle }) =
       variant="home"
       size={80}
     />
+  );
+};
+
+// 신고하기 버튼 컴포넌트
+interface ReportButtonProps {
+  taleId: string; // 신고할 동화의 ID
+}
+
+export const ReportButton: React.FC<ReportButtonProps> = ({ taleId }) => {
+  const [isReportModalOpen, setIsReportModalOpen] = useState(false);
+
+  const handleReportClick = () => {
+    setIsReportModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsReportModalOpen(false);
+  };
+
+  return (
+    <>
+      <HeaderImageButton
+        icon={ReportIcon}
+        alt="신고하기"
+        onClick={handleReportClick}
+        variant="default"
+        size={80}
+      />
+      <ReportModal
+        isOpen={isReportModalOpen}
+        onClose={handleCloseModal}
+        taleId={taleId}
+      />
+    </>
   );
 };
 
