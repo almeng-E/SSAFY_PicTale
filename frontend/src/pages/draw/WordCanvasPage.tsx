@@ -1,13 +1,18 @@
-import React from "react";
-import { useParams } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import CanvasLayout from "../../components/layouts/DrawCanvasLayout";
 import { DrawingProvider } from "../../contexts/DrawingContext";
 import { useDrawing } from "../../hooks/useDrawing.ts";
 import { ReactSketchCanvas } from "react-sketch-canvas";
 import SketchBookUrl from "../../assets/backgrounds/ui/SketchBook.svg?url";
+import { WordsService } from "../../services/words.service";
 
 // 내부 컴포넌트 (Context를 사용)
-const WordCanvasContent: React.FC<{ word: string }> = ({ word }) => {
+const WordCanvasContent: React.FC<{ word: string; wordId: string }> = ({
+  word,
+  wordId,
+}) => {
+  const navigate = useNavigate();
   const {
     selectedColor,
     selectedTool,
@@ -20,7 +25,7 @@ const WordCanvasContent: React.FC<{ word: string }> = ({ word }) => {
   // Context의 selectedTool로 모드 판단
   const eraseMode = selectedTool === "eraser";
 
-  // 저장 기능 함수  !! 나중에 수정해야함 !!
+  // API 연동 저장 기능 함수
   const handleSaveDrawing = async () => {
     if (!canvasRef.current) {
       alert("캔버스를 찾을 수 없습니다.");
@@ -28,23 +33,54 @@ const WordCanvasContent: React.FC<{ word: string }> = ({ word }) => {
     }
 
     try {
+      console.log("🎨 캔버스 저장 시작:", { wordId, word });
+
       // PNG 형식으로 이미지 데이터 내보내기
       const dataURL = await canvasRef.current.exportImage("png");
+      console.log("📸 dataURL 생성:", {
+        length: dataURL.length,
+        prefix: dataURL.substring(0, 50),
+        isPNG: dataURL.startsWith("data:image/png;base64,"),
+      });
 
-      // 다운로드 링크 생성
-      const link = document.createElement("a");
-      link.download = `${word}_drawing_${new Date().getTime()}.png`;
-      link.href = dataURL;
+      // dataURL을 간단하게 Blob으로 변환 (브라우저 내장 변환 사용)
+      const blob = await (await fetch(dataURL)).blob();
 
-      // 다운로드 실행
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      console.log("🔄 Blob 생성:", {
+        size: blob.size,
+        type: blob.type,
+        isEmpty: blob.size < 1000,
+      });
+
+      // 빈 이미지 체크
+      if (blob.size < 1000) {
+        const confirmSave = confirm(
+          "그림이 비어있는 것 같습니다. 저장하시겠습니까?"
+        );
+        if (!confirmSave) return;
+      }
+
+      // API를 통해 이미지 저장
+      await WordsService.saveWordImage(parseInt(wordId), blob);
 
       alert(`"${word}" 그림이 성공적으로 저장되었습니다!`);
+
+      // 저장 성공 시 이전 페이지로 돌아가기
+      const referrer = document.referrer;
+      if (referrer && referrer.includes("/story/select/")) {
+        // Select 페이지에서 온 경우 navigate로 돌아가기 (상태 유지)
+        navigate(-1);
+      } else {
+        // 그 외의 경우 기본 뒤로가기
+        navigate(-1);
+      }
     } catch (error) {
       console.error("이미지 저장 중 오류 발생:", error);
-      alert("이미지 저장 중 오류가 발생했습니다.");
+      if (error instanceof Error) {
+        alert(`이미지 저장 실패: ${error.message}`);
+      } else {
+        alert("이미지 저장 중 오류가 발생했습니다.");
+      }
     }
   };
 
@@ -232,12 +268,28 @@ const WordCanvasContent: React.FC<{ word: string }> = ({ word }) => {
 
 const WordCanvasPage: React.FC = () => {
   const { wordId } = useParams<{ wordId: string }>();
-  const word = wordId || "단어";
+  const [word, setWord] = useState<string>("단어");
+
+  useEffect(() => {
+    if (wordId) {
+      // wordId로 단어 정보 가져오기
+      const fetchWordInfo = async () => {
+        try {
+          const wordDetail = await WordsService.getWordById(parseInt(wordId));
+          setWord(wordDetail.word);
+        } catch (error) {
+          console.error("단어 정보를 가져올 수 없습니다:", error);
+          setWord(`단어 ${wordId}`); // fallback
+        }
+      };
+      fetchWordInfo();
+    }
+  }, [wordId]);
 
   return (
     <DrawingProvider>
       <CanvasLayout pageTitle={`"${word}" 그리기`}>
-        <WordCanvasContent word={word} />
+        <WordCanvasContent word={word} wordId={wordId || ""} />
       </CanvasLayout>
     </DrawingProvider>
   );

@@ -16,7 +16,9 @@ const DrawCharaterPage: React.FC = () => {
   //   // ...existing code...
   // };
 
-  const { data, loading, error, refetch } = useWords({ wordGroupId: 1 });
+  const { data, loading, error, refetch, imageCheckProgress } = useWords({
+    wordGroupId: 1,
+  });
 
   return (
     <DrawItemLayout pageTitle="등장인물 그리기" onDelete={handleDelete}>
@@ -24,7 +26,16 @@ const DrawCharaterPage: React.FC = () => {
         <h1>등장인물 그리기</h1>
         <p>그리고 싶은 등장인물을 선택해주세요!</p>
 
-        {loading && <p>불러오는 중...</p>}
+        {loading && (
+          <div>
+            <p>불러오는 중...</p>
+            {imageCheckProgress > 0 && imageCheckProgress < 100 && (
+              <p style={{ fontSize: "0.9rem", color: "#666" }}>
+                이미지 확인 중... {imageCheckProgress}%
+              </p>
+            )}
+          </div>
+        )}
         {error && (
           <div>
             <p style={{ color: "red" }}>불러오기에 실패했어요: {error}</p>
@@ -51,7 +62,9 @@ const DrawCharaterPage: React.FC = () => {
                 key={wordItem.wordId}
                 text={wordItem.wordText}
                 image={wordItem.imgUrl || undefined}
-                linkTo={`/draw/canvas/${wordItem.wordText}`}
+                userDrawnImage={wordItem.userDrawnImage}
+                hasUserImage={wordItem.hasUserImage}
+                linkTo={`/draw/canvas/${wordItem.wordId}`}
                 size={100}
               />
             ))}
