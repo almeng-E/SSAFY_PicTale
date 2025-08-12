@@ -23,6 +23,7 @@ public interface TaleRepository extends JpaRepository<Tale, Long> {
         JOIN t.subject s
         JOIN t.user u
         WHERE t.publish = true
+        AND t.taleState = true
         AND (:subjectId = 0 OR t.subject.subjectId = :subjectId)
         ORDER BY t.taleDate DESC
         """)
@@ -38,6 +39,7 @@ public interface TaleRepository extends JpaRepository<Tale, Long> {
         JOIN t.subject s
         JOIN t.user u
         WHERE t.publish = true
+        AND t.taleState = true
         AND (:subjectId = 0 OR t.subject.subjectId = :subjectId)
         ORDER BY t.reactionCount DESC
         """)
@@ -53,6 +55,7 @@ public interface TaleRepository extends JpaRepository<Tale, Long> {
         JOIN t.subject s
         JOIN t.user u
         WHERE t.publish = true
+        AND t.taleState = true
         AND (:subjectId = 0 OR t.subject.subjectId = :subjectId)
         AND t.user.userId IN (
             SELECT f.followee.userId FROM Follow f WHERE f.follower.userId = :userId
@@ -63,8 +66,8 @@ public interface TaleRepository extends JpaRepository<Tale, Long> {
 
     @Query("""
         SELECT new com.pictale.tale.dto.response.TaleResponseDto(
-            t.taleId, t.taleTitle, t.taleCover, t.publish, t.taleSummary,
-            t.taleDate, s.subjectName, u.nickname
+            t.taleId, t.taleTitle, t.taleCover, t.customCover, t.publish,
+            t.taleSummary, t.taleDate, s.subjectName, u.nickname
         )
         FROM Tale t
         JOIN t.subject s
@@ -80,6 +83,5 @@ public interface TaleRepository extends JpaRepository<Tale, Long> {
         AND t.publish = true
     """)
     int countPublishedTalesByUserId(@Param("userId") Long userId);
-
 
 }

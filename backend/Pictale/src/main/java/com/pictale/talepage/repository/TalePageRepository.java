@@ -10,6 +10,5 @@ import java.util.Optional;
 public interface TalePageRepository extends JpaRepository<TalePage, TalePagePk> {
     Optional<TalePage> findByTale_TaleIdAndSceneSeq(Long taleId, Long sceneSeq);
     List<TalePage> findAllByTale_TaleIdOrderBySceneSeqAsc(Long taleId);
-
     void deleteByTale_TaleId(Long taleId);
 }

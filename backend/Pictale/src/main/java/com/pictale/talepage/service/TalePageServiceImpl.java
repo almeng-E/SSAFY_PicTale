@@ -1,6 +1,5 @@
 package com.pictale.talepage.service;
 
-import com.pictale.tale.domain.Tale;
 import com.pictale.tale.exception.TaleNotFoundException;
 import com.pictale.tale.repository.TaleRepository;
 import com.pictale.talepage.domain.TalePage;
@@ -29,8 +28,7 @@ public class TalePageServiceImpl implements TalePageService {
 
     @Override
     public List<TalePageResponseDto> getAllTalePages(Long taleId) {
-        Tale tale = taleRepository.findById(taleId)
-                .orElseThrow(TaleNotFoundException::new);
+        taleRepository.findById(taleId).orElseThrow(TaleNotFoundException::new);
 
         return talePageRepository.findAllByTale_TaleIdOrderBySceneSeqAsc(taleId)
                 .stream()
