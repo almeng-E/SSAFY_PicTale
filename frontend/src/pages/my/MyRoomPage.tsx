@@ -11,7 +11,10 @@ import BtnScenarioMenu from "../../assets/icons/Btn_ScenarioMenu.svg";
 import BtnFeedMenu from "../../assets/icons/Btn_FeedMenu.svg";
 
 // 모달 import
-import MyRoomLayout from "../../components/layouts/MyroomLayout";
+import ConfirmLogoutModal from "../../components/modals/ConfirmLogoutModal";
+import DoneLogoutModal from "../../components/modals/DoneLogoutModal";
+import NewsModal from "../../components/modals/NewsModal"; // 새로 추가
+import MyRoomLayout from "../../components/layouts/MyroomLayout.tsx";
 
 const nickname = "홍길동"; // 나중에 백엔드 연동
 
@@ -37,16 +40,14 @@ const MyRoomPage: React.FC = () => {
 
   return (
     <MyRoomLayout>
-       <div className={styles.profileBadge}>
-         <Link to="/my/profile">
+      <div className={styles.profileBadge}>
+        <Link to="/my/profile">
           <img
             src={BtnMyProfileMenu}
             alt="내 정보"
             className={styles.profileBadgeImg}
           />
-          <span className={styles.profileBadgeText}>
-            {nickname}방
-          </span>
+          <span className={styles.profileBadgeText}>{nickname}방</span>
         </Link>
       </div>
       <div className={styles.menuBar}>
@@ -66,9 +67,7 @@ const MyRoomPage: React.FC = () => {
           <img src={BtnFeedMenu} alt="이야기 놀이터" />
         </Link>
       </div>
-
     </MyRoomLayout>
-
   );
 };
 
