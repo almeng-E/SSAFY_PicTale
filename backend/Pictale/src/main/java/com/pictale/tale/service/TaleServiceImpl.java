@@ -77,13 +77,13 @@ public class TaleServiceImpl implements TaleService {
 
         Map<String, Object> book = getMap(payload, "book");
         if (book == null) {
-            throw new IllegalArgumentException("payload.book 이(가) 없습니다.");
+            throw new IllegalArgumentException("payload.book이 없습니다.");
         }
 
         Map<String, Object> subject = getMap(book, "subject");
         Long subjectId = getLong(subject, "subject_id");
         if (subjectId == null) {
-            throw new IllegalArgumentException("book.subject.subject_id 가 필요합니다.");
+            throw new IllegalArgumentException("book.subject.subject_id가 필요합니다.");
         }
 
         // 1) Save Scenario
@@ -100,19 +100,25 @@ public class TaleServiceImpl implements TaleService {
             Map<String, Object> background = getMap(p, "background");
             Long placeId = getLong(background, "id");
             if (placeId == null) {
-                throw new IllegalArgumentException("page.background.id (place_id) 가 필요합니다. pageIndex=" + pIdx);
+                throw new IllegalArgumentException("[place_id] page.background.id가 필요합니다. pageIndex=" + pIdx);
             }
             
             Map<String, Object> timeline = getMap(p, "timeline");
             Long timezoneId = getLong(timeline, "id");
             if (timezoneId == null) {
-                throw new IllegalArgumentException("page.timeline.id (timezone_id) 가 필요합니다. pageIndex=" + pIdx);
+                throw new IllegalArgumentException("[timezone_id] page.timeline.id가 필요합니다. pageIndex=" + pIdx);
+            }
+
+            Long sceneSeq = getLong(p, "pageNumber");
+            if (sceneSeq == null) {
+                throw new IllegalArgumentException("[sceneSeq] page.pageNumber가 필요합니다. pageIndex=" + pIdx);
             }
 
             SceneCreateRequestDto sceneReq = new SceneCreateRequestDto(
                     scenarioId,
                     placeId,
-                    timezoneId
+                    timezoneId,
+                    sceneSeq
             );
             Long sceneId = sceneService.createScene(sceneReq);
 
@@ -137,7 +143,7 @@ public class TaleServiceImpl implements TaleService {
 
                     Long wordId = getLong(sel, "wordId");
                     if (wordId == null) {
-                        throw new IllegalArgumentException("word.selectedElement.wordId 가 필요합니다. page=" + (pIdx+1) + ", sentence=" + (sIdx+1) + ", wordIndex=" + wIdx);
+                        throw new IllegalArgumentException("word.selectedElement.wordId가 필요합니다. page=" + (pIdx+1) + ", sentence=" + (sIdx+1) + ", wordIndex=" + wIdx);
                     }
 
                     Long wordImgId = getLong(sel, "wordImgId");

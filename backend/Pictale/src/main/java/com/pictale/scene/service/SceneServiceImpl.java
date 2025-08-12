@@ -57,10 +57,20 @@ public class SceneServiceImpl implements SceneService {
         Timezone timezone = timezoneRepository.findById(requestDto.getTimezoneId())
                 .orElseThrow(() -> new IllegalArgumentException("해당 시간대가 존재하지 않습니다."));
 
-        Long maxSeq = sceneRepository.findMaxSceneSeqByScenarioId(scenario.getScenarioId());
-        Long newSceneSeq = (maxSeq == null) ? 1L : maxSeq + 1;
+        Long scenarioId = scenario.getScenarioId();
+        Long maxSeq = sceneRepository.findMaxSceneSeqByScenarioId(scenarioId);
+        long currentMax = (maxSeq == null) ? 0L : maxSeq;
 
-        Scene scene = new Scene(scenario, place, timezone, newSceneSeq);
+        Long desired = requestDto.getSceneSeq();
+        long insertSeq = (desired == null)
+                ? currentMax + 1
+                : Math.max(1L, Math.min(desired, currentMax + 1));
+
+        if (insertSeq <= currentMax) {
+            sceneRepository.shiftRightFrom(scenarioId, insertSeq);
+        }
+
+        Scene scene = new Scene(scenario, place, timezone, insertSeq);
         sceneRepository.save(scene);
         return scene.getSceneId();
     }

@@ -13,6 +13,16 @@ public interface SceneRepository extends JpaRepository<Scene, Long> {
     Long findMaxSceneSeqByScenarioId(@Param("scenarioId") Long scenarioId);
 
     @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("""
+           update Scene s
+              set s.sceneSeq = s.sceneSeq + 1
+            where s.scenario.scenarioId = :scenarioId
+              and s.sceneSeq >= :insertSeq
+           """)
+    void shiftRightFrom(@Param("scenarioId") Long scenarioId,
+                        @Param("insertSeq") Long insertSeq);
+
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("update Scene sc set sc.sceneSeq = sc.sceneSeq - 1 " +
             "where sc.scenario.scenarioId = :scenarioId and sc.sceneSeq > :deletedSeq")
     void compactSeqAfterDelete(@Param("scenarioId") Long scenarioId,

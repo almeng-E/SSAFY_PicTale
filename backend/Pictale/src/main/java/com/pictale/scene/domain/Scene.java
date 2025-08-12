@@ -53,8 +53,4 @@ public class Scene {
         this.place = place;
     }
 
-    public void setSceneSeq(Long sceneSeq) {
-        this.sceneSeq = sceneSeq;
-    }
-
 }
