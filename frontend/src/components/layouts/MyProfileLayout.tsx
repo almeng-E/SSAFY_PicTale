@@ -1,7 +1,8 @@
 import React from "react";
 import BaseLayout from "./core-layouts/BaseLayout";
 import { BackButton, HomeButton } from "../ui/HeaderButtons";
-
+import BackgroundLayout from "./core-layouts/BackgroundLayout";
+import MyProfileBackGround from "../../assets/backgrounds/ui/MyProfileBackGround.png";
 // MyProfile 섹션 전용 Props
 type ProfileLayoutProps = {
   children: React.ReactNode;
@@ -29,18 +30,23 @@ function ProfileLayout({
 
   // 마이룸으로 가는 버튼
   // const headerRight = <HomeButton />;
-
+ 
   return (
-    <BaseLayout
-      headerLeft={headerLeft}
-      headerCenter={headerCenter}
-      headerRight={headerRight}
-      leftSidebar={leftSidebar}
-      rightSidebar={rightSidebar}
-      footerItems={footerItems}
+    <BackgroundLayout
+    backgroundImage={MyProfileBackGround}
     >
-      {children}
-    </BaseLayout>
+      <BaseLayout
+        headerLeft={headerLeft}
+        headerCenter={headerCenter}
+        headerRight={headerRight}
+        leftSidebar={leftSidebar}
+        rightSidebar={rightSidebar}
+        footerItems={footerItems}
+      >
+        {children}
+      </BaseLayout>
+    </BackgroundLayout>
+
   );
 }
 
