@@ -16,7 +16,7 @@ import Button8 from '../../assets/icons/Btn_8.svg';
 import Button9 from '../../assets/icons/Btn_9.svg';
 import ButtonErase from '../../assets/icons/Btn_Erase.svg';
 import ButtonC from '../../assets/icons/Btn_C.svg';
-import ActionButton from '../atoms/ActionButton';
+import ActionButton from '../../components/atoms/ActionButton'
 
 type ParentVerificationModalProps = {
   isOpen: boolean;
@@ -112,7 +112,7 @@ const ParentVerificationModal: React.FC<ParentVerificationModalProps> = ({
           width: '600px',
           height: '800px',
           backgroundImage: `url(${CalculatorBg})`,
-          // backgroundSize: 'contain',
+          backgroundSize: 'contain',
           backgroundRepeat: 'no-repeat',
           backgroundPosition: 'center',
           display: 'flex',
@@ -125,40 +125,31 @@ const ParentVerificationModal: React.FC<ParentVerificationModalProps> = ({
         <div
           style={{
             position: 'absolute',
-            top: '120px',
+            top: '90px',
             width: '420px',
             height: '90px',
             backgroundColor: 'transparent',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontSize: '36px',
+            fontSize: '48px',
             fontWeight: 'bold',
           }}
         >
           {num1} + {num2} = {userAnswer || '...'}
-        </div>
-        
-        {/* 확인 버튼 */}
-        <div
-          style={{
-            position: 'absolute',
-            top: '200px',
-            width: '480px',}}>
-          <ActionButton label="확 인" onClick={handleSubmit} fontSize={36} />
         </div>
 
         {/* 숫자 버튼 그리드 */}
         <div
           style={{
             position: 'absolute',
-            top: '270px',
+            top: '200px',
             width: '480px',
             height: '540px',
             display: 'grid',
             gridTemplateColumns: 'repeat(4, 1fr)',
             gap: '10px',
-            padding: '10px',
+            padding: '15px',
           }}
         >
           {/* 첫 번째 줄: 7, 8, 9, × */}
@@ -245,13 +236,32 @@ const ParentVerificationModal: React.FC<ParentVerificationModalProps> = ({
           >
             <img src={numberButtonImages[0]} alt="0" style={{ width: '100%', height: '100%' }} />
           </button>
+          <button
+          onClick={handleSubmit}
+          style={{
+            border: 'none', 
+            fontFamily: "'Cafe24 Ssurround', sans-serif",
+            cursor: 'pointer',
+            fontSize: '40px',
+            fontWeight: 'bold',
+            color: '#7B52B8',
+            background: '#FFDDC3',
+            textAlign: 'center',
+            borderRadius: '18px',
+            height: '80px',
+            marginTop: '17px',
+          }}
+          >
+            확 인
+          </button>
         </div>
 
         {/* 하단 안내 메시지 */}
         <div
           style={{
+            fontFamily: "'Cafe24 Ssurround', sans-serif",
             position: 'absolute',
-            bottom: '20px',
+            bottom: '32px',
             fontSize: '32px',
             fontWeight: 'bold',
             color: isError ? '#ff4444' : '#FFF',
