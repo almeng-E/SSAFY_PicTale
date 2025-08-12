@@ -3,8 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import styles from "../../styles/MyRoomPage.module.css";
 
 // 아이콘 import
-import BtnLogout from "../../assets/icons/Btn_Logout.svg";
-import BtnNotifications from "../../assets/icons/Btn_Notifications.svg";
 import BtnMyProfileMenu from "../../assets/icons/Btn_MyProfileMenu.svg";
 import BtnDrawingMenu from "../../assets/icons/Btn_DrawingMenu.svg";
 import BtnBookmarkMenu from "../../assets/icons/Btn_BookmarkMenu.svg";
@@ -13,9 +11,6 @@ import BtnScenarioMenu from "../../assets/icons/Btn_ScenarioMenu.svg";
 import BtnFeedMenu from "../../assets/icons/Btn_FeedMenu.svg";
 
 // 모달 import
-import ConfirmLogoutModal from "../../components/modals/ConfirmLogoutModal";
-import DoneLogoutModal from "../../components/modals/DoneLogoutModal";
-import NewsModal from "../../components/modals/NewsModal"; // 새로 추가
 import MyRoomLayout from "../../components/layouts/MyroomLayout";
 
 const nickname = "홍길동"; // 나중에 백엔드 연동
