@@ -66,7 +66,14 @@ const WordCanvasContent: React.FC<{ word: string; wordId: string }> = ({
       alert(`"${word}" 그림이 성공적으로 저장되었습니다!`);
 
       // 저장 성공 시 이전 페이지로 돌아가기
-      navigate(-1);
+      const referrer = document.referrer;
+      if (referrer && referrer.includes("/story/select/")) {
+        // Select 페이지에서 온 경우 navigate로 돌아가기 (상태 유지)
+        navigate(-1);
+      } else {
+        // 그 외의 경우 기본 뒤로가기
+        navigate(-1);
+      }
     } catch (error) {
       console.error("이미지 저장 중 오류 발생:", error);
       if (error instanceof Error) {
