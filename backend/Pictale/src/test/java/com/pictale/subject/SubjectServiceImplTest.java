@@ -2,7 +2,7 @@ package com.pictale.subject;
 
 import com.pictale.common.exception.NotFoundException;
 import com.pictale.subject.domain.Subject;
-import com.pictale.subject.dto.SubjectResponseDto;
+import com.pictale.subject.dto.response.SubjectResponseDto;
 import com.pictale.subject.repository.SubjectRepository;
 import com.pictale.subject.service.SubjectServiceImpl;
 import org.junit.jupiter.api.DisplayName;

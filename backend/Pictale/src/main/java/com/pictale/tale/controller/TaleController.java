@@ -1,27 +1,200 @@
 package com.pictale.tale.controller;
 
-import com.pictale.tale.dto.TaleListRequestDto;
-import com.pictale.tale.dto.TaleListResponseDto;
+import com.pictale.auth.exception.UserNotFoundException;
+import com.pictale.tale.dto.request.TaleCreateRequestDto;
+import com.pictale.tale.dto.request.TaleDeleteRequestDto;
+import com.pictale.tale.dto.request.TaleUpdateRequestDto;
+import com.pictale.tale.dto.response.TaleListResponseDto;
+import com.pictale.tale.dto.response.TaleReadResponseDto;
+import com.pictale.tale.dto.response.TaleResponseDto;
 import com.pictale.tale.service.TaleService;
+import com.pictale.user.repository.UserRepository;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
-import java.util.List;
+import java.util.HashMap;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/v1/tales")
 @RequiredArgsConstructor
+@RequestMapping("/tales")
+@Tag(name = "Tale API", description = "그림책(Tale) 관련 API")
 public class TaleController {
 
     private final TaleService taleService;
+    private final UserRepository userRepository;
+
+    @PostMapping
+    @Operation(
+            summary = "그림책 생성",
+            description = "인증된 사용자가 새 그림책을 생성합니다.",
+            responses = {
+                    @ApiResponse(responseCode = "202", description = "그림책 생성 요청 접수")
+            }
+    )
+    public ResponseEntity<Map<String, String>> createTale(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @RequestBody TaleCreateRequestDto requestDto
+    ) {
+        if (userDetails == null) {
+            throw new UserNotFoundException();
+        }
+
+        String email = userDetails.getUsername();
+        taleService.createTale(email, requestDto);
+
+        Map<String, String> response = new HashMap<>();
+        response.put("message", "그림책 생성 요청이 완료되었습니다.");
+
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(response);
+    }
 
     @GetMapping
-    public ResponseEntity<?> getAllTales(@ModelAttribute TaleListRequestDto requestDto) {
-        List<TaleListResponseDto> tales = taleService.getAllPublishedTales(requestDto);
-        return ResponseEntity.ok().body(
-                Map.of("tales", tales)
-        );
+    @Operation(
+            summary = "그림책 목록 조회(필터/정렬)",
+            description = "정렬/sort, 주제/subject_id, 페이지/size로 그림책 목록을 조회합니다. 로그인 시 사용자 맞춤 정보가 포함될 수 있습니다.",
+            responses = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "목록 조회 성공",
+                            content = @Content(
+                                    mediaType = "application/json",
+                                    array = @ArraySchema(schema = @Schema(implementation = TaleListResponseDto.class))
+                            )
+                    )
+            }
+    )
+    @Parameters({
+            @Parameter(name = "sort", description = "정렬 기준(popular|latest)", example = "popular"),
+            @Parameter(name = "subject_id", description = "주제 ID(0이면 전체)", example = "0"),
+            @Parameter(name = "page", description = "페이지(1부터 시작)", example = "1"),
+            @Parameter(name = "size", description = "페이지 크기", example = "4")
+
+    })
+    public ResponseEntity<Page<TaleListResponseDto>> getFilteredTales(
+            @RequestParam(defaultValue = "popular") String sort,
+            @RequestParam(defaultValue = "0") Long subject_id,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "4") int size,
+            @AuthenticationPrincipal UserDetails userDetails
+    ) {
+        Pageable pageable = PageRequest.of(Math.max(0, page - 1), size);
+        Long userId = null;
+
+        if (userDetails != null) {
+            String email = userDetails.getUsername();
+            userId = userRepository.findByEmail(email)
+                    .orElseThrow(UserNotFoundException::new)
+                    .getUserId();
+        }
+
+        Page<TaleListResponseDto> result = taleService.getFilteredTales(sort, subject_id, userId, pageable);
+        return ResponseEntity.ok(result);
     }
+
+    @GetMapping("/{taleId}")
+    @Operation(
+            summary = "그림책 단건 조회",
+            description = "그림책 ID로 상세 정보를 조회합니다.",
+            responses = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "조회 성공",
+                            content = @Content(mediaType = "application/json", schema = @Schema(implementation = TaleResponseDto.class))
+                    ),
+                    @ApiResponse(responseCode = "404", description = "그림책을 찾을 수 없음")
+            }
+    )
+    public ResponseEntity<TaleResponseDto> getTaleById(@PathVariable Long taleId) {
+        TaleResponseDto result = taleService.getTaleById(taleId);
+        return ResponseEntity.ok(result);
+    }
+
+    @PutMapping
+    @Operation(
+            summary = "그림책 수정",
+            description = "인증된 사용자가 자신의 그림책 정보를 수정합니다.",
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "수정 성공")
+            }
+    )
+    public ResponseEntity<Void> updateTale(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @RequestBody TaleUpdateRequestDto requestDto
+    ) {
+        if (userDetails == null) {
+            throw new UserNotFoundException();
+        }
+
+        String email = userDetails.getUsername();
+        taleService.updateTale(requestDto, email);
+
+        return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping
+    @Operation(
+            summary = "그림책 삭제",
+            description = "인증된 사용자가 그림책을 삭제합니다.",
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "삭제 성공")
+            }
+    )
+    public ResponseEntity<Void> deleteTale(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @RequestBody TaleDeleteRequestDto requestDto
+    ) {
+        if (userDetails == null) {
+            throw new UserNotFoundException();
+        }
+
+        String email = userDetails.getUsername();
+        String role = userDetails.getAuthorities().toString();
+        role = role.replaceAll("[\\[\\]]", "");
+
+        taleService.deleteTale(requestDto.getTaleId(), email, role);
+        return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/read/{taleId}")
+    public ResponseEntity<TaleReadResponseDto> readTale(
+            @PathVariable Long taleId,
+            @AuthenticationPrincipal UserDetails userDetails
+    ) {
+        Long currentUserId = null;
+        if (userDetails != null) {
+            currentUserId = userRepository.findByEmail(userDetails.getUsername())
+                    .orElseThrow(UserNotFoundException::new)
+                    .getUserId();
+        }
+        return ResponseEntity.ok(taleService.getTaleForRead(taleId, currentUserId));
+    }
+
+    @PostMapping(value = "/custom-cover/{taleId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<Void> uploadCustomCover(
+            @PathVariable Long taleId,
+            @RequestPart("file") MultipartFile file,
+            @AuthenticationPrincipal UserDetails userDetails
+    ) {
+        taleService.saveCustomCover(userDetails.getUsername(), taleId, file);
+        return ResponseEntity.ok().build();
+    }
+
 }

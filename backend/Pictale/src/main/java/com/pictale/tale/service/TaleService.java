@@ -1,11 +1,20 @@
 package com.pictale.tale.service;
 
-import com.pictale.tale.dto.TaleListRequestDto;
-import com.pictale.tale.dto.TaleListResponseDto;
-
-import java.util.List;
+import com.pictale.tale.dto.request.TaleCreateRequestDto;
+import com.pictale.tale.dto.request.TaleUpdateRequestDto;
+import com.pictale.tale.dto.response.TaleListResponseDto;
+import com.pictale.tale.dto.response.TaleReadResponseDto;
+import com.pictale.tale.dto.response.TaleResponseDto;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.web.multipart.MultipartFile;
 
 public interface TaleService {
-
-    List<TaleListResponseDto> getAllPublishedTales(TaleListRequestDto requestDto);
+    void createTale(String email, TaleCreateRequestDto requestDto);
+    Page<TaleListResponseDto> getFilteredTales(String sort, Long subjectId, Long userId, Pageable pageable);
+    TaleResponseDto getTaleById(Long taleId);
+    void updateTale(TaleUpdateRequestDto requestDto, String email);
+    void deleteTale(Long taleId, String email, String role);
+    void saveCustomCover(String email, Long taleId, MultipartFile file);
+    TaleReadResponseDto getTaleForRead(Long taleId, Long currentUserId);
 }

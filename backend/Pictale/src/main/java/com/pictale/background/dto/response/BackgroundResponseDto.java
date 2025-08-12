@@ -1,7 +1,7 @@
 package com.pictale.background.dto.response;
 
 import com.pictale.place.dto.response.PlaceResponseDto;
-import com.pictale.timezone.dto.TimezoneResponseDto;
+import com.pictale.timezone.dto.response.TimezoneResponseDto;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 

@@ -13,7 +13,6 @@ import java.time.LocalDateTime;
 @Table(name = "tales")
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@Builder
 public class Tale {
 
     @Id
@@ -30,6 +29,9 @@ public class Tale {
 
     @Column(name = "tale_cover")
     private String taleCover;
+
+    @Column(name = "custom_cover")
+    private String customCover;
 
     @Column(name = "publish", columnDefinition = "TINYINT(1) DEFAULT 1", nullable = false)
     private Boolean publish;
@@ -57,7 +59,48 @@ public class Tale {
     @Column(name = "reaction_count",nullable = false)
     private Long reactionCount;
 
+    public Tale(Scenario scenario, String taleTitle, String taleCover, Boolean publish,
+                String taleSummary, LocalDateTime taleDate, Subject subject, User user,
+                String reactionImg, Boolean taleState, Long reactionCount) {
+        this.scenario = scenario;
+        this.taleTitle = taleTitle;
+        this.taleCover = taleCover;
+        this.publish = publish;
+        this.taleSummary = taleSummary;
+        this.taleDate = taleDate;
+        this.subject = subject;
+        this.user = user;
+        this.reactionImg = reactionImg;
+        this.taleState = taleState;
+        this.reactionCount = reactionCount;
+    }
+
+    public Tale(Scenario scenario, String title,
+                Subject subject, User user, String reactionImg) {
+        this.scenario = scenario;
+        this.taleTitle = title;
+        this.subject = subject;
+        this.user = user;
+        this.reactionImg = reactionImg;
+    }
+
+    public void setTaleTitle(String taleTitle) {
+        this.taleTitle = taleTitle;
+    }
+
+    public void setPublish(Boolean publish) {
+        this.publish = publish;
+    }
+
     public void increaseReactionCount(){
         this.reactionCount += 1;
     }
+
+    public void updateCustomCover(String path) { this.customCover = path; }
+
+
+    public void updateReactionImagePath(String outputPath) {
+        this.reactionImg = outputPath;
+    }
+
 }
