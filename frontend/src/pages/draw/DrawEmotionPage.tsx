@@ -61,7 +61,7 @@ const DrawEmotionPage: React.FC = () => {
             {data.map((wordItem) => (
               <WordCard
                 key={wordItem.wordId}
-                text={`${wordItem.emoji} ${wordItem.wordText}`}
+                text={wordItem.wordText}
                 image={wordItem.imgUrl || undefined}
                 userDrawnImage={wordItem.userDrawnImage}
                 hasUserImage={wordItem.hasUserImage}

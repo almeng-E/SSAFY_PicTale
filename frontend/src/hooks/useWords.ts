@@ -36,9 +36,11 @@ export function useWords(options: UseWordsOptions = {}): UseWordsState {
     try {
       const wordDetail = await WordsService.getWordById(wordId);
       if (wordDetail.wordImage && wordDetail.wordImage.length > 0) {
-        // 첫 번째 이미지 사용
+        // 배열의 마지막(최신) 이미지 사용
+        const latestImage =
+          wordDetail.wordImage[wordDetail.wordImage.length - 1];
         return {
-          userDrawnImage: wordDetail.wordImage[0].img,
+          userDrawnImage: latestImage.img,
           hasUserImage: true,
         };
       } else {

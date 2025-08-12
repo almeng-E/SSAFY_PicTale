@@ -12,7 +12,7 @@ export interface WordDto {
   wordId: number;
   word: string; // 백엔드 필드명
   wordGroup: WordGroupDto;
-  wordImage: string | null; // URL or null
+  wordImage: WordImageDetailDto[] | null; // 배열 형태로 수정
 }
 
 // 개별 단어 이미지 정보 (새로운 API용)
@@ -55,10 +55,16 @@ export const WORD_GROUP_MAP: Record<
 
 // DTO -> UI 모델 변환
 export function mapWordDtoToUI(dto: WordDto): WordDataUI {
+  // wordImage 배열에서 가장 마지막(최신) 이미지를 가져오기
+  const latestImage =
+    dto.wordImage && dto.wordImage.length > 0
+      ? dto.wordImage[dto.wordImage.length - 1]
+      : null;
+
   return {
     wordId: dto.wordId,
     wordText: dto.word,
-    imgUrl: dto.wordImage,
+    imgUrl: latestImage ? latestImage.img : null,
     emoji: "", // UI util에서 계산하거나 이후 개선
     backgroundColor: "", // UI util에서 계산하거나 이후 개선
     userDrawnImage: null,

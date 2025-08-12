@@ -20,7 +20,7 @@ const WordCard: React.FC<WordCardProps> = ({
   linkTo,
   size = 120,
   userDrawnImage,
-  hasUserImage,
+  // hasUserImage,
 }) => {
   const navigate = useNavigate();
 
@@ -40,9 +40,14 @@ const WordCard: React.FC<WordCardProps> = ({
   const displayImage = userDrawnImage || image;
   const showPlaceholder = !displayImage;
 
+  // CSS 클래스 결정
+  const cardClassName = `word-card ${
+    !showPlaceholder ? "word-card--has-image" : ""
+  }`;
+
   return (
     <div
-      className="word-card"
+      className={cardClassName}
       onClick={handleClick}
       style={{
         width: `${size}px`,
@@ -73,7 +78,7 @@ const WordCard: React.FC<WordCardProps> = ({
               }}
             />
             {/* 사용자가 그린 이미지인 경우 표시 */}
-            {hasUserImage && userDrawnImage && (
+            {/* {hasUserImage && userDrawnImage && (
               <div
                 className="word-card__user-badge"
                 style={{
@@ -95,7 +100,7 @@ const WordCard: React.FC<WordCardProps> = ({
               >
                 ✓
               </div>
-            )}
+            )} */}
           </div>
         ) : (
           // 기본 보라색 플레이스홀더 (이미지 없음)
