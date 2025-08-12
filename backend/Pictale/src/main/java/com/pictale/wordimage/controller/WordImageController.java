@@ -2,7 +2,6 @@ package com.pictale.wordimage.controller;
 
 import com.pictale.word.dto.response.WordDetailResponseDto;
 import com.pictale.wordimage.dto.request.WordImageDeleteRequestDto;
-import com.pictale.wordimage.dto.request.WordImageRegistRequestDto;
 import com.pictale.wordimage.service.WordImageService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -18,6 +17,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/words/images")
@@ -31,26 +32,28 @@ public class WordImageController {
     @Operation(
             summary = "단어 이미지 업로드",
             description = "단어 ID와 이미지를 업로드합니다.",
-            requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
-                    required = true,
-                    content = @Content(
-                            mediaType = MediaType.MULTIPART_FORM_DATA_VALUE,
-                            schema = @Schema(implementation = WordImageRegistRequestDto.class)
-                    )
-            ),
             responses = {
                     @ApiResponse(responseCode = "201", description = "이미지 업로드 성공"),
                     @ApiResponse(responseCode = "401", description = "인증 실패")
             }
     )
     public ResponseEntity<Void> uploadWordImage(
-            @ModelAttribute WordImageRegistRequestDto request,   // DTO로 받기
+            @RequestParam("image") MultipartFile image,
+            @RequestParam("wordId") Long wordId,
             @AuthenticationPrincipal UserDetails userDetails
     ) {
+
+        if (wordId == null || wordId <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "유효한 단어 ID를 입력해주세요.");
+        }
+
+
         String email = userDetails.getUsername();
-        wordImageService.createWordImage(request.getWordId(), email, request.getFile());
+        wordImageService.createWordImage(wordId, email, image);
+
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
+
 
 
     @DeleteMapping
