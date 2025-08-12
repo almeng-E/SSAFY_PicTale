@@ -51,12 +51,7 @@ public class ElementServiceImpl implements ElementService {
         Sentence sentence = sentenceRepository.findById(requestDto.getSentenceId())
                 .orElseThrow(SentenceNotFoundException::new);
 
-        WordDetailResponseDto wordDto = wordService.getWordDetail(
-                requestDto.getWordId(),
-                requestDto.getWordImgId()
-        );
-
-        wordService.getWordDetail(requestDto.getWordId(), requestDto.getWordImgId());
+        WordDetailResponseDto wordDto = wordService.getWordDetail(requestDto.getWordId(),requestDto.getWordImgId());
 
         WordImage image;
         if (requestDto.getWordImgId() != null) {

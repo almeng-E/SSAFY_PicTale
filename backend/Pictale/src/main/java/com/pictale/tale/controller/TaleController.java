@@ -41,6 +41,19 @@ public class TaleController {
     private final TaleService taleService;
     private final UserRepository userRepository;
 
+    @PostMapping("/import-tale-contents")
+    public ResponseEntity<Void> importScenario(
+            @RequestBody Map<String, Object> payload,
+            @AuthenticationPrincipal UserDetails userDetails
+    ) {
+        if (userDetails == null) {
+            throw new UserNotFoundException();
+        }
+        String email = userDetails.getUsername();
+        taleService.importTaleContents(email, payload);
+        return ResponseEntity.ok().build();
+    }
+
     @PostMapping
     @Operation(
             summary = "그림책 생성",

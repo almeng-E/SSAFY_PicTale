@@ -4,11 +4,19 @@ import com.pictale.common.image.model.FileType;
 import com.pictale.common.image.model.ImageDeleteRequestDto;
 import com.pictale.common.image.model.ImageUploadResponse;
 import com.pictale.common.image.service.ImageService;
+import com.pictale.element.dto.request.ElementCreateRequestDto;
+import com.pictale.element.service.ElementService;
 import com.pictale.notice.dto.request.NoticeCreateRequestDto;
 import com.pictale.notice.service.NoticeService;
 import com.pictale.scenario.domain.Scenario;
+import com.pictale.scenario.dto.request.ScenarioCreateRequestDto;
 import com.pictale.scenario.exception.ScenarioNotFoundException;
 import com.pictale.scenario.repository.ScenarioRepository;
+import com.pictale.scenario.service.ScenarioService;
+import com.pictale.scene.dto.request.SceneCreateRequestDto;
+import com.pictale.scene.service.SceneService;
+import com.pictale.sentence.dto.request.SentenceCreateRequestDto;
+import com.pictale.sentence.service.SentenceService;
 import com.pictale.subject.domain.Subject;
 import com.pictale.tale.domain.Tale;
 import com.pictale.tale.dto.request.TaleCreateRequestDto;
@@ -49,11 +57,128 @@ public class TaleServiceImpl implements TaleService {
     private final NoticeService noticeService;
     private final RestTemplate restTemplate;
 
+    private final ScenarioService scenarioService;
+    private final SceneService sceneService;
+    private final SentenceService sentenceService;
+    private final ElementService elementService;
+
     @Value("image.base-url")
     private String imageBaseUrl;
 
     @Value("spring.ai.server.url")
     private String aiServerUrl;
+
+    @Override
+    @Transactional
+    public void importTaleContents(String email, Map<String, Object> payload) {
+        Long userId = userRepository.findByEmail(email)
+                .orElseThrow(UserNotFoundException::new)
+                .getUserId();
+
+        Map<String, Object> book = getMap(payload, "book");
+        if (book == null) {
+            throw new IllegalArgumentException("payload.book 이(가) 없습니다.");
+        }
+
+        Map<String, Object> subject = getMap(book, "subject");
+        Long subjectId = getLong(subject, "subject_id");
+        if (subjectId == null) {
+            throw new IllegalArgumentException("book.subject.subject_id 가 필요합니다.");
+        }
+
+        // 1) Save Scenario
+        ScenarioCreateRequestDto scReq = new ScenarioCreateRequestDto(subjectId);
+        Long scenarioId = scenarioService.createScenario(scReq, userId);
+
+        // 2) Save Scene
+        List<Map<String, Object>> pages = getList(book, "pages");
+        if (pages == null || pages.isEmpty()) return;
+
+        for (int pIdx = 0; pIdx < pages.size(); pIdx++) {
+            Map<String, Object> p = pages.get(pIdx);
+            
+            Map<String, Object> background = getMap(p, "background");
+            Long placeId = getLong(background, "id");
+            if (placeId == null) {
+                throw new IllegalArgumentException("page.background.id (place_id) 가 필요합니다. pageIndex=" + pIdx);
+            }
+            
+            Map<String, Object> timeline = getMap(p, "timeline");
+            Long timezoneId = getLong(timeline, "id");
+            if (timezoneId == null) {
+                throw new IllegalArgumentException("page.timeline.id (timezone_id) 가 필요합니다. pageIndex=" + pIdx);
+            }
+
+            SceneCreateRequestDto sceneReq = new SceneCreateRequestDto(
+                    scenarioId,
+                    placeId,
+                    timezoneId
+            );
+            Long sceneId = sceneService.createScene(sceneReq);
+
+            // 3) Save Sentence
+            List<Map<String, Object>> sentences = getList(p, "sentences");
+            if (sentences == null || sentences.isEmpty()) continue;
+
+            for (int sIdx = 0; sIdx < sentences.size(); sIdx++) {
+                Map<String, Object> s = sentences.get(sIdx);
+                SentenceCreateRequestDto senReq = new SentenceCreateRequestDto(sceneId);
+                Long sentenceId = sentenceService.createSentence(senReq);
+
+                // 4) Save Element
+                List<Map<String, Object>> words = getList(s, "words");
+                if (words == null || words.isEmpty()) continue;
+
+                for (int wIdx = 0; wIdx < words.size(); wIdx++) {
+                    Map<String, Object> w = words.get(wIdx);
+                    Map<String, Object> sel = getMap(w, "selectedElement");
+
+                    if (sel == null) continue;
+
+                    Long wordId = getLong(sel, "wordId");
+                    if (wordId == null) {
+                        throw new IllegalArgumentException("word.selectedElement.wordId 가 필요합니다. page=" + (pIdx+1) + ", sentence=" + (sIdx+1) + ", wordIndex=" + wIdx);
+                    }
+
+                    Long wordImgId = getLong(sel, "wordImgId");
+
+                    ElementCreateRequestDto elReq = new ElementCreateRequestDto(
+                            sentenceId,
+                            wordId,
+                            wordImgId
+                    );
+                    elementService.createElement(email, elReq);
+                } // end words
+            } // end sentences
+        } // end pages
+    }
+
+    // ---------------------- importTaleContents 유틸 시작----------------------
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> getMap(Map<String, Object> src, String key) {
+        if (src == null) return null;
+        Object v = src.get(key);
+        return (v instanceof Map) ? (Map<String, Object>) v : null;
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> getList(Map<String, Object> src, String key) {
+        if (src == null) return null;
+        Object v = src.get(key);
+        return (v instanceof List) ? (List<Map<String, Object>>) v : null;
+    }
+
+    private Long getLong(Map<String, Object> src, String key) {
+        if (src == null) return null;
+        Object v = src.get(key);
+        if (v == null) return null;
+        if (v instanceof Number) return ((Number) v).longValue();
+        if (v instanceof String && !((String) v).isBlank()) {
+            try { return Long.parseLong((String) v); } catch (NumberFormatException ignore) {}
+        }
+        return null;
+    }
+    // ---------------------- importTaleContents 유틸 종료----------------------
 
     @Override
     public void createTale(String email, TaleCreateRequestDto requestDto) {
