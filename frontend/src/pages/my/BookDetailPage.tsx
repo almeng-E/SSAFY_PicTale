@@ -28,6 +28,7 @@ import BtnPrivate from "../../assets/icons/Btn_Private.svg";
 import ConfirmDeleteModal from "../../components/modals/ConfirmDeleteModal";
 import DoneDeleteModal from "../../components/modals/DoneDeleteModal";
 import CommentsModal from "../../components/modals/CommentsModal";
+import ReportModal from "../../components/modals/ReportModal";
 
 type TalePage = { imageUrl?: string | null; text?: string | null };
 type TaleDetail = {
@@ -232,6 +233,9 @@ const BookDetailPage: React.FC = () => {
   /** ---- 3) 칭찬하기 모달: 중복 제거 ---- */
   const [showCommentsModal, setShowCommentsModal] = useState(false);
 
+  /** ---- 4) 신고하기 모달 ---- */
+  const [showReportModal, setShowReportModal] = useState(false);
+
   /** ---- 2) 책갈피 해제(/my/bookmarks) 플로우 ---- */
   const [showConfirmUnbookmark, setShowConfirmUnbookmark] = useState(false);
   const [showDoneUnbookmark, setShowDoneUnbookmark] = useState(false);
@@ -249,6 +253,7 @@ const BookDetailPage: React.FC = () => {
       state: { removedId: String(detail?.taleId) },
     });
   };
+
 
   /** ---- 헤더 오른쪽 ---- */
   const HeaderRight = () => {
@@ -276,7 +281,7 @@ const BookDetailPage: React.FC = () => {
         <button
           className={styles.iconBtn}
           aria-label="신고하기"
-          onClick={() => alert("신고하기 모달 연결 예정")}
+          onClick={() => setShowReportModal(true)}
         >
           <img src={BtnReport} alt="신고하기" width={82} height={112} />
         </button>
@@ -459,6 +464,13 @@ const BookDetailPage: React.FC = () => {
         onConfirm={confirmUnbookmark}
       />
       <DoneDeleteModal isOpen={showDoneUnbookmark} onClose={closeUnbookmarkDone} />
+
+      {/* 신고하기 모달 */}
+      <ReportModal 
+        isOpen={showReportModal}
+        onClose={() => setShowReportModal(false)}
+        taleId={String(detail?.taleId)}
+      />
     </>
   );
 };

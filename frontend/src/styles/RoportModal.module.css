@@ -1,0 +1,565 @@
+/* 모달 내부 컨텐츠 스타일 */
+.modalContainer {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* 헤더 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+}
+
+.backButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.backButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.backButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.parentModeButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.parentModeButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+/* 컨텐츠 */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 80px 80px;
+  text-align: center;
+}
+
+.title {
+  color: white;
+  font-size: 48px;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.description {
+  color: white;
+  font-size: 32px;
+  font-weight: 500;
+  margin: 0 0 60px 0;
+  line-height: 1.4;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 신고 사유 목록 - 유아 모드 */
+.reasonList {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 48px;
+  margin-bottom: 80px;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.reasonItem {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 8px;
+}
+
+.reasonItem:hover {
+  transform: translateY(-2px);
+}
+
+.reasonItem input[type="radio"] {
+  display: none;
+}
+
+.checkbox {
+  width: 24px;
+  height: 24px;
+  border: 3px solid white;
+  margin-right: 16px;
+  position: relative;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.reasonItem.selected .checkbox {
+  background: white;
+}
+
+.reasonItem.selected .checkbox::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background-color: #a855f7;
+}
+
+.reasonText {
+  color: white;
+  font-size: 24px;
+  font-weight: 500;
+  flex: 1;
+  text-align: left;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 보호자 모드 전용 스타일 */
+.parentModeContent {
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 신고목록 토글창 */
+.reasonSelector {
+  margin-bottom: 40px;
+}
+
+.reasonToggle {
+  width: 450px;
+  padding: 20px 24px;
+  font-size: 18px;
+  border: 3px solid white;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.reasonToggle:hover:not(:disabled) {
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+}
+
+.reasonToggle.selected {
+  border-color: #a855f7;
+  background: rgba(168, 85, 247, 0.1);
+}
+
+.reasonToggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dropdownArrow {
+  font-size: 14px;
+  color: #666;
+  transition: transform 0.2s;
+}
+
+.reasonToggle:hover .dropdownArrow {
+  transform: translateY(2px);
+}
+
+/* 추가의견 텍스트창 */
+.additionalCommentSection {
+  margin-bottom: 40px;
+  text-align: left;
+}
+
+.commentLabel {
+  display: block;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.commentTextarea {
+  width: 450px;
+  min-height: 120px;
+  padding: 20px 24px;
+  font-size: 18px;
+  border: 3px solid white;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.5;
+  box-sizing: border-box;
+  transition: all 0.2s;
+}
+
+.commentTextarea:focus {
+  outline: none;
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+}
+
+.commentTextarea::placeholder {
+  color: #666;
+}
+
+.commentTextarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 신고사유 선택 모달 */
+.reasonSelectorModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.reasonSelectorContent {
+  background: white;
+  border-radius: 25px;
+  padding: 40px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.selectorTitle {
+  color: #333;
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0 0 30px 0;
+  text-align: center;
+}
+
+.selectorList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.selectorItem {
+  padding: 16px 20px;
+  font-size: 18px;
+  border: 2px solid #e5e7eb;
+  border-radius: 15px;
+  background: white;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.selectorItem:hover:not(:disabled) {
+  border-color: #a855f7;
+  background: rgba(168, 85, 247, 0.05);
+}
+
+.selectorItem.selected {
+  border-color: #a855f7;
+  background: rgba(168, 85, 247, 0.1);
+  color: #a855f7;
+  font-weight: bold;
+}
+
+.selectorItem:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.inputSection {
+  margin-bottom: 40px;
+  text-align: left;
+}
+
+.inputLabel {
+  display: block;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.inputField {
+  width: 100%;
+  padding: 16px 24px;
+  font-size: 18px;
+  border: 3px solid white;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  box-sizing: border-box;
+}
+
+.inputField:focus {
+  outline: none;
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+}
+
+.inputField::placeholder {
+  color: #666;
+}
+
+.textareaField {
+  width: 100%;
+  min-height: 200px;
+  padding: 20px 24px;
+  font-size: 18px;
+  border: 3px solid white;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.textareaField:focus {
+  outline: none;
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+}
+
+/* TextButton 컴포넌트 스타일 오버라이드 */
+.disabled {
+  opacity: 0.3 !important;
+  cursor: not-allowed !important;
+}
+
+/* TextButton 가운데 정렬을 위한 컨테이너 */
+.textButtonContainer {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* 반응형 */
+@media (max-width: 1200px) {
+  .reasonList {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 32px;
+  }
+  
+  .title {
+    font-size: 36px;
+  }
+  
+  .description {
+    font-size: 24px;
+  }
+  
+  .reasonText {
+    font-size: 20px;
+  }
+  
+  .inputLabel {
+    font-size: 20px;
+  }
+  
+  .inputField {
+    font-size: 16px;
+  }
+  
+  .textareaField {
+    font-size: 16px;
+    min-height: 150px;
+  }
+  
+  .commentLabel {
+    font-size: 20px;
+  }
+  
+  .commentTextarea {
+    font-size: 16px;
+    min-height: 100px;
+  }
+  
+  .reasonToggle {
+    font-size: 16px;
+    padding: 16px 20px;
+  }
+  
+  .selectorTitle {
+    font-size: 24px;
+  }
+  
+  .selectorItem {
+    font-size: 16px;
+    padding: 14px 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 20px;
+  }
+  
+  .content {
+    padding: 0 40px 60px;
+  }
+  
+  .reasonList {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .title {
+    font-size: 28px;
+  }
+  
+  .description {
+    font-size: 20px;
+    margin-bottom: 40px;
+  }
+  
+  .reasonText {
+    font-size: 18px;
+  }
+  
+  .inputLabel {
+    font-size: 18px;
+  }
+  
+  .inputField {
+    font-size: 14px;
+    padding: 12px 20px;
+  }
+  
+  .textareaField {
+    font-size: 14px;
+    min-height: 120px;
+    padding: 16px 20px;
+  }
+  
+  .commentLabel {
+    font-size: 18px;
+  }
+  
+  .commentTextarea {
+    width: 100%;
+    font-size: 14px;
+    min-height: 80px;
+    padding: 16px 20px;
+  }
+  
+  .reasonToggle {
+    width: 100%;
+    font-size: 14px;
+    padding: 14px 18px;
+  }
+  
+  .reasonSelectorContent {
+    padding: 30px 20px;
+  }
+  
+  .selectorTitle {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .selectorItem {
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .content {
+    padding: 0 20px 40px;
+  }
+  
+  .title {
+    font-size: 24px;
+  }
+  
+  .description {
+    font-size: 18px;
+  }
+  
+  .reasonText {
+    font-size: 16px;
+  }
+  
+  .parentModeContent {
+    max-width: none;
+  }
+  
+  .inputLabel {
+    font-size: 16px;
+  }
+  
+  .inputField {
+    padding: 10px 16px;
+  }
+  
+  .textareaField {
+    padding: 14px 16px;
+  }
+  
+  .commentLabel {
+    font-size: 16px;
+  }
+  
+  .commentTextarea {
+    width: 100%;
+    padding: 14px 16px;
+  }
+  
+  .reasonToggle {
+    width: 100%;
+    padding: 12px 16px;
+  }
+  
+  .reasonSelectorContent {
+    padding: 20px 16px;
+  }
+  
+  .selectorTitle {
+    font-size: 18px;
+  }
+  
+  .selectorItem {
+    padding: 10px 14px;
+  }
+}
