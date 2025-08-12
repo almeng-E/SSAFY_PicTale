@@ -1,84 +1,214 @@
+/* 공통 모달 스타일 */
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.35);
+  background: rgba(0, 0, 0, 0.35);
   z-index: 2000;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.inboxContainer {
+.modal {
   position: relative;
-  width: 931px;
-  height: 673px;
-  background: #F3EAF6;
-  border-radius: 10px;
-  box-shadow: 0 4px 32px #0002;
+  width: 600px;
+  max-height: 80vh;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  padding: 0;
+  overflow: hidden;
 }
 
-.closeButton {
-  position: absolute;
-  top: 32px;
-  right: 32px;
-  z-index: 10;
-}
-
-.title {
-  width: 100%;
-  text-align: center;
-  margin-top: 48px;
-  font-family: 'Cafe24 Ssurround', sans-serif;
-  font-size: 56px;
-  font-weight: 700;
-  color: #B568D5;
-  background: transparent;
-  padding: 12px 0;
-  border-radius: 18px;
-  letter-spacing: 2px;
-}
-
-.list {
-  width: 850px;
-  min-height: 497px;
-  background: #E0CAE2;
-  border-radius: 10px;
-  margin: 36px auto 0 auto;
+.header {
   display: flex;
-  flex-direction: column;
-  gap: 24px;
-  align-items: flex-start;
-  padding: 36px 32px 28px 32px;
-  position: relative;
-}
-
-.newsItem {
-  background: #F3EAF6;
-  border-radius: 10px;
-  padding: 28px 36px 28px 36px;
-  width: 100%;
-  min-height: 100px;
-  display: flex;
+  justify-content: space-between;
   align-items: center;
-  font-size: 22px;
-  color: #000;
-  font-family: 'Cafe24 Ssurround', sans-serif;
-  font-weight: 700;
-  margin-bottom: 16px;
-  box-shadow: 0 2px 10px #b568d530;
-  position: relative;
+  padding: 24px 32px;
+  border-bottom: 1px solid #f0f0f0;
 }
 
-.itemCloseButton {
-  position: absolute;
-  top: 16px;
-  right: 20px;
+.backBtn {
   background: none;
   border: none;
   cursor: pointer;
-  z-index: 2;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.backBtn:hover {
+  background-color: #f5f5f5;
+}
+
+/* 스티커 관련 스타일 */
+.stickerBoard {
+  width: 100%;
+  height: 400px;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 2px dashed #ddd;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.placedSticker {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  cursor: grab;
+  user-select: none;
+}
+
+.instruction {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.stickerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 20px 32px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.stickerItem {
+  background: white;
+  border: 2px solid #f0f0f0;
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.stickerItem:hover {
+  border-color: #b568d5;
+  transform: translateY(-2px);
+}
+
+.stickerItem img {
+  width: 48px;
+  height: 48px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  padding: 20px 32px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.stickerSelectionBtn,
+.completeBtn,
+.stickerBtn {
+  flex: 1;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.stickerSelectionBtn,
+.stickerBtn {
+  background: #f8f9fa;
+  color: #333;
+}
+
+.stickerSelectionBtn:hover,
+.stickerBtn:hover {
+  background: #e9ecef;
+}
+
+.completeBtn {
+  background: #b568d5;
+  color: white;
+}
+
+.completeBtn:hover:not(:disabled) {
+  background: #a855c7;
+}
+
+.completeBtn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* NewsModal 전용 스타일 */
+.newsContainer {
+  padding: 20px 32px;
+  max-height: 400px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.newsItem {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #e9ecef;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  transition: all 0.2s;
+}
+
+.newsItem:hover {
+  background: #f1f3f4;
+  border-color: #dee2e6;
+}
+
+.newsContent {
+  flex: 1;
+  margin-right: 16px;
+}
+
+.newsActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.friendActions {
+  display: flex;
+  gap: 8px;
+}
+
+.removeBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+  color: #666;
+}
+
+.removeBtn:hover {
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
 }
