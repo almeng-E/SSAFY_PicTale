@@ -16,6 +16,9 @@ export interface WordData {
   // UI 렌더링을 위한 computed properties
   emoji: string;
   backgroundColor: string;
+  // 사용자가 그린 이미지 정보 추가
+  userDrawnImage?: string | null; // 사용자가 그린 이미지 URL
+  hasUserImage?: boolean; // 사용자 이미지 존재 여부
 }
 
 // 각 카테고리별 타입 (WordData 기반)

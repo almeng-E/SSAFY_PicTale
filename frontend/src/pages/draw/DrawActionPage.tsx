@@ -18,7 +18,9 @@ const DrawActionPage: React.FC = () => {
   //   // ...existing code...
   // };
 
-  const { data, loading, error, refetch } = useWords({ wordGroupId: 4 });
+  const { data, loading, error, refetch, imageCheckProgress } = useWords({
+    wordGroupId: 4,
+  });
 
   return (
     <DrawItemLayout pageTitle="행동 그리기" onDelete={handleDelete}>
@@ -26,7 +28,16 @@ const DrawActionPage: React.FC = () => {
         <h1>행동 그리기</h1>
         <p>그리고 싶은 행동을 선택해주세요!</p>
 
-        {loading && <p>불러오는 중...</p>}
+        {loading && (
+          <div>
+            <p>불러오는 중...</p>
+            {imageCheckProgress > 0 && imageCheckProgress < 100 && (
+              <p style={{ fontSize: "0.9rem", color: "#666" }}>
+                이미지 확인 중... {imageCheckProgress}%
+              </p>
+            )}
+          </div>
+        )}
         {error && (
           <div>
             <p style={{ color: "red" }}>불러오기에 실패했어요: {error}</p>
@@ -54,6 +65,8 @@ const DrawActionPage: React.FC = () => {
                 key={wordItem.wordId}
                 text={`${wordItem.emoji} ${wordItem.wordText}`}
                 image={wordItem.imgUrl || undefined}
+                userDrawnImage={wordItem.userDrawnImage}
+                hasUserImage={wordItem.hasUserImage}
                 linkTo={`/draw/canvas/${wordItem.wordText}`}
                 size={100}
               />
