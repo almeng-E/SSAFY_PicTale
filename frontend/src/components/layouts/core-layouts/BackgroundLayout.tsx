@@ -25,7 +25,7 @@ const BackgroundLayout: React.FC<BackgroundLayoutProps> = ({
 
   const overlayStyle: React.CSSProperties = overlay
     ? {
-        backgroundColor: `rgba(255, 255, 255, ${overlayOpacity})`,
+        backgroundColor: `rgba(0,0,0, ${overlayOpacity})`,
       }
     : {};
 

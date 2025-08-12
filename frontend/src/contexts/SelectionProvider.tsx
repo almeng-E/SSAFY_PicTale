@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import type { ReactNode } from "react";
 import { SelectionContext } from "./SelectionContext";
 import type {
@@ -16,6 +16,9 @@ interface SelectionProviderProps {
   children: ReactNode;
 }
 
+// 임시저장 키
+const TEMP_SELECTION_KEY = "pictale_temp_selection";
+
 export const SelectionProvider: React.FC<SelectionProviderProps> = ({
   children,
 }) => {
@@ -23,6 +26,47 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
     currentSelections: {},
     pendingWordSelection: undefined,
   });
+
+  // 컴포넌트 마운트 시 임시저장된 상태 복원
+  useEffect(() => {
+    try {
+      const tempSelectionData = localStorage.getItem(TEMP_SELECTION_KEY);
+
+      if (tempSelectionData) {
+        const restoredState: SelectionState = JSON.parse(tempSelectionData);
+        setState(restoredState);
+        console.log("임시저장된 선택 상태 복원됨");
+      }
+    } catch (error) {
+      console.error("선택 상태 복원 실패:", error);
+      localStorage.removeItem(TEMP_SELECTION_KEY);
+    }
+  }, []);
+
+  // 임시저장 함수
+  const saveToLocalStorage = (selectionState: SelectionState) => {
+    try {
+      localStorage.setItem(TEMP_SELECTION_KEY, JSON.stringify(selectionState));
+      console.log("🎯 선택 상태 임시저장 완료");
+    } catch (error) {
+      console.error("선택 상태 임시저장 실패:", error);
+    }
+  };
+
+  // 임시저장 정리 함수
+  const clearLocalStorage = () => {
+    localStorage.removeItem(TEMP_SELECTION_KEY);
+    console.log("🗑️ 선택 상태 임시저장 데이터 정리됨");
+  };
+
+  // 상태 변경 시마다 임시저장 (디바운싱)
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      saveToLocalStorage(state);
+    }, 500); // 500ms 디바운싱
+
+    return () => clearTimeout(timeoutId);
+  }, [state]);
 
   // 기본 선택 액션들
   const setSubject = (subject: SubjectOption) => {
@@ -186,6 +230,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       pendingWordSelection: undefined,
       pendingPageBackgroundSelection: undefined,
     });
+    clearLocalStorage();
     console.log("모든 선택 초기화됨");
   };
 

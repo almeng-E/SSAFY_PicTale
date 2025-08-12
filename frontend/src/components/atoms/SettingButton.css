@@ -2,7 +2,7 @@
 
 .setting-button {
   width: 200px;
-  height: 90px;
+  height: 70px;
   background-color: #B568D5;
   border: none;
   border-radius: 30px;
@@ -11,6 +11,7 @@
   align-items: center;
   padding: 10px;
   cursor: pointer;
+  margin: 30px;
 }
 
 .setting-button-text {
