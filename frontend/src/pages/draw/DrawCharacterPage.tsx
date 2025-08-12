@@ -64,7 +64,7 @@ const DrawCharaterPage: React.FC = () => {
                 image={wordItem.imgUrl || undefined}
                 userDrawnImage={wordItem.userDrawnImage}
                 hasUserImage={wordItem.hasUserImage}
-                linkTo={`/draw/canvas/${wordItem.wordText}`}
+                linkTo={`/draw/canvas/${wordItem.wordId}`}
                 size={100}
               />
             ))}
