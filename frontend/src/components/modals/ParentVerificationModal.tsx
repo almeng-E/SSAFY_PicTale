@@ -109,8 +109,8 @@ const ParentVerificationModal: React.FC<ParentVerificationModalProps> = ({
       <div
         style={{
           position: 'relative',
-          width: '600px',
-          height: '800px',
+          width: '580px',
+          height: '780px',
           backgroundImage: `url(${CalculatorBg})`,
           backgroundSize: 'contain',
           backgroundRepeat: 'no-repeat',
@@ -119,6 +119,7 @@ const ParentVerificationModal: React.FC<ParentVerificationModalProps> = ({
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
+
         }}
       >
         {/* 계산 문제 디스플레이 영역 */}
@@ -261,7 +262,7 @@ const ParentVerificationModal: React.FC<ParentVerificationModalProps> = ({
           style={{
             fontFamily: "'Cafe24 Ssurround', sans-serif",
             position: 'absolute',
-            bottom: '32px',
+            bottom: '20px',
             fontSize: '32px',
             fontWeight: 'bold',
             color: isError ? '#ff4444' : '#FFF',
