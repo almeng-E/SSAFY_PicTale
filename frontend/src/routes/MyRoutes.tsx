@@ -3,7 +3,7 @@ import MyRoomPage from "../pages/my/MyRoomPage";
 import MyProfilePage from "../pages/my/MyProfilePage";
 import MyFeedsPage from "../pages/my/MyFeedsPage";
 import MyBookmarksPage from "../pages/my/MyBookmarksPage";
-import BookDetailPage from "../pages/my/BookDetailPage";
+import BookDetailPage from "../pages/my/BookDetailPageNew";
 
 export default function MyRoutes() {
   return (

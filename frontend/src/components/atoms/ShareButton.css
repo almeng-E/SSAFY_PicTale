@@ -1,0 +1,12 @@
+/* ShareButton 스타일 */
+.share-button {
+  transition: all 0.2s ease;
+}
+
+.share-button:hover {
+  transform: scale(1.05);
+}
+
+.share-button:active {
+  transform: scale(0.95);
+}

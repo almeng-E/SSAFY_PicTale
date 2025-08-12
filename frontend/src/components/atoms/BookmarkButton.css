@@ -1,0 +1,12 @@
+/* BookmarkButton 스타일 */
+.bookmark-button {
+  transition: all 0.2s ease;
+}
+
+.bookmark-button:hover {
+  transform: scale(1.05);
+}
+
+.bookmark-button:active {
+  transform: scale(0.95);
+}
