@@ -4,10 +4,16 @@ import StoryBookBgUrl from "../../assets/backgrounds/ui/StoryBook.svg";
 
 interface StoryBookComponentProps {
   className?: string;
+  leftPage?: React.ReactNode;
+  rightPage?: React.ReactNode;
+  bottomSection?: React.ReactNode;
 }
 
 const StoryBookComponent: React.FC<StoryBookComponentProps> = ({
   className,
+  leftPage,
+  rightPage,
+  bottomSection,
 }) => {
   return (
     <div className={`storybook-container ${className || ""}`}>
@@ -23,15 +29,17 @@ const StoryBookComponent: React.FC<StoryBookComponentProps> = ({
         {/* 상단 4 영역 - 1:1로 2분할 */}
         <div className="storybook-top-section">
           <div className="storybook-page storybook-page-left">
-            {/* 왼쪽 페이지 */}
+            {leftPage || <div>왼쪽 페이지</div>}
           </div>
           <div className="storybook-page storybook-page-right">
-            {/* 오른쪽 페이지 */}
+            {rightPage || <div>오른쪽 페이지</div>}
           </div>
         </div>
 
         {/* 하단 1 영역 */}
-        <div className="storybook-bottom-section">{/* 하단 컨트롤 영역 */}</div>
+        <div className="storybook-bottom-section">
+          {bottomSection || <div>컨트롤 영역</div>}
+        </div>
       </div>
     </div>
   );
