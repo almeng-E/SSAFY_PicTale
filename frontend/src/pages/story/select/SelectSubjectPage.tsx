@@ -3,12 +3,14 @@ import { useNavigate } from "react-router-dom";
 import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import CategoryCard from "../../../components/atoms/CategoryCard";
 import { useSelection } from "../../../hooks/useSelection";
+import { useResetStory } from "../../../hooks/useResetStory";
 import { SUBJECTS } from "../../../data";
 import NavArrowButton from "../../../components/atoms/NavArrowButton";
 
 const SelectSubjectPage: React.FC = () => {
   const navigate = useNavigate();
   const selection = useSelection();
+  const { resetStory } = useResetStory();
 
   // 주제 클릭 핸들러 - 상태 저장만
   const handleSubjectClick = (subjectId: string) => {
@@ -59,9 +61,42 @@ const SelectSubjectPage: React.FC = () => {
           textAlign: "center",
         }}
       >
-        {/* 설명: 상단 고정 */}
-        <h3 style={{ margin: 0 }}>어떤 주제로 그림책을 만들까요?</h3>
+        {/* 설명과 초기화 버튼: 상단 고정 */}
+        <div style={{ marginBottom: "2rem" }}>
+          <h3 style={{ margin: "0 0 1rem 0" }}>
+            어떤 주제로 그림책을 만들까요?
+          </h3>
 
+          {/* 작성중인 스토리가 있을 때만 초기화 버튼 표시 */}
+          {(selection.state.currentSelections.subject ||
+            selection.state.currentSelections.background) && (
+            <button
+              onClick={resetStory}
+              style={{
+                padding: "0.4rem 0.8rem",
+                fontSize: "0.8rem",
+                backgroundColor: "#6c757d",
+                color: "white",
+                border: "none",
+                borderRadius: "4px",
+                cursor: "pointer",
+                transition: "all 0.2s ease",
+                marginTop: "0.5rem",
+                opacity: 0.7,
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = "#5a6268";
+                e.currentTarget.style.opacity = "1";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = "#6c757d";
+                e.currentTarget.style.opacity = "0.7";
+              }}
+            >
+              🔄 처음부터 다시 시작하기
+            </button>
+          )}
+        </div>
         {/* 카드 영역: 페이지 중앙 정렬 */}
         <div
           style={{

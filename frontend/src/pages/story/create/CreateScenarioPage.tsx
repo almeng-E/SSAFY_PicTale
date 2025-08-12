@@ -4,6 +4,7 @@ import NavArrowButton from "../../../components/atoms/NavArrowButton";
 import ScrollFadeContainer from "../../../components/ui/ScrollFadeContainer";
 import SentenceElementCard from "../../../components/atoms/SentenceElementCard";
 import { useCreateScenario } from "../../../hooks/useCreateScenario";
+import { useResetStory } from "../../../hooks/useResetStory";
 import { getStoryImageWithTimeline } from "../../../data/storyImages";
 import CreateBookBgUrl from "../../../assets/backgrounds/ui/CreateBookBg.svg?url";
 
@@ -30,6 +31,8 @@ const CreateScenarioPage: React.FC = () => {
     canCompleteBook,
     handlers,
   } = useCreateScenario();
+
+  const { resetStory } = useResetStory();
 
   // 기본 선택사항이 없으면 선택 페이지로 리다이렉트
   if (!isReadyToCreateBook) {
@@ -113,19 +116,49 @@ const CreateScenarioPage: React.FC = () => {
       rightSidebar={rightSidebarContent}
     >
       {" "}
-      <div style={{ textAlign: "center", color: "#666" }}>
-        <strong>주제:</strong> {currentBook!.subject.label} |{" "}
-        <strong>배경:</strong>{" "}
-        {currentPage?.background?.place_name_kr ||
-          currentBook!.background.place_name_kr}{" "}
-        | <strong>시간대:</strong>{" "}
-        {currentPage?.timeline?.text || currentBook!.timeline.text}
-        <br />
-        <span style={{ fontSize: "0.9rem" }}>
-          <strong>진행상황:</strong> {progress.totalPages}페이지 중{" "}
-          {progress.completedPages}페이지 완성 ({progress.completedSentences}
-          문장 작성됨)
-        </span>
+      <div style={{ textAlign: "center", color: "#666", marginBottom: "1rem" }}>
+        <div style={{ marginBottom: "0.5rem" }}>
+          <strong>주제:</strong> {currentBook!.subject.label} |{" "}
+          <strong>배경:</strong>{" "}
+          {currentPage?.background?.place_name_kr ||
+            currentBook!.background.place_name_kr}{" "}
+          | <strong>시간대:</strong>{" "}
+          {currentPage?.timeline?.text || currentBook!.timeline.text}
+        </div>
+
+        <div style={{ marginBottom: "0.5rem" }}>
+          <span style={{ fontSize: "0.9rem" }}>
+            <strong>진행상황:</strong> {progress.totalPages}페이지 중{" "}
+            {progress.completedPages}페이지 완성 ({progress.completedSentences}
+            문장 작성됨)
+          </span>
+        </div>
+
+        {/* 초기화 버튼 */}
+        <button
+          onClick={resetStory}
+          style={{
+            padding: "0.3rem 0.7rem",
+            fontSize: "0.75rem",
+            backgroundColor: "#6c757d",
+            color: "white",
+            border: "none",
+            borderRadius: "4px",
+            cursor: "pointer",
+            transition: "all 0.2s ease",
+            opacity: 0.6,
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = "#5a6268";
+            e.currentTarget.style.opacity = "1";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = "#6c757d";
+            e.currentTarget.style.opacity = "0.6";
+          }}
+        >
+          🔄 처음부터 다시 시작하기
+        </button>
       </div>
       {/* 2x2 그리드 컨테이너 */}
       <div
