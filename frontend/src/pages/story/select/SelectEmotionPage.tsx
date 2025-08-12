@@ -5,12 +5,23 @@ import WordCard from "../../../components/atoms/WordCard";
 import ScrollFadeContainer from "../../../components/ui/ScrollFadeContainer";
 import { useSelection } from "../../../hooks/useSelection";
 import { useBook } from "../../../hooks/useBook";
-import { EMOTIONS, applyUIProps } from "../../../data";
+import { useWords } from "../../../hooks/useWords";
 
 const SelectEmotionPage: React.FC = () => {
   const navigate = useNavigate();
   const selection = useSelection();
   const book = useBook();
+
+  // 감정 데이터 로드 (wordGroupId: 2)
+  const {
+    data: emotions,
+    loading,
+    error,
+    refetch,
+    imageCheckProgress,
+  } = useWords({
+    wordGroupId: 2,
+  });
 
   // 페이지 진입 시 단어 선택 모드인지 확인
   useEffect(() => {
@@ -19,7 +30,7 @@ const SelectEmotionPage: React.FC = () => {
 
   // 감정 선택 핸들러 - 단어 선택 모드와 일반 모드 구분
   const handleEmotionSelect = (emotionText: string) => {
-    const selectedEmotion = EMOTIONS.find((e) => e.wordText === emotionText);
+    const selectedEmotion = emotions.find((e) => e.wordText === emotionText);
     if (selectedEmotion) {
       // 단어 선택 모드인 경우
       if (selection.state.pendingWordSelection?.wordType === "emotion") {
@@ -60,6 +71,23 @@ const SelectEmotionPage: React.FC = () => {
           이야기에서 표현하고 싶은 감정을 선택해주세요!
         </h3>
 
+        {loading && (
+          <div>
+            <p>불러오는 중...</p>
+            {imageCheckProgress > 0 && imageCheckProgress < 100 && (
+              <p style={{ fontSize: "0.9rem", color: "#666" }}>
+                이미지 확인 중... {imageCheckProgress}%
+              </p>
+            )}
+          </div>
+        )}
+        {error && (
+          <div>
+            <p style={{ color: "red" }}>불러오기에 실패했어요: {error}</p>
+            <button onClick={() => refetch()}>다시 시도</button>
+          </div>
+        )}
+
         {/* 현재 선택된 감정 표시 */}
         {selection.state.currentSelections.emotion && (
           <div
@@ -73,8 +101,7 @@ const SelectEmotionPage: React.FC = () => {
               fontSize: "0.9rem",
             }}
           >
-            ✅ 선택됨: {selection.state.currentSelections.emotion.emoji}{" "}
-            {selection.state.currentSelections.emotion.wordText}
+            ✅ 선택됨: {selection.state.currentSelections.emotion.wordText}
           </div>
         )}
 
@@ -101,11 +128,13 @@ const SelectEmotionPage: React.FC = () => {
                 margin: "0 auto",
               }}
             >
-              {applyUIProps(EMOTIONS).map((emotion) => (
+              {emotions.map((emotion) => (
                 <WordCard
                   key={emotion.wordId}
-                  text={`${emotion.emoji} ${emotion.wordText}`}
+                  text={emotion.wordText}
                   image={emotion.imgUrl || undefined}
+                  userDrawnImage={emotion.userDrawnImage}
+                  hasUserImage={emotion.hasUserImage}
                   onClick={() => handleEmotionSelect(emotion.wordText)}
                   size={150}
                 />

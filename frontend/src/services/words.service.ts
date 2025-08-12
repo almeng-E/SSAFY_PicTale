@@ -35,7 +35,6 @@ export interface WordDataUI {
   wordId: number;
   wordText: string;
   imgUrl: string | null;
-  emoji: string;
   backgroundColor: string;
   // 사용자가 그린 이미지 정보 추가
   userDrawnImage?: string | null; // 사용자가 그린 이미지 URL
@@ -65,7 +64,6 @@ export function mapWordDtoToUI(dto: WordDto): WordDataUI {
     wordId: dto.wordId,
     wordText: dto.word,
     imgUrl: latestImage ? latestImage.img : null,
-    emoji: "", // UI util에서 계산하거나 이후 개선
     backgroundColor: "", // UI util에서 계산하거나 이후 개선
     userDrawnImage: null,
     hasUserImage: false,

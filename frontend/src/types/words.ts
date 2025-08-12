@@ -14,7 +14,6 @@ export interface WordData {
   wordText: string;
   imgUrl: string | null;
   // UI 렌더링을 위한 computed properties
-  emoji: string;
   backgroundColor: string;
   // 사용자가 그린 이미지 정보 추가
   userDrawnImage?: string | null; // 사용자가 그린 이미지 URL
