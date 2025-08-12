@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Modal from "./Modal";
-import styles from "../../styles/RoportModal.module.css";
+import styles from "../../styles/ReportModal.module.css";
 
 // 아이콘 임포트
 import BtnBack from "../../assets/icons/Btn_Back.svg";

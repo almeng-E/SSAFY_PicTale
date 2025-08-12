@@ -185,7 +185,7 @@ const PraiseStickerModal: React.FC<PraiseStickerModalProps> = ({
             <div className={styles.header}>
               <H3>친구 칭찬하기</H3>
               <button className={styles.backBtn} onClick={handleClose}>
-                <Subtitle2>X</Subtitle2>
+                <Subtitle2>×</Subtitle2>
               </button>
             </div>
 

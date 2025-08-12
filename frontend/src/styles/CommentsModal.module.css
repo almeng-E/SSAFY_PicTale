@@ -199,6 +199,73 @@
   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
 }
 
+/* NewsModal 전용 스타일 */
+.newsContainer {
+  padding: 20px 32px;
+  max-height: 400px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.newsItem {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #e9ecef;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.newsItem:hover {
+  background: #f1f3f4;
+  border-color: #dee2e6;
+}
+
+.newsContent {
+  flex: 1;
+  text-align: left;
+  margin-right: 16px;
+}
+
+.newsActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.friendActions {
+  display: flex;
+  gap: 8px;
+  margin-right: 12px;
+}
+
+.removeBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+  color: #B569D5;
+}
+
+.removeBtn:hover {
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+
 /* 반응형 디자인 */
 @media (max-width: 768px) {
   .modal {
