@@ -86,4 +86,36 @@ public interface TaleRepository extends JpaRepository<Tale, Long> {
 
     boolean existsByScenario_ScenarioId(Long scenarioId);
 
+    @Query("""
+        SELECT new com.pictale.tale.dto.response.TaleListResponseDto(
+            t.taleId, t.taleTitle,
+            COALESCE(t.customCover, t.taleCover),
+            t.publish, t.taleSummary, t.taleDate,
+            s.subjectName, u.nickname
+        )
+        FROM Tale t
+        JOIN t.subject s
+        JOIN t.user u
+        WHERE u.email = :email
+        ORDER BY t.taleDate DESC
+    """)
+    Page<TaleListResponseDto> findMyTales(@Param("email") String email, Pageable pageable);
+
+    @Query("""
+        SELECT new com.pictale.tale.dto.response.TaleListResponseDto(
+            t.taleId, t.taleTitle, 
+            COALESCE(t.customCover, t.taleCover),
+            t.publish, t.taleSummary, t.taleDate, 
+            s.subjectName, u.nickname
+        )
+        FROM Tale t
+        JOIN t.subject s
+        JOIN t.user u
+        WHERE u.email = :email
+          AND t.publish = true
+          AND t.taleState = true
+        ORDER BY t.taleDate DESC
+    """)
+    Page<TaleListResponseDto> findPublicTalesByEmail(@Param("email") String email, Pageable pageable);
+
 }

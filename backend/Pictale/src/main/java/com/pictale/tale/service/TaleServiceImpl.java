@@ -334,4 +334,18 @@ public class TaleServiceImpl implements TaleService {
         return (s >= 0) ? clean.substring(s + 1) : clean;
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public Page<TaleListResponseDto> getMyTales(String email, Pageable pageable) {
+        userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
+        return taleRepository.findMyTales(email, pageable);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<TaleListResponseDto> getUserTalesByEmail(String email, Pageable pageable) {
+        userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
+        return taleRepository.findPublicTalesByEmail(email, pageable);
+    }
+
 }

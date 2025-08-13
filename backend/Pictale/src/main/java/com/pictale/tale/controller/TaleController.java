@@ -121,9 +121,7 @@ public class TaleController {
     }
 
     @GetMapping("/{taleId}")
-    @Operation(
-            summary = "그림책 단건 조회",
-            description = "그림책 ID로 상세 정보를 조회합니다.",
+    @Operation(summary = "그림책 단건 조회", description = "그림책 ID로 상세 정보를 조회합니다.",
             responses = {
                     @ApiResponse(
                             responseCode = "200", description = "조회 성공",
@@ -138,9 +136,7 @@ public class TaleController {
     }
 
     @PutMapping
-    @Operation(
-            summary = "그림책 수정",
-            description = "인증된 사용자가 자신의 그림책 정보를 수정합니다.",
+    @Operation(summary = "그림책 수정", description = "인증된 사용자가 자신의 그림책 정보를 수정합니다.",
             responses = {@ApiResponse(responseCode = "200", description = "수정 성공")}
     )
     public ResponseEntity<Void> updateTale(
@@ -158,9 +154,7 @@ public class TaleController {
     }
 
     @DeleteMapping
-    @Operation(
-            summary = "그림책 삭제",
-            description = "인증된 사용자가 그림책을 삭제합니다.",
+    @Operation(summary = "그림책 삭제", description = "인증된 사용자가 그림책을 삭제합니다.",
             responses = {@ApiResponse(responseCode = "200", description = "삭제 성공")}
     )
     public ResponseEntity<Void> deleteTale(
@@ -201,6 +195,33 @@ public class TaleController {
     ) {
         taleService.saveCustomCover(userDetails.getUsername(), taleId, file);
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/my-page")
+    @Operation(summary = "내 그림책 리스트", description = "로그인한 사용자의 그림책 리스트(공개/비공개, 생성 중 포함)를 최신순으로 조회합니다.")
+    public ResponseEntity<Page<TaleListResponseDto>> getMyTales(
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "4") int size,
+            @AuthenticationPrincipal UserDetails userDetails
+    ) {
+        if (userDetails == null) {
+            throw new UserNotFoundException();
+        }
+        Pageable pageable = PageRequest.of(Math.max(0, page - 1), size);
+        Page<TaleListResponseDto> result = taleService.getMyTales(userDetails.getUsername(), pageable);
+        return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/users/{user_email}")
+    @Operation(summary = "다른 사람의 그림책 리스트", description = "해당 이메일 사용자의 공개 및 생성 완료된 그림책 리스트를 최신순으로 조회합니다.")
+    public ResponseEntity<Page<TaleListResponseDto>> getUserTales(
+            @PathVariable("user_email") String userEmail,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "4") int size
+    ) {
+        Pageable pageable = PageRequest.of(Math.max(0, page - 1), size);
+        Page<TaleListResponseDto> result = taleService.getUserTalesByEmail(userEmail, pageable);
+        return ResponseEntity.ok(result);
     }
 
 }
