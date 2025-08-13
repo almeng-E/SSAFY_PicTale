@@ -14,6 +14,8 @@ import SaveIcon from "../../assets/icons/Btn_Save.svg";
 import ReportIcon from "../../assets/icons/Btn_Report.svg";
 import NotificationIcon from "../../assets/icons/Btn_Notifications.svg";
 import ParentModeIcon from "../../assets/icons/Btn_ParentMode.svg";
+import FollowIcon from "../../assets/icons/Btn_Follow.svg";
+import UnfollowIcon from "../../assets/icons/Btn_Unfollow.svg";
 
 // modal
 import NewsModal from "../../components/modals/NewsModal"; // 새로 추가
@@ -183,6 +185,34 @@ export const ReportButton: React.FC<ReportButtonProps> = ({ taleId }) => {
         taleId={taleId}
       />
     </>
+  );
+};
+
+// 친구하기 토글 버튼 컴포넌트
+interface FriendButtonProps {
+  isFollowing?: boolean;
+  onClick?: (newFollowState: boolean) => void;
+  size?: number;
+}
+
+export const FriendButton: React.FC<FriendButtonProps> = ({
+  isFollowing = false,
+  onClick,
+  size = 80,
+}) => {
+  const handleToggle = () => {
+    const newState = !isFollowing;
+    onClick?.(newState);
+  };
+
+  return (
+    <HeaderImageButton
+      icon={isFollowing ? UnfollowIcon : FollowIcon}
+      alt={isFollowing ? "친구 해제" : "친구 추가"}
+      onClick={handleToggle}
+      variant="default"
+      size={size}
+    />
   );
 };
 

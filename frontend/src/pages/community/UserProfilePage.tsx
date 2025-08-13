@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import MyProfileLayout from "../../components/layouts/MyProfileLayout";
+import CommunityProfileLayout from "../../components/layouts/CommunityProfileLayout";
 import StoryBookComponent from "../../components/atoms/StoryBookComponent";
 import ActionButton from "../../components/atoms/ActionButton";
 
@@ -19,11 +19,12 @@ const UserProfilePage: React.FC = () => {
   const [currentProfileImage, setCurrentProfileImage] = useState(
     profileData.profileImage
   );
+  const [isFollowing, setIsFollowing] = useState(false); // 친구하기 상태
   const fileRef = useRef<HTMLInputElement | null>(null);
 
   // 사진 변경 핸들러
-  const handleChangePhoto = () => {
-    fileRef.current?.click();
+  const handleUserBooks = () => {
+    // fileRef.current?.click();
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -32,6 +33,17 @@ const UserProfilePage: React.FC = () => {
     const url = URL.createObjectURL(file);
     setCurrentProfileImage(url);
     // TODO: 업로드 API 호출
+  };
+
+  // 친구하기 토글 핸들러
+  const handleFollowToggle = (newFollowState: boolean) => {
+    setIsFollowing(newFollowState);
+    console.log(
+      `${profileData.nickname}을 ${
+        newFollowState ? "친구추가" : "친구해제"
+      }했습니다.`
+    );
+    // TODO: 친구하기/친구해제 API 호출
   };
 
   // 나이 계산
@@ -50,7 +62,11 @@ const UserProfilePage: React.FC = () => {
   };
 
   return (
-    <MyProfileLayout pageTitle={`${profileData.nickname}의 방`}>
+    <CommunityProfileLayout
+      pageTitle={`${profileData.nickname}의 방`}
+      isFollowing={isFollowing}
+      onFollowToggle={handleFollowToggle}
+    >
       <StoryBookComponent
         leftPage={
           <div
@@ -86,10 +102,10 @@ const UserProfilePage: React.FC = () => {
               style={{ display: "none" }}
             />
 
-            {/* 사진 바꾸기 버튼 */}
+            {/* 친구 동화책 보기 버튼 */}
             <ActionButton
-              label="사진 바꾸기"
-              onClick={handleChangePhoto}
+              label="친구 동화책 보기"
+              onClick={handleUserBooks}
               fontSize={18}
             />
           </div>
@@ -148,7 +164,7 @@ const UserProfilePage: React.FC = () => {
         }
         bottomSection={null}
       />
-    </MyProfileLayout>
+    </CommunityProfileLayout>
   );
 };
 
