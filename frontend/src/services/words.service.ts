@@ -1,8 +1,10 @@
+import api from "../config/axiosInstance";
 import { endpoints } from "../config/api";
-import { http } from "./http";
-import { getAuthToken } from "./auth";
 
-// 백엔드 응답 타입
+/**
+ * 백엔드 API 응답 타입 정의
+ */
+
 export interface WordGroupDto {
   wordGroupId: number;
   wordGroup: string;
@@ -31,6 +33,7 @@ export interface WordDetailDto {
 }
 
 // 프런트 앱에서 사용하는 통일된 타입 (src/types/words.ts의 WordData)
+// 기존에 정의되어있는 타입 때문에 어쩔 수 없이 변환해야함
 export interface WordDataUI {
   wordId: number;
   wordText: string;
@@ -52,8 +55,11 @@ export const WORD_GROUP_MAP: Record<
   4: "action",
 };
 
-// DTO -> UI 모델 변환
-export function mapWordDtoToUI(dto: WordDto): WordDataUI {
+/**
+ * DTO to UI Model 변환 함수
+ * 백엔드 응답을 프론트엔드에서 사용하는 형태로 변환
+ */
+export const mapWordDtoToUI = (dto: WordDto): WordDataUI => {
   // wordImage 배열에서 가장 마지막(최신) 이미지를 가져오기
   const latestImage =
     dto.wordImage && dto.wordImage.length > 0
@@ -68,66 +74,94 @@ export function mapWordDtoToUI(dto: WordDto): WordDataUI {
     userDrawnImage: null,
     hasUserImage: false,
   };
-}
+};
 
-// 서비스 메서드들
+/**
+ * Words API Service
+ * 단어 관련 모든 API 호출을 담당
+ */
 export const WordsService = {
-  // 전체 목록
+  /**
+   * 전체 단어 목록 조회
+   * @returns Promise<WordDto[]> 모든 단어 목록
+   */
   async getAll(): Promise<WordDto[]> {
-    return http<WordDto[]>(endpoints.words, { method: "GET" });
-  },
-  // 그룹별 목록: /words?wordGroupId=1
-  async getByGroupId(wordGroupId: number): Promise<WordDto[]> {
-    return http<WordDto[], { wordGroupId: number }>(endpoints.words, {
-      method: "GET",
-      query: { wordGroupId },
-    });
-  },
-  // 개별 단어 상세 조회: /words/{wordId}
-  async getWordById(wordId: number): Promise<WordDetailDto> {
-    return http<WordDetailDto>(`${endpoints.words}/${wordId}`, {
-      method: "GET",
-    });
+    try {
+      const response = await api.get<WordDto[]>(endpoints.words);
+      return response.data;
+    } catch (error) {
+      console.error("전체 단어 목록 조회 실패:", error);
+      throw error;
+    }
   },
 
-  // 이미지 저장: POST /words/images
+  /**
+   * 그룹별 단어 목록 조회
+   * @param wordGroupId 단어 그룹 ID (1: 등장인물, 2: 감정, 3: 사물, 4: 행동)
+   * @returns Promise<WordDto[]> 해당 그룹의 단어 목록
+   */
+  async getByGroupId(wordGroupId: number): Promise<WordDto[]> {
+    try {
+      const response = await api.get<WordDto[]>(endpoints.words, {
+        params: { wordGroupId },
+      });
+      return response.data;
+    } catch (error) {
+      console.error(`그룹 ${wordGroupId} 단어 목록 조회 실패:`, error);
+      throw error;
+    }
+  },
+
+  /**
+   * 개별 단어 상세 조회
+   * @param wordId 단어 ID
+   * @returns Promise<WordDetailDto> 단어 상세 정보
+   */
+  async getWordById(wordId: number): Promise<WordDetailDto> {
+    try {
+      const response = await api.get<WordDetailDto>(
+        `${endpoints.words}/${wordId}`
+      );
+      return response.data;
+    } catch (error) {
+      console.error(`단어 ID ${wordId} 상세 조회 실패:`, error);
+      throw error;
+    }
+  },
+
+  /**
+   * 단어 이미지 저장
+   * @param wordId 단어 ID
+   * @param imageBlob 이미지 블롭 데이터
+   * @returns Promise<void>
+   */
   async saveWordImage(wordId: number, imageBlob: Blob): Promise<void> {
-    console.log("🚀 저장 시작:", {
+    console.log("🚀 이미지 저장 시작:", {
       wordId,
       blobSize: imageBlob.size,
       blobType: imageBlob.type,
     });
 
-    // 🔍 인증 토큰 확인
-    const authToken = getAuthToken();
-    console.log("🔑 인증 토큰 상태:", {
-      hasToken: !!authToken,
-      tokenLength: authToken?.length || 0,
-      tokenPreview: authToken ? `${authToken.substring(0, 10)}...` : null,
-    });
-
-    const formData = new FormData();
-    formData.append("wordId", wordId.toString());
-    // 파일명을 명시적으로 추가 (백엔드가 파일 파트로 인식하도록)
-    formData.append("image", imageBlob, `word-${wordId}.png`);
-
-    // FormData 내용 확인
-    console.log("📤 FormData 내용:");
-    for (const [key, value] of formData.entries()) {
-      console.log(`  ${key}:`, value);
-    }
-
-    // http 서비스를 사용하여 일관성 있는 처리
     try {
-      const result = await http<void>(`${endpoints.words}/images`, {
-        method: "POST",
-        body: formData,
-        // FormData 사용 시 Content-Type 헤더는 http.ts에서 자동 처리
+      const formData = new FormData();
+      formData.append("wordId", wordId.toString());
+      formData.append("image", imageBlob, `word-${wordId}.png`);
+
+      // FormData 내용 로깅
+      console.log("📤 FormData 내용:");
+      for (const [key, value] of formData.entries()) {
+        console.log(`  ${key}:`, value);
+      }
+
+      await api.post<void>(`${endpoints.words}/images`, formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
       });
 
-      console.log("✅ 저장 성공:", result);
+      console.log("✅ 이미지 저장 성공");
     } catch (error) {
-      console.error("🔥 API 호출 에러:", error);
+      console.error("🔥 이미지 저장 실패:", error);
       throw error;
     }
   },
