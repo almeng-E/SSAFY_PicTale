@@ -84,4 +84,6 @@ public interface TaleRepository extends JpaRepository<Tale, Long> {
     """)
     int countPublishedTalesByUserId(@Param("userId") Long userId);
 
+    boolean existsByScenario_ScenarioId(Long scenarioId);
+
 }
