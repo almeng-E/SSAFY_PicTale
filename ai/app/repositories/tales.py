@@ -1,6 +1,9 @@
-from typing import Dict, Any, List
+from __future__ import annotations
 from fastapi import HTTPException
+from sqlalchemy.engine import Connection
 from sqlalchemy import text
+from typing import Any, Dict, List, Optional
+from ._tx import tx_ctx
 
 def fetch_scenario_bundle(session, scenario_id: int) -> Dict[str, Any]:
     meta = session.execute(text("""
@@ -72,7 +75,7 @@ def insert_tale_and_pages(session, scenario_id: int, subject_id: int, user_id: i
     session.commit()
     return tale_id
 
-from sqlalchemy import text
+
 
 def fetch_protagonist_words_for_scenario(session, scenario_id: int) -> list[tuple[str, int]]:
     """
@@ -114,3 +117,65 @@ def fetch_captions_for_protagonist_words(session, scenario_id: int) -> list[str]
     """), {"sid": scenario_id}).scalars().all()
 
     return [c.strip() for c in rows if c and c.strip()]
+
+def get_tale_row(db: Connection, tale_id: int) -> Optional[Dict[str, Any]]:
+    row = db.execute(
+        text("""
+            SELECT tale_id, scenario_id, tale_title, tale_summary, tale_cover, subject_id, user_id
+            FROM tales
+            WHERE tale_id = :tale_id
+        """),
+        {"tale_id": tale_id},
+    ).mappings().first()
+    return dict(row) if row else None
+
+
+def update_tale_meta(
+    db,  # Session 또는 Connection 모두 허용
+    *,
+    tale_id: int,
+    title: str,
+    summary: str,
+    cover_url: str,
+) -> None:
+    with tx_ctx(db):
+        db.execute(
+            text("""
+                UPDATE tales
+                   SET tale_title  = :title,
+                       tale_summary = :summary,
+                       tale_cover   = :cover,
+                        tale_state = 1
+                 WHERE tale_id     = :tale_id
+            """),
+            {"title": title, "summary": summary, "cover": cover_url, "tale_id": tale_id},
+        )
+    # 커밋은:
+    # - 세션 DI가 관리 중이면 라우터 스코프에서 처리됨
+    # - 개별 Connection으로 썼으면 위의 begin() 컨텍스트 종료 시 커밋됨
+
+
+def upsert_tale_pages(db, tale_id: int, pages: List[Dict[str, Any]]) -> None:
+    with tx_ctx(db):
+        db.execute(text("DELETE FROM tale_pages WHERE tale_id = :tale_id"), {"tale_id": tale_id})
+        if not pages:
+            return
+
+        normalized = []
+        for p in pages:
+            scene_art = p.get("scene_artwork", p.get("artwork_path", "")) or ""
+            scene_txt = p.get("scene_text", p.get("text", "")) or ""
+            normalized.append({
+                "scene_seq": int(p["scene_seq"]),
+                "tale_id": tale_id,
+                "scene_artwork": scene_art[:255],
+                "scene_text": scene_txt,
+            })
+
+        db.execute(
+            text("""
+                INSERT INTO tale_pages (scene_seq, tale_id, scene_artwork, scene_text)
+                VALUES (:scene_seq, :tale_id, :scene_artwork, :scene_text)
+            """),
+            normalized,  # executemany
+        )
