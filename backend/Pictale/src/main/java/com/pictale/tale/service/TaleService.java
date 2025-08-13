@@ -13,11 +13,13 @@ import java.util.Map;
 
 public interface TaleService {
     void importTaleContents(String email, Map<String, Object> payload);
-    void createTale(String email, TaleCreateRequestDto requestDto);
+    Long createTale(String email, TaleCreateRequestDto requestDto);
     Page<TaleListResponseDto> getFilteredTales(String sort, Long subjectId, Long userId, Pageable pageable);
     TaleResponseDto getTaleById(Long taleId);
     void updateTale(TaleUpdateRequestDto requestDto, String email);
     void deleteTale(Long taleId, String email, String role);
     void saveCustomCover(String email, Long taleId, MultipartFile file);
     TaleReadResponseDto getTaleForRead(Long taleId, Long currentUserId);
+    Page<TaleListResponseDto> getMyTales(String email, Pageable pageable);
+    Page<TaleListResponseDto> getUserTalesByEmail(String email, Pageable pageable);
 }

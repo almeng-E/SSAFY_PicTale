@@ -17,7 +17,7 @@ import com.pictale.scene.dto.request.SceneCreateRequestDto;
 import com.pictale.scene.service.SceneService;
 import com.pictale.sentence.dto.request.SentenceCreateRequestDto;
 import com.pictale.sentence.service.SentenceService;
-import com.pictale.subject.domain.Subject;
+import com.pictale.tale.config.AiRequestSender;
 import com.pictale.tale.domain.Tale;
 import com.pictale.tale.dto.request.TaleCreateRequestDto;
 import com.pictale.tale.dto.request.TaleUpdateRequestDto;
@@ -38,8 +38,6 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
-import org.springframework.web.client.RestClientException;
-import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.*;
@@ -52,10 +50,11 @@ public class TaleServiceImpl implements TaleService {
     private final ScenarioRepository scenarioRepository;
     private final TaleRepository taleRepository;
     private final TalePageRepository talePageRepository;
+
     private final ImageService imageService;
     private final UserRepository userRepository;
     private final NoticeService noticeService;
-    private final RestTemplate restTemplate;
+    private final AiRequestSender aiRequestSender;
 
     private final ScenarioService scenarioService;
     private final SceneService sceneService;
@@ -64,9 +63,6 @@ public class TaleServiceImpl implements TaleService {
 
     @Value("image.base-url")
     private String imageBaseUrl;
-
-    @Value("spring.ai.server.url")
-    private String aiServerUrl;
 
     @Override
     @Transactional
@@ -187,32 +183,20 @@ public class TaleServiceImpl implements TaleService {
     // ---------------------- importTaleContents 유틸 종료----------------------
 
     @Override
-    public void createTale(String email, TaleCreateRequestDto requestDto) {
+    public Long createTale(String email, TaleCreateRequestDto requestDto) {
         User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
         Scenario scenario = scenarioRepository.findById(requestDto.getScenarioId())
                 .orElseThrow(ScenarioNotFoundException::new);
-        Subject subject = scenario.getSubject();
 
         String defaultTitle = "그림책 생성 중";
         String defaultReactionImg = imageBaseUrl + "data/uploads/reaction/reaction_table.png";
 
-        Tale tale = new Tale(scenario, defaultTitle, subject, user, defaultReactionImg);
+        Tale tale = new Tale(scenario, defaultTitle, scenario.getSubject(), user, defaultReactionImg);
         Tale saved = taleRepository.save(tale);
-        Long taleId = saved.getTaleId();
 
-        // FastAPI 서버에 보낼 요청 객체 구성
-        Map<String, Object> body = new HashMap<>();
-        body.put("tale_id", taleId);
-        body.put("scenario_id", scenario.getScenarioId());
-        body.put("user_email", email);
+        aiRequestSender.requestAiAsync(saved.getTaleId(), scenario.getScenarioId(), email);
 
-        // FastAPI 호출
-        String fastAPI_URL = aiServerUrl + "/tales/generate";
-        try {
-            restTemplate.postForEntity(fastAPI_URL, body, Void.class);
-        } catch (RestClientException e) {
-            throw new RuntimeException("AI 서버 호출에 실패했습니다.", e);
-        }
+        return saved.getTaleId();
     }
 
     @Override
@@ -348,6 +332,20 @@ public class TaleServiceImpl implements TaleService {
         String clean = (q >= 0) ? url.substring(0, q) : url;
         int s = clean.lastIndexOf('/');
         return (s >= 0) ? clean.substring(s + 1) : clean;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<TaleListResponseDto> getMyTales(String email, Pageable pageable) {
+        userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
+        return taleRepository.findMyTales(email, pageable);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<TaleListResponseDto> getUserTalesByEmail(String email, Pageable pageable) {
+        userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
+        return taleRepository.findPublicTalesByEmail(email, pageable);
     }
 
 }
