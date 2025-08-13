@@ -75,7 +75,7 @@ const MyBookmarksPage: React.FC = () => {
   const nextDisabled = currentPage >= Math.max(pageCount - 1, 0);
 
   return (
-    <BackgroundLayout backgroundImage={BasicBackground} overlay overlayOpacity={0.2}>
+    <BackgroundLayout backgroundImage={BasicBackground}>
       <div className={styles.FeedsPageContainer}>
         <CommunityLayout
           pageTitle={<Label>책갈피</Label>}

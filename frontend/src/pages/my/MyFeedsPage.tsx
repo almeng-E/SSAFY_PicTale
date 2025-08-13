@@ -53,7 +53,7 @@ const MyFeedsPage: React.FC = () => {
   );
 
   return (
-    <BackgroundLayout backgroundImage={BasicBackground} overlay overlayOpacity={0.2}>
+    <BackgroundLayout backgroundImage={BasicBackground}>
       <div className={styles.FeedsPageContainer}>
         <CommunityLayout
           pageTitle={<Label>내 그림책 방</Label>}

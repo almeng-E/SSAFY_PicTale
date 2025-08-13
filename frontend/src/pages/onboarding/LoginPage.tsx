@@ -4,6 +4,8 @@ import { LoginIdInput, LoginPasswordInput } from '../../components/atoms/Input';
 import { TitleM } from "../../components/atoms/Typography";
 import styles from "../../styles/LoginPage.module.css";
 import LoginButton from "../../components/atoms/LoginButton";
+import Google from "../../assets/icons/Btn_Google.svg";
+import Kakao from "../../assets/icons/Btn_Kakao.svg";
 
 const LoginPage: React.FC = () => {
   return (
@@ -28,10 +30,10 @@ const LoginPage: React.FC = () => {
                 <span className={styles.socialLoginLabel}>소셜 로그인</span>
                 <div className={styles.socialButtons}>
                   <button className={styles.socialButton} type="button">
-                    <img src="/icons/google.png" alt="구글" className={styles.socialIcon} />
+                    <img src={Google} alt="구글" className={styles.socialIcon} />
                   </button>
                   <button className={styles.socialButton} type="button">
-                    <img src="/icons/kakao.png" alt="카카오" className={styles.socialIcon} />
+                    <img src={Kakao} alt="카카오" className={styles.socialIcon} />
                   </button>
                 </div>
               </div>

@@ -77,7 +77,7 @@ const FeedsPage: React.FC = () => {
   const goToNext = () => setCurrentPage((prev) => Math.min(prev + 1, pageCount - 1));
 
   return (
-    <BackgroundLayout backgroundImage={BasicBackground} overlay overlayOpacity={0.2}>
+    <BackgroundLayout backgroundImage={BasicBackground}>
       <CommunityLayout
         pageTitle={<Label>이야기 놀이터</Label>}
         leftSidebar={

@@ -11,6 +11,7 @@ type ParentModeLayoutProps = {
   leftSidebar?: React.ReactNode;
   rightSidebar?: React.ReactNode;
   footerItems?: React.ReactNode[];
+  showEditButton?: boolean;
 };
 
 const ParentModeLayout: React.FC<ParentModeLayoutProps> = ({
@@ -19,6 +20,7 @@ const ParentModeLayout: React.FC<ParentModeLayoutProps> = ({
   leftSidebar,
   rightSidebar,
   footerItems,
+  showEditButton = true,
 }) => {
   const [isEditing, setIsEditing] = useState(false);
   const toggleEdit = () => setIsEditing((prev) => !prev);
@@ -28,7 +30,9 @@ const ParentModeLayout: React.FC<ParentModeLayoutProps> = ({
   const headerRight = (
     <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
       {/* HeaderButtons implementation may accept different prop names; pass toggle in both names for compatibility */}
-      <EditButton isEditing={isEditing} onToggle={toggleEdit} onEdit={toggleEdit} />
+      {showEditButton && (
+        <EditButton isEditing={isEditing} onToggle={toggleEdit} onEdit={toggleEdit} />
+      )}
       <HomeButton />
     </div>
   );
