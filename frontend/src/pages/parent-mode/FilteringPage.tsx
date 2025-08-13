@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from "react";
 import ParentModeLayout from "../../components/layouts/ParentModeLayout";
-import { Caption, TitleS } from "../../components/atoms/Typography";
+import { Caption, Helper, TitleS } from "../../components/atoms/Typography";
 import "../../styles/FilteringPage.Module.css";
 
 const FilteringPage: React.FC = () => {
@@ -115,7 +115,11 @@ const FilteringPage: React.FC = () => {
           </div>
 
           {/* 안내 텍스트 */}
-          <div className="hint">{toast || "\u00A0"}</div>
+          <div className="hint">
+            <Helper>
+            {toast || "\u00A0"}
+            </Helper>
+            </div>
         </div>
       </div>
     </ParentModeLayout>

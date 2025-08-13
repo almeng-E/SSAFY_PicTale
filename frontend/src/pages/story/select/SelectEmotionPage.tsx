@@ -6,6 +6,7 @@ import ScrollFadeContainer from "../../../components/ui/ScrollFadeContainer";
 import { useSelection } from "../../../hooks/useSelection";
 import { useBook } from "../../../hooks/useBook";
 import { useWords } from "../../../hooks/useWords";
+import { H4Black } from "../../../components/atoms/Typography";
 
 const SelectEmotionPage: React.FC = () => {
   const navigate = useNavigate();
@@ -68,9 +69,9 @@ const SelectEmotionPage: React.FC = () => {
         }}
       >
         {/* 설명: 상단 고정 */}
-        <h3 style={{ margin: 0, paddingBottom: "1rem" }}>
+        <H4Black>
           이야기에서 표현하고 싶은 감정을 선택해주세요!
-        </h3>
+        </H4Black>
 
         {loading && (
           <div>

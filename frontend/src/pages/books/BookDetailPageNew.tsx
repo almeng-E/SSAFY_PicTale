@@ -7,6 +7,8 @@ import PraiseButton from "../../components/atoms/PraiseButton";
 import ShareButton from "../../components/atoms/ShareButton";
 import SaveButton from "../../components/atoms/SaveButton";
 import NavArrowButton from "../../components/atoms/NavArrowButton";
+import Cafe24Ssurround from "../../assets/fonts/Cafe24Ssurround-v2.0.ttf";
+import KoPubWorldBatang from "../../assets/fonts/KoPubWorld Batang Medium.ttf" ;
 
 // 더미 데이터 - API 연동 대비
 const dummyBookData = {
@@ -126,179 +128,204 @@ const BookDetailPageNew: React.FC = () => {
 
   // 책 상세 정보 표시
   return (
-    <BookDetailLayout
-      pageTitle={"책 정보"}
-      taleId={"123"}
-      leftSidebar={leftSidebarContent}
-      rightSidebar={rightSidebarContent}
-    >
-      {/* StoryBook 컴포넌트 */}
-      <StoryBookComponent
-        leftPage={
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: "20px",
-              height: "100%",
-              justifyContent: "center",
-              paddingLeft: "40px",
-            }}
-          >
-            {/* 페이지 이미지 또는 표지 */}
-            {pageContent.leftContent ? (
-              <img
-                src={pageContent.leftContent}
-                alt={pageContent.isTitle ? "책 표지" : "스토리 이미지"}
-                style={{
-                  width: "75%",
-                  height: "90%",
-                  objectFit: "cover",
-                  borderRadius: "10px",
-                  backgroundColor: "#f0f0f0",
-                }}
-              />
-            ) : (
-              // 이미지가 없을 때 기본 표시
-              <div
-                style={{
-                  width: "75%",
-                  height: "90%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  backgroundColor: "#f0f0f0",
-                  borderRadius: "10px",
-                  color: "#666",
-                  fontSize: "18px",
-                  textAlign: "center",
-                }}
-              >
-                {pageContent.isTitle ? "📖\n책 표지" : "🖼️\n이미지"}
-              </div>
-            )}
-          </div>
-        }
-        rightPage={
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: pageContent.isTitle ? "20px" : "0",
-              height: "100%",
-              padding: "20px",
-              color: "black",
-              fontSize: "20px",
-              // backgroundColor: "#fefefe",
-            }}
-          >
-            {pageContent.isTitle ? (
-              // 표지 페이지 - 제목과 저자 정보 (기존 스타일 유지)
-              <>
-                <h1
+    <>
+      <style>
+        {`
+          @font-face {
+            font-family: "Cafe24Ssurround";
+            src: url(${Cafe24Ssurround}) format("truetype");
+            font-weight: normal;
+            font-style: normal;
+          }
+          @font-face {
+            font-family: "KoPubWorldBatang";
+            src: url(${KoPubWorldBatang}) format("truetype");
+            font-weight: normal;
+            font-style: normal;
+          }
+        `}
+      </style>
+      <BookDetailLayout
+        pageTitle={"책 정보"}
+        taleId={"123"}
+        leftSidebar={leftSidebarContent}
+        rightSidebar={rightSidebarContent}
+      >
+        {/* StoryBook 컴포넌트 */}
+        <StoryBookComponent
+          leftPage={
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: "20px",
+                height: "100%",
+                justifyContent: "center",
+                paddingLeft: "40px",
+              }}
+            >
+              {/* 페이지 이미지 또는 표지 */}
+              {pageContent.leftContent ? (
+                <img
+                  src={pageContent.leftContent}
+                  alt={pageContent.isTitle ? "책 표지" : "스토리 이미지"}
                   style={{
-                    fontSize: "32px",
-                    fontWeight: "bold",
-                    marginBottom: "20px",
-                    color: "#333",
-                    textAlign: "center",
+                    aspectRatio: "3/4",
+                    width: "75%",
+                    // height: "90%",
+                    objectFit: "cover",
+                    borderRadius: "10px",
+                    backgroundColor: "#f0f0f0",
                   }}
-                >
-                  {dummyBookData.title}
-                </h1>
+                />
+              ) : (
+                // 이미지가 없을 때 기본 표시
                 <div
                   style={{
-                    fontSize: "18px",
+                    width: "75%",
+                    height: "90%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    backgroundColor: "#f0f0f0",
+                    borderRadius: "10px",
                     color: "#666",
-                    marginBottom: "30px",
+                    fontSize: "18px",
                     textAlign: "center",
                   }}
                 >
-                  작가: {dummyBookData.authorNickname}
+                  {pageContent.isTitle ? "📖\n책 표지" : "🖼️\n이미지"}
                 </div>
+              )}
+            </div>
+          }
+          rightPage={
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: pageContent.isTitle ? "20px" : "0",
+                height: "100%",
+                padding: "20px",
+                color: "black",
+                fontSize: "20px",
+                // backgroundColor: "#fefefe",
+              }}
+            >
+              {pageContent.isTitle ? (
+                // 표지 페이지 - 제목과 저자 정보 (기존 스타일 유지)
+                <>
+                  <h1
+                    style={{
+                      fontSize: "32px",
+                      fontWeight: "bold",
+                      marginBottom: "20px",
+                      color: "#333",
+                      textAlign: "center",
+                      fontFamily: "Cafe24Ssurround, sans-serif",
+                    }}
+                  >
+                    {dummyBookData.title}
+                  </h1>
+                  <div
+                    style={{
+                      fontSize: "24px",
+                      color: "#666",
+                      marginBottom: "30px",
+                      textAlign: "center",
+                      fontFamily: "Cafe24Ssurround, sans-serif",
+                    }}
+                  >
+                    작가: {dummyBookData.authorNickname}
+                  </div>
+                  <div
+                    style={{
+                      fontSize: "20px",
+                      color: "#888",
+                      marginBottom: "30px",
+                      textAlign: "center",
+                      fontFamily: "Cafe24Ssurround, sans-serif",
+                    }}
+                  >
+                    장르: {dummyBookData.subjectName}
+                  </div>
+                  <p
+                    style={{
+                      fontSize: "20px",
+                      color: "#555",
+                      fontStyle: "italic",
+                      textAlign: "center",
+                      fontFamily: "KoPubWorldBatang, serif",
+                    }}
+                  >
+                    {pageContent.rightContent}
+                  </p>
+                </>
+              ) : (
+                // 스토리 페이지 - 중앙 정렬된 텍스트
                 <div
                   style={{
-                    fontSize: "16px",
-                    color: "#888",
-                    marginBottom: "30px",
                     textAlign: "center",
-                  }}
-                >
-                  장르: {dummyBookData.subjectName}
-                </div>
-                <p
-                  style={{
-                    fontSize: "20px",
-                    color: "#555",
-                    fontStyle: "italic",
-                    textAlign: "center",
+                    fontSize: "28px",
+                    fontWeight: "500",
+                    color: "#333",
+                    lineHeight: "1.6",
+                    fontFamily: "KoPubWorldBatang, serif",
                   }}
                 >
                   {pageContent.rightContent}
-                </p>
-              </>
-            ) : (
-              // 스토리 페이지 - 중앙 정렬된 텍스트
-              <div
-                style={{
-                  textAlign: "center",
-                  fontSize: "28px",
-                  fontWeight: "500",
-                  color: "#333",
-                  lineHeight: "1.6",
-                }}
-              >
-                {pageContent.rightContent}
-              </div>
-            )}
-          </div>
-        }
-        bottomSection={
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              width: "100%",
-              padding: "0 2rem",
-            }}
-          >
-            {/* 왼쪽 버튼들 */}
-            <div style={{ display: "flex", gap: "1rem" }}>
-              <BookmarkButton
-                isBookmarked={isBookmarked}
-                onClick={() => {
-                  setIsBookmarked(!isBookmarked);
-                  console.log("북마크 토글:", !isBookmarked);
-                }}
-              />
-              <PraiseButton onClick={() => console.log("칭찬하기 모달 열기")} />
+                </div>
+              )}
             </div>
-
-            {/* 중앙 페이지 정보 */}
-            <span
+          }
+          bottomSection={
+            <div
               style={{
-                // color: "white",
-                // fontFamily: "KoPubWorldDotum",
-                fontSize: "1.2rem",
-                fontWeight: "bold",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                width: "100%",
+                padding: "0 2rem",
               }}
             >
-              {currentPage + 1}/{totalPages}
-            </span>
+              {/* 왼쪽 버튼들 */}
+              <div style={{ display: "flex", gap: "1rem" }}>
+                <BookmarkButton
+                  isBookmarked={isBookmarked}
+                  onClick={() => {
+                    setIsBookmarked(!isBookmarked);
+                    console.log("북마크 토글:", !isBookmarked);
+                  }}
+                />
+                <PraiseButton onClick={() => console.log("칭찬하기 모달 열기")} />
+              </div>
 
-            {/* 오른쪽 버튼들 */}
-            <div style={{ display: "flex", gap: "1rem" }}>
-              <ShareButton onClick={() => console.log("공유하기 클릭")} />
-              <SaveButton onClick={() => console.log("저장하기 클릭")} />
+              {/* 중앙 페이지 정보 */}
+              <span
+                style={{
+                  // color: "white",
+                  // fontFamily: "KoPubWorldDotum",
+                  fontSize: "30px",
+                  fontWeight: "bold",
+                  fontFamily: "Cafe24Ssurround, sans-serif",
+                }}
+              >
+                {currentPage + 1}/{totalPages}
+              </span>
+
+              {/* 오른쪽 버튼들 */}
+              <div style={{ display: "flex", gap: "1rem" }}>
+                <ShareButton onClick={() => console.log("공유하기 클릭")} />
+                <SaveButton onClick={() => console.log("저장하기 클릭")} />
+              </div>
             </div>
-          </div>
-        }
-      />
-    </BookDetailLayout>
+          }
+        />
+      </BookDetailLayout>
+    </>
   );
 };
 

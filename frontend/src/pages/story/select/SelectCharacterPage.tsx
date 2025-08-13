@@ -6,6 +6,7 @@ import ScrollFadeContainer from "../../../components/ui/ScrollFadeContainer";
 import { useSelection } from "../../../hooks/useSelection";
 import { useBook } from "../../../hooks/useBook";
 import { useWords } from "../../../hooks/useWords";
+import { H4Black } from "../../../components/atoms/Typography";
 
 const SelectCharacterPage: React.FC = () => {
   const navigate = useNavigate();
@@ -68,9 +69,9 @@ const SelectCharacterPage: React.FC = () => {
         }}
       >
         {/* 설명: 상단 고정 */}
-        <h3 style={{ margin: 0, paddingBottom: "1rem" }}>
+        <H4Black>
           그림책의 주인공을 선택해주세요!
-        </h3>
+        </H4Black>
 
         {loading && (
           <div>
