@@ -1,8 +1,16 @@
 import React from "react";
 import BaseLayout from "./core-layouts/BaseLayout";
-import { BackButton, HomeButton } from "../ui/HeaderButtons";
+import {
+  BackButton,
+  HomeButton,
+  ParentModeButton,
+  ButtonGroup,
+} from "../ui/HeaderButtons";
 import BackgroundLayout from "./core-layouts/BackgroundLayout";
 import MyProfileBackGround from "../../assets/backgrounds/ui/MyProfileBackGround.svg";
+
+import { Label } from "../atoms/Typography";
+
 // MyProfile 섹션 전용 Props
 type ProfileLayoutProps = {
   children: React.ReactNode;
@@ -19,8 +27,6 @@ function ProfileLayout({
   pageTitle = "내 프로필", // 기본값
   leftSidebar,
   rightSidebar,
-  footerItems,
-  headerRight = <HomeButton />, // 기본값 설정
 }: ProfileLayoutProps) {
   // 뒤로가기 버튼
   const headerLeft = <BackButton />;
@@ -29,17 +35,22 @@ function ProfileLayout({
   const headerCenter = pageTitle;
 
   // 마이룸으로 가는 버튼
-  // const headerRight = <HomeButton />;
+  const headerRight = (
+    <ButtonGroup>
+      <ParentModeButton />
+      <HomeButton />
+    </ButtonGroup>
+  );
 
   return (
     <BackgroundLayout backgroundImage={MyProfileBackGround}>
       <BaseLayout
         headerLeft={headerLeft}
-        headerCenter={headerCenter}
+        headerCenter={<Label>{headerCenter}</Label>}
         headerRight={headerRight}
         leftSidebar={leftSidebar}
         rightSidebar={rightSidebar}
-        footerItems={footerItems}
+        hideFooter={true} // ✅ footer 숨김으로 설정
       >
         {children}
       </BaseLayout>

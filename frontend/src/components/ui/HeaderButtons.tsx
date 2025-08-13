@@ -13,9 +13,11 @@ import SaveIcon from "../../assets/icons/Btn_Save.svg";
 
 import ReportIcon from "../../assets/icons/Btn_Report.svg";
 import NotificationIcon from "../../assets/icons/Btn_Notifications.svg";
+import ParentModeIcon from "../../assets/icons/Btn_ParentMode.svg";
 
 // modal
 import NewsModal from "../../components/modals/NewsModal"; // 새로 추가
+import ParentVerificationModal from "../modals/ParentVerificationModal";
 
 // 뒤로가기 버튼 컴포넌트
 export const BackButton: React.FC = () => {
@@ -85,8 +87,47 @@ export const NotificationsButton: React.FC<NotificationProps> = ({
         size={80}
       />
       {newsModalOpen && (
-        <NewsModal isOpen={newsModalOpen} onClose={() => setNewsModalOpen(false)} />
+        <NewsModal
+          isOpen={newsModalOpen}
+          onClose={() => setNewsModalOpen(false)}
+        />
       )}
+    </>
+  );
+};
+
+// 보호자 모드 버튼 컴포넌트
+export const ParentModeButton: React.FC = () => {
+  const [isParentModalOpen, setIsParentModalOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const handleParentModeClick = () => {
+    setIsParentModalOpen(true);
+  };
+
+  const handleModalClose = () => {
+    setIsParentModalOpen(false);
+  };
+
+  const handleParentVerificationSuccess = () => {
+    setIsParentModalOpen(false);
+    navigate("/parent-mode");
+  };
+
+  return (
+    <>
+      <HeaderImageButton
+        icon={ParentModeIcon}
+        alt="보호자 모드"
+        onClick={handleParentModeClick}
+        variant="default"
+        size={80}
+      />
+      <ParentVerificationModal
+        isOpen={isParentModalOpen}
+        onClose={handleModalClose}
+        onSuccess={handleParentVerificationSuccess}
+      />
     </>
   );
 };
