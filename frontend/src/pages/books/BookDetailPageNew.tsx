@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import React, { useState } from "react";
+
 import BookDetailLayout from "../../components/layouts/BookDetailLayout";
 import StoryBookComponent from "../../components/atoms/StoryBookComponent";
 import BookmarkButton from "../../components/atoms/BookmarkButton";
@@ -7,124 +7,133 @@ import PraiseButton from "../../components/atoms/PraiseButton";
 import ShareButton from "../../components/atoms/ShareButton";
 import SaveButton from "../../components/atoms/SaveButton";
 import NavArrowButton from "../../components/atoms/NavArrowButton";
+import { useBookDetailContext } from "../../contexts/BookDetailContext";
 import Cafe24Ssurround from "../../assets/fonts/Cafe24Ssurround-v2.0.ttf";
-import KoPubWorldBatang from "../../assets/fonts/KoPubWorld Batang Medium.ttf" ;
-
-// 더미 데이터 - API 연동 대비
-const dummyBookData = {
-  taleId: 3,
-  title: "그림책 3 - 구름 위 여행",
-  authorNickname: "혜윤",
-  subjectName: "판타지",
-  coverForList: null,
-  page0: {
-    leftImage: "/src/assets/backgrounds/stories/polar-region_noon.png",
-    rightText: "하얀 구름 위에서 부드러운 바람과 함께하는 여행.",
-  },
-  pages: [
-    {
-      sceneSeq: 1,
-      sceneArtwork: "/src/assets/backgrounds/stories/dinosaur_noon.png",
-      sceneText: "하얀 구름 위로 발을 딛어요.",
-    },
-    {
-      sceneSeq: 2,
-      sceneArtwork: "/src/assets/backgrounds/stories/robot-village_noon.png",
-      sceneText: "바람이 머리카락을 간질여요.",
-    },
-    {
-      sceneSeq: 3,
-      sceneArtwork: "/src/assets/backgrounds/stories/dinosaur_noon.png",
-      sceneText: "햇빛이 눈부시게 비쳐요.",
-    },
-    {
-      sceneSeq: 4,
-      sceneArtwork: "/src/assets/backgrounds/stories/robot-village_noon.png",
-      sceneText: "구름은 솜사탕처럼 부드러워요.",
-    },
-  ],
-};
+import KoPubWorldBatang from "../../assets/fonts/KoPubWorld Batang Medium.ttf";
 
 const BookDetailPageNew: React.FC = () => {
   const [isBookmarked, setIsBookmarked] = useState(false);
-  const [currentPage, setCurrentPage] = useState(0); // 0: 표지, 1~N: 실제 페이지
 
-  // 총 페이지 수 (표지 + 실제 페이지들)
-  const totalPages = dummyBookData.pages.length + 1;
+  // Context에서 책 데이터와 페이지 상태 가져오기
+  const {
+    bookData,
+    loading,
+    error,
+    currentPage,
+    totalPages,
+    goToPreviousPage,
+    goToNextPage,
+    getCurrentPageContent,
+    canGoPrevious,
+    canGoNext,
+    toggleBookmark,
+    praiseBook,
+    shareBook,
+  } = useBookDetailContext();
 
-  // 페이지 이동 핸들러
-  const handlePrevPage = () => {
-    if (currentPage > 0) {
-      setCurrentPage(currentPage - 1);
-    }
-  };
+  // 로딩 상태
+  if (loading) {
+    return (
+      <BookDetailLayout
+        pageTitle={"책 정보"}
+        taleId={bookData?.taleId.toString() || ""}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            height: "100vh",
+            fontSize: "24px",
+          }}
+        >
+          📚 책을 불러오는 중...
+        </div>
+      </BookDetailLayout>
+    );
+  }
 
-  const handleNextPage = () => {
-    if (currentPage < totalPages - 1) {
-      setCurrentPage(currentPage + 1);
-    }
-  };
+  // 에러 상태
+  if (error) {
+    return (
+      <BookDetailLayout pageTitle={"책 정보"} taleId={""}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: "center",
+            height: "100vh",
+            fontSize: "18px",
+            color: "red",
+          }}
+        >
+          <div>❌ 책을 불러오는데 실패했습니다.</div>
+          <div style={{ fontSize: "14px", marginTop: "10px", color: "#666" }}>
+            {error}
+          </div>
+        </div>
+      </BookDetailLayout>
+    );
+  }
 
-  // 현재 페이지의 컨텐츠 가져오기
-  const getCurrentPageContent = () => {
-    if (currentPage === 0) {
-      // 표지 페이지
-      return {
-        leftContent: dummyBookData.page0.leftImage,
-        rightContent: dummyBookData.page0.rightText,
-        isTitle: true,
-      };
-    } else {
-      // 스토리 페이지
-      const pageData = dummyBookData.pages[currentPage - 1];
-      return {
-        leftContent: pageData.sceneArtwork,
-        rightContent: pageData.sceneText,
-        isTitle: false,
-      };
-    }
-  };
+  // 책 데이터가 없는 경우
+  if (!bookData) {
+    return (
+      <BookDetailLayout pageTitle={"책 정보"} taleId={""}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            height: "100vh",
+            fontSize: "18px",
+          }}
+        >
+          📖 책 정보를 찾을 수 없습니다.
+        </div>
+      </BookDetailLayout>
+    );
+  }
 
   const pageContent = getCurrentPageContent();
 
   // 네비게이션 사이드바 컨텐츠
-  const leftSidebarContent =
-    currentPage > 0 ? (
-      <div
-        style={{
-          height: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <NavArrowButton
-          variant="prev"
-          to="#"
-          onClick={handlePrevPage}
-          disabled={currentPage === 0}
-        />
-      </div>
-    ) : null;
+  const leftSidebarContent = canGoPrevious ? (
+    <div
+      style={{
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <NavArrowButton
+        variant="prev"
+        to="#"
+        onClick={goToPreviousPage}
+        disabled={!canGoPrevious}
+      />
+    </div>
+  ) : null;
 
-  const rightSidebarContent =
-    currentPage < totalPages - 1 ? (
-      <div
-        style={{
-          height: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <NavArrowButton
-          variant="next"
-          to="#"
-          onClick={handleNextPage}
-          disabled={currentPage === totalPages - 1}
-        />
-      </div>
-    ) : null;
+  const rightSidebarContent = canGoNext ? (
+    <div
+      style={{
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <NavArrowButton
+        variant="next"
+        to="#"
+        onClick={goToNextPage}
+        disabled={!canGoNext}
+      />
+    </div>
+  ) : null;
 
   // 책 상세 정보 표시
   return (
@@ -228,7 +237,7 @@ const BookDetailPageNew: React.FC = () => {
                       fontFamily: "Cafe24Ssurround, sans-serif",
                     }}
                   >
-                    {dummyBookData.title}
+                    {bookData.title}
                   </h1>
                   <div
                     style={{
@@ -239,7 +248,7 @@ const BookDetailPageNew: React.FC = () => {
                       fontFamily: "Cafe24Ssurround, sans-serif",
                     }}
                   >
-                    작가: {dummyBookData.authorNickname}
+                    작가: {bookData.authorNickname}
                   </div>
                   <div
                     style={{
@@ -250,7 +259,7 @@ const BookDetailPageNew: React.FC = () => {
                       fontFamily: "Cafe24Ssurround, sans-serif",
                     }}
                   >
-                    장르: {dummyBookData.subjectName}
+                    장르: {bookData.subjectName}
                   </div>
                   <p
                     style={{
@@ -295,12 +304,26 @@ const BookDetailPageNew: React.FC = () => {
               <div style={{ display: "flex", gap: "1rem" }}>
                 <BookmarkButton
                   isBookmarked={isBookmarked}
-                  onClick={() => {
-                    setIsBookmarked(!isBookmarked);
-                    console.log("북마크 토글:", !isBookmarked);
+                  onClick={async () => {
+                    try {
+                      await toggleBookmark(!isBookmarked);
+                      setIsBookmarked(!isBookmarked);
+                      console.log("북마크 토글:", !isBookmarked);
+                    } catch (error) {
+                      console.error("북마크 토글 실패:", error);
+                    }
                   }}
                 />
-                <PraiseButton onClick={() => console.log("칭찬하기 모달 열기")} />
+                <PraiseButton
+                  onClick={async () => {
+                    try {
+                      await praiseBook();
+                      console.log("칭찬하기 완료");
+                    } catch (error) {
+                      console.error("칭찬하기 실패:", error);
+                    }
+                  }}
+                />
               </div>
 
               {/* 중앙 페이지 정보 */}
@@ -318,8 +341,27 @@ const BookDetailPageNew: React.FC = () => {
 
               {/* 오른쪽 버튼들 */}
               <div style={{ display: "flex", gap: "1rem" }}>
-                <ShareButton onClick={() => console.log("공유하기 클릭")} />
-                <SaveButton onClick={() => console.log("저장하기 클릭")} />
+                <ShareButton
+                  onClick={async () => {
+                    try {
+                      const shareUrl = await shareBook();
+                      // 클립보드에 복사 또는 공유 모달 표시
+                      await navigator.clipboard.writeText(shareUrl);
+                      console.log(
+                        "공유 링크가 클립보드에 복사되었습니다:",
+                        shareUrl
+                      );
+                    } catch (error) {
+                      console.error("공유하기 실패:", error);
+                    }
+                  }}
+                />
+                <SaveButton
+                  onClick={() => {
+                    // TODO: 책 저장/다운로드 기능 구현
+                    console.log("저장하기 클릭");
+                  }}
+                />
               </div>
             </div>
           }
