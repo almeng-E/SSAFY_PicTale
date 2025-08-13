@@ -18,6 +18,9 @@
   z-index: 1;
 }
 
+.Title {
+  margin-bottom: 10rem;
+}
 
 /* 사용자 정보 스타일 */
 .user-info-section {

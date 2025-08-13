@@ -35,19 +35,21 @@
   flex: 4;
   display: flex;
   flex-direction: row;
-  gap: 2rem;
+  /* gap: 2rem; */
   margin-bottom: 1rem;
+  margin-left: 3rem;
+  margin-right: 3rem;
 }
 
 .storybook-bottom-section {
   flex: 1;
-  background-color: rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  /* background-color: rgba(255, 255, 255, 0.1); */
+  /* border-radius: 8px; */
   padding: 1rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px dashed rgba(255, 255, 255, 0.3);
+  /* border: 2px dashed rgba(255, 255, 255, 0.3); */
 }
 
 /* 상단 섹션의 1:1 분할 */
@@ -63,7 +65,7 @@
   /* color: white; */
   text-align: center;
 }
-
+/* 
 .storybook-page-left {
   background-color: rgba(52, 152, 219, 0.3);
   border: 2px solid rgba(52, 152, 219, 0.6);
@@ -72,7 +74,7 @@
 .storybook-page-right {
   background-color: rgba(155, 89, 182, 0.3);
   border: 2px solid rgba(155, 89, 182, 0.6);
-}
+} */
 
 /* 반응형 */
 @media (max-width: 768px) {

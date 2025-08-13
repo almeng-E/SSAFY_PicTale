@@ -65,7 +65,7 @@ const ParentModePageContent: React.FC = () => {
     <div className={styles.container}>
       <div>
         <TitleS className={styles.title}>보호자 모드</TitleS>
-
+      
         <div className={styles.rowContainer}>
           <div className={styles.row} style={{ marginBottom: 25, marginTop: 25 }}>
             <div className={styles.cellSmall}>

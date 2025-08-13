@@ -15,7 +15,7 @@
 
 @import url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2104@1.0/Cafe24Ssurround.css');
 
-.action-link-button {
+.action-button {
   display: flex;
   justify-content: center;
   align-items: center;

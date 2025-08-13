@@ -143,15 +143,7 @@ const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, taleId }) =>
     <Modal onClose={handleClose}>
       <div className={styles.modalContainer}>
         {/* 헤더 */}
-        <div className={styles.header}>
-          <button
-            className={styles.backButton}
-            onClick={handleBackClick}
-            disabled={isSubmitting}
-          >
-            <img src={BtnBack} alt="뒤로가기" width={82} height={112} />
-          </button>
-          
+        <div className={styles.header}>          
           {!showParentMode && !showReasonSelector && (
             <button
               className={styles.parentModeButton}

@@ -3,6 +3,7 @@ import DrawItemLayout from "../../components/layouts/DrawItemLayout";
 import WordCard from "../../components/atoms/WordCard";
 import { useWords } from "../../hooks/useWords";
 import ScrollFadeContainer from "../../components/ui/ScrollFadeContainer";
+import { H4Black } from "../../components/atoms/Typography";
 
 const DrawCharaterPage: React.FC = () => {
   const handleDelete = () => {
@@ -23,8 +24,8 @@ const DrawCharaterPage: React.FC = () => {
   return (
     <DrawItemLayout pageTitle="등장인물 그리기" onDelete={handleDelete}>
       <div style={{ padding: "2rem", textAlign: "center" }}>
-        <h1>등장인물 그리기</h1>
-        <p>그리고 싶은 등장인물을 선택해주세요!</p>
+        {/* <H4Black>등장인물 그리기</H4Black> */}
+        <H4Black>그리고 싶은 등장인물을 선택해주세요!</H4Black>
 
         {loading && (
           <div>
