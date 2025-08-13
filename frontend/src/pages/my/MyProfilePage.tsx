@@ -1,138 +1,154 @@
-import React, { useEffect, useRef, useState } from "react";
-import MyProfileLayout from "../../components/layouts/MyProfileLayout";
-import { H4Black } from "../../components/atoms/Typography.tsx";
-import styles from "../../styles/ProfilePage.module.css";
-import ActionButton from "../../components/atoms/ActionButton.tsx";
+import React, { useRef, useState } from "react";
+import BookDetailLayout from "../../components/layouts/BookDetailLayout";
+import StoryBookComponent from "../../components/atoms/StoryBookComponent";
+import ActionButton from "../../components/atoms/ActionButton";
 
-type Profile = {
-  nickname: string;
-  name: string;
-  followers: number;
-  birthday: string; // ISO string 예: "2020-05-10"
-  age: number;
-  posts: number;
-  photoUrl: string;
+// 더미 데이터
+const profileData = {
+  userName: "홍길동",
+  nickname: "PictaleUser",
+  profileImage:
+    "https://d2phebdq64jyfk.cloudfront.net/media/article/45fec5cca31e4b1f816f54a9af0f0146.png",
+  birthday: "2010-05-03",
+  state: true,
+  followerCount: 12,
+  taleCount: 0,
 };
 
 const MyProfilePage: React.FC = () => {
-  const [profile, setProfile] = useState<Profile>({
-    nickname: "별명입니다",
-    name: "이름입니다",
-    followers: 123,
-    birthday: "2020-05-05",
-    age: 5,
-    posts: 42,
-    photoUrl:
-      "https://d2phebdq64jyfk.cloudfront.net/media/article/45fec5cca31e4b1f816f54a9af0f0146.png", //임시 사진 URL
-  });
-
-  // 실제로는 여기서 API 호출해서 setProfile 하면 됨
-  useEffect(() => {
-    // (예시)
-    // fetch("/api/v1/profile/me").then(r => r.json()).then(setProfile);
-  }, []);
-
-  // 사진 변경 (미리보기까지)
+  const [currentProfileImage, setCurrentProfileImage] = useState(
+    profileData.profileImage
+  );
   const fileRef = useRef<HTMLInputElement | null>(null);
-  const onClickChangePic = () => fileRef.current?.click();
-  const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0];
-    if (!f) return;
-    const url = URL.createObjectURL(f);
-    setProfile((p) => ({ ...p, photoUrl: url }));
+
+  // 사진 변경 핸들러
+  const handleChangePhoto = () => {
+    fileRef.current?.click();
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    setCurrentProfileImage(url);
     // TODO: 업로드 API 호출
-    // const form = new FormData();
-    // form.append("file", f);
-    // await fetch("/api/v1/profile/photo", { method: "POST", body: form });
+  };
+
+  // 나이 계산
+  const calculateAge = (birthday: string) => {
+    const today = new Date();
+    const birthDate = new Date(birthday);
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    if (
+      monthDiff < 0 ||
+      (monthDiff === 0 && today.getDate() < birthDate.getDate())
+    ) {
+      age--;
+    }
+    return age;
   };
 
   return (
-    <>
-      <MyProfileLayout pageTitle={profile.nickname + " 방"}>
-        <div style={{ padding: "2rem", textAlign: "center" }}>
+    <BookDetailLayout pageTitle={"나의 방"}>
+      <StoryBookComponent
+        leftPage={
           <div
             style={{
-              marginTop: "2rem",
-              padding: "1rem",
-              borderRadius: "8px",
               display: "flex",
-              flexDirection: "row", // 가로 정렬
-              justifyContent: "space-around", // 요소들 사이의 간격을 균등하게
+              flexDirection: "column",
+              alignItems: "center",
+              gap: "20px",
+              height: "100%",
+              justifyContent: "center",
+              paddingLeft: "40px",
             }}
           >
-            <div
-              className="profile-stage"
+            {/* 프로필 이미지 */}
+            <img
+              src={currentProfileImage}
+              alt="프로필 사진"
               style={{
-                display: "flex",
-                flexDirection: "column", // 세로 정렬
-                gap: "20px", // 요소들 사이의 간격
-                alignItems: "center", // 가로 중앙 정렬
-                position: "relative", // 자식 요소의 absolute 포지셔닝을 위해
-                height: "500px", // 적절한 높이 설정
+                width: "60%",
+                height: "80%",
+                objectFit: "cover",
+                borderRadius: "10px",
+                backgroundColor: "#000",
               }}
-            >
-              {/* 프로필 사진 */}
-              <img
-                src={profile.photoUrl}
-                alt="profile"
-                className="profile-photo"
-                draggable={false}
-                style={{
-                  width: "278px",
-                  height: "370px",
-                  objectFit: "cover",
-                  borderRadius: "10px",
-                  backgroundColor: "#000",
-                }}
-              />
+            />
 
-              {/* 사진 선택을 위한 숨겨진 input */}
-              <input
-                type="file"
-                ref={fileRef}
-                onChange={onFileChange}
-                accept="image/*"
-                style={{ display: "none" }}
-              />
+            {/* 숨겨진 파일 입력 */}
+            <input
+              type="file"
+              ref={fileRef}
+              onChange={handleFileChange}
+              accept="image/*"
+              style={{ display: "none" }}
+            />
 
-              {/* 사진 바꾸기 버튼 */}
-              <ActionButton
-                label="사진 바꾸기"
-                onClick={onClickChangePic}
-                fontSize={24}
-              />
-            </div>
-            {/* 텍스트 정보 */}
-            <div className={styles.info_grid}>
-              <div className={styles.info_item}>
-                <H4Black className={styles.label}>이름: </H4Black>
-                <H4Black className={styles.value}>{profile.name}</H4Black>
-              </div>
-              <div className={styles.info_item}>
-                <H4Black className={styles.label}>친구들: </H4Black>
-                <H4Black className={styles.value}>
-                  {profile.followers.toLocaleString()} 명
-                </H4Black>
-              </div>
-              <div className={styles.info_item}>
-                <H4Black className={styles.label}>생일: </H4Black>
-                <H4Black className={styles.value}>
-                  {new Date(profile.birthday).toLocaleDateString()}
-                </H4Black>
-              </div>
-              <div className={styles.info_item}>
-                <H4Black className={styles.label}>나이: </H4Black>
-                <H4Black className={styles.value}>{profile.age} 살</H4Black>
-              </div>
-              <div className={styles.info_item}>
-                <H4Black className={styles.label}>내가 만든 그림책: </H4Black>
-                <H4Black className={styles.value}>{profile.posts}</H4Black>
-              </div>
-            </div>
+            {/* 사진 바꾸기 버튼 */}
+            <ActionButton
+              label="사진 바꾸기"
+              onClick={handleChangePhoto}
+              fontSize={18}
+            />
           </div>
-        </div>
-      </MyProfileLayout>
-    </>
+        }
+        rightPage={
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "15px",
+              alignItems: "center",
+              height: "100%",
+              padding: "20px",
+              color: "black",
+              fontSize: "20px",
+            }}
+          >
+            {/* 이름 */}
+            <div style={{ textAlign: "end", fontWeight: "bold" }}>이름:</div>
+            <div style={{ textAlign: "start" }}>{profileData.userName}</div>
+
+            {/* 닉네임 */}
+            <div style={{ textAlign: "end", fontWeight: "bold" }}>닉네임:</div>
+            <div style={{ textAlign: "start" }}>{profileData.nickname}</div>
+
+            {/* 생일 */}
+            <div style={{ textAlign: "end", fontWeight: "bold" }}>생일:</div>
+            <div style={{ textAlign: "start" }}>
+              {new Date(profileData.birthday).toLocaleDateString()}
+            </div>
+
+            {/* 나이 */}
+            <div style={{ textAlign: "end", fontWeight: "bold" }}>나이:</div>
+            <div style={{ textAlign: "start" }}>
+              {calculateAge(profileData.birthday)}살
+            </div>
+
+            {/* 친구 수 */}
+            <div style={{ textAlign: "end", fontWeight: "bold" }}>친구들:</div>
+            <div style={{ textAlign: "start" }}>
+              {profileData.followerCount}명
+            </div>
+
+            {/* 그림책 수 */}
+            <div style={{ textAlign: "end", fontWeight: "bold" }}>
+              내가 만든 그림책:
+            </div>
+            <div style={{ textAlign: "start" }}>{profileData.taleCount}권</div>
+
+            {/* 상태
+            <div style={{ textAlign: "end", fontWeight: "bold" }}>상태:</div>
+            <div style={{ textAlign: "start" }}>
+              {profileData.state ? "활성" : "비활성"}
+            </div> */}
+          </div>
+        }
+        bottomSection={null}
+      />
+    </BookDetailLayout>
   );
 };
 
