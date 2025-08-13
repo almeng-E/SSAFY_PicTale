@@ -6,6 +6,7 @@ import { useSelection } from "../../../hooks/useSelection";
 import { useResetStory } from "../../../hooks/useResetStory";
 import { SUBJECTS } from "../../../data";
 import NavArrowButton from "../../../components/atoms/NavArrowButton";
+import { H4Black } from "../../../components/atoms/Typography";
 
 const SelectSubjectPage: React.FC = () => {
   const navigate = useNavigate();
@@ -63,9 +64,9 @@ const SelectSubjectPage: React.FC = () => {
       >
         {/* 설명과 초기화 버튼: 상단 고정 */}
         <div style={{ marginBottom: "2rem" }}>
-          <h3 style={{ margin: "0 0 1rem 0" }}>
+          <H4Black>
             어떤 주제로 그림책을 만들까요?
-          </h3>
+          </H4Black>
 
           {/* 작성중인 스토리가 있을 때만 초기화 버튼 표시 */}
           {(selection.state.currentSelections.subject ||

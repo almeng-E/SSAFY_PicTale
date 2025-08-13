@@ -404,7 +404,7 @@
     -3px  0px 0 #7710A2,
     -3px -1px 0 #7710A2,
     -3px -2px 0 #7710A2;
-  align-items: flex-end;
+  align-items: flex-start;
 }
 
 /* Badge - 글자 외곽선 (4px, #B568D5) */

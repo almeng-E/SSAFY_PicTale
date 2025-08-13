@@ -5,7 +5,7 @@ import CommunityLayout from "../../components/layouts/CommunityLayout";
 import BackgroundLayout from "../../components/layouts/core-layouts/BackgroundLayout";
 import BasicBackground from "../../assets/backgrounds/ui/BasicBackground.png";
 import MyFeedsLayout from "../../components/layouts/MyFeedsLayout";
-import { Label } from "../../components/atoms/Typography";
+import { CaptionCover, Label } from "../../components/atoms/Typography";
 import BtnPreviousIcon from "../../assets/icons/Btn_Previous.svg";
 import BtnNextIcon from "../../assets/icons/Btn_Next.svg";
 import FeedCard from "../../components/atoms/FeedCard";
@@ -55,6 +55,7 @@ const MyFeedsPage: React.FC = () => {
 
   return (
     <MyFeedsLayout
+    pageTitle=<Label>내 그림책 방</Label>
     leftSidebar={
       <button
         onClick={goToPrev}
