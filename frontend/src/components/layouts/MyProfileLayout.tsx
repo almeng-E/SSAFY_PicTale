@@ -1,6 +1,11 @@
 import React from "react";
 import BaseLayout from "./core-layouts/BaseLayout";
-import { BackButton, HomeButton } from "../ui/HeaderButtons";
+import {
+  BackButton,
+  HomeButton,
+  ParentModeButton,
+  ButtonGroup,
+} from "../ui/HeaderButtons";
 import BackgroundLayout from "./core-layouts/BackgroundLayout";
 import MyProfileBackGround from "../../assets/backgrounds/ui/MyProfileBackGround.svg";
 // MyProfile 섹션 전용 Props
@@ -20,7 +25,12 @@ function ProfileLayout({
   leftSidebar,
   rightSidebar,
   footerItems,
-  headerRight = <HomeButton />, // 기본값 설정
+  headerRight = (
+    <ButtonGroup>
+      <ParentModeButton />
+      <HomeButton />
+    </ButtonGroup>
+  ), // 기본값 설정
 }: ProfileLayoutProps) {
   // 뒤로가기 버튼
   const headerLeft = <BackButton />;
