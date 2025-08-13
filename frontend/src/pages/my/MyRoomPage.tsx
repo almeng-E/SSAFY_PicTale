@@ -39,7 +39,7 @@ const MyRoomPage: React.FC = () => {
   };
 
   return (
-    <MyRoomLayout>
+    <MyRoomLayout pageTitle="마이룸">
       <div className={styles.profileBadge}>
         <Link to="/my/profile">
           <img
