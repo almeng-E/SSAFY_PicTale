@@ -10,6 +10,7 @@ import MyRoomIcon from "../../assets/icons/Btn_MyRoom.svg";
 import DeleteIcon from "../../assets/icons/Btn_Delete.svg";
 import EditIcon from "../../assets/icons/Btn_Edit.svg";
 import SaveIcon from "../../assets/icons/Btn_Save.svg";
+import LogoutIcon from "../../assets/icons/Btn_Logout.svg";
 
 import ReportIcon from "../../assets/icons/Btn_Report.svg";
 import NotificationIcon from "../../assets/icons/Btn_Notifications.svg";
@@ -39,6 +40,26 @@ export const BackButton: React.FC = () => {
     />
   );
 };
+
+// 로그아웃 버튼 컴포넌트
+interface LogoutButtonProps {
+  onClick?: () => void;
+}
+
+export const LogoutButton: React.FC<LogoutButtonProps> = ({
+  onClick = () => console.log("로그아웃 버튼 클릭"),
+}) => {
+  return (
+    <HeaderImageButton
+      icon={LogoutIcon}
+      alt="로그아웃"
+      onClick={onClick}
+      variant="default"
+      size={80}
+    />
+  );
+};
+
 // 마이룸/마이홈 버튼 컴포넌트
 interface HomeButtonProps {
   label?: "마이룸" | "마이홈";
