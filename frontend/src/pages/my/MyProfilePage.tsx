@@ -81,8 +81,9 @@ const MyProfilePage: React.FC = () => {
                 src={currentProfileImage}
                 alt="프로필 사진"
                 style={{
+                  aspectRatio: "3/4",
                   width: "60%",
-                  height: "80%",
+                  // height: "80%",
                   objectFit: "cover",
                   borderRadius: "10px",
                   backgroundColor: "#000",

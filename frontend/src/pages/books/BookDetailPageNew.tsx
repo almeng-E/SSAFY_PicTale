@@ -171,8 +171,9 @@ const BookDetailPageNew: React.FC = () => {
                   src={pageContent.leftContent}
                   alt={pageContent.isTitle ? "책 표지" : "스토리 이미지"}
                   style={{
+                    aspectRatio: "3/4",
                     width: "75%",
-                    height: "90%",
+                    // height: "90%",
                     objectFit: "cover",
                     borderRadius: "10px",
                     backgroundColor: "#f0f0f0",
