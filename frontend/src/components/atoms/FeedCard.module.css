@@ -1,8 +1,9 @@
 /* src\components\atoms\FeedCard.module.css */
 
 .FeedCard {
-  width: 100%; /* 부모 그리드 셀의 너비에 꽉 차도록 */
-  height: auto; /* 콘텐츠 높이에 맞게 자동 */
+  width: 100%;
+  min-width: 380px; /* 최소 너비 추가 (원하는 값으로 조정) */
+  height: auto;
   display: flex;
   flex-direction: column;
   background: #fff;
