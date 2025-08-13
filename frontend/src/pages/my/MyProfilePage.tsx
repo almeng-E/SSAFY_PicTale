@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import BookDetailLayout from "../../components/layouts/BookDetailLayout";
+import MyProfileLayout from "../../components/layouts/MyProfileLayout";
 import StoryBookComponent from "../../components/atoms/StoryBookComponent";
 import ActionButton from "../../components/atoms/ActionButton";
 
@@ -50,7 +50,7 @@ const MyProfilePage: React.FC = () => {
   };
 
   return (
-    <BookDetailLayout pageTitle={"나의 방"}>
+    <MyProfileLayout pageTitle={"나의 방"}>
       <StoryBookComponent
         leftPage={
           <div
@@ -148,7 +148,7 @@ const MyProfilePage: React.FC = () => {
         }
         bottomSection={null}
       />
-    </BookDetailLayout>
+    </MyProfileLayout>
   );
 };
 
