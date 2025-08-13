@@ -19,18 +19,18 @@ interface UserInfo {
 
 interface Settings {
   // bgMusic: boolean;
-  soundEffects: boolean;
+  // soundEffects: boolean;
   namePublic: boolean;
 }
 
 // This component must be rendered *inside* ParentModeLayout so useEdit() works.
 const ParentModePageContent: React.FC = () => {
   const { isEditing } = useEdit();
-  const { isBgMusicEnabled, toggleBgMusic } = useAudio();
+  const { isBgMusicEnabled, isSoundEffectsEnabled, toggleBgMusic, toggleSoundEffects } = useAudio();
 
   const [settings, setSettings] = useState<Settings>({
     // bgMusic: true,
-    soundEffects: false,
+    // soundEffects: false,
     namePublic: true,
   });
 
@@ -51,6 +51,10 @@ const ParentModePageContent: React.FC = () => {
 
   const handleBgMusicToggle = () => {
     toggleBgMusic();
+  };
+
+  const handleSoundEffectsToggle = () => {
+    toggleSoundEffects();
   };
 
   const handleLogout = () => {
@@ -122,9 +126,9 @@ const ParentModePageContent: React.FC = () => {
           <div className="toggle-item" style={{ alignItems: "center", display: "flex" }}>
             <H4White className="toggle-label">효과음</H4White>
             <OnOffButton
-              className={`toggle-btn ${settings.soundEffects ? "ON" : "OFF"}`}
-              onClick={() => toggleSetting("soundEffects")}
-              label={settings.soundEffects ? "ON" : "OFF"}
+              className={`toggle-btn ${isSoundEffectsEnabled ? "ON" : "OFF"}`}
+              onClick={handleSoundEffectsToggle}
+              label={isSoundEffectsEnabled ? "ON" : "OFF"}
             />
           </div>
 
