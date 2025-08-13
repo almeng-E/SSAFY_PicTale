@@ -6,6 +6,8 @@ import OnboardingLayout from "../../components/layouts/OnboardingLayout";
 import { LoginIdInput, LoginPasswordInput } from "../../components/atoms/Input";
 import { TitleM } from "../../components/atoms/Typography";
 import LoginButton from "../../components/atoms/LoginButton";
+import Google from "../../assets/icons/Btn_Google.svg";
+import Kakao from "../../assets/icons/Btn_Kakao.svg";
 
 import styles from "../../styles/LoginPage.module.css";
 
@@ -117,11 +119,11 @@ const LoginPage: React.FC = () => {
               <div className={styles.socialLogin}>
                 <span className={styles.socialLoginLabel}>소셜 로그인</span>
                 <div className={styles.socialButtons}>
-                  <button className={styles.socialButton} type="button" aria-label="구글로 로그인">
-                    <img src="/icons/google.png" alt="Google" className={styles.socialIcon} />
+                  <button className={styles.socialButton} type="button">
+                    <img src={Google} alt="구글" className={styles.socialIcon} />
                   </button>
-                  <button className={styles.socialButton} type="button" aria-label="카카오로 로그인">
-                    <img src="/icons/kakao.png" alt="Kakao" className={styles.socialIcon} />
+                  <button className={styles.socialButton} type="button">
+                    <img src={Kakao} alt="카카오" className={styles.socialIcon} />
                   </button>
                 </div>
               </div>
