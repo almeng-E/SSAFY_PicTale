@@ -23,48 +23,34 @@ def _gemini_url(model: Optional[str] = None) -> str:
 async def gemini_image_generate(
     parts: Optional[List[Dict[str, Any]]] = None,
     *,
-    # 하위호환 파라미터들 (호출부에서 넘어와도 에러 안 나게 유지)
     want_text: bool = False,
     temperature: float = 0.6,
-    # 새 파라미터 (Imagen)
     prompt: Optional[str] = None,
     sample_count: int = 1,
     model: Optional[str] = None,
+    aspect_ratio: str = "3:4",  # ← 추가
 ) -> Dict[str, Any]:
-    """
-    하위호환 + 자동 라우팅:
-    - Imagen 3.0: instances/parameters 구조 (prompt 사용)
-    - Gemini generateContent: contents/parts 구조 (parts 사용)
-    기존 호출부가 parts, want_text를 넘겨도 안전합니다.
-    """
     use_imagen = _is_imagen(model)
 
     async with httpx.AsyncClient(timeout=90) as client:
         if use_imagen:
-            # -------- Imagen 경로 --------
-            # prompt 우선, 없으면 parts에서 text만 모아서 하나의 prompt로 합치기
             if not prompt:
-                texts = []
-                for p in (parts or []):
-                    t = p.get("text")
-                    if t:
-                        texts.append(t)
+                texts = [p.get("text") for p in (parts or []) if p.get("text")]
                 prompt = "\n\n".join(texts) if texts else ""
 
             payload = {
                 "instances": [{"prompt": prompt or ""}],
-                "parameters": {"sampleCount": max(1, int(sample_count))},
+                "parameters": {
+                    "sampleCount": max(1, int(sample_count)),
+                    "aspectRatio": aspect_ratio,  # ← 비율 지정
+                },
             }
             r = await client.post(_imagen_url(model), json=payload, headers={"Content-Type": "application/json"})
             if r.status_code != 200:
                 raise RuntimeError(f"Imagen gen failed: {r.status_code} {r.text}")
             return r.json()
         else:
-            # -------- Gemini 경로 --------
-            _parts = parts
-            if _parts is None:
-                # prompt로 들어왔으면 parts로 변환
-                _parts = [{"text": prompt}] if prompt else [{"text": ""}]
+            _parts = parts or ([{"text": prompt}] if prompt else [{"text": ""}])
             payload = {
                 "contents": [{"parts": _parts}],
                 "generationConfig": {
@@ -76,6 +62,7 @@ async def gemini_image_generate(
             if r.status_code != 200:
                 raise RuntimeError(f"Gemini gen failed: {r.status_code} {r.text}")
             return r.json()
+
 
 def gemini_image_extract_images(data: Dict[str, Any]) -> List[str]:
     """
