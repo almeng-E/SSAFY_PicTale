@@ -8,14 +8,17 @@ import "../../styles/Paginate.css";
 import ReactPaginate from "react-paginate";
 import styles from "../../styles/FeedsPage.module.css";
 
-import { MyFeedsProvider, useMyFeedsContext } from "../../contexts/MyFeedsContext";
+import {
+  MyFeedsProvider,
+  useMyFeedsContext,
+} from "../../contexts/MyFeedsContext";
 
 function MyFeedsInner() {
   const {
     tales,
     totalElements,
     totalPages,
-    page,   // 1-based
+    page, // 1-based
     size,
     loading,
     error,
@@ -27,7 +30,7 @@ function MyFeedsInner() {
   const [topicFilterOpen, setTopicFilterOpen] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
 
-  const PAGE_COUNT =totalPages; // response로 받아서 제공
+  const PAGE_COUNT = totalPages; // response로 받아서 제공
 
   const handlePageClick = (selectedItem: { selected: number }) => {
     setPage(selectedItem.selected + 1);
@@ -70,7 +73,11 @@ function MyFeedsInner() {
             opacity: currentPage === 0 ? 0.3 : 1,
           }}
         >
-          <img src={BtnPreviousIcon} alt="이전" style={{ width: "48px", height: "48px" }} />
+          <img
+            src={BtnPreviousIcon}
+            alt="이전"
+            style={{ width: "48px", height: "48px" }}
+          />
         </button>
       }
       rightSidebar={
@@ -86,7 +93,11 @@ function MyFeedsInner() {
             opacity: currentPage === PAGE_COUNT - 1 ? 0.3 : 1,
           }}
         >
-          <img src={BtnNextIcon} alt="다음" style={{ width: "48px", height: "48px" }} />
+          <img
+            src={BtnNextIcon}
+            alt="다음"
+            style={{ width: "48px", height: "48px" }}
+          />
         </button>
       }
       footerItems={[
@@ -116,7 +127,7 @@ function MyFeedsInner() {
           {tales.map((tale) => (
             <Link
               key={tale.taleId}
-              to={`/book/${tale.taleId}?from=myfeeds`}
+              to={`/book/${tale.taleId}`}
               state={{ from: "myfeeds" }}
               style={{ textDecoration: "none", color: "inherit" }}
             >
