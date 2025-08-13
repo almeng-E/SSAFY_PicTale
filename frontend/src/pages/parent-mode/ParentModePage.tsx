@@ -7,6 +7,7 @@ import styles from "../../styles/ParentModePage.module.css";
 import { BirthdateSelect, NameInput, NicknameInput } from "../../components/atoms/Input";
 import RoundedPurpleButton from "../../components/atoms/RoundedPurpleButton";
 import { useEdit } from "../../contexts/EditContext";
+import { useAudio } from "../../contexts/AudioContext";
 
 interface UserInfo {
   name: string;
@@ -17,7 +18,7 @@ interface UserInfo {
 }
 
 interface Settings {
-  bgMusic: boolean;
+  // bgMusic: boolean;
   soundEffects: boolean;
   namePublic: boolean;
 }
@@ -25,9 +26,10 @@ interface Settings {
 // This component must be rendered *inside* ParentModeLayout so useEdit() works.
 const ParentModePageContent: React.FC = () => {
   const { isEditing } = useEdit();
+  const { isBgMusicEnabled, toggleBgMusic } = useAudio();
 
   const [settings, setSettings] = useState<Settings>({
-    bgMusic: true,
+    // bgMusic: true,
     soundEffects: false,
     namePublic: true,
   });
@@ -45,6 +47,10 @@ const ParentModePageContent: React.FC = () => {
 
   const toggleSetting = (key: keyof Settings) => {
     setSettings((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const handleBgMusicToggle = () => {
+    toggleBgMusic();
   };
 
   const handleLogout = () => {
@@ -107,9 +113,9 @@ const ParentModePageContent: React.FC = () => {
           <div className="toggle-item" style={{ alignItems: "center", display: "flex" }}>
             <H4White className="toggle-label">배경음악</H4White>
             <OnOffButton
-              className={`toggle-btn ${settings.bgMusic ? "ON" : "OFF"}`}
-              onClick={() => toggleSetting("bgMusic")}
-              label={settings.bgMusic ? "ON" : "OFF"}
+              className={`toggle-btn ${isBgMusicEnabled ? "ON" : "OFF"}`}
+              onClick={handleBgMusicToggle}
+              label={isBgMusicEnabled ? "ON" : "OFF"}
             />
           </div>
 
