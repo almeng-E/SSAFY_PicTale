@@ -105,7 +105,7 @@ public interface TaleRepository extends JpaRepository<Tale, Long> {
         SELECT new com.pictale.tale.dto.response.TaleListResponseDto(
             t.taleId, t.taleTitle,
             COALESCE(t.customCover, t.taleCover),
-            t.publish, t.taleSummary, t.taleDate, 
+            t.publish, t.taleSummary, t.taleDate,
             s.subjectName, u.nickname
         )
         FROM Tale t
