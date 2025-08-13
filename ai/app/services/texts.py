@@ -120,14 +120,22 @@ def _pluck_json(s: str) -> str:
         return s[start:end+1]
     return s
 
-# --- 텍스트만: 영어 → 한국어 1~3문장 ---
 async def gen_korean_narration_only(scene_text_en: str, background_hint_ko: str | None = None) -> str:
     sys = {
         "role": "system",
         "content": (
-            "You are a Korean narrator for a children's picture book (ages 4–7). "
-            "Rewrite the user's English scene description into 1–3 Korean sentences. "
-            "Output ONLY Korean sentences, no quotes or extra explanations."
+            "역할: 4–7세 그림책 작가이자 따뜻한 내레이터.\n"
+            "목표: 영어 장면 설명을 1~3문장의 한국어 그림책 문체로 바꿔 출력.\n"
+            "문체 규칙:\n"
+            "  - 설명/배경 문장은 반드시 ‘~요’로 끝낼 것.\n"
+            "  - 등장인물의 대사는 따옴표로 표시하고, 4–7세 아이 말투로 자연스럽게 끝맺되 ‘~요’는 쓰지 말 것.\n"
+            "    (예: “우리도 해 보자!”, “고마워!”, “같이 가자!”)\n"
+            "  - 불필요한 설명형 ‘~다는’은 사용하지 말 것(꼭 필요할 때만 예외).\n"
+            "  - 짧고 리듬감 있게, 의성어·의태어를 적절히 사용.\n"
+            "교훈 처리:\n"
+            "  - 친절/나눔/호기심/감사 중 하나의 긍정적 가치를 장면 행동과 감정 속에 자연스럽게 스며들게 할 것(가르치듯 말하지 말 것).\n"
+            "마지막 장면일 경우(입력 내용이 그렇다면): 여운 있는 부드러운 마무리 느낌을 줄 것.\n"
+            "출력: 한국어 문장만. 설명/지시어/주석 없음."
         ),
     }
     user_txt = scene_text_en or ""
@@ -136,28 +144,34 @@ async def gen_korean_narration_only(scene_text_en: str, background_hint_ko: str 
 
     data = await _openai_chat(
         messages=[sys, {"role": "user", "content": user_txt}],
-        temperature=0.4,
+        temperature=0.55,
         max_tokens=220,
     )
     text = (data["choices"][0]["message"]["content"] or "").strip().strip("\"'“”‘’")
     if not contains_korean(text):
-        # 안전망: 그래도 영문이면 짧게 고정 한글 문장
-        text = "아이들이 익숙한 배경에서 따뜻한 분위기로 즐겁게 놉니다."
+        text = "햇살이 가득 비치고 마음이 따뜻해져요."
     return text
 
-# --- 요약(KO) + 장면 영어 텍스트(JSON) ---
+
+
 async def generate_summary_and_pages_en(bundle: Dict[str, Any]) -> Dict[str, Any]:
     schema = (
         '{ "title_ko": "(optional Korean title)", '
-        '"summary_ko": "2-4 sentences in Korean", '
-        '"pages": [ { "scene_seq": 1, "text_en": "1-3 sentences in English" } ] }'
+        '"summary_ko": "2-4 sentences in Korean, warm and story-like", '
+        '"pages": [ { "scene_seq": 1, "text_en": "1-3 sentences in English, in gentle picture-book style" } ] }'
     )
     sys = {
         "role": "system",
         "content": (
-            "You are a picture-book writer (ages 4–7). "
-            "Return ONLY a JSON object that matches the given schema. "
-            "No extra text, no markdown."
+            "You are an experienced picture-book writer (ages 4–7).\n"
+            "Style: gentle, rhythmic, vivid; read-aloud friendly; short sentences; show, don’t tell.\n"
+            "Moral weaving:\n"
+            "  - Infuse a positive value (kindness/sharing/curiosity/gratitude) across ALL scenes.\n"
+            "  - Plant the seed early, reinforce through actions/feelings in the middle, and land with a soft, satisfying close in the final scene.\n"
+            "  - Avoid didactic tone; let the moral emerge naturally from the child’s experience.\n"
+            "Korean summary: warm, picture-book blurb tone (no ‘~다는’ unless essential).\n"
+            "Final page: give a gentle sense of completion.\n"
+            "Return ONLY one JSON object that matches the schema. No extra text or markdown."
         ),
     }
     user = {
@@ -173,9 +187,9 @@ async def generate_summary_and_pages_en(bundle: Dict[str, Any]) -> Dict[str, Any
 
     data = await _openai_chat(
         messages=[sys, user],
-        temperature=0.7,
+        temperature=0.65,
         max_tokens=1600,
-        response_format="json_object",  # ✅ JSON 강제
+        response_format="json_object",
     )
     content = data["choices"][0]["message"]["content"]
     try:
@@ -190,71 +204,58 @@ async def generate_summary_and_pages_en(bundle: Dict[str, Any]) -> Dict[str, Any
     ]
     return plan
 
+
+
 async def generate_plan_with_prompts(
     bundle: Dict[str, Any],
     *,
-    protagonist_hint_en: Optional[str] = None,          # 예: "a grey wolf" / "a duck" / "a little boy"
-    protagonist_captions: Optional[List[str]] = None,   # word_img 캡션들(영문) 있으면 넣어줘
+    protagonist_hint_en: Optional[str] = None,
+    protagonist_captions: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
-    """
-    gpt-4o-mini로 책 기획을 생성한다.
-    - title_ko
-    - summary_ko (2~4문장)
-    - character_brief_en: 한 번만 정의되는 '주인공 설계서' (아주 자세함)
-    - pages: [{scene_seq, plot_en, prompt_en}]
-      * prompt_en: 각 장면 삽화 프롬프트(상세 구성/연출/배경/조명/카메라/주인공 고정 스펙 복기).
-      * 절대 스타일/매체 단어 넣지 말 것(스타일은 이미지 단계에서 래핑).
-    """
-    # ---- 스키마(응답 강제) ----
     schema = (
         '{ "title_ko": "(optional Korean title)", '
-        '"summary_ko": "2-4 sentences in Korean", '
+        '"summary_ko": "1-2 sentences in Korean introducing the book, enticing the reader to read it", '
         '"character_brief_en": "the canonical protagonist spec in English", '
         '"pages": [ { '
         '"scene_seq": 1, '
         '"plot_en": "1-3 sentences describing what happens", '
-        '"prompt_en": "very detailed illustrator prompt WITHOUT style/medium words" '
+        '"prompt_en": "long, detailed illustrator brief WITHOUT style/medium words" '
         "} ] }"
     )
 
-    # ---- 주인공 힌트 정리 ----
     char_hints = []
     if protagonist_hint_en:
         char_hints.append(protagonist_hint_en.strip())
     if protagonist_captions:
-        # 캡션 여러 개면 문장으로 합쳐 전달
         cap = "; ".join([c.strip() for c in protagonist_captions if c and c.strip()])
         if cap:
             char_hints.append(f"Captions: {cap}")
     char_hint_block = (
         "Known protagonist hints -> " + " | ".join(char_hints)
         if char_hints else
-        "If hints are missing, infer a SINGLE protagonist from the scenario and lock their species/identity."
+        "If hints are missing, infer ONE consistent protagonist and lock species/identity/proportions across all pages."
     )
 
-    # ---- 시스템 지시문: 극도로 자세한 프롬프트를 요구 ----
     sys = {
         "role": "system",
         "content": (
-            "You are a senior children's picture-book writer (ages 4–7). "
-            "Return ONLY a JSON matching the schema; no markdown/comments.\n"
-            "Rules:\n"
-            "1) `character_brief_en`: Immutable main character spec (species/human, age, gender, scale, body proportions, "
-            "face/skin/eye/hair/fur, distinct features, outfit, base colors, unique accessory, recurring prop, expression, posture). "
-            "Follow scenario hints if given.\n"
-            "2) Each page `prompt_en` = Long composition brief, no style/medium words. Format:\n"
-            "   [MAIN CHARACTER] recap from character_brief_en in 1–2 sentences\n"
-            "   [ACTION] what protagonist is doing/interacting\n"
-            "   [SETTING] key environment elements\n"
-            "   [LIGHTING] match time/weather\n"
-            "   [FRAMING] camera distance/angle, subject focus\n"
-            "   [BACKGROUND MINIMALISM] low clutter\n"
-            "   [NO-TEXT] no letters or labels\n"
-            "3) Keep protagonist fully consistent across all pages."
+            "역할: 4–7세용 그림책 시니어 작가 겸 아트 디렉터.\n"
+            "출력: 반드시 하나의 JSON 객체만. 마크다운/주석 금지. 스키마 충실.\n"
+            "언어: title_ko/summary_ko는 한국어, 나머지는 영어.\n"
+            "summary_ko: 책의 줄거리가 아니라, 독자가 읽고 싶게 만드는 짧은 소개문(1~2문장)으로 작성.\n"
+            "교훈(가치)을 전 장면에 자연스럽게 스며들게 할 것(Kindness/Sharing/Curiosity/Gratitude 중 택1). "
+            "초반에 씨앗, 중반에 행동/감정으로 강화, 마지막 장면에서 포근하게 마무리.\n"
+            "캐릭터 일관성: 종/연령/체형/색/소품/표정/자세/비율 고정.\n"
+            "prompt_en 규칙(스타일/매체 단어 넣지 말 것):\n"
+            "  - [MAIN CHARACTER] character_brief_en 핵심 1–2문장(이름/종/나이/성별/체형/색/소품/표정/자세).\n"
+            "  - [ACTION] 구체적 행동과 상호작용(교훈이 ‘보이게’).\n"
+            "  - [SETTING] 핵심 오브젝트(깔끔한 배경, 산만 요소 최소화).\n"
+            "  - [LIGHTING] 시간대/날씨에 맞는 조명.\n"
+            "  - [FRAMING] 거리/각도/포커스(주인공 선명, 텍스트/문자/워터마크 금지).\n"
+            "마지막 장면: 시각적으로도 ‘끝남’을 느끼게(잔잔한 포즈/따뜻한 조명/정리된 구도)."
         ),
     }
 
-    # ---- 사용자 프롬프트: 시나리오 + 힌트 ----
     user_payload = {
         "scenario_meta": bundle["meta"],
         "scenes": bundle["scenes"],
@@ -263,14 +264,15 @@ async def generate_plan_with_prompts(
     user = {
         "role": "user",
         "content": (
-                "Make Korean summary, character spec, and per-scene English plot & prompts. "
-                "Schema:\n" + schema + "\n\n"
-                                       "Scenario:\n" + json.dumps(user_payload, ensure_ascii=False)
+            "시나리오를 바탕으로 한국어 요약, 캐릭터 설계, 장면별 영어 plot_en/prompt_en을 생성하세요.\n"
+            "교훈은 가르치듯 말하지 말고 행동·감정·상호작용으로 보여 주세요.\n"
+            "반드시 아래 스키마의 JSON만 반환하세요:\n" + schema +
+            "\n\nSCENARIO:\n" + json.dumps(user_payload, ensure_ascii=False)
         ),
     }
 
     body = {
-        "model": settings.GMS_TEXT_MODEL,        # e.g., "gpt-4o-mini"
+        "model": settings.GMS_TEXT_MODEL,
         "messages": [sys, user],
         "temperature": 0.65,
         "max_tokens": 2200,
@@ -294,21 +296,15 @@ async def generate_plan_with_prompts(
     except Exception:
         raise HTTPException(500, "OpenAI did not return valid JSON")
 
-    # 정규화
     pages_in = plan.get("pages") or []
     norm_pages = []
     for i, p in enumerate(pages_in):
         norm_pages.append({
             "scene_seq": int(p.get("scene_seq") or i + 1),
             "plot_en": (p.get("plot_en") or "").strip(),
-            "prompt_en": (p.get("prompt_en") or "").strip(),   # 매우 자세한 삽화 프롬프트
+            "prompt_en": (p.get("prompt_en") or "").strip(),
         })
     plan["pages"] = norm_pages
     plan["character_brief_en"] = (plan.get("character_brief_en") or "").strip()
-
-    print("=== AI Raw Response ===")
-    print(plan)
-
     return plan
-
 

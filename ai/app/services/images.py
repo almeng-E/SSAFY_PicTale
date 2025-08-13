@@ -8,6 +8,8 @@ from fastapi import HTTPException
 
 from ..clients.gemini import gemini_generate, gemini_extract_images
 from ..utils.files import save_image_bytes
+from ..clients.gemini_image import gemini_image_generate, gemini_image_extract_images
+
 
 # -------------------------------------------------
 # Style presets
@@ -74,48 +76,22 @@ async def gen_illustration_image_only(
     scene_text_en: Optional[str],
     style_key: Optional[str],
     out_path: str,
-    background_part: Optional[dict] = None,
-    prompt_en_override: Optional[str] = None,   # 텍스트 모델이 만든 장면용 프롬프트가 있으면 사용
-    character_brief_en: Optional[str] = None,   # 주인공 일관성 브리프(필수 권장)
+    prompt_en_override: Optional[str] = None,
+    character_brief_en: Optional[str] = None,
 ) -> bool:
-    """
-    한 장면 삽화를 생성해 파일로 저장.
-    - 성공: True, 실패: False (예외 던지지 않음)
-    """
     core = (prompt_en_override or scene_text_en or "").strip()
     if not core:
         print("[IMG][ERROR] Empty scene description/prompt.")
         return False
-
     prompt = to_illustration_prompt(core, character_brief_en, style_key)
-
-    task_suffix = (
-        "Use the provided image (if any) only as a background/style reference: "
-        "match its palette, lighting and simple layout. "
-        "Keep the protagonist consistent with the description above."
-    )
-
-    parts: list[dict] = []
-    if background_part:
-        parts.append(background_part)
-    else:
-        print("[IMG][WARN] No background image provided for this page.")
-
-    parts.append({"text": f"{prompt}\n\n{task_suffix}"})
-
+    parts = [{"text": prompt}]
     try:
-        data = await gemini_generate(parts=parts, modalities=["IMAGE"], temperature=0.6)
-        images = gemini_extract_images(data)
-        if not images:
-            print("[IMG][WARN] Gemini returned no images.")
-            return False
-
-        _, b64 = images[0]
-        save_image_bytes(base64.b64decode(b64), out_path)
+        data = await gemini_image_generate(parts, want_text=False, temperature=0.6)
+        imgs = gemini_image_extract_images(data)
+        if not imgs: print("[IMG][WARN] Gemini returned no images."); return False
+        save_image_bytes(base64.b64decode(imgs[0]), out_path)
         return True
-
     except Exception as e:
-        # 폴백(Imagen 3 등) 사용하지 않고 실패로만 처리
         print(f"[IMG][ERROR] Gemini request failed: {e}")
         return False
 
@@ -129,41 +105,22 @@ async def gen_cover_image_only(
     first_scene_text_en: Optional[str],
     style_key: Optional[str],
     out_path: str,
-    background_part: Optional[dict] = None,
+    background_part: Optional[dict] = None,    # ← 무시(배경 안 보냄)
     character_brief_en: Optional[str] = None,
 ) -> bool:
-    """
-    표지 이미지를 생성해 파일로 저장.
-    - 성공: True, 실패: False (예외 던지지 않음)
-    """
     base_scene = first_scene_text_en or "A welcoming scene for a children's picture book cover."
     prompt = to_illustration_prompt(base_scene, character_brief_en, style_key)
-
     cover_directives = (
         "FRONT COVER illustration. Centered iconic composition, strong silhouette, generous negative space. "
-        "Cohesive with interior pages, soft warm palette. "
-        "Do NOT include any text, letters, title, logos, or watermarks."
+        "Cohesive with interior pages, soft warm palette. Do NOT include any text, letters, title, logos, or watermarks."
     )
-
-    parts: list[dict] = []
-    # if background_part:
-    #     parts.append(background_part)
-    # else:
-    #     print("[COVER][WARN] No background image for cover.")
-
-    parts.append({"text": f"{prompt}\n\n{cover_directives}"})
-
+    parts = [{"text": f"{prompt}\n\n{cover_directives}"}]
     try:
-        data = await gemini_generate(parts=parts, modalities=["IMAGE"], temperature=0.6)
-        images = gemini_extract_images(data)
-        if not images:
-            print("[COVER][WARN] Gemini returned no images for cover.")
-            return False
-
-        _, b64 = images[0]
-        save_image_bytes(base64.b64decode(b64), out_path)
+        data = await gemini_image_generate(parts, want_text=False, temperature=0.6)
+        imgs = gemini_image_extract_images(data)
+        if not imgs: print("[COVER][WARN] Gemini returned no images for cover."); return False
+        save_image_bytes(base64.b64decode(imgs[0]), out_path)
         return True
-
     except Exception as e:
         print(f"[COVER][ERROR] Gemini request failed: {e}")
         return False

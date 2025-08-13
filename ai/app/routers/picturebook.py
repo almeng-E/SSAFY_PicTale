@@ -1,13 +1,10 @@
 # app/routers/picturebook.py
 from __future__ import annotations
 from ..repositories.tales import (
-    fetch_scenario_bundle,
-    insert_tale_and_pages,
-    fetch_protagonist_words_for_scenario,     # ← 추가
-    fetch_captions_for_protagonist_words,     # ← 추가
+    fetch_protagonist_words_for_scenario,
+    fetch_captions_for_protagonist_words,
 )
-from ..services.characters import make_protagonist_hint_en  # ← 추가
-from ..services.texts import generate_plan_with_prompts     # ← 이미 사용 중이라면 OK
+from ..services.characters import make_protagonist_hint_en
 
 import os
 import uuid
@@ -22,7 +19,6 @@ from ..utils.files import ensure_dir
 from ..repositories.tales import fetch_scenario_bundle, insert_tale_and_pages
 from ..services.texts import generate_plan_with_prompts
 from ..services.texts import (
-    generate_summary_and_pages_en,
     gen_korean_narration_only,
 )
 from ..services.images import (
@@ -33,9 +29,7 @@ from ..services.backgrounds import load_background_part
 
 router = APIRouter()
 
-# 병렬 생성 동시성(필요시 조절)
 PAGE_CONCURRENCY = 4
-
 
 @router.post("/scenarios/{scenario_id}/generate-picturebook")
 async def generate_picturebook(
@@ -54,7 +48,6 @@ async def generate_picturebook(
     }
     subject_id = int(bundle["meta"]["subject_id"])
     user_id = int(bundle["meta"]["user_id"])
-    scenario_name = bundle["meta"].get("scenario_name")
 
     # 주인공 후보(빈도순) 뽑기
     cand_words = fetch_protagonist_words_for_scenario(db, scenario_id)
@@ -91,7 +84,6 @@ async def generate_picturebook(
     if pages_plan:
         first_seq = int(pages_plan[0].get("scene_seq") or 1)
         first_meta = scene_meta.get(first_seq)
-        cover_bg_part = None
         if first_meta:
             cover_bg_part, _ = load_background_part(
                 first_meta["place"], first_meta["timezone"]
@@ -107,8 +99,10 @@ async def generate_picturebook(
         first_page = pages_plan[0]
         cover_hint = (
             first_page.get("image_prompt_en")
+            or first_page.get("prompt_en")
             or first_page.get("scene_plot_en")
             or first_page.get("text_en")
+            or first_page.get("plot_en")
             or ""
         )
 
@@ -118,7 +112,6 @@ async def generate_picturebook(
             first_scene_text_en=cover_hint,
             style_key=style,
             out_path=cover_path,
-            background_part=cover_bg_part,
             character_brief_en=character_brief_en,
         )
     else:
@@ -129,7 +122,6 @@ async def generate_picturebook(
             first_scene_text_en=None,
             style_key=style,
             out_path=cover_path,
-            background_part=None,
             character_brief_en=character_brief_en,
         )
 
@@ -144,11 +136,13 @@ async def generate_picturebook(
             # 텍스트 모델 산출물 폴백 순서
             scene_plot_en = (
                 page_item.get("scene_plot_en")
+                or page_item.get("plot_en")
                 or page_item.get("text_en")
                 or ""
             )
             image_prompt_en = (
                 page_item.get("image_prompt_en")
+                or page_item.get("prompt_en")
                 or scene_plot_en
             )
 
@@ -181,7 +175,6 @@ async def generate_picturebook(
                 scene_text_en=scene_plot_en,
                 style_key=style,
                 out_path=page_path,
-                background_part=bg_part,
                 prompt_en_override=image_prompt_en,   # ← 텍스트모델 프롬프트가 있으면 사용
                 character_brief_en=character_brief_en,  # ← 주인공 일관성 유지
             )
