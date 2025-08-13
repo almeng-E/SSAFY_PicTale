@@ -1,6 +1,6 @@
 // src/routes/BookRoutes.tsx
 import { Routes, Route } from "react-router-dom";
-import BookDetailPage from "../pages/my/BookDetailPage";
+import BookDetailPage from "../pages/my/BookDetailPageNew.tsx";
 
 export default function BookRoutes() {
   return (

@@ -1,6 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
+
 import { useNavigate } from "react-router-dom";
 import HeaderImageButton from "../atoms/HeaderImageButton";
+import ReportModal from "../modals/ReportModal";
 
 // 아이콘 import (기존 경로 참조)
 import BackIcon from "../../assets/icons/Btn_Back.svg";
@@ -8,6 +10,14 @@ import MyRoomIcon from "../../assets/icons/Btn_MyRoom.svg";
 import DeleteIcon from "../../assets/icons/Btn_Delete.svg";
 import EditIcon from "../../assets/icons/Btn_Edit.svg";
 import SaveIcon from "../../assets/icons/Btn_Save.svg";
+
+import ReportIcon from "../../assets/icons/Btn_Report.svg";
+import NotificationIcon from "../../assets/icons/Btn_Notifications.svg";
+import ParentModeIcon from "../../assets/icons/Btn_ParentMode.svg";
+
+// modal
+import NewsModal from "../../components/modals/NewsModal"; // 새로 추가
+import ParentVerificationModal from "../modals/ParentVerificationModal";
 
 // 뒤로가기 버튼 컴포넌트
 export const BackButton: React.FC = () => {
@@ -27,7 +37,6 @@ export const BackButton: React.FC = () => {
     />
   );
 };
-
 // 마이룸/마이홈 버튼 컴포넌트
 interface HomeButtonProps {
   label?: "마이룸" | "마이홈";
@@ -55,12 +64,83 @@ export const HomeButton: React.FC<HomeButtonProps> = ({
   );
 };
 
+interface NotificationProps {
+  label?: string;
+}
+
+export const NotificationsButton: React.FC<NotificationProps> = ({
+  label = "소식함",
+}) => {
+  const [newsModalOpen, setNewsModalOpen] = useState(false);
+
+  const handleNotification = () => {
+    setNewsModalOpen(true);
+  };
+
+  return (
+    <>
+      <HeaderImageButton
+        icon={NotificationIcon}
+        alt={label}
+        onClick={handleNotification}
+        variant="home"
+        size={80}
+      />
+      {newsModalOpen && (
+        <NewsModal
+          isOpen={newsModalOpen}
+          onClose={() => setNewsModalOpen(false)}
+        />
+      )}
+    </>
+  );
+};
+
+// 보호자 모드 버튼 컴포넌트
+export const ParentModeButton: React.FC = () => {
+  const [isParentModalOpen, setIsParentModalOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const handleParentModeClick = () => {
+    setIsParentModalOpen(true);
+  };
+
+  const handleModalClose = () => {
+    setIsParentModalOpen(false);
+  };
+
+  const handleParentVerificationSuccess = () => {
+    setIsParentModalOpen(false);
+    navigate("/parent-mode");
+  };
+
+  return (
+    <>
+      <HeaderImageButton
+        icon={ParentModeIcon}
+        alt="보호자 모드"
+        onClick={handleParentModeClick}
+        variant="default"
+        size={80}
+      />
+      <ParentVerificationModal
+        isOpen={isParentModalOpen}
+        onClose={handleModalClose}
+        onSuccess={handleParentVerificationSuccess}
+      />
+    </>
+  );
+};
+
 interface EditButtonProps {
   isEditing: boolean;
   onToggle: () => void;
 }
 
-export const EditButton: React.FC<EditButtonProps> = ({ isEditing, onToggle }) => {
+export const EditButton: React.FC<EditButtonProps> = ({
+  isEditing,
+  onToggle,
+}) => {
   return (
     <HeaderImageButton
       icon={isEditing ? SaveIcon : EditIcon}
@@ -69,6 +149,40 @@ export const EditButton: React.FC<EditButtonProps> = ({ isEditing, onToggle }) =
       variant="home"
       size={80}
     />
+  );
+};
+
+// 신고하기 버튼 컴포넌트
+interface ReportButtonProps {
+  taleId: string; // 신고할 동화의 ID
+}
+
+export const ReportButton: React.FC<ReportButtonProps> = ({ taleId }) => {
+  const [isReportModalOpen, setIsReportModalOpen] = useState(false);
+
+  const handleReportClick = () => {
+    setIsReportModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsReportModalOpen(false);
+  };
+
+  return (
+    <>
+      <HeaderImageButton
+        icon={ReportIcon}
+        alt="신고하기"
+        onClick={handleReportClick}
+        variant="default"
+        size={80}
+      />
+      <ReportModal
+        isOpen={isReportModalOpen}
+        onClose={handleCloseModal}
+        taleId={taleId}
+      />
+    </>
   );
 };
 

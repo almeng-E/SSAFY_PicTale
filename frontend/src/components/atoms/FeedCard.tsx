@@ -26,7 +26,8 @@ const FeedCard: React.FC<FeedCardProps> = ({ imageUrl, title, date, author, book
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") handleClick(); }}
       style={{ cursor: "pointer" }}
     >
-      <img src={imageUrl} alt={title} className={styles.FeedCardImage} style={{ width: "100%", height: 180, objectFit: "cover" }} />
+      <img src={imageUrl} alt={title} className={styles.FeedCardImage} 
+      style={{ width: "100%", height: "25vh", objectFit: "cover" }} />
       <div className={styles.FeedCardInfo}>
         <div className={styles.FeedCardTitle}>{title}</div>
         <div className={styles.FeedCardMeta}>

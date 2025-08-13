@@ -1,39 +1,32 @@
+// vite.config.ts
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import svgr from "vite-plugin-svgr";
-import { fileURLToPath, URL } from "node:url";
 
+// 개발 중 CORS를 피하기 위해 프록시 사용
 export default defineConfig({
-  plugins: [
-    react(),
-    svgr({
-      svgrOptions: {
-        icon: true,
-        exportType: "named",
-      },
-    }),
-  ],
-  resolve: {
-    alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url)),
-    },
-  },
+  plugins: [react()],
   server: {
     proxy: {
       "/api/v1": {
         target: "http://13.124.10.155:8082",
         changeOrigin: true,
         secure: false,
-        configure: (proxy) => {
+        xfwd: true,
+        // 백엔드가 Origin 헤더를 보고 403을 내리는 경우가 있어 프록시에서 제거
+        configure: (proxy /*: import('http-proxy').Server*/) => {
           proxy.on("proxyReq", (proxyReq) => {
-            // ❌ 잘못 넣었던 요청측 CORS 헤더 제거
-            proxyReq.removeHeader("Access-Control-Allow-Origin");
-            proxyReq.removeHeader("Access-Control-Allow-Methods");
-            proxyReq.removeHeader("Access-Control-Allow-Headers");
-
-            // ✅ 가장 중요: Origin 헤더 제거(또는 타깃으로 교체)
-            proxyReq.removeHeader("origin");
-            // 또는 proxyReq.setHeader("origin", "http://13.124.10.155:8082");
+            try {
+              // Node.js ClientRequest에는 removeHeader가 있습니다.
+              // 없으면 setHeader("", "")로도 우회 가능
+              // @ts-ignore
+              proxyReq.removeHeader?.("origin");
+              // @ts-ignore
+              proxyReq.removeHeader?.("referer");
+            } catch {
+              // 일부 런타임에서 removeHeader가 없다면 빈 값으로 덮어쓰기
+              proxyReq.setHeader("origin", "");
+              proxyReq.setHeader("referer", "");
+            }
           });
         },
       },

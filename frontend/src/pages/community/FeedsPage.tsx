@@ -65,16 +65,23 @@ const FeedsPage: React.FC = () => {
       .then((data) => {
         setCards(data.tales || []);
         if (data.totalPages) setPageCount(data.totalPages);
-        else setPageCount(Math.ceil((data.totalCount || (data.tales?.length ?? 0)) / PAGE_SIZE));
+        else
+          setPageCount(
+            Math.ceil(
+              (data.totalCount || (data.tales?.length ?? 0)) / PAGE_SIZE
+            )
+          );
       })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
     // eslint-disable-next-line
   }, [sortTab, selectedTopic, currentPage]);
 
-  const handlePageClick = (event: { selected: number }) => setCurrentPage(event.selected);
+  const handlePageClick = (event: { selected: number }) =>
+    setCurrentPage(event.selected);
   const goToPrev = () => setCurrentPage((prev) => Math.max(prev - 1, 0));
-  const goToNext = () => setCurrentPage((prev) => Math.min(prev + 1, pageCount - 1));
+  const goToNext = () =>
+    setCurrentPage((prev) => Math.min(prev + 1, pageCount - 1));
 
   return (
     <BackgroundLayout backgroundImage={BasicBackground}>
@@ -93,7 +100,11 @@ const FeedsPage: React.FC = () => {
               opacity: currentPage === 0 ? 0.3 : 1,
             }}
           >
-            <img src={BtnPreviousIcon} alt="이전" style={{ width: 80, height: 80 }} />
+            <img
+              src={BtnPreviousIcon}
+              alt="이전"
+              style={{ width: 80, height: 80 }}
+            />
           </button>
         }
         rightSidebar={
@@ -109,7 +120,11 @@ const FeedsPage: React.FC = () => {
               opacity: currentPage === pageCount - 1 ? 0.3 : 1,
             }}
           >
-            <img src={BtnNextIcon} alt="다음" style={{ width: 80, height: 80 }} />
+            <img
+              src={BtnNextIcon}
+              alt="다음"
+              style={{ width: 80, height: 80 }}
+            />
           </button>
         }
         footerItems={[
@@ -144,7 +159,9 @@ const FeedsPage: React.FC = () => {
                   setSortTab(tab.value);
                   setCurrentPage(0);
                 }}
-                className={`${styles.tabBtn} ${sortTab === tab.value ? styles.selected : ""}`}
+                className={`${styles.tabBtn} ${
+                  sortTab === tab.value ? styles.selected : ""
+                }`}
               >
                 {tab.label}
               </button>
@@ -152,11 +169,21 @@ const FeedsPage: React.FC = () => {
           </div>
 
           <div style={{ position: "relative" }}>
-            <button onClick={() => setTopicFilterOpen((o) => !o)} className={styles.topicToggleBtn}>
+            <button
+              onClick={() => setTopicFilterOpen((o) => !o)}
+              className={styles.topicToggleBtn}
+            >
               <span className={styles.topicLabel}>
-                {selectedTopic ? topics.find((t) => t.id === selectedTopic)?.label : "전체"}
+                {selectedTopic
+                  ? topics.find((t) => t.id === selectedTopic)?.label
+                  : "전체"}
               </span>
-              <svg width="27" height="19" viewBox="0 0 27 19" style={{ marginLeft: 8, transform: "rotate(90deg)" }}>
+              <svg
+                width="27"
+                height="19"
+                viewBox="0 0 27 19"
+                style={{ marginLeft: 8, transform: "rotate(90deg)" }}
+              >
                 <polygon points="0,0 27,0 13.5,19" fill="rgba(0,0,0,0.5)" />
               </svg>
             </button>
@@ -168,7 +195,9 @@ const FeedsPage: React.FC = () => {
                     setTopicFilterOpen(false);
                     setCurrentPage(0);
                   }}
-                  className={`${styles.topicOption} ${!selectedTopic ? styles.selected : ""}`}
+                  className={`${styles.topicOption} ${
+                    !selectedTopic ? styles.selected : ""
+                  }`}
                 >
                   전체
                 </div>
@@ -180,7 +209,9 @@ const FeedsPage: React.FC = () => {
                       setTopicFilterOpen(false);
                       setCurrentPage(0);
                     }}
-                    className={`${styles.topicOption} ${selectedTopic === topic.id ? styles.selected : ""}`}
+                    className={`${styles.topicOption} ${
+                      selectedTopic === topic.id ? styles.selected : ""
+                    }`}
                   >
                     {topic.label}
                   </div>
@@ -198,7 +229,9 @@ const FeedsPage: React.FC = () => {
         ) : (
           <div className={styles.grid}>
             {cards.length === 0 ? (
-              <div style={{ textAlign: "center", width: "100%" }}>피드가 없습니다.</div>
+              <div style={{ textAlign: "center", width: "100%" }}>
+                피드가 없습니다.
+              </div>
             ) : (
               cards.map((card) => (
                 <Link

@@ -1,6 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import BaseLayout from "./core-layouts/BaseLayout";
 import { BackButton, HomeButton } from "../ui/HeaderButtons";
+import BackgroundLayout from "./core-layouts/BackgroundLayout";
+import BasicBackground from "../../assets/backgrounds/ui/BasicBackground.png";
 
 // Feeds 섹션 전용 Props
 type FeedsLayoutProps = {
@@ -28,17 +30,20 @@ function FeedsLayout({
   // 마이룸으로 가는 버튼
   const headerRight = <HomeButton />;
 
+  
   return (
-    <BaseLayout
-      headerLeft={headerLeft}
-      headerCenter={headerCenter}
-      headerRight={headerRight}
-      leftSidebar={leftSidebar}
-      rightSidebar={rightSidebar}
-      footerItems={footerItems}
-    >
-      {children}
-    </BaseLayout>
+    <BackgroundLayout backgroundImage={BasicBackground}>
+      <BaseLayout
+        headerLeft={headerLeft}
+        headerCenter={headerCenter}
+        headerRight={headerRight}
+        leftSidebar={leftSidebar}
+        rightSidebar={rightSidebar}
+        footerItems={footerItems}
+      >
+        {children}
+      </BaseLayout>
+    </BackgroundLayout>
   );
 }
 
