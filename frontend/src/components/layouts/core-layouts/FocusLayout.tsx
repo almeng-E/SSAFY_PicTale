@@ -27,7 +27,7 @@ function FocusLayout({
     <div className={styles.container}>
       {/* Header 영역 - 슬롯 기반 */}
       <header className={styles.header}>
-        <div className={styles.headerButton}>{headerLeft || "메뉴"}</div>
+        <div className={styles.headerButton}>{headerLeft}</div>
         <div
           className={`${styles.headerLocation} ${typoStyles.typography} ${typoStyles.label}`}
         >
