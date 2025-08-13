@@ -21,7 +21,7 @@ export const UserService = {
     const formData = new FormData();
     formData.append("file", file);
     await api.put(endpoints.users + "/profile-image", formData, {
-      // headers: { "Content-Type": "multipart/form-data" },
+      headers: { "Content-Type": "multipart/form-data" },
     });
   },
 };

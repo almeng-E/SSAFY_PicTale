@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useMemo, useRef } from "react";
 import { useMyProfileContext } from "../../contexts/MyProfileContext";
 import MyProfileLayout from "../../components/layouts/MyProfileLayout";
 import StoryBookComponent from "../../components/atoms/StoryBookComponent";
@@ -7,10 +7,19 @@ import Cafe24Ssurround from "../../assets/fonts/Cafe24Ssurround-v2.0.ttf";
 
 const MyProfilePage: React.FC = () => {
   const { profile, loading, error, updateProfileImage } = useMyProfileContext();
-  const [currentProfileImage, setCurrentProfileImage] = useState<
-    string | undefined
-  >(profile?.profileImage);
   const fileRef = useRef<HTMLInputElement | null>(null);
+
+  // 프로필 이미지 src 계산 (캐시버스터 포함)
+  const imgSrc = useMemo(() => {
+    const url = profile?.profileImage;
+    if (!url) return undefined;
+    const abs = /^https?:\/\//.test(url)
+      ? url
+      : `${import.meta.env.VITE_API_BASE_URL.replace(/\/$/, "")}/${String(
+          url
+        ).replace(/^\//, "")}`;
+    return `${abs}${abs.includes("?") ? "&" : "?"}t=${Date.now()}`;
+  }, [profile?.profileImage]);
 
   // 사진 변경 핸들러
   const handleChangePhoto = () => fileRef.current?.click();
@@ -18,8 +27,11 @@ const MyProfilePage: React.FC = () => {
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    await updateProfileImage(file);
-    setCurrentProfileImage(URL.createObjectURL(file));
+    try {
+      await updateProfileImage(file); // profile.profileImage가 변경됨
+    } finally {
+      e.target.value = ""; // 같은 파일 다시 선택 가능
+    }
   };
 
   // 나이 계산
@@ -69,8 +81,13 @@ const MyProfilePage: React.FC = () => {
             >
               {/* 프로필 이미지 */}
               <img
-                src={currentProfileImage}
+                src={imgSrc}
                 alt="프로필 사진"
+                onError={(e) => {
+                  console.warn("이미지 로드 실패:", imgSrc);
+                  (e.currentTarget as HTMLImageElement).src =
+                    "/fallback-profile.png";
+                }}
                 style={{
                   aspectRatio: "3/4",
                   width: "60%",
