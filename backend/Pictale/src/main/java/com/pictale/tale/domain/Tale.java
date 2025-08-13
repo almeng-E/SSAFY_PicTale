@@ -92,15 +92,15 @@ public class Tale {
         this.publish = publish;
     }
 
+    public void setTaleState(Boolean taleState) { this.taleState = taleState; }
+
     public void increaseReactionCount(){
         this.reactionCount += 1;
     }
 
     public void updateCustomCover(String path) { this.customCover = path; }
 
-
     public void updateReactionImagePath(String outputPath) {
         this.reactionImg = outputPath;
     }
-
 }
