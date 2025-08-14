@@ -7,6 +7,8 @@ import { useResetStory } from "../../../hooks/useResetStory";
 import { SUBJECTS } from "../../../data";
 import NavArrowButton from "../../../components/atoms/NavArrowButton";
 import { H4Black } from "../../../components/atoms/Typography";
+import BtnNextIcon from "../../../assets/icons/Btn_Next.svg"
+import Footer from "../../../components/molecules/UserManagement/Footer";
 
 const SelectSubjectPage: React.FC = () => {
   const navigate = useNavigate();
@@ -82,7 +84,7 @@ const SelectSubjectPage: React.FC = () => {
                 borderRadius: "4px",
                 cursor: "pointer",
                 transition: "all 0.2s ease",
-                marginTop: "0.5rem",
+                marginTop: "0.2rem",
                 opacity: 0.7,
               }}
               onMouseEnter={(e) => {
