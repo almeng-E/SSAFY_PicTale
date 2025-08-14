@@ -9,4 +9,5 @@ import java.util.List;
 @Repository
 public interface ReportRepository extends JpaRepository<Report, Long> {
     List<Report> findByTaleTaleId(Long taleId);
+    void deleteReportsByTaleTaleId(Long taleId);
 }

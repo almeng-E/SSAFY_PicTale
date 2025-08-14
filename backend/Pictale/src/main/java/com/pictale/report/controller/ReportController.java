@@ -70,4 +70,19 @@ public class ReportController {
         List<GetReportByTaleIdResponseDto> reportByTaleIdResponseDtos = reportService.getReportByTaleId(taleId);
         return ResponseEntity.ok(reportByTaleIdResponseDtos);
     }
+
+    @DeleteMapping("/{taleId}")
+    @Operation(
+            summary = "신고처리(그림책 삭제)",
+            description = "taleId에 해당하는 그림책의 모든 신고 삭제 및 해당 그림책 삭제",
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "신고 조회 성공")
+            }
+    )
+    public ResponseEntity<?> processReport(
+            @PathVariable Long taleId
+    ){
+        reportService.deleteReport(taleId);
+        return ResponseEntity.ok("신고 처리가 완료되었습니다.");
+    }
 }
