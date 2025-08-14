@@ -5,8 +5,6 @@ import com.pictale.bookmark.dto.response.BookmarkedListResponseDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-import java.util.List;
-
 public interface BookmarkService {
     void doBookmark(String email, BookmarkRequestDto bookmarkRequestDto);
 
