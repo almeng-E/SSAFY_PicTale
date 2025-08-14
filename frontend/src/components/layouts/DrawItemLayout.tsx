@@ -39,7 +39,7 @@ function DrawItemLayout({
   // 삭제하기 + 마이룸 버튼
   const headerRight = (
     <ButtonGroup>
-      <DeleteImageButton onDelete={onDelete} />
+      {/* <DeleteImageButton onDelete={onDelete} /> */}
       <HomeButton />
     </ButtonGroup>
   );
