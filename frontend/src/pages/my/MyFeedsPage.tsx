@@ -75,6 +75,7 @@ function MyFeedsInner() {
 
   return (
     <MyFeedsLayout
+      pageTitle={<Label>내 그림책 방</Label>}
       leftSidebar={
         <button
           onClick={goToPrev}

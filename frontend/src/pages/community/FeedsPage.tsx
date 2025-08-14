@@ -9,6 +9,7 @@ import ReactPaginate from "react-paginate";
 import styles from "../../styles/FeedsPage.module.css";
 
 import { FeedsProvider, useFeedsContext} from "../../contexts/FeedsContext";
+import { Label } from "../../components/atoms/Typography";
 
 // const topics = [
 //   { id: 1, label: "일상" },
@@ -70,6 +71,7 @@ function FeedsInner() {
 
   return (
     <FeedsLayout
+      pageTitle={<Label>이야기 놀이터</Label>}
       leftSidebar={
         <button
           onClick={goToPrev}
