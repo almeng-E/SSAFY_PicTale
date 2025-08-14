@@ -60,7 +60,15 @@ const WordCanvasContent: React.FC<{ word: string; wordId: string }> = ({
         if (!confirmSave) return;
       }
 
-      // API를 통해 이미지 저장
+      // 1) 기존 최신 이미지를 pop (삭제)해서 이전 이미지가 보이는 문제 방지
+      try {
+        await WordsService.popLatestWordImage(parseInt(wordId));
+        console.log("🧹 기존 최신 이미지 pop 성공");
+      } catch (e) {
+        console.warn("기존 이미지 pop 중 문제 발생 (무시하고 진행):", e);
+      }
+
+      // 2) API를 통해 새 이미지 저장 (push)
       await WordsService.saveWordImage(parseInt(wordId), blob);
 
       alert(`"${word}" 그림이 성공적으로 저장되었습니다!`);

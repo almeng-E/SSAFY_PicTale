@@ -1,16 +1,16 @@
-import React from "react";
+import React, { useState } from "react";
 import DrawItemLayout from "../../components/layouts/DrawItemLayout";
 import WordCard from "../../components/atoms/WordCard";
 import { useWords } from "../../hooks/useWords";
 import ScrollFadeContainer from "../../components/ui/ScrollFadeContainer";
 import { H4Black } from "../../components/atoms/Typography";
+import { WordsService } from "../../services/words.service";
 
 const DrawCharaterPage: React.FC = () => {
+  const [isDeleteMode, setIsDeleteMode] = useState(false);
+
   const handleDelete = () => {
-    // ...existing code...
-    if (window.confirm("정말로 삭제하시겠습니까?")) {
-      // 삭제 API 호출k
-    }
+    setIsDeleteMode((prev) => !prev);
   };
 
   // const handleCardClick = (word: string) => {
@@ -21,11 +21,39 @@ const DrawCharaterPage: React.FC = () => {
     wordGroupId: 1,
   });
 
+  const handleSelectWordToDelete = async (wordId: number, wordText: string) => {
+    try {
+      if (!window.confirm(`"${wordText}" 최신 그림을 삭제할까요?`)) return;
+      const detail = await WordsService.getWordById(wordId);
+      const latest =
+        detail.wordImage && detail.wordImage.length > 0
+          ? detail.wordImage[detail.wordImage.length - 1]
+          : null;
+      if (!latest) {
+        alert("삭제할 그림이 없어요.");
+        setIsDeleteMode(false);
+        return;
+      }
+      await WordsService.deleteWordImage(latest.wordImageId);
+      alert("삭제되었어요.");
+      setIsDeleteMode(false);
+      await refetch();
+    } catch (e) {
+      console.error(e);
+      alert("삭제 중 오류가 발생했어요.");
+      setIsDeleteMode(false);
+    }
+  };
+
   return (
     <DrawItemLayout pageTitle="등장인물 그리기" onDelete={handleDelete}>
       <div style={{ padding: "2rem", textAlign: "center" }}>
         {/* <H4Black>등장인물 그리기</H4Black> */}
-        <H4Black>그리고 싶은 등장인물을 선택해주세요!</H4Black>
+        <H4Black>
+          {isDeleteMode
+            ? "삭제할 그림을 선택해주세요!"
+            : "그리고 싶은 등장인물을 선택해주세요!"}
+        </H4Black>
 
         {loading && (
           <div>
@@ -58,17 +86,31 @@ const DrawCharaterPage: React.FC = () => {
               paddingBottom: "2rem",
             }}
           >
-            {data.map((wordItem) => (
-              <WordCard
-                key={wordItem.wordId}
-                text={wordItem.wordText}
-                image={wordItem.imgUrl || undefined}
-                userDrawnImage={wordItem.userDrawnImage}
-                hasUserImage={wordItem.hasUserImage}
-                linkTo={`/draw/canvas/${wordItem.wordId}`}
-                size={100}
-              />
-            ))}
+            {(isDeleteMode ? data.filter((w) => w.hasUserImage) : data).map(
+              (wordItem) => (
+                <WordCard
+                  key={wordItem.wordId}
+                  text={wordItem.wordText}
+                  image={wordItem.imgUrl || undefined}
+                  userDrawnImage={wordItem.userDrawnImage}
+                  hasUserImage={wordItem.hasUserImage}
+                  linkTo={
+                    isDeleteMode ? undefined : `/draw/canvas/${wordItem.wordId}`
+                  }
+                  onClick={
+                    isDeleteMode
+                      ? () =>
+                          handleSelectWordToDelete(
+                            wordItem.wordId,
+                            wordItem.wordText
+                          )
+                      : undefined
+                  }
+                  size={100}
+                  highlight={isDeleteMode && !!wordItem.hasUserImage}
+                />
+              )
+            )}
           </div>
         </ScrollFadeContainer>
       </div>

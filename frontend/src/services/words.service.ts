@@ -165,4 +165,44 @@ export const WordsService = {
       throw error;
     }
   },
+
+  /**
+   * 단어 이미지 삭제
+   * @param wordImageId 삭제할 단어 이미지 ID (가장 최신 이미지를 주로 사용)
+   */
+  async deleteWordImage(wordImageId: number): Promise<void> {
+    try {
+      await api.delete<void>(`${endpoints.words}/images`, {
+        data: { wordImageId },
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      console.log("✅ 이미지 삭제 성공", { wordImageId });
+    } catch (error) {
+      console.error("🔥 이미지 삭제 실패:", error);
+      throw error;
+    }
+  },
+
+  /**
+   * 해당 단어의 최신 이미지가 있으면 pop (삭제)
+   * @param wordId 단어 ID
+   * @returns 삭제 여부
+   */
+  async popLatestWordImage(wordId: number): Promise<boolean> {
+    try {
+      const detail = await this.getWordById(wordId);
+      const latest =
+        detail.wordImage && detail.wordImage.length > 0
+          ? detail.wordImage[detail.wordImage.length - 1]
+          : null;
+      if (!latest) return false;
+      await this.deleteWordImage(latest.wordImageId);
+      return true;
+    } catch (error) {
+      console.error(`최신 이미지 pop 실패 (wordId=${wordId}):`, error);
+      throw error;
+    }
+  },
 };
