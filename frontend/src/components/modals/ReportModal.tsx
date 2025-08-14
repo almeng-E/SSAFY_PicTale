@@ -111,21 +111,25 @@ const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, taleId }) =>
 
   const handleSubmit = async () => {
     if (showParentMode) {
-      if (!selectedParentReason.trim() && !additionalComment.trim()) return;
+        if (!selectedParentReason.trim()) {
+          alert("신고 사유를 선택해주세요.");
+          return;
+        }
     } else {
-      if (!selectedReason) return;
+        if (!selectedReason) {
+          alert("신고 사유를 선택해주세요.");
+          return;
+        }
     }
 
     // reportContentId 결정
     let reportContentId: number | null = null;
     if (showParentMode) {
       reportContentId =
-        resolveReportContentId(selectedParentReason) ??
-        resolveReportContentId("기타");
+        resolveReportContentId(selectedParentReason);
     } else {
       reportContentId =
-        resolveReportContentId(selectedReason as string) ??
-        resolveReportContentId("기타");
+        resolveReportContentId(selectedReason as string);
     }
 
     if (!reportContentId) {
@@ -134,10 +138,8 @@ const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, taleId }) =>
     }
 
     const reportText = showParentMode
-      ? (additionalComment?.trim()
-          ? additionalComment.trim()
-          : selectedParentReason || "기타")
-      : (selectedReason as string);
+    ? (additionalComment?.trim() || null)
+    : (selectedReason as string);
 
     setIsSubmitting(true);
     try {

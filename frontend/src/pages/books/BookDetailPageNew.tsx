@@ -278,11 +278,12 @@ const BookDetailPageNew: React.FC = () => {
                 <div
                   style={{
                     textAlign: "center",
-                    fontSize: "28px",
+                    fontSize: "20px",
                     fontWeight: "500",
                     color: "#333",
-                    lineHeight: "1.6",
                     fontFamily: "KoPubWorldBatang, serif",
+                    wordSpacing: '5px',
+                    lineHeight: '180%',
                   }}
                 >
                   {pageContent.rightContent}

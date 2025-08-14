@@ -16,10 +16,6 @@ export interface CreateReportRes {
   message?: string;
 }
 
-// 신고 사유 목록 조회
-export const fetchReportReasons = () =>
-  api.get<ReportReason[]>("/report-contents");
-
 // 신고 등록
 export const createReport = (payload: CreateReportReq) =>
   api.post<CreateReportRes>("/reports", payload);
