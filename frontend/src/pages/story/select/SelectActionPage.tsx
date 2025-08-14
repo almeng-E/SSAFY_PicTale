@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
@@ -20,9 +20,27 @@ const SelectActionPage: React.FC = () => {
     error,
     refetch,
     imageCheckProgress,
+    refreshWord,
   } = useWords({
     wordGroupId: 4,
+    immediate: false,
   });
+
+  // After returning from canvas save, refresh only the saved word
+  useEffect(() => {
+    try {
+      const savedId = sessionStorage.getItem("pictale:lastSavedWordId");
+      if (savedId) {
+        const idNum = parseInt(savedId);
+        if (!Number.isNaN(idNum)) {
+          refreshWord(idNum);
+        }
+        sessionStorage.removeItem("pictale:lastSavedWordId");
+      }
+    } catch {
+      // no-op
+    }
+  }, [refreshWord]);
 
   // 행동 선택 핸들러 - 이미지 여부만 체크
   const handleActionSelect = (actionText: string) => {
@@ -69,9 +87,7 @@ const SelectActionPage: React.FC = () => {
         }}
       >
         {/* 설명: 상단 고정 */}
-        <H4Black>
-          이야기에서 등장인물이 할 행동을 선택해주세요!
-        </H4Black>
+        <H4Black>이야기에서 등장인물이 할 행동을 선택해주세요!</H4Black>
 
         {loading && (
           <div>

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import WordCard from "../../../components/atoms/WordCard";
@@ -20,9 +20,26 @@ const SelectEmotionPage: React.FC = () => {
     error,
     refetch,
     imageCheckProgress,
+    refreshWord,
   } = useWords({
     wordGroupId: 2,
+    immediate: false,
   });
+
+  useEffect(() => {
+    try {
+      const savedId = sessionStorage.getItem("pictale:lastSavedWordId");
+      if (savedId) {
+        const idNum = parseInt(savedId);
+        if (!Number.isNaN(idNum)) {
+          refreshWord(idNum);
+        }
+        sessionStorage.removeItem("pictale:lastSavedWordId");
+      }
+    } catch {
+      // no-op
+    }
+  }, [refreshWord]);
 
   // 감정 선택 핸들러 - 이미지 여부만 체크
   const handleEmotionSelect = (emotionText: string) => {
@@ -69,9 +86,7 @@ const SelectEmotionPage: React.FC = () => {
         }}
       >
         {/* 설명: 상단 고정 */}
-        <H4Black>
-          이야기에서 표현하고 싶은 감정을 선택해주세요!
-        </H4Black>
+        <H4Black>이야기에서 표현하고 싶은 감정을 선택해주세요!</H4Black>
 
         {loading && (
           <div>

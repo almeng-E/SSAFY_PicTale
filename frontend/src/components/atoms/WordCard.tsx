@@ -11,6 +11,9 @@ interface WordCardProps {
   // 사용자 이미지 관련 props 추가
   userDrawnImage?: string | null; // 사용자가 그린 이미지
   hasUserImage?: boolean; // 사용자 이미지 존재 여부
+  // 삭제 모드 등 강조 표시
+
+  highlight?: boolean;
 }
 
 const WordCard: React.FC<WordCardProps> = ({
@@ -21,6 +24,7 @@ const WordCard: React.FC<WordCardProps> = ({
   size = 120,
   userDrawnImage,
   // hasUserImage,
+  highlight = false,
 }) => {
   const navigate = useNavigate();
 
@@ -51,6 +55,9 @@ const WordCard: React.FC<WordCardProps> = ({
       onClick={handleClick}
       style={{
         width: `${size}px`,
+        outline: highlight ? "2px dashed #d9534f" : undefined,
+        outlineOffset: highlight ? "4px" : undefined,
+        borderRadius: highlight ? 8 : undefined,
       }}
     >
       {/* 이미지 영역 */}

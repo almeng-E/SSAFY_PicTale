@@ -18,6 +18,7 @@ export interface UseWordsState {
   error: string | null;
   refetch: (next?: { wordGroupId?: WordGroupCode }) => Promise<void>;
   imageCheckProgress: number; // 이미지 체크 진행률 (0-100)
+  refreshWord: (wordId: number) => Promise<void>; // 특정 단어만 부분 새로고침
 }
 
 // 전역 캐시 저장소
@@ -193,6 +194,23 @@ export function useWords(options: UseWordsOptions = {}): UseWordsState {
     }
   }, [immediate, fetcher]);
 
+  // immediate=false 인 경우, 캐시가 있으면 그것만 반영하고,
+  // 캐시가 없을 때에만 첫 1회 네트워크 호출 수행
+  useEffect(() => {
+    if (!immediate && !initialLoadRef.current) {
+      const cached = getCachedData(wordGroupId, cacheTime);
+      if (cached) {
+        setData(cached);
+        setError(null);
+        setImageCheckProgress(100);
+        return;
+      }
+      // 캐시가 없으면 첫 1회만 서버 호출
+      initialLoadRef.current = true;
+      fetcher({ forceReload: true });
+    }
+  }, [immediate, wordGroupId, cacheTime, fetcher]);
+
   // 명시적 새로고침 함수 (항상 서버에서 최신 데이터 가져옴)
   const refetchWithForce = useCallback(
     (params?: { wordGroupId?: WordGroupCode }) => {
@@ -201,12 +219,44 @@ export function useWords(options: UseWordsOptions = {}): UseWordsState {
     [fetcher]
   );
 
+  // 특정 단어만 부분 새로고침 (빠른 UX)
+  const refreshWord = useCallback(
+    async (wordId: number) => {
+      try {
+        const detail = await WordsService.getWordById(wordId);
+        const latest =
+          detail.wordImage && detail.wordImage.length > 0
+            ? detail.wordImage[detail.wordImage.length - 1]
+            : null;
+
+        setData((prev) => {
+          const updated = prev.map((w) =>
+            w.wordId === wordId
+              ? {
+                  ...w,
+                  imgUrl: latest ? latest.img : null,
+                  userDrawnImage: latest ? latest.img : null,
+                  hasUserImage: !!latest,
+                }
+              : w
+          );
+          setCachedData(wordGroupId, updated as WordData[]);
+          return updated;
+        });
+      } catch (e) {
+        console.warn("refreshWord 실패:", e);
+      }
+    },
+    [wordGroupId]
+  );
+
   return {
     data,
     loading,
     error,
     refetch: refetchWithForce,
     imageCheckProgress,
+    refreshWord,
   };
 }
 
