@@ -3,7 +3,6 @@ import Modal from "./Modal";
 import styles from "../../styles/ReportModal.module.css";
 
 // 아이콘 임포트
-import BtnBack from "../../assets/icons/Btn_Back.svg";
 import BtnParentMode from "../../assets/icons/Btn_ParentMode.svg";
 
 // 컴포넌트 임포트
@@ -16,12 +15,12 @@ interface ReportModalProps {
   taleId: string;
 }
 
-type ReportReason = 
-  | "inappropriate" 
-  | "spam" 
-  | "copyright" 
-  | "violence" 
-  | "dangerous" 
+type ReportReason =
+  | "inappropriate"
+  | "spam"
+  | "copyright"
+  | "violence"
+  | "dangerous"
   | "other";
 
 const reportReasons: { value: ReportReason; label: string }[] = [
@@ -30,11 +29,17 @@ const reportReasons: { value: ReportReason; label: string }[] = [
   { value: "copyright", label: "기분이 나빠요" },
   { value: "violence", label: "이상한 그림이에요" },
   { value: "dangerous", label: "따라하면 위험해요" },
-  { value: "other", label: "다른 이유가 있어요" }
+  { value: "other", label: "다른 이유가 있어요" },
 ];
 
-const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, taleId }) => {
-  const [selectedReason, setSelectedReason] = useState<ReportReason | null>(null);
+const ReportModal: React.FC<ReportModalProps> = ({
+  isOpen,
+  onClose,
+  taleId,
+}) => {
+  const [selectedReason, setSelectedReason] = useState<ReportReason | null>(
+    null
+  );
   const [selectedParentReason, setSelectedParentReason] = useState<string>(""); // 보호자 모드용 선택된 항목
   const [additionalComment, setAdditionalComment] = useState<string>(""); // 보호자 모드용 추가 의견
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -42,6 +47,7 @@ const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, taleId }) =>
   const [showReasonSelector, setShowReasonSelector] = useState(false); // 보호자 모드 선택 모달
 
   // API_BASE URL
+  // TODO: 환경변수에서 API_BASE_URL 가져오기, axios 설정하기
   const API_BASE: string =
     (import.meta as any).env?.VITE_API_BASE_URL?.replace(/\/$/, "") || "";
 
@@ -76,7 +82,7 @@ const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, taleId }) =>
           reason: showParentMode ? selectedParentReason : selectedReason,
           additionalComment: showParentMode ? additionalComment : null,
           isParentReport: showParentMode,
-          timestamp: new Date().toISOString()
+          timestamp: new Date().toISOString(),
         }),
       });
 
@@ -111,19 +117,6 @@ const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, taleId }) =>
     setAdditionalComment("");
   };
 
-  const handleBackClick = () => {
-    if (showReasonSelector) {
-      setShowReasonSelector(false);
-    } else if (showParentMode) {
-      setShowParentMode(false);
-      setSelectedReason(null);
-      setSelectedParentReason("");
-      setAdditionalComment("");
-    } else {
-      handleClose();
-    }
-  };
-
   // isOpen이 false면 아무것도 렌더링하지 않음
   if (!isOpen) return null;
 
@@ -134,7 +127,7 @@ const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, taleId }) =>
     { value: "copyright", label: "아이에게 부적절한 내용" },
     { value: "violence", label: "정신적 충격을 줄 수 있는 내용" },
     { value: "dangerous", label: "모방하면 위험한 행동" },
-    { value: "other", label: "기타 부적절한 내용" }
+    { value: "other", label: "기타 부적절한 내용" },
   ];
 
   const currentReasons = showParentMode ? parentReasons : reportReasons;
@@ -143,30 +136,19 @@ const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, taleId }) =>
     <Modal onClose={handleClose}>
       <div className={styles.modalContainer}>
         {/* 헤더 */}
-        <div className={styles.header}>          
-          {/* {!showParentMode && !showReasonSelector && (
+        <div className={styles.header}>
+          {!showParentMode && !showReasonSelector && (
             <button
               className={styles.parentModeButton}
               onClick={handleParentModeClick}
               disabled={isSubmitting}
             >
-              <img src={BtnParentMode} alt="보호자 모드" width={82} height={112} />
-            </button>
-          )} */}
-          {showParentMode ? (
-            <button
-            className={styles.parentModeButton}
-            onClick={handleBackClick}
-            >
-              <img src={BtnBack} alt="뒤로가기" width={70} height={100} />
-            </button>
-          ): (
-            <button
-              className={styles.parentModeButton}
-              onClick={handleParentModeClick}
-              disabled={isSubmitting}
-            >
-              <img src={BtnParentMode} alt="보호자 모드" width={82} height={112} />
+              <img
+                src={BtnParentMode}
+                alt="보호자 모드"
+                width={82}
+                height={112}
+              />
             </button>
           )}
         </div>
@@ -177,10 +159,9 @@ const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, taleId }) =>
             {showParentMode ? "보호자 신고" : "불편한 내용이 있었나요?"}
           </H1Modal>
           <TitleS className={styles.description}>
-            {showParentMode 
+            {showParentMode
               ? "자녀에게 부적절한 내용을 신고해주세요."
-              : "어른들에게 알려드릴 수 있어요."
-            }
+              : "어른들에게 알려드릴 수 있어요."}
           </TitleS>
 
           {showParentMode ? (
@@ -189,7 +170,9 @@ const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, taleId }) =>
               {/* 신고목록 토글창 */}
               <div className={styles.reasonSelector}>
                 <button
-                  className={`${styles.reasonToggle} ${selectedParentReason ? styles.selected : ""}`}
+                  className={`${styles.reasonToggle} ${
+                    selectedParentReason ? styles.selected : ""
+                  }`}
                   onClick={() => setShowReasonSelector(true)}
                   disabled={isSubmitting}
                 >
@@ -200,7 +183,9 @@ const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, taleId }) =>
 
               {/* 추가의견 텍스트창 */}
               <div className={styles.additionalCommentSection}>
-                <label className={styles.commentLabel}>추가 의견 (선택사항)</label>
+                <label className={styles.commentLabel}>
+                  추가 의견 (선택사항)
+                </label>
                 <textarea
                   className={styles.commentTextarea}
                   value={additionalComment}
@@ -261,7 +246,9 @@ const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, taleId }) =>
                   <button
                     key={reason.value}
                     className={`${styles.selectorItem} ${
-                      selectedParentReason === reason.label ? styles.selected : ""
+                      selectedParentReason === reason.label
+                        ? styles.selected
+                        : ""
                     }`}
                     onClick={() => handleParentReasonSelect(reason.label)}
                     disabled={isSubmitting}

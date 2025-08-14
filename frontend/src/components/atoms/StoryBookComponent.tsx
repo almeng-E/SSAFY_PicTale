@@ -37,9 +37,7 @@ const StoryBookComponent: React.FC<StoryBookComponentProps> = ({
         </div>
 
         {/* 하단 1 영역 */}
-        <div className="storybook-bottom-section">
-          {bottomSection || <div>     </div>}
-        </div>
+        <div className="storybook-bottom-section">{bottomSection}</div>
       </div>
     </div>
   );

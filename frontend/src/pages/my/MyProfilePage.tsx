@@ -1,38 +1,37 @@
-import React, { useRef, useState } from "react";
+import React, { useMemo, useRef } from "react";
+import { useMyProfileContext } from "../../contexts/MyProfileContext";
 import MyProfileLayout from "../../components/layouts/MyProfileLayout";
 import StoryBookComponent from "../../components/atoms/StoryBookComponent";
 import ActionButton from "../../components/atoms/ActionButton";
 import Cafe24Ssurround from "../../assets/fonts/Cafe24Ssurround-v2.0.ttf";
 
-// 더미 데이터
-const profileData = {
-  userName: "홍길동",
-  nickname: "PictaleUser",
-  profileImage:
-    "https://d2phebdq64jyfk.cloudfront.net/media/article/45fec5cca31e4b1f816f54a9af0f0146.png",
-  birthday: "2010-05-03",
-  state: true,
-  followerCount: 12,
-  taleCount: 0,
-};
-
 const MyProfilePage: React.FC = () => {
-  const [currentProfileImage, setCurrentProfileImage] = useState(
-    profileData.profileImage
-  );
+  const { profile, loading, error, updateProfileImage } = useMyProfileContext();
   const fileRef = useRef<HTMLInputElement | null>(null);
 
-  // 사진 변경 핸들러
-  const handleChangePhoto = () => {
-    fileRef.current?.click();
-  };
+  // 프로필 이미지 src 계산 (캐시버스터 포함)
+  const imgSrc = useMemo(() => {
+    const url = profile?.profileImage;
+    if (!url) return undefined;
+    const abs = /^https?:\/\//.test(url)
+      ? url
+      : `${import.meta.env.VITE_API_BASE_URL.replace(/\/$/, "")}/${String(
+          url
+        ).replace(/^\//, "")}`;
+    return `${abs}${abs.includes("?") ? "&" : "?"}t=${Date.now()}`;
+  }, [profile?.profileImage]);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  // 사진 변경 핸들러
+  const handleChangePhoto = () => fileRef.current?.click();
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const url = URL.createObjectURL(file);
-    setCurrentProfileImage(url);
-    // TODO: 업로드 API 호출
+    try {
+      await updateProfileImage(file); // profile.profileImage가 변경됨
+    } finally {
+      e.target.value = ""; // 같은 파일 다시 선택 가능
+    }
   };
 
   // 나이 계산
@@ -49,6 +48,10 @@ const MyProfilePage: React.FC = () => {
     }
     return age;
   };
+
+  if (loading) return <div>로딩중...</div>;
+  if (error) return <div>에러: {error}</div>;
+  if (!profile) return <div>프로필 정보 없음</div>;
 
   return (
     <>
@@ -78,8 +81,13 @@ const MyProfilePage: React.FC = () => {
             >
               {/* 프로필 이미지 */}
               <img
-                src={currentProfileImage}
+                src={imgSrc}
                 alt="프로필 사진"
+                onError={(e) => {
+                  console.warn("이미지 로드 실패:", imgSrc);
+                  (e.currentTarget as HTMLImageElement).src =
+                    "/fallback-profile.png";
+                }}
                 style={{
                   aspectRatio: "3/4",
                   width: "60%",
@@ -123,35 +131,39 @@ const MyProfilePage: React.FC = () => {
             >
               {/* 이름 */}
               <div style={{ textAlign: "end", fontWeight: "bold" }}>이름:</div>
-              <div style={{ textAlign: "start" }}>{profileData.userName}</div>
+              <div style={{ textAlign: "start" }}>{profile.userName}</div>
 
               {/* 닉네임 */}
-              <div style={{ textAlign: "end", fontWeight: "bold" }}>닉네임:</div>
-              <div style={{ textAlign: "start" }}>{profileData.nickname}</div>
+              <div style={{ textAlign: "end", fontWeight: "bold" }}>
+                닉네임:
+              </div>
+              <div style={{ textAlign: "start" }}>{profile.nickname}</div>
 
               {/* 생일 */}
               <div style={{ textAlign: "end", fontWeight: "bold" }}>생일:</div>
               <div style={{ textAlign: "start" }}>
-                {new Date(profileData.birthday).toLocaleDateString()}
+                {new Date(profile.birthday).toLocaleDateString()}
               </div>
 
               {/* 나이 */}
               <div style={{ textAlign: "end", fontWeight: "bold" }}>나이:</div>
               <div style={{ textAlign: "start" }}>
-                {calculateAge(profileData.birthday)}살
+                {calculateAge(profile.birthday)}살
               </div>
 
               {/* 친구 수 */}
-              <div style={{ textAlign: "end", fontWeight: "bold" }}>친구들:</div>
+              <div style={{ textAlign: "end", fontWeight: "bold" }}>
+                친구들:
+              </div>
               <div style={{ textAlign: "start" }}>
-                {profileData.followerCount}명
+                {profile.followerCount}명
               </div>
 
               {/* 그림책 수 */}
               <div style={{ textAlign: "end", fontWeight: "bold" }}>
                 내가 만든 그림책:
               </div>
-              <div style={{ textAlign: "start" }}>{profileData.taleCount}권</div>
+              <div style={{ textAlign: "start" }}>{profile.taleCount}권</div>
 
               {/* 상태
               <div style={{ textAlign: "end", fontWeight: "bold" }}>상태:</div>

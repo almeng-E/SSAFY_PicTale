@@ -36,7 +36,7 @@ export const BackButton: React.FC = () => {
       alt="뒤로가기"
       onClick={handleBack}
       variant="back"
-      size={80}
+      size={100}
     />
   );
 };
@@ -55,7 +55,7 @@ export const LogoutButton: React.FC<LogoutButtonProps> = ({
       alt="로그아웃"
       onClick={onClick}
       variant="default"
-      size={80}
+      size={100}
     />
   );
 };
@@ -82,7 +82,7 @@ export const HomeButton: React.FC<HomeButtonProps> = ({
       alt={label}
       onClick={handleHome}
       variant="home"
-      size={80}
+      size={100}
     />
   );
 };
@@ -107,7 +107,7 @@ export const NotificationsButton: React.FC<NotificationProps> = ({
         alt={label}
         onClick={handleNotification}
         variant="home"
-        size={80}
+        size={100}
       />
       {newsModalOpen && (
         <NewsModal
@@ -144,7 +144,7 @@ export const ParentModeButton: React.FC = () => {
         alt="보호자 모드"
         onClick={handleParentModeClick}
         variant="default"
-        size={80}
+        size={100}
       />
       <ParentVerificationModal
         isOpen={isParentModalOpen}
@@ -170,7 +170,7 @@ export const EditButton: React.FC<EditButtonProps> = ({
       alt={isEditing ? "저장하기" : "수정하기"}
       onClick={onToggle}
       variant="home"
-      size={80}
+      size={100}
     />
   );
 };
@@ -198,7 +198,7 @@ export const ReportButton: React.FC<ReportButtonProps> = ({ taleId }) => {
         alt="신고하기"
         onClick={handleReportClick}
         variant="default"
-        size={80}
+        size={100}
       />
       <ReportModal
         isOpen={isReportModalOpen}
@@ -219,7 +219,7 @@ interface FriendButtonProps {
 export const FriendButton: React.FC<FriendButtonProps> = ({
   isFollowing = false,
   onClick,
-  size = 80,
+  size = 100,
 }) => {
   const handleToggle = () => {
     const newState = !isFollowing;
@@ -264,7 +264,7 @@ export const DeleteImageButton: React.FC<DeleteImageButtonProps> = ({
       alt={label}
       onClick={handleDelete}
       variant="delete"
-      size={80}
+      size={100}
     />
   );
 };
@@ -281,7 +281,7 @@ export const AddFriendButton: React.FC<AddFriendButtonProps> = ({
     <button
       style={{
         color: "white",
-        padding: "0.5rem 1rem",
+        padding: "1rem 1rem 0.5rem 1rem", // paddingTop 추가
         borderRadius: "4px",
         background: "rgba(40, 167, 69, 0.8)",
         border: "none",
@@ -319,7 +319,7 @@ export const DeleteButton: React.FC<DeleteButtonProps> = ({
     <button
       style={{
         color: "white",
-        padding: "0.5rem 1rem",
+        padding: "1rem 1rem 0.5rem 1rem", // paddingTop 추가
         borderRadius: "4px",
         background: "rgba(220, 53, 69, 0.8)",
         border: "none",
