@@ -4,12 +4,20 @@ import com.pictale.common.image.model.FileType;
 import com.pictale.common.image.model.ImageDeleteRequestDto;
 import com.pictale.common.image.model.ImageUploadResponse;
 import com.pictale.common.image.service.ImageService;
+import com.pictale.element.dto.request.ElementCreateRequestDto;
+import com.pictale.element.service.ElementService;
 import com.pictale.notice.dto.request.NoticeCreateRequestDto;
 import com.pictale.notice.service.NoticeService;
 import com.pictale.scenario.domain.Scenario;
+import com.pictale.scenario.dto.request.ScenarioCreateRequestDto;
 import com.pictale.scenario.exception.ScenarioNotFoundException;
 import com.pictale.scenario.repository.ScenarioRepository;
-import com.pictale.subject.domain.Subject;
+import com.pictale.scenario.service.ScenarioService;
+import com.pictale.scene.dto.request.SceneCreateRequestDto;
+import com.pictale.scene.service.SceneService;
+import com.pictale.sentence.dto.request.SentenceCreateRequestDto;
+import com.pictale.sentence.service.SentenceService;
+import com.pictale.tale.config.AiRequestSender;
 import com.pictale.tale.domain.Tale;
 import com.pictale.tale.dto.request.TaleCreateRequestDto;
 import com.pictale.tale.dto.request.TaleUpdateRequestDto;
@@ -30,8 +38,6 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
-import org.springframework.web.client.RestClientException;
-import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.*;
@@ -44,44 +50,153 @@ public class TaleServiceImpl implements TaleService {
     private final ScenarioRepository scenarioRepository;
     private final TaleRepository taleRepository;
     private final TalePageRepository talePageRepository;
+
     private final ImageService imageService;
     private final UserRepository userRepository;
     private final NoticeService noticeService;
-    private final RestTemplate restTemplate;
+    private final AiRequestSender aiRequestSender;
+
+    private final ScenarioService scenarioService;
+    private final SceneService sceneService;
+    private final SentenceService sentenceService;
+    private final ElementService elementService;
 
     @Value("image.base-url")
     private String imageBaseUrl;
 
-    @Value("spring.ai.server.url")
-    private String aiServerUrl;
+    @Override
+    @Transactional
+    public void importTaleContents(String email, Map<String, Object> payload) {
+        Long userId = userRepository.findByEmail(email)
+                .orElseThrow(UserNotFoundException::new)
+                .getUserId();
+
+        Map<String, Object> book = getMap(payload, "book");
+        if (book == null) {
+            throw new IllegalArgumentException("payload.book이 없습니다.");
+        }
+
+        Map<String, Object> subject = getMap(book, "subject");
+        Long subjectId = getLong(subject, "subject_id");
+        if (subjectId == null) {
+            throw new IllegalArgumentException("book.subject.subject_id가 필요합니다.");
+        }
+
+        // 1) Save Scenario
+        ScenarioCreateRequestDto scReq = new ScenarioCreateRequestDto(subjectId);
+        Long scenarioId = scenarioService.createScenario(scReq, userId);
+
+        // 2) Save Scene
+        List<Map<String, Object>> pages = getList(book, "pages");
+        if (pages == null || pages.isEmpty()) return;
+
+        for (int pIdx = 0; pIdx < pages.size(); pIdx++) {
+            Map<String, Object> p = pages.get(pIdx);
+            
+            Map<String, Object> background = getMap(p, "background");
+            Long placeId = getLong(background, "id");
+            if (placeId == null) {
+                throw new IllegalArgumentException("[place_id] page.background.id가 필요합니다. pageIndex=" + pIdx);
+            }
+            
+            Map<String, Object> timeline = getMap(p, "timeline");
+            Long timezoneId = getLong(timeline, "id");
+            if (timezoneId == null) {
+                throw new IllegalArgumentException("[timezone_id] page.timeline.id가 필요합니다. pageIndex=" + pIdx);
+            }
+
+            Long sceneSeq = getLong(p, "pageNumber");
+            if (sceneSeq == null) {
+                throw new IllegalArgumentException("[sceneSeq] page.pageNumber가 필요합니다. pageIndex=" + pIdx);
+            }
+
+            SceneCreateRequestDto sceneReq = new SceneCreateRequestDto(
+                    scenarioId,
+                    placeId,
+                    timezoneId,
+                    sceneSeq
+            );
+            Long sceneId = sceneService.createScene(sceneReq);
+
+            // 3) Save Sentence
+            List<Map<String, Object>> sentences = getList(p, "sentences");
+            if (sentences == null || sentences.isEmpty()) continue;
+
+            for (int sIdx = 0; sIdx < sentences.size(); sIdx++) {
+                Map<String, Object> s = sentences.get(sIdx);
+                SentenceCreateRequestDto senReq = new SentenceCreateRequestDto(sceneId);
+                Long sentenceId = sentenceService.createSentence(senReq);
+
+                // 4) Save Element
+                List<Map<String, Object>> words = getList(s, "words");
+                if (words == null || words.isEmpty()) continue;
+
+                for (int wIdx = 0; wIdx < words.size(); wIdx++) {
+                    Map<String, Object> w = words.get(wIdx);
+                    Map<String, Object> sel = getMap(w, "selectedElement");
+
+                    if (sel == null) continue;
+
+                    Long wordId = getLong(sel, "wordId");
+                    if (wordId == null) {
+                        throw new IllegalArgumentException("word.selectedElement.wordId가 필요합니다. page=" + (pIdx+1) + ", sentence=" + (sIdx+1) + ", wordIndex=" + wIdx);
+                    }
+
+                    Long wordImgId = getLong(sel, "wordImgId");
+
+                    ElementCreateRequestDto elReq = new ElementCreateRequestDto(
+                            sentenceId,
+                            wordId,
+                            wordImgId
+                    );
+                    elementService.createElement(email, elReq);
+                } // end words
+            } // end sentences
+        } // end pages
+    }
+
+    // ---------------------- importTaleContents 유틸 시작----------------------
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> getMap(Map<String, Object> src, String key) {
+        if (src == null) return null;
+        Object v = src.get(key);
+        return (v instanceof Map) ? (Map<String, Object>) v : null;
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> getList(Map<String, Object> src, String key) {
+        if (src == null) return null;
+        Object v = src.get(key);
+        return (v instanceof List) ? (List<Map<String, Object>>) v : null;
+    }
+
+    private Long getLong(Map<String, Object> src, String key) {
+        if (src == null) return null;
+        Object v = src.get(key);
+        if (v == null) return null;
+        if (v instanceof Number) return ((Number) v).longValue();
+        if (v instanceof String && !((String) v).isBlank()) {
+            try { return Long.parseLong((String) v); } catch (NumberFormatException ignore) {}
+        }
+        return null;
+    }
+    // ---------------------- importTaleContents 유틸 종료----------------------
 
     @Override
-    public void createTale(String email, TaleCreateRequestDto requestDto) {
+    public Long createTale(String email, TaleCreateRequestDto requestDto) {
         User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
         Scenario scenario = scenarioRepository.findById(requestDto.getScenarioId())
                 .orElseThrow(ScenarioNotFoundException::new);
-        Subject subject = scenario.getSubject();
 
         String defaultTitle = "그림책 생성 중";
         String defaultReactionImg = imageBaseUrl + "data/uploads/reaction/reaction_table.png";
 
-        Tale tale = new Tale(scenario, defaultTitle, subject, user, defaultReactionImg);
+        Tale tale = new Tale(scenario, defaultTitle, scenario.getSubject(), user, defaultReactionImg);
         Tale saved = taleRepository.save(tale);
-        Long taleId = saved.getTaleId();
 
-        // FastAPI 서버에 보낼 요청 객체 구성
-        Map<String, Object> body = new HashMap<>();
-        body.put("tale_id", taleId);
-        body.put("scenario_id", scenario.getScenarioId());
-        body.put("user_email", email);
+        aiRequestSender.requestAiAsync(saved.getTaleId(), scenario.getScenarioId(), email);
 
-        // FastAPI 호출
-        String fastAPI_URL = aiServerUrl + "/tales/generate";
-        try {
-            restTemplate.postForEntity(fastAPI_URL, body, Void.class);
-        } catch (RestClientException e) {
-            throw new RuntimeException("AI 서버 호출에 실패했습니다.", e);
-        }
+        return saved.getTaleId();
     }
 
     @Override
@@ -99,17 +214,13 @@ public class TaleServiceImpl implements TaleService {
 
     @Override
     public TaleResponseDto getTaleById(Long taleId) {
-        return taleRepository.findTaleDetailById(taleId)
-                .orElseThrow(TaleNotFoundException::new);
+        return taleRepository.findTaleDetailById(taleId).orElseThrow(TaleNotFoundException::new);
     }
 
     @Override
     public void updateTale(TaleUpdateRequestDto requestDto, String email) {
-        Tale tale = taleRepository.findById(requestDto.getTaleId())
-                .orElseThrow(TaleNotFoundException::new);
-
-        User loginUser = userRepository.findByEmail(email)
-                .orElseThrow(UserNotFoundException::new);
+        Tale tale = taleRepository.findById(requestDto.getTaleId()).orElseThrow(TaleNotFoundException::new);
+        User loginUser = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
 
         if (!tale.getUser().getUserId().equals(loginUser.getUserId())) {
             throw new IllegalArgumentException("본인이 작성한 그림책만 수정할 수 있습니다.");
@@ -127,11 +238,8 @@ public class TaleServiceImpl implements TaleService {
 
     @Override
     public void deleteTale(Long taleId, String email, String role) {
-        Tale tale = taleRepository.findById(taleId)
-                .orElseThrow(TaleNotFoundException::new);
-
-        User loginUser = userRepository.findByEmail(email)
-                .orElseThrow(UserNotFoundException::new);
+        Tale tale = taleRepository.findById(taleId).orElseThrow(TaleNotFoundException::new);
+        User loginUser = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
 
         boolean isAdmin = "1".equals(role);
         boolean isOwner = tale.getUser().getUserId().equals(loginUser.getUserId());
@@ -217,6 +325,26 @@ public class TaleServiceImpl implements TaleService {
         String clean = (q >= 0) ? url.substring(0, q) : url;
         int s = clean.lastIndexOf('/');
         return (s >= 0) ? clean.substring(s + 1) : clean;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<TaleListResponseDto> getMyTales(String email, String sort, Long subjectId, Pageable pageable) {
+        userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
+        if (sort.equalsIgnoreCase("popular"))
+            return taleRepository.findMyTalesPopular(email, subjectId, pageable);
+        else
+            return taleRepository.findMyTalesLatest(email, subjectId, pageable);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<TaleListResponseDto> getUserTalesByEmail(String email, String sort, Long subjectId, Pageable pageable) {
+        userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
+        if (sort.equalsIgnoreCase("popular"))
+            return taleRepository.findPublicTalesByEmailPopular(email, subjectId, pageable);
+        else
+            return taleRepository.findPublicTalesByEmailLatest(email, subjectId, pageable);
     }
 
 }
