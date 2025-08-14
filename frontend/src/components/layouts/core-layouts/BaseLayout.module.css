@@ -46,7 +46,6 @@
   align-items: center;
   justify-content: center;
   z-index: 1; /* headerButton과 headerNav 아래에 */
-  pointer-events: none; /* 클릭 이벤트 방지 */
 }
 
 /* Header 네비게이션 */
