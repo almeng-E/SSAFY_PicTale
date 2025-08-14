@@ -12,7 +12,7 @@ interface WordCardProps {
   userDrawnImage?: string | null; // 사용자가 그린 이미지
   hasUserImage?: boolean; // 사용자 이미지 존재 여부
   // 삭제 모드 등 강조 표시
-  
+
   highlight?: boolean;
 }
 

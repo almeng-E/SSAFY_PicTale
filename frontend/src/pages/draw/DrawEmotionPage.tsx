@@ -33,7 +33,9 @@ const DrawEmotionPage: React.FC = () => {
         }
         sessionStorage.removeItem("pictale:lastSavedWordId");
       }
-    } catch {}
+    } catch {
+      // no-op
+    }
   }, [refreshWord]);
 
   const handleSelectWordToDelete = async (wordId: number, wordText: string) => {

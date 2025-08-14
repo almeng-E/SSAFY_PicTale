@@ -21,18 +21,21 @@ const WordCanvasContent: React.FC<{ word: string; wordId: string }> = ({
     canvasRef,
     currentRandomColor,
   } = useDrawing();
+  const [isSaving, setIsSaving] = useState(false);
 
   // Context의 selectedTool로 모드 판단
   const eraseMode = selectedTool === "eraser";
 
   // API 연동 저장 기능 함수
   const handleSaveDrawing = async () => {
+    if (isSaving) return;
     if (!canvasRef.current) {
       alert("캔버스를 찾을 수 없습니다.");
       return;
     }
 
     try {
+      setIsSaving(true);
       console.log("🎨 캔버스 저장 시작:", { wordId, word });
 
       // PNG 형식으로 이미지 데이터 내보내기
@@ -76,7 +79,9 @@ const WordCanvasContent: React.FC<{ word: string; wordId: string }> = ({
       // 페이지 복귀 후 빠른 부분 갱신을 위해 저장된 단어 ID 힌트 남김
       try {
         sessionStorage.setItem("pictale:lastSavedWordId", wordId);
-      } catch {}
+      } catch {
+        // no-op
+      }
 
       // 저장 성공 시 이전 페이지로 돌아가기
       const referrer = document.referrer;
@@ -94,6 +99,8 @@ const WordCanvasContent: React.FC<{ word: string; wordId: string }> = ({
       } else {
         alert("이미지 저장 중 오류가 발생했습니다.");
       }
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -181,32 +188,36 @@ const WordCanvasContent: React.FC<{ word: string; wordId: string }> = ({
         {/* 저장 버튼 */}
         <button
           onClick={handleSaveDrawing}
+          disabled={isSaving}
           style={{
             padding: "0.6rem 1.2rem",
             backgroundColor: "rgba(0,123,255,0.12)",
             color: "#007bff",
             border: "1px solid rgba(0,123,255,0.25)",
             borderRadius: "6px",
-            cursor: "pointer",
             fontSize: "15px",
             fontWeight: 600,
             boxShadow: "none",
             transition:
               "background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease",
             marginLeft: "1rem",
+            opacity: isSaving ? 0.6 : 1,
+            cursor: isSaving ? "not-allowed" : "pointer",
           }}
           onMouseOver={(e) => {
+            if (isSaving) return;
             e.currentTarget.style.backgroundColor = "rgba(0,123,255,0.22)";
             e.currentTarget.style.borderColor = "rgba(0,123,255,0.35)";
             e.currentTarget.style.transform = "translateY(-0.5px)";
           }}
           onMouseOut={(e) => {
+            if (isSaving) return;
             e.currentTarget.style.backgroundColor = "rgba(0,123,255,0.12)";
             e.currentTarget.style.borderColor = "rgba(0,123,255,0.25)";
             e.currentTarget.style.transform = "translateY(0)";
           }}
         >
-          💾 그림 저장하기
+          {isSaving ? "⏳ 저장 중..." : "💾 그림 저장하기"}
         </button>
       </div>
 
