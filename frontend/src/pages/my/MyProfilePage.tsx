@@ -125,8 +125,8 @@ const MyProfilePage: React.FC = () => {
                 height: "100%",
                 padding: "20px",
                 color: "black",
-                fontSize: "28px",
-                fontFamily: "Cafe24Ssurround",
+                fontSize: "1.5vw",
+                fontFamily: "Cafe24Ssurround"
               }}
             >
               {/* 이름 */}

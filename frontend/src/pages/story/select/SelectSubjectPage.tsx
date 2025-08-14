@@ -63,7 +63,7 @@ const SelectSubjectPage: React.FC = () => {
         }}
       >
         {/* 설명과 초기화 버튼: 상단 고정 */}
-        <div style={{ marginBottom: "2rem" }}>
+        <div>
           <H4Black>
             어떤 주제로 그림책을 만들까요?
           </H4Black>

@@ -44,14 +44,14 @@
 
 .profileBadge {
   position: absolute;
-  left: 15vw;
+  left: 12vw;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 10;
   transform: translateY(-10%);
   width: 15%;
-  top: 25vh;
+  top: 20%;
 }
 
 .profileBadgeImg {
@@ -95,27 +95,27 @@
 }
 
 .menuBar a[title="단어 그리기"] {
-  left: 55%;
+  left: 62%;
   top: 30%;
   width: 25vw;
 }
 
 .menuBar a[title="단어 그리기"] img {
-  width: 100%;
+  width: 80%;
   height: auto;
   display: block;
 }
 
 .menuBar a[title="책갈피"] {
   left: 90%;
-  top: 60%;
-  width: clamp(60px, 5.0521vw, 120px);
+  top: 58%;
+  width: clamp(60px, 7.5vw, 120px);
 }
 
 .menuBar a[title="내 그림책방"] {
   left: 25%;
   top: 82%;
-  width: clamp(80px, 10vw, 180px);
+  width: clamp(80px, 12vw, 180px);
 }
 
 .menuBar a[title="시나리오"] {
@@ -127,7 +127,7 @@
 .menuBar a[title="이야기 놀이터"] {
   left: 75%;
   top: 84%;
-  width: clamp(100px, 10.0068vw, 260px);
+  width: clamp(100px, 12vw, 260px);
 }
 
 .menuBar a img {

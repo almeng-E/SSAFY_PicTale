@@ -10,11 +10,12 @@
   --ghost: rgba(255, 255, 255, 0.1);
 }
 
+
 /* 레이아웃 안에서 절대좌표 배치가 가능하도록 캔버스 박스 */
 .filtering-canvas {
   position: relative;
   width: 100%;
-  min-height: 720px;     
+  min-height: 65vh;     
   color: var(--white);
   overflow: hidden;
 }

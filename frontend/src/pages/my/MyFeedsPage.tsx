@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import MyFeedsLayout from "../../components/layouts/MyFeedsLayout";
+import { Label } from "../../components/atoms/Typography";
 import BtnPreviousIcon from "../../assets/icons/Btn_Previous.svg";
 import BtnNextIcon from "../../assets/icons/Btn_Next.svg";
 import FeedCard from "../../components/atoms/FeedCard";
