@@ -1,14 +1,14 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import FeedsLayout from "../../components/layouts/FeedsLayout";
-import BtnPreviousIcon from "../../assets/icons/Btn_Previous.svg";
-import BtnNextIcon from "../../assets/icons/Btn_Next.svg";
 import FeedCard from "../../components/atoms/FeedCard";
 import "../../styles/Paginate.css";
 import ReactPaginate from "react-paginate";
 import styles from "../../styles/FeedsPage.module.css";
+import NavArrowButton from "../../components/atoms/NavArrowButton";
 
 import { FeedsProvider, useFeedsContext} from "../../contexts/FeedsContext";
+import { Label } from "../../components/atoms/Typography";
 
 // const topics = [
 //   { id: 1, label: "일상" },
@@ -68,40 +68,52 @@ function FeedsInner() {
   //     </div>
   //   );
 
+
+  // 좌측 사이드바 컨텐츠
+  const leftSidebarContent =(
+    <div
+      style={{
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "0",
+      }}
+    >
+      <NavArrowButton 
+        variant="prev"
+        disabled={currentPage === 0}
+        onClick={goToPrev}
+        aria-label="이전 페이지"
+      />
+    </div>
+  )
+
+  // 우측 사이드바 컨텐츠
+  const rightSidebarContent =(
+    <div
+      style={{
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "0",
+      }}
+    >
+      <NavArrowButton 
+        variant="next"
+        disabled={currentPage === PAGE_COUNT - 1}
+        onClick={goToNext}
+        aria-label="다음 페이지"
+      />
+    </div>
+  )  
+
   return (
     <FeedsLayout
-      leftSidebar={
-        <button
-          onClick={goToPrev}
-          disabled={currentPage === 0}
-          aria-label="이전 페이지"
-          style={{
-            background: "none",
-            border: "none",
-            padding: 0,
-            cursor: currentPage === 0 ? "default" : "pointer",
-            opacity: currentPage === 0 ? 0.3 : 1,
-          }}
-        >
-          <img src={BtnPreviousIcon} alt="이전" style={{ width: "48px", height: "48px" }} />
-        </button>
-      }
-      rightSidebar={
-        <button
-          onClick={goToNext}
-          disabled={currentPage === PAGE_COUNT - 1}
-          aria-label="다음 페이지"
-          style={{
-            background: "none",
-            border: "none",
-            padding: 0,
-            cursor: currentPage === PAGE_COUNT - 1 ? "default" : "pointer",
-            opacity: currentPage === PAGE_COUNT - 1 ? 0.3 : 1,
-          }}
-        >
-          <img src={BtnNextIcon} alt="다음" style={{ width: "48px", height: "48px" }} />
-        </button>
-      }
+      pageTitle={<Label>이야기 놀이터</Label>}
+      leftSidebar={leftSidebarContent}
+      rightSidebar={rightSidebarContent}
       footerItems={[
         <ReactPaginate
           key="pagination"

@@ -11,6 +11,7 @@ import FeedCard from "../../components/atoms/FeedCard";
 
 import BtnPreviousIcon from "../../assets/icons/Btn_Previous.svg";
 import BtnNextIcon from "../../assets/icons/Btn_Next.svg";
+import NavArrowButton from "../../components/atoms/NavArrowButton";
 
 import ReactPaginate from "react-paginate";
 import "../../styles/Paginate.css";
@@ -74,47 +75,53 @@ const MyBookmarksPage: React.FC = () => {
   const prevDisabled = currentPage <= 0;
   const nextDisabled = currentPage >= Math.max(pageCount - 1, 0);
 
+  // 좌측 사이드바 컨텐츠
+  const leftSidebarContent =(
+    <div
+      style={{
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "0",
+      }}
+    >
+      <NavArrowButton 
+        variant="prev"
+        disabled={currentPage === 0}
+        onClick={goToPrev}
+        aria-label="이전 페이지"
+      />
+    </div>
+  )
+
+  // 우측 사이드바 컨텐츠
+  const rightSidebarContent =(
+    <div
+      style={{
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "0",
+      }}
+    >
+      <NavArrowButton 
+        variant="next"
+        disabled={currentPage === pageCount - 1}
+        onClick={goToNext}
+        aria-label="다음 페이지"
+      />
+    </div>
+  )
+
   return (
     <BackgroundLayout backgroundImage={BasicBackground}>
       <div className={styles.FeedsPageContainer}>
         <CommunityLayout
           pageTitle={<Label>책갈피</Label>}
-          leftSidebar={
-            <button
-              onClick={goToPrev}
-              disabled={prevDisabled}
-              aria-label="이전 페이지"
-              style={{
-                position: "relative",
-                zIndex: 2,
-                background: "none",
-                border: "none",
-                padding: 0,
-                cursor: prevDisabled ? "default" : "pointer",
-                opacity: prevDisabled ? 0.3 : 1,
-              }}
-            >
-              <img src={BtnPreviousIcon} alt="이전" style={{ width: 80, height: 80 }} />
-            </button>
-          }
-          rightSidebar={
-            <button
-              onClick={goToNext}
-              disabled={nextDisabled}
-              aria-label="다음 페이지"
-              style={{
-                position: "relative",
-                zIndex: 2,
-                background: "none",
-                border: "none",
-                padding: 0,
-                cursor: nextDisabled ? "default" : "pointer",
-                opacity: nextDisabled ? 0.3 : 1,
-              }}
-            >
-              <img src={BtnNextIcon} alt="다음" style={{ width: 80, height: 80 }} />
-            </button>
-          }
+          leftSidebar={leftSidebarContent}
+          rightSidebar={rightSidebarContent}
           footerItems={[
             <ReactPaginate
               key="pagination"
