@@ -4,7 +4,7 @@
   flex-direction: column;
   position: relative;
   width: 100%;
-  overflow: hidden;
+  height: 100%;
 }
 
 /* 헤더 */
@@ -13,6 +13,8 @@
   justify-content: space-between;
   align-items: flex-start;
   position: relative;
+  z-index: 10;
+  flex-shrink: 0
 }
 
 .backButton {
@@ -59,6 +61,7 @@
   text-align: center;
   overflow-y: auto;
   max-height: calc(100vh - 120px);
+  overflow: hidden;
 }
 
 .title {

@@ -1,11 +1,8 @@
 // src/pages/my/MyFeedsPage.tsx
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import CommunityLayout from "../../components/layouts/CommunityLayout";
-import BackgroundLayout from "../../components/layouts/core-layouts/BackgroundLayout";
-import BasicBackground from "../../assets/backgrounds/ui/BasicBackground.png";
 import MyFeedsLayout from "../../components/layouts/MyFeedsLayout";
-import { CaptionCover, Label } from "../../components/atoms/Typography";
+import { Label } from "../../components/atoms/Typography";
 import BtnPreviousIcon from "../../assets/icons/Btn_Previous.svg";
 import BtnNextIcon from "../../assets/icons/Btn_Next.svg";
 import FeedCard from "../../components/atoms/FeedCard";

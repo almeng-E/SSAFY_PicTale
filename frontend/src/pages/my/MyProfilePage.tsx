@@ -117,7 +117,7 @@ const MyProfilePage: React.FC = () => {
                 height: "100%",
                 padding: "20px",
                 color: "black",
-                fontSize: "28px",
+                fontSize: "1.5vw",
                 fontFamily: "Cafe24Ssurround"
               }}
             >

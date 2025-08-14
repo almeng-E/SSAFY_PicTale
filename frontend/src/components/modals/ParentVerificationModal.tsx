@@ -108,8 +108,8 @@ const ParentVerificationModal: React.FC<ParentVerificationModalProps> = ({
       <div
         style={{
           position: 'relative',
-          width: '580px',
-          height: '780px',
+          width: 'min(90vw, 580px)',
+          height: 'min(80vh, 780px)',
           backgroundImage: `url(${CalculatorBg})`,
           backgroundSize: 'contain',
           backgroundRepeat: 'no-repeat',
@@ -118,21 +118,20 @@ const ParentVerificationModal: React.FC<ParentVerificationModalProps> = ({
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-
         }}
       >
         {/* 계산 문제 디스플레이 영역 */}
         <div
           style={{
             position: 'absolute',
-            top: '90px',
-            width: '420px',
-            height: '90px',
+            top: 'min(8vh, 90px)',
+            width: 'min(72vw, 420px)',
+            height: 'min(11.5vh, 90px)',
             backgroundColor: 'transparent',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontSize: '48px',
+            fontSize: 'min(8vw, 48px)',
             fontWeight: 'bold',
           }}
         >
@@ -143,9 +142,9 @@ const ParentVerificationModal: React.FC<ParentVerificationModalProps> = ({
         <div
           style={{
             position: 'absolute',
-            top: '200px',
-            width: '480px',
-            height: '540px',
+            top: '175px',
+            width: '380px',
+            height: '440px',
             display: 'grid',
             gridTemplateColumns: 'repeat(4, 1fr)',
             gap: '10px',
@@ -239,6 +238,7 @@ const ParentVerificationModal: React.FC<ParentVerificationModalProps> = ({
           <button
           onClick={handleSubmit}
           style={{
+            gridColumn: 'span 2',
             border: 'none', 
             fontFamily: "'Cafe24 Ssurround', sans-serif",
             cursor: 'pointer',
@@ -247,8 +247,8 @@ const ParentVerificationModal: React.FC<ParentVerificationModalProps> = ({
             color: '#7B52B8',
             background: '#FFDDC3',
             textAlign: 'center',
-            borderRadius: '18px',
-            height: '80px',
+            borderRadius: '15px',
+            height: '63px',
             marginTop: '17px',
           }}
           >
@@ -261,7 +261,7 @@ const ParentVerificationModal: React.FC<ParentVerificationModalProps> = ({
           style={{
             fontFamily: "'Cafe24 Ssurround', sans-serif",
             position: 'absolute',
-            bottom: '20px',
+            bottom: '5%',
             fontSize: '32px',
             fontWeight: 'bold',
             color: isError ? '#ff4444' : '#FFF',
