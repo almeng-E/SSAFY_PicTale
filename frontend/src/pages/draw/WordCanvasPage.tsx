@@ -73,6 +73,11 @@ const WordCanvasContent: React.FC<{ word: string; wordId: string }> = ({
 
       alert(`"${word}" 그림이 성공적으로 저장되었습니다!`);
 
+      // 페이지 복귀 후 빠른 부분 갱신을 위해 저장된 단어 ID 힌트 남김
+      try {
+        sessionStorage.setItem("pictale:lastSavedWordId", wordId);
+      } catch {}
+
       // 저장 성공 시 이전 페이지로 돌아가기
       const referrer = document.referrer;
       if (referrer && referrer.includes("/story/select/")) {

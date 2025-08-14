@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import DrawItemLayout from "../../components/layouts/DrawItemLayout";
 import WordCard from "../../components/atoms/WordCard";
 import { useWords } from "../../hooks/useWords";
@@ -18,9 +18,26 @@ const DrawActionPage: React.FC = () => {
   //   // ...existing code...
   // };
 
-  const { data, loading, error, refetch, imageCheckProgress } = useWords({
-    wordGroupId: 4,
-  });
+  const { data, loading, error, refetch, imageCheckProgress, refreshWord } =
+    useWords({
+      wordGroupId: 4,
+      immediate: false,
+    });
+
+  useEffect(() => {
+    try {
+      const savedId = sessionStorage.getItem("pictale:lastSavedWordId");
+      if (savedId) {
+        const idNum = parseInt(savedId);
+        if (!Number.isNaN(idNum)) {
+          refreshWord(idNum);
+        }
+        sessionStorage.removeItem("pictale:lastSavedWordId");
+      }
+    } catch {
+      // no-op
+    }
+  }, [refreshWord]);
 
   const handleSelectWordToDelete = async (wordId: number, wordText: string) => {
     try {
@@ -39,7 +56,7 @@ const DrawActionPage: React.FC = () => {
       await WordsService.deleteWordImage(latest.wordImageId);
       alert("삭제되었어요.");
       setIsDeleteMode(false);
-      await refetch();
+      await refreshWord(wordId);
     } catch (e) {
       console.error(e);
       alert("삭제 중 오류가 발생했어요.");
@@ -74,7 +91,6 @@ const DrawActionPage: React.FC = () => {
           </div>
         )}
 
-        {/* WordCard 배열 렌더링 */}
         <ScrollFadeContainer
           maxHeight={520}
           style={{ margin: "2rem auto", maxWidth: 900 }}

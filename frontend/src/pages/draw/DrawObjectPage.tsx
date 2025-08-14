@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import DrawItemLayout from "../../components/layouts/DrawItemLayout";
 import WordCard from "../../components/atoms/WordCard";
 import { useWords } from "../../hooks/useWords";
@@ -17,9 +17,26 @@ const DrawObjectPage: React.FC = () => {
   //   // ...existing code...
   // };
 
-  const { data, loading, error, refetch, imageCheckProgress } = useWords({
-    wordGroupId: 3,
-  });
+  const { data, loading, error, refetch, imageCheckProgress, refreshWord } =
+    useWords({
+      wordGroupId: 3,
+      immediate: false,
+    });
+
+  useEffect(() => {
+    try {
+      const savedId = sessionStorage.getItem("pictale:lastSavedWordId");
+      if (savedId) {
+        const idNum = parseInt(savedId);
+        if (!Number.isNaN(idNum)) {
+          refreshWord(idNum);
+        }
+        sessionStorage.removeItem("pictale:lastSavedWordId");
+      }
+    } catch {
+      // no-op
+    }
+  }, [refreshWord]);
 
   const handleSelectWordToDelete = async (wordId: number, wordText: string) => {
     try {
@@ -37,7 +54,7 @@ const DrawObjectPage: React.FC = () => {
       await WordsService.deleteWordImage(latest.wordImageId);
       alert("삭제되었어요.");
       setIsDeleteMode(false);
-      await refetch();
+      await refreshWord(wordId);
     } catch (e) {
       console.error(e);
       alert("삭제 중 오류가 발생했어요.");

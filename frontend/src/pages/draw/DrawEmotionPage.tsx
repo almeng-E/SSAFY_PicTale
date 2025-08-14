@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import DrawItemLayout from "../../components/layouts/DrawItemLayout";
 import WordCard from "../../components/atoms/WordCard";
 import { useWords } from "../../hooks/useWords";
@@ -17,9 +17,24 @@ const DrawEmotionPage: React.FC = () => {
   //   // ...existing code...
   // };
 
-  const { data, loading, error, refetch, imageCheckProgress } = useWords({
-    wordGroupId: 2,
-  });
+  const { data, loading, error, refetch, imageCheckProgress, refreshWord } =
+    useWords({
+      wordGroupId: 2,
+      immediate: false,
+    });
+
+  useEffect(() => {
+    try {
+      const savedId = sessionStorage.getItem("pictale:lastSavedWordId");
+      if (savedId) {
+        const idNum = parseInt(savedId);
+        if (!Number.isNaN(idNum)) {
+          refreshWord(idNum);
+        }
+        sessionStorage.removeItem("pictale:lastSavedWordId");
+      }
+    } catch {}
+  }, [refreshWord]);
 
   const handleSelectWordToDelete = async (wordId: number, wordText: string) => {
     try {
@@ -37,7 +52,7 @@ const DrawEmotionPage: React.FC = () => {
       await WordsService.deleteWordImage(latest.wordImageId);
       alert("삭제되었어요.");
       setIsDeleteMode(false);
-      await refetch();
+      await refreshWord(wordId);
     } catch (e) {
       console.error(e);
       alert("삭제 중 오류가 발생했어요.");
@@ -86,31 +101,29 @@ const DrawEmotionPage: React.FC = () => {
               paddingBottom: "2rem",
             }}
           >
-            {(isDeleteMode ? data.filter((w) => w.hasUserImage) : data).map(
-              (wordItem) => (
-                <WordCard
-                  key={wordItem.wordId}
-                  text={wordItem.wordText}
-                  image={wordItem.imgUrl || undefined}
-                  userDrawnImage={wordItem.userDrawnImage}
-                  hasUserImage={wordItem.hasUserImage}
-                  linkTo={
-                    isDeleteMode ? undefined : `/draw/canvas/${wordItem.wordId}`
-                  }
-                  onClick={
-                    isDeleteMode
-                      ? () =>
-                          handleSelectWordToDelete(
-                            wordItem.wordId,
-                            wordItem.wordText
-                          )
-                      : undefined
-                  }
-                  size={100}
-                  highlight={isDeleteMode && !!wordItem.hasUserImage}
-                />
-              )
-            )}
+            {data.map((wordItem) => (
+              <WordCard
+                key={wordItem.wordId}
+                text={wordItem.wordText}
+                image={wordItem.imgUrl || undefined}
+                userDrawnImage={wordItem.userDrawnImage}
+                hasUserImage={wordItem.hasUserImage}
+                linkTo={
+                  isDeleteMode ? undefined : `/draw/canvas/${wordItem.wordId}`
+                }
+                onClick={
+                  isDeleteMode && !!wordItem.hasUserImage
+                    ? () =>
+                        handleSelectWordToDelete(
+                          wordItem.wordId,
+                          wordItem.wordText
+                        )
+                    : undefined
+                }
+                size={100}
+                highlight={isDeleteMode && !!wordItem.hasUserImage}
+              />
+            ))}
           </div>
         </ScrollFadeContainer>
       </div>
