@@ -36,7 +36,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -66,7 +69,7 @@ public class TaleServiceImpl implements TaleService {
 
     @Override
     @Transactional
-    public void importTaleContents(String email, Map<String, Object> payload) {
+    public Long importTaleContents(String email, Map<String, Object> payload) {
         Long userId = userRepository.findByEmail(email)
                 .orElseThrow(UserNotFoundException::new)
                 .getUserId();
@@ -88,17 +91,17 @@ public class TaleServiceImpl implements TaleService {
 
         // 2) Save Scene
         List<Map<String, Object>> pages = getList(book, "pages");
-        if (pages == null || pages.isEmpty()) return;
+        if (pages == null || pages.isEmpty()) throw new IllegalArgumentException("book.pages가 비어있습니다.");
 
         for (int pIdx = 0; pIdx < pages.size(); pIdx++) {
             Map<String, Object> p = pages.get(pIdx);
-            
+
             Map<String, Object> background = getMap(p, "background");
             Long placeId = getLong(background, "id");
             if (placeId == null) {
                 throw new IllegalArgumentException("[place_id] page.background.id가 필요합니다. pageIndex=" + pIdx);
             }
-            
+
             Map<String, Object> timeline = getMap(p, "timeline");
             Long timezoneId = getLong(timeline, "id");
             if (timezoneId == null) {
@@ -150,9 +153,11 @@ public class TaleServiceImpl implements TaleService {
                             wordImgId
                     );
                     elementService.createElement(email, elReq);
-                } // end words
-            } // end sentences
-        } // end pages
+                }
+            }
+        }
+
+        return scenarioId;
     }
 
     // ---------------------- importTaleContents 유틸 시작----------------------
@@ -183,6 +188,7 @@ public class TaleServiceImpl implements TaleService {
     // ---------------------- importTaleContents 유틸 종료----------------------
 
     @Override
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     public Long createTale(String email, TaleCreateRequestDto requestDto) {
         User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
         Scenario scenario = scenarioRepository.findById(requestDto.getScenarioId())
@@ -193,10 +199,16 @@ public class TaleServiceImpl implements TaleService {
 
         Tale tale = new Tale(scenario, defaultTitle, scenario.getSubject(), user, defaultReactionImg);
         Tale saved = taleRepository.save(tale);
+        Long taleId = saved.getTaleId();
 
-        aiRequestSender.requestAiAsync(saved.getTaleId(), scenario.getScenarioId(), email);
+        // 커밋 후에만 외부 AI 생성 호출
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override public void afterCommit() {
+                aiRequestSender.requestAiAsync(taleId, scenario.getScenarioId(), email);
+            }
+        });
 
-        return saved.getTaleId();
+        return taleId;
     }
 
     @Override
