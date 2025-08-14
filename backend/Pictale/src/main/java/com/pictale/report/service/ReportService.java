@@ -10,4 +10,5 @@ public interface ReportService {
     void registReport(String email, RegistReportReqeustDto registReportReqeustDto);
     List<GetReportResponseListDto> getReportList();
     List<GetReportByTaleIdResponseDto> getReportByTaleId(Long taleId);
+    void deleteReport(Long taleId);
 }
