@@ -200,6 +200,8 @@ public class TaleController {
     @GetMapping("/my-page")
     @Operation(summary = "내 그림책 리스트", description = "로그인한 사용자의 그림책 리스트(공개/비공개, 생성 중 포함)를 최신순으로 조회합니다.")
     public ResponseEntity<Page<TaleListResponseDto>> getMyTales(
+            @RequestParam(defaultValue = "latest") String sort,
+            @RequestParam(defaultValue = "0") Long subject_id,
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "4") int size,
             @AuthenticationPrincipal UserDetails userDetails
@@ -208,7 +210,8 @@ public class TaleController {
             throw new UserNotFoundException();
         }
         Pageable pageable = PageRequest.of(Math.max(0, page - 1), size);
-        Page<TaleListResponseDto> result = taleService.getMyTales(userDetails.getUsername(), pageable);
+        String email = userDetails.getUsername();
+        Page<TaleListResponseDto> result = taleService.getMyTales(email, sort, subject_id, pageable);
         return ResponseEntity.ok(result);
     }
 
@@ -216,11 +219,13 @@ public class TaleController {
     @Operation(summary = "다른 사람의 그림책 리스트", description = "해당 이메일 사용자의 공개 및 생성 완료된 그림책 리스트를 최신순으로 조회합니다.")
     public ResponseEntity<Page<TaleListResponseDto>> getUserTales(
             @PathVariable("user_email") String userEmail,
+            @RequestParam(defaultValue = "latest") String sort,
+            @RequestParam(defaultValue = "0") Long subject_id,
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "4") int size
     ) {
         Pageable pageable = PageRequest.of(Math.max(0, page - 1), size);
-        Page<TaleListResponseDto> result = taleService.getUserTalesByEmail(userEmail, pageable);
+        Page<TaleListResponseDto> result = taleService.getUserTalesByEmail(userEmail, sort, subject_id, pageable);
         return ResponseEntity.ok(result);
     }
 
