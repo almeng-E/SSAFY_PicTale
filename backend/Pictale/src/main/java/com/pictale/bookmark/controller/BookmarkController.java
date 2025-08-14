@@ -9,6 +9,9 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -81,14 +84,19 @@ public class BookmarkController {
             }
     )
     public ResponseEntity<?> getAllBookmarked(
-            @AuthenticationPrincipal UserDetails userDetails
+            @AuthenticationPrincipal UserDetails userDetails,
+            @RequestParam(defaultValue = "latest") String sort,
+            @RequestParam(name = "subject_id", defaultValue = "0") Long subjectId,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "4") int size
     ){
         if(userDetails == null){
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("인증된 사용자가 아닙니다.");
         }
 
+        Pageable pageable = PageRequest.of(Math.max(0, page - 1), size);
         String email = userDetails.getUsername();
-        List<BookmarkedListResponseDto> tales = bookmarkService.getAllBookmarked(email);
+        Page<BookmarkedListResponseDto> tales = bookmarkService.getAllBookmarked(email, sort, subjectId, pageable);
         return ResponseEntity.ok(tales);
     }
 }

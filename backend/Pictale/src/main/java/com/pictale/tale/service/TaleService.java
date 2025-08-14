@@ -20,6 +20,6 @@ public interface TaleService {
     void deleteTale(Long taleId, String email, String role);
     void saveCustomCover(String email, Long taleId, MultipartFile file);
     TaleReadResponseDto getTaleForRead(Long taleId, Long currentUserId);
-    Page<TaleListResponseDto> getMyTales(String email, Pageable pageable);
-    Page<TaleListResponseDto> getUserTalesByEmail(String email, Pageable pageable);
+    Page<TaleListResponseDto> getMyTales(String email, String sort, Long subjectId, Pageable pageable);
+    Page<TaleListResponseDto> getUserTalesByEmail(String email, String sort, Long subjectId, Pageable pageable);
 }

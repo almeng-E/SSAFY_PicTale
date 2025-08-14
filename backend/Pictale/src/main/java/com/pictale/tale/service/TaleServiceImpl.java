@@ -214,17 +214,13 @@ public class TaleServiceImpl implements TaleService {
 
     @Override
     public TaleResponseDto getTaleById(Long taleId) {
-        return taleRepository.findTaleDetailById(taleId)
-                .orElseThrow(TaleNotFoundException::new);
+        return taleRepository.findTaleDetailById(taleId).orElseThrow(TaleNotFoundException::new);
     }
 
     @Override
     public void updateTale(TaleUpdateRequestDto requestDto, String email) {
-        Tale tale = taleRepository.findById(requestDto.getTaleId())
-                .orElseThrow(TaleNotFoundException::new);
-
-        User loginUser = userRepository.findByEmail(email)
-                .orElseThrow(UserNotFoundException::new);
+        Tale tale = taleRepository.findById(requestDto.getTaleId()).orElseThrow(TaleNotFoundException::new);
+        User loginUser = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
 
         if (!tale.getUser().getUserId().equals(loginUser.getUserId())) {
             throw new IllegalArgumentException("본인이 작성한 그림책만 수정할 수 있습니다.");
@@ -242,11 +238,8 @@ public class TaleServiceImpl implements TaleService {
 
     @Override
     public void deleteTale(Long taleId, String email, String role) {
-        Tale tale = taleRepository.findById(taleId)
-                .orElseThrow(TaleNotFoundException::new);
-
-        User loginUser = userRepository.findByEmail(email)
-                .orElseThrow(UserNotFoundException::new);
+        Tale tale = taleRepository.findById(taleId).orElseThrow(TaleNotFoundException::new);
+        User loginUser = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
 
         boolean isAdmin = "1".equals(role);
         boolean isOwner = tale.getUser().getUserId().equals(loginUser.getUserId());
@@ -336,16 +329,22 @@ public class TaleServiceImpl implements TaleService {
 
     @Override
     @Transactional(readOnly = true)
-    public Page<TaleListResponseDto> getMyTales(String email, Pageable pageable) {
+    public Page<TaleListResponseDto> getMyTales(String email, String sort, Long subjectId, Pageable pageable) {
         userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
-        return taleRepository.findMyTales(email, pageable);
+        if (sort.equalsIgnoreCase("popular"))
+            return taleRepository.findMyTalesPopular(email, subjectId, pageable);
+        else
+            return taleRepository.findMyTalesLatest(email, subjectId, pageable);
     }
 
     @Override
     @Transactional(readOnly = true)
-    public Page<TaleListResponseDto> getUserTalesByEmail(String email, Pageable pageable) {
+    public Page<TaleListResponseDto> getUserTalesByEmail(String email, String sort, Long subjectId, Pageable pageable) {
         userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
-        return taleRepository.findPublicTalesByEmail(email, pageable);
+        if (sort.equalsIgnoreCase("popular"))
+            return taleRepository.findPublicTalesByEmailPopular(email, subjectId, pageable);
+        else
+            return taleRepository.findPublicTalesByEmailLatest(email, subjectId, pageable);
     }
 
 }
