@@ -156,7 +156,7 @@ const BookDetailPageNew: React.FC = () => {
       </style>
       <BookDetailLayout
         pageTitle={"책 정보"}
-        taleId={"123"}
+        taleId={bookData?.taleId.toString() || ""}
         leftSidebar={leftSidebarContent}
         rightSidebar={rightSidebarContent}
       >
@@ -281,7 +281,6 @@ const BookDetailPageNew: React.FC = () => {
                     fontSize: "20px",
                     fontWeight: "500",
                     color: "#333",
-                    lineHeight: "1.6",
                     fontFamily: "KoPubWorldBatang, serif",
                     wordSpacing: '5px',
                     lineHeight: '180%',
