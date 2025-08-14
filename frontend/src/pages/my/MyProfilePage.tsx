@@ -24,12 +24,15 @@ const MyProfilePage: React.FC = () => {
   // 사진 변경 핸들러
   const handleChangePhoto = () => fileRef.current?.click();
 
+  const [uploading, setUploading] = React.useState(false);
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    setUploading(true);
     try {
       await updateProfileImage(file); // profile.profileImage가 변경됨
     } finally {
+      setUploading(false);
       e.target.value = ""; // 같은 파일 다시 선택 가능
     }
   };
@@ -112,6 +115,8 @@ const MyProfilePage: React.FC = () => {
                 label="사진 바꾸기"
                 onClick={handleChangePhoto}
                 fontSize={18}
+                loading={uploading}
+                disabled={uploading}
               />
             </div>
           }
@@ -126,7 +131,7 @@ const MyProfilePage: React.FC = () => {
                 padding: "20px",
                 color: "black",
                 fontSize: "1.5vw",
-                fontFamily: "Cafe24Ssurround"
+                fontFamily: "Cafe24Ssurround",
               }}
             >
               {/* 이름 */}
