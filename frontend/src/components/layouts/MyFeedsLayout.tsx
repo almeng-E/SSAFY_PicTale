@@ -1,14 +1,18 @@
-import React, { useState } from "react";
+// 친구 책 없애기
+import React from "react";
 import BaseLayout from "./core-layouts/BaseLayout";
 import { BackButton, HomeButton } from "../ui/HeaderButtons";
 import BackgroundLayout from "./core-layouts/BackgroundLayout";
 import BasicBackground from "../../assets/backgrounds/ui/BasicBackground.png";
 
-import TopicDropdown from "../atoms/TopicDropdown";
-import TabMenu from "../atoms/TabMenu";
+import { Label } from "../atoms/Typography";
 
-// Feeds 섹션 전용 Props
-type FeedsLayoutProps = {
+import TabMenu from "../atoms/TabMenu";
+import TopicDropdown from "../atoms/TopicDropdown";
+import HeaderPortal from "./core-layouts/HeaderPortal";
+
+// MyFeeds 섹션 전용 Props
+type MyFeedsLayoutProps = {
   children: React.ReactNode;
   pageTitle?: string; // 페이지 제목 ("홍길동 그림책 방", "내 피드" 등)
   // 필요시 오버라이드할 수 있는 다른 슬롯들
@@ -21,9 +25,9 @@ type FeedsLayoutProps = {
   setSort?: (sort: string | undefined) => void;
 };
 
-function FeedsLayout({
+function MyFeedsLayout({
   children,
-  pageTitle = "내 그림책 방", // 기본값
+  pageTitle = "이야기 놀이터", // 기본값
   leftSidebar,
   rightSidebar,
   footerItems,
@@ -31,66 +35,46 @@ function FeedsLayout({
   setSelectedTopic,
   setSubjectId,
   setSort,
-}: FeedsLayoutProps) {
+}: MyFeedsLayoutProps) {
   // 뒤로가기 버튼
   const headerLeft = <BackButton />;
 
-  // 헤더 중앙 - 페이지 제목
-  const headerCenter =
-<div
-  style={{
-    position: "relative",
-    display: "flex",
-    justifyContent: "center", // 제목 가운데
-    alignItems: "center",     // 세로 중앙
-    height: "60px",           // header 높이
-    width: "100%",            // 전체 너비
-    fontSize: "4rem",       // 폰트 크기
-  }}
->
-  {pageTitle}
-  <div
-  style={{
-  position: "absolute",
-  left: "-90%", // 오른쪽 여백
-  bottom: "-30%", // 아래 여백
-    }}
-  >
-    <TabMenu setSort={setSort} />
-  </div>
-  <div
-    style={{
-      position: "absolute",
-      right: "-80%", // 오른쪽 여백
-      bottom: "-30%", // 아래 여백
-    }}
-  >
-    <TopicDropdown
-      selectedTopic={selectedTopic}
-      setSelectedTopic={setSelectedTopic}
-      setSubjectId={setSubjectId}
-    />
-  </div>
-</div>
-
+  // 헤더 중앙 - 페이지 제목 (절대 배치 요소 제거)
+  const headerCenter = pageTitle;
   // 마이룸으로 가는 버튼
   const headerRight = <HomeButton />;
 
-  
   return (
     <BackgroundLayout backgroundImage={BasicBackground}>
       <BaseLayout
         headerLeft={headerLeft}
-        headerCenter={headerCenter}
+        headerCenter={<Label>{headerCenter}</Label>}
         headerRight={headerRight}
         leftSidebar={leftSidebar}
         rightSidebar={rightSidebar}
         footerItems={footerItems}
       >
         {children}
+        {/* 헤더 기준 절대 배치: 다른 페이지에 영향 없음 */}
+        <HeaderPortal>
+          <div
+            style={{ position: "absolute", left: "20%", bottom: 8, zIndex: 2 }}
+          >
+            <TabMenu setSort={setSort} />
+          </div>
+          <div
+            style={{ position: "absolute", right: "20%", bottom: 8, zIndex: 2 }}
+          >
+            <TopicDropdown
+              selectedTopic={selectedTopic}
+              setSelectedTopic={setSelectedTopic}
+              setSubjectId={setSubjectId}
+            />
+          </div>
+        </HeaderPortal>
       </BaseLayout>
     </BackgroundLayout>
   );
 }
 
-export default FeedsLayout;
+export default MyFeedsLayout;

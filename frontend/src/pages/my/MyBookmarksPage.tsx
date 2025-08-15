@@ -10,15 +10,14 @@ import styles from "../../styles/FeedsPage.module.css";
 
 import { Label } from "../../components/atoms/Typography";
 
-import { FeedsProvider, useFeedsContext} from "../../contexts/BookMarkContext";
-
+import { FeedsProvider, useFeedsContext } from "../../contexts/BookMarkContext";
 
 function FeedsInner() {
   const {
     tales,
     totalElements,
     totalPages,
-    page,   // 1-based
+    page, // 1-based
     size,
     loading,
     error,
@@ -28,10 +27,10 @@ function FeedsInner() {
     setSelectedTopic,
     setSubjectId, // 추가!
   } = useFeedsContext();
-  
+
   const [currentPage, setCurrentPage] = useState(0);
 
-  const PAGE_COUNT =totalPages; // response로 받아서 제공
+  const PAGE_COUNT = totalPages; // response로 받아서 제공
 
   const handlePageClick = (selectedItem: { selected: number }) => {
     setPage(selectedItem.selected + 1);
@@ -61,7 +60,7 @@ function FeedsInner() {
 
   return (
     <FeedsLayout
-      pageTitle={<Label> 책갈피 </Label>}
+      pageTitle="책갈피"
       leftSidebar={
         <button
           onClick={goToPrev}
@@ -75,7 +74,11 @@ function FeedsInner() {
             opacity: currentPage === 0 ? 0.3 : 1,
           }}
         >
-          <img src={BtnPreviousIcon} alt="이전" style={{ width: "48px", height: "48px" }} />
+          <img
+            src={BtnPreviousIcon}
+            alt="이전"
+            style={{ width: "48px", height: "48px" }}
+          />
         </button>
       }
       rightSidebar={
@@ -91,7 +94,11 @@ function FeedsInner() {
             opacity: currentPage === PAGE_COUNT - 1 ? 0.3 : 1,
           }}
         >
-          <img src={BtnNextIcon} alt="다음" style={{ width: "48px", height: "48px" }} />
+          <img
+            src={BtnNextIcon}
+            alt="다음"
+            style={{ width: "48px", height: "48px" }}
+          />
         </button>
       }
       footerItems={[
@@ -128,15 +135,15 @@ function FeedsInner() {
             //   state={{ from: "feeds" }}
             //   style={{ textDecoration: "none", color: "inherit" }}
             // >
-              <FeedCard
-                imageUrl={tale.taleCover ?? ""}
-                title={tale.taleTitle}
-                date={tale.taleDate}
-                author={tale.nickname}
-                width={426}
-                height={284}
-                bookId={tale.taleId}
-              />
+            <FeedCard
+              imageUrl={tale.taleCover ?? ""}
+              title={tale.taleTitle}
+              date={tale.taleDate}
+              author={tale.nickname}
+              width={426}
+              height={284}
+              bookId={tale.taleId}
+            />
             // </Link>
           ))}
         </div>

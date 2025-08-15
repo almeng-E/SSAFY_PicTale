@@ -6,18 +6,17 @@ import "../../styles/Paginate.css";
 import ReactPaginate from "react-paginate";
 import styles from "../../styles/FeedsPage.module.css";
 import TabMenu from "../../components/atoms/TabMenu";
-import { FeedsProvider, useFeedsContext} from "../../contexts/FeedsContext";
+import { FeedsProvider, useFeedsContext } from "../../contexts/FeedsContext";
 import BtnPreviousIcon from "../../assets/icons/Btn_Previous.svg";
 import BtnNextIcon from "../../assets/icons/Btn_Next.svg";
 import { Label } from "../../components/atoms/Typography";
-
 
 function FeedsInner() {
   const {
     tales,
     totalElements,
     totalPages,
-    page,   // 1-based
+    page, // 1-based
     size,
     loading,
     error,
@@ -27,7 +26,7 @@ function FeedsInner() {
     setSelectedTopic,
     setSubjectId,
     setSort,
-  } = useFeedsContext(); 
+  } = useFeedsContext();
   // if (loading) return <div className={styles.FeedsPageContainer}>로딩 중...</div>;
   // if (error)
   //   return (
@@ -36,9 +35,9 @@ function FeedsInner() {
   //       <button onClick={refetch}>다시시도</button>
   //     </div>
   //   );
-  
+
   const [currentPage, setCurrentPage] = useState(0);
-  const PAGE_COUNT =totalPages; // response로 받아서 제공
+  const PAGE_COUNT = totalPages; // response로 받아서 제공
   const handlePageClick = (selectedItem: { selected: number }) => {
     setPage(selectedItem.selected + 1);
     setCurrentPage(selectedItem.selected);
@@ -58,7 +57,7 @@ function FeedsInner() {
 
   return (
     <FeedsLayout
-      pageTitle={<Label>이야기 놀이터</Label>}
+      pageTitle="이야기 놀이터"
       leftSidebar={
         <button
           onClick={goToPrev}

@@ -1,11 +1,14 @@
-import React, { useState } from "react";
+import React from "react";
 import BaseLayout from "./core-layouts/BaseLayout";
 import { BackButton, HomeButton } from "../ui/HeaderButtons";
 import BackgroundLayout from "./core-layouts/BackgroundLayout";
 import BasicBackground from "../../assets/backgrounds/ui/BasicBackground.png";
 
+import { Label } from "../atoms/Typography";
+
 import TabMenu from "../atoms/TabMenu";
 import TopicDropdown from "../atoms/TopicDropdown";
+import HeaderPortal from "./core-layouts/HeaderPortal";
 
 // Feeds 섹션 전용 Props
 type FeedsLayoutProps = {
@@ -32,62 +35,42 @@ function FeedsLayout({
   setSubjectId,
   setSort,
 }: FeedsLayoutProps) {
-
   // 뒤로가기 버튼
   const headerLeft = <BackButton />;
 
-  // 헤더 중앙 - 페이지 제목
-  const headerCenter =
-<div
-  style={{
-    position: "relative",
-    display: "flex",
-    justifyContent: "center", // 제목 가운데
-    alignItems: "center",     // 세로 중앙
-    height: "60px",           // header 높이
-    width: "100%",            // 전체 너비
-    fontSize: "4rem",       // 폰트 크기
-  }}
->
-  {pageTitle}
-  <div
-  style={{
-  position: "absolute",
-  left: "-90%", // 오른쪽 여백
-  bottom: "-30%", // 아래 여백
-    }}
-  >
-    <TabMenu setSort={setSort} />
-  </div>
-  <div
-    style={{
-      position: "absolute",
-      right: "-80%", // 오른쪽 여백
-      bottom: "-30%", // 아래 여백
-    }}
-  >
-    <TopicDropdown
-      selectedTopic={selectedTopic}
-      setSelectedTopic={setSelectedTopic}
-      setSubjectId={setSubjectId}
-    />
-  </div>
-</div>
+  // 헤더 중앙 - 페이지 제목 (절대 배치 요소 제거)
+  const headerCenter = pageTitle;
   // 마이룸으로 가는 버튼
   const headerRight = <HomeButton />;
 
-  
   return (
     <BackgroundLayout backgroundImage={BasicBackground}>
       <BaseLayout
         headerLeft={headerLeft}
-        headerCenter={headerCenter}
+        headerCenter={<Label>{headerCenter}</Label>}
         headerRight={headerRight}
         leftSidebar={leftSidebar}
         rightSidebar={rightSidebar}
         footerItems={footerItems}
       >
         {children}
+        {/* 헤더 기준 절대 배치: 다른 페이지에 영향 없음 */}
+        <HeaderPortal>
+          <div
+            style={{ position: "absolute", left: "20%", bottom: 8, zIndex: 2 }}
+          >
+            <TabMenu setSort={setSort} />
+          </div>
+          <div
+            style={{ position: "absolute", right: "20%", bottom: 8, zIndex: 2 }}
+          >
+            <TopicDropdown
+              selectedTopic={selectedTopic}
+              setSelectedTopic={setSelectedTopic}
+              setSubjectId={setSubjectId}
+            />
+          </div>
+        </HeaderPortal>
       </BaseLayout>
     </BackgroundLayout>
   );

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import MyFeedsLayout from "../../components/layouts/MyFeedsLayout";
+import FeedsLayout from "../../components/layouts/FeedsLayout";
 import { Label } from "../../components/atoms/Typography";
 import BtnPreviousIcon from "../../assets/icons/Btn_Previous.svg";
 import BtnNextIcon from "../../assets/icons/Btn_Next.svg";
@@ -28,7 +28,7 @@ function MyFeedsInner() {
     selectedTopic,
     setSelectedTopic,
     setSubjectId, // 추가!
-    setSort
+    setSort,
   } = useMyFeedsContext();
 
   const [currentPage, setCurrentPage] = useState(0);
@@ -62,8 +62,8 @@ function MyFeedsInner() {
   //   );
 
   return (
-    <MyFeedsLayout
-      pageTitle={<Label> 내 그림책 방 </Label>}
+    <FeedsLayout
+      pageTitle="내 그림책 방"
       leftSidebar={
         <button
           onClick={goToPrev}
@@ -151,7 +151,7 @@ function MyFeedsInner() {
           ))}
         </div>
       </div>
-    </MyFeedsLayout>
+    </FeedsLayout>
   );
 }
 
