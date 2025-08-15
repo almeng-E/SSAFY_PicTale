@@ -6,8 +6,11 @@ import ActionButton from "../../components/atoms/ActionButton";
 import { UserService, type MyProfileDTO } from "../../services/user.service";
 import Cafe24Ssurround from "../../assets/fonts/Cafe24Ssurround-v2.0.ttf";
 
+import { useNavigate } from "react-router-dom";
+
 const UserProfilePage: React.FC = () => {
   const { nickname = "" } = useParams<{ nickname: string }>();
+  const navigate = useNavigate();
 
   const [profile, setProfile] = React.useState<MyProfileDTO | null>(null);
   const [loading, setLoading] = React.useState(true);
@@ -62,6 +65,7 @@ const UserProfilePage: React.FC = () => {
 
   const handleUserBooks = () => {
     // TODO: 유저의 작품 목록으로 이동
+    navigate(`/community/feeds/${nickname}`);
   };
 
   const handleFollowToggle = (newFollowState: boolean) => {
