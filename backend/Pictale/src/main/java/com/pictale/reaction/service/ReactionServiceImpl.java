@@ -51,18 +51,11 @@ public class ReactionServiceImpl implements ReactionService{
         String stickerImage =  sticker.getStickerImg();
         BufferedImage stickerBaseImage;
         try {
-//            ReactionBaseImage = ImageIO.read(new File(reactionImage));
-//            stickerBaseImage = ImageIO.read(new File(stickerImage));
-            System.out.println("테스트시작");
             ReactionBaseImage = ImageIO.read(new URL(reactionImage));
-            System.out.println("리액션테이블 들고오기 성공");
             stickerBaseImage = ImageIO.read(new URL(stickerImage));
-            System.out.println("스티커 이미지 들고오기 성공");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        System.out.println("ReactionBaseImage: " + ReactionBaseImage.getWidth() + "x" + ReactionBaseImage.getHeight());
-        System.out.println("StickerBaseImage: " + stickerBaseImage.getWidth() + "x" + stickerBaseImage.getHeight());
         Graphics2D graphics2D = ReactionBaseImage.createGraphics();
         graphics2D.drawImage(stickerBaseImage,x,y,null);
         graphics2D.dispose();
@@ -70,7 +63,6 @@ public class ReactionServiceImpl implements ReactionService{
         //https://i13b210.p.ssafy.io/uploads/{폴더명}/{파일이름}"https://i13b210.p.ssafy.io/uploads/uploads/reaction/reaction"+tale.getTaleId()+".png";
         String outputPath = "/data/uploads/reaction/reaction"+tale.getTaleId()+".png";
         try {
-            System.out.println("ReactionBaseImage: " + ReactionBaseImage.getWidth() + "x" + ReactionBaseImage.getHeight());
             ImageIO.write(ReactionBaseImage, "png", new File(outputPath));
         } catch (IOException e) {
             throw new RuntimeException(e);
