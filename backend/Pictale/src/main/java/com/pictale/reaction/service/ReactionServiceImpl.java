@@ -45,14 +45,19 @@ public class ReactionServiceImpl implements ReactionService{
         if (reactionRepository.existsByUserAndTale(user, tale)) {
             throw new DuplicateReactionException();
         }
+        System.out.println(user.getUserId());
 
         Sticker sticker = stickerRepository.findById(addStickerRequestDto.getStickerId())
                 .orElseThrow(() -> new IllegalArgumentException("스티커를 찾을 수 없습니다."));
         String stickerImage =  sticker.getStickerImg();
         BufferedImage stickerBaseImage;
         try {
+            System.out.println("테스트시작");
             ReactionBaseImage = ImageIO.read(new URL(reactionImage));
+            System.out.println("리액션테이블 들고오기 성공");
             stickerBaseImage = ImageIO.read(new URL(stickerImage));
+            System.out.println("스티커 이미지 들고오기 성공");
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
