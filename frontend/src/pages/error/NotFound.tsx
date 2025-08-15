@@ -116,7 +116,7 @@ export default function NotFound() {
 
         {/* 홈으로 돌아가기 버튼 - 귀여운 디자인 */}
         <button
-          onClick={() => window.history.back()}
+          onClick={() => window.location.href = '/my/room'}
           style={{
             background: "#B568D5CC",
             color: "white",
@@ -131,7 +131,6 @@ export default function NotFound() {
             position: "relative",
             overflow: "hidden",
           }}
-
         >
           🏠 집으로 돌아가기
         </button>
