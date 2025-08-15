@@ -1,6 +1,7 @@
 package com.pictale.reaction.service;
 
 import com.pictale.auth.exception.UserNotFoundException;
+import com.pictale.common.image.config.ImageProperties;
 import com.pictale.reaction.domain.Reaction;
 import com.pictale.reaction.dto.request.AddStickerRequestDto;
 import com.pictale.reaction.dto.request.GetReactionTableRequestDto;
@@ -31,6 +32,7 @@ public class ReactionServiceImpl implements ReactionService{
     private final TaleRepository taleRepository;
     private final StickerRepository stickerRepository;
     private final UserRepository userRepository;
+    private final ImageProperties imageProperties;
     @Override
     public void addStickerToReactionTalbe(String email, AddStickerRequestDto addStickerRequestDto) {
         int x = addStickerRequestDto.getX();
@@ -45,20 +47,14 @@ public class ReactionServiceImpl implements ReactionService{
         if (reactionRepository.existsByUserAndTale(user, tale)) {
             throw new DuplicateReactionException();
         }
-        System.out.println("테스트시작");
-        System.out.println("리액션테이블 들고오기 성공");
-        System.out.println("스티커 이미지 들고오기 성공");
 
         Sticker sticker = stickerRepository.findById(addStickerRequestDto.getStickerId())
                 .orElseThrow(() -> new IllegalArgumentException("스티커를 찾을 수 없습니다."));
         String stickerImage =  sticker.getStickerImg();
         BufferedImage stickerBaseImage;
         try {
-            System.out.println("테스트시작");
             ReactionBaseImage = ImageIO.read(new URL(reactionImage));
-            System.out.println("리액션테이블 들고오기 성공");
             stickerBaseImage = ImageIO.read(new URL(stickerImage));
-            System.out.println("스티커 이미지 들고오기 성공");
 
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -67,8 +63,7 @@ public class ReactionServiceImpl implements ReactionService{
         graphics2D.drawImage(stickerBaseImage,x,y,null);
         graphics2D.dispose();
 
-        //https://i13b210.p.ssafy.io/uploads/{폴더명}/{파일이름}"https://i13b210.p.ssafy.io/uploads/uploads/reaction/reaction"+tale.getTaleId()+".png";
-        String outputPath = "/data/uploads/reaction/reaction"+tale.getTaleId()+".png";
+        String outputPath = imageProperties.getBasePath()+"/reaction/reaction"+tale.getTaleId()+".png";
         try {
             ImageIO.write(ReactionBaseImage, "png", new File(outputPath));
         } catch (IOException e) {
@@ -78,7 +73,7 @@ public class ReactionServiceImpl implements ReactionService{
         Reaction reaction = Reaction.of(sticker,user,tale);
         reactionRepository.save(reaction);
         tale.increaseReactionCount();
-        tale.updateReactionImagePath("https://i13b210.p.ssafy.io/uploads/reaction/reaction"+tale.getTaleId()+".png");
+        tale.updateReactionImagePath(imageProperties.getBaseUrl()+"/reaction/reaction"+tale.getTaleId()+".png");
         taleRepository.save(tale);
     }
 
