@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import BookDetailLayout from "../../components/layouts/BookDetailLayout";
 import StoryBookComponent from "../../components/atoms/StoryBookComponent";
@@ -13,6 +14,7 @@ import CommentsModal from "../../components/modals/CommentsModal";
 import Modal from "../../components/modals/Modal";
 
 const BookDetailPageNew: React.FC = () => {
+  const navigate = useNavigate();
   const [isCommentsModalOpen, setIsCommentsModalOpen] = useState(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState<string>("");
@@ -255,7 +257,25 @@ const BookDetailPageNew: React.FC = () => {
                       fontFamily: "Cafe24Ssurround, sans-serif",
                     }}
                   >
-                    작가: {bookData.authorNickname}
+                    작가:{" "}
+                    <span
+                      onClick={() =>
+                        navigate(
+                          `/community/profile/${encodeURIComponent(
+                            String(bookData.authorNickname || "")
+                          )}`
+                        )
+                      }
+                      style={{
+                        color: "#007bff",
+                        cursor: "pointer",
+                        textDecoration: "underline",
+                        textUnderlineOffset: 4,
+                      }}
+                      title={`${bookData.authorNickname}의 프로필로 이동`}
+                    >
+                      {bookData.authorNickname}
+                    </span>
                   </div>
                   <div
                     style={{
