@@ -552,28 +552,7 @@ const CreateScenarioPage: React.FC = () => {
                           return "none";
                         })(),
                         backgroundSize: "100% auto", // width를 컨테이너에 맞게 고정
-                        // backgroundPosition: (() => {
-                        //   // 문장 수에 따라 배경 위치 조정
-                        //   const sentenceCount = currentPage.sentences.length;
-                        //   if (sentenceCount === 0) return "center top";
-
-                        //   // 문장이 많아질수록 아래쪽을 보여줌 (최대 80%까지)
-                        //   const maxOffset = 80;
-                        //   const offsetPercentage = Math.min(
-                        //     sentenceCount * 10,
-                        //     maxOffset
-                        //   );
-
-                        //   // 만약 offsetPercentage가 maxOffset에 도달하면 다시 위쪽으로 순환
-                        //   const cycleOffset =
-                        //     offsetPercentage > maxOffset
-                        //       ? Math.max(0, maxOffset - (sentenceCount - 8) * 5)
-                        //       : offsetPercentage;
-
-                        //   return `center ${cycleOffset}%`;
-                        // })(),
-                        // backgroundRepeat: "no-repeat",
-                        // backgroundAttachment: "local", // 스크롤 시 배경도 함께 움직임
+                      
                       }}
                     >
                       {/* 문장 목록 */}

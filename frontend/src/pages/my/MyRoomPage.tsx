@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import styles from "../../styles/MyRoomPage.module.css";
 
@@ -14,15 +14,26 @@ import BtnFeedMenu from "../../assets/icons/Btn_FeedMenu.svg";
 import ConfirmLogoutModal from "../../components/modals/ConfirmLogoutModal";
 import DoneLogoutModal from "../../components/modals/DoneLogoutModal";
 import NewsModal from "../../components/modals/NewsModal"; // 새로 추가
-import MyRoomLayout from "../../components/layouts/MyroomLayout.tsx";
-
-const nickname = "홍길동"; // 나중에 백엔드 연동
+import MyRoomLayout from "../../components/layouts/MyRoomLayout.tsx";
+import { UserService } from "../../services/user.service";
 
 const MyRoomPage: React.FC = () => {
   const navigate = useNavigate();
   const [modalOpen, setModalOpen] = useState(false);
   const [doneModalOpen, setDoneModalOpen] = useState(false);
   const [newsModalOpen, setNewsModalOpen] = useState(false); // 소식함 모달
+  const [nickname, setNickname] = useState<string>("");
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const profile = await UserService.getMyProfile();
+        setNickname(profile.nickname || "");
+      } catch {
+        setNickname("");
+      }
+    })();
+  }, []);
 
   // 로그아웃 동작 (네! 누르면 실행)
   const handleLogout = () => {
@@ -47,7 +58,7 @@ const MyRoomPage: React.FC = () => {
             alt="내 정보"
             className={styles.profileBadgeImg}
           />
-          <span className={styles.profileBadgeText}>{nickname}방</span>
+          <span className={styles.profileBadgeText}>{nickname || "내"}방</span>
         </Link>
       </div>
       <div className={styles.menuBar}>

@@ -14,6 +14,7 @@ import {
   UserManagementRoutes,
 } from "./routes";
 import BookRoutes from "./routes/BookRoutes";
+import NotFound from "./pages/error/NotFound";
 
 function App() {
   return (
@@ -24,7 +25,7 @@ function App() {
             <GlobalAudioPlayer />
             <Routes>
               {/* 루트 라우트 (기본 페이지, 리다이렉트 등) */}
-              <Route path="/*" element={<RootRoutes />} />
+              <Route path="/" element={<RootRoutes />} />
 
               {/* 온보딩 페이지들 */}
               <Route path="/onboarding/*" element={<OnboardingRoutes />} />
@@ -52,6 +53,9 @@ function App() {
 
               {/* 책 상세페이지들 */}
               <Route path="/book/*" element={<BookRoutes />} />
+              
+              {/* 에러 페이지 */}
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </BookProvider>
         </SelectionProvider>

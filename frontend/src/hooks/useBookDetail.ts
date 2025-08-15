@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { BookService, type BookDetailDto } from "../services/book.service";
+import { CommentsService, type StickerDto } from "../services/comments.service";
 
 export interface UseBookDetailOptions {
   taleId?: number; // 동화 ID
@@ -16,6 +17,12 @@ export interface UseBookDetailState {
   toggleBookmark: (isBookmarked: boolean) => Promise<void>;
   praiseBook: () => Promise<void>;
   shareBook: () => Promise<string>;
+  isBookmarked: boolean;
+  setIsBookmarked: (next: boolean) => void;
+  // Comments/Reaction board
+  stickers: StickerDto[];
+  reactionBackgroundUrl: string | null;
+  openComments: () => Promise<void>;
 }
 
 export function useBookDetail(
@@ -28,6 +35,11 @@ export function useBookDetail(
   const [bookData, setBookData] = useState<BookDetailDto | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const [isBookmarked, setIsBookmarked] = useState<boolean>(false);
+  const [stickers, setStickers] = useState<StickerDto[]>([]);
+  const [reactionBackgroundUrl, setReactionBackgroundUrl] = useState<
+    string | null
+  >(null);
 
   // 책 상세 정보 가져오기
   const fetcher = useCallback(async () => {
@@ -45,6 +57,13 @@ export function useBookDetail(
       const data = await BookService.getBookDetail(taleId);
       setBookData(data);
       console.log("📚 책 상세 정보 로드 완료:", data);
+      // 책 상세 로드 후 북마크 목록으로 초기 상태 결정
+      try {
+        const ids = await BookService.getBookmarks();
+        setIsBookmarked(ids.includes(taleId));
+      } catch {
+        // no-op
+      }
     } catch (e: unknown) {
       const errorMessage =
         e instanceof Error ? e.message : "책 정보를 불러오는데 실패했습니다.";
@@ -63,6 +82,7 @@ export function useBookDetail(
       try {
         await BookService.toggleBookmark(taleId, isBookmarked);
         console.log(`📌 북마크 ${isBookmarked ? "추가" : "제거"} 완료`);
+        setIsBookmarked(isBookmarked);
       } catch (error) {
         console.error("❌ 북마크 토글 실패:", error);
         throw error;
@@ -112,6 +132,14 @@ export function useBookDetail(
         const data = await BookService.getBookDetail(taleId);
         setBookData(data);
         console.log("📚 책 상세 정보 로드 완료:", data);
+        // 초기 로드 시 북마크 상태 동기화
+        try {
+          const ids = await BookService.getBookmarks();
+          setIsBookmarked(ids.includes(taleId));
+        } catch {
+          // no-op
+        }
+        // 스티커 목록과 리액션 배경은 모달 오픈 시 지연 로드 예정
       } catch (e: unknown) {
         const errorMessage =
           e instanceof Error ? e.message : "책 정보를 불러오는데 실패했습니다.";
@@ -125,6 +153,21 @@ export function useBookDetail(
     loadBookData();
   }, [immediate, taleId]);
 
+  // 모달 열기 전 필요한 데이터 지연 로드
+  const openComments = useCallback(async () => {
+    if (!taleId) return;
+    try {
+      const [stickersRes, bgUrl] = await Promise.all([
+        CommentsService.getStickers(),
+        CommentsService.getReactionBackground(taleId),
+      ]);
+      setStickers(stickersRes);
+      setReactionBackgroundUrl(bgUrl);
+    } catch (error) {
+      console.error("댓글/스티커 보드 로드 실패:", error);
+    }
+  }, [taleId]);
+
   return {
     bookData,
     loading,
@@ -133,5 +176,10 @@ export function useBookDetail(
     toggleBookmark,
     praiseBook,
     shareBook,
+    isBookmarked,
+    setIsBookmarked,
+    stickers,
+    reactionBackgroundUrl,
+    openComments,
   };
 }

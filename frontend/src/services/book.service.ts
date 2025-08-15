@@ -55,12 +55,26 @@ export const BookService = {
    */
   async toggleBookmark(taleId: number, isBookmarked: boolean): Promise<void> {
     try {
-      // TODO: 실제 북마크 API 엔드포인트로 교체
-      console.log(`책 ${taleId} 북마크 ${isBookmarked ? "추가" : "제거"}`);
-      // await api.post(`${endpoints.tales}/${taleId}/bookmark`, { bookmarked: isBookmarked });
+      if (isBookmarked) {
+        await api.post(`${endpoints.bookmarks}`, { taleId });
+      } else {
+        await api.delete(`${endpoints.bookmarks}`, { data: { taleId } });
+      }
     } catch (error) {
       console.error(`책 ${taleId} 북마크 토글 실패:`, error);
       throw error;
+    }
+  },
+
+  async getBookmarks(): Promise<number[]> {
+    try {
+      const res = await api.get<{ content: Array<{ taleId: number }> }>(
+        `${endpoints.bookmarks}`
+      );
+      return res.data.content?.map((b) => b.taleId) ?? [];
+    } catch (error) {
+      console.error("북마크 목록 조회 실패:", error);
+      return [];
     }
   },
 
