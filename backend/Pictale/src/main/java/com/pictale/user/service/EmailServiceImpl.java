@@ -48,7 +48,7 @@ public class EmailServiceImpl implements EmailService{
 
     @Override
     public void verifyEmailToken(EmailVerificationRequestDto emailVerificationRequestDto) {
-        EmailToken sendedEmailToken = emailVerificationTokenRepository.findById(emailVerificationRequestDto.getEmail())
+        EmailToken sendedEmailToken = emailVerificationTokenRepository.findByEmail(emailVerificationRequestDto.getEmail())
                 .orElseThrow(EmailNotRequestedException::new);
 
         if (!sendedEmailToken.getToken().equals(emailVerificationRequestDto.getToken())) {
