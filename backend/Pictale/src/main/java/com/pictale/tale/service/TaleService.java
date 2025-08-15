@@ -22,4 +22,5 @@ public interface TaleService {
     TaleReadResponseDto getTaleForRead(Long taleId, Long currentUserId);
     Page<TaleListResponseDto> getMyTales(String email, String sort, Long subjectId, Pageable pageable);
     Page<TaleListResponseDto> getUserTalesByEmail(String email, String sort, Long subjectId, Pageable pageable);
+    Page<TaleListResponseDto> getUserTalesByNickname(String nickname, String sort, Long subjectId, Pageable pageable);
 }

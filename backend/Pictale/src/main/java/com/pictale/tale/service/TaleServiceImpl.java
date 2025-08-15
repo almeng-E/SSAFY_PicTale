@@ -359,4 +359,13 @@ public class TaleServiceImpl implements TaleService {
             return taleRepository.findPublicTalesByEmailLatest(email, subjectId, pageable);
     }
 
+    @Override
+    public Page<TaleListResponseDto> getUserTalesByNickname(String nickname, String sort, Long subjectId, Pageable pageable) {
+        User user = userRepository.findByNickname(nickname).orElseThrow(UserNotFoundException::new);
+        if (sort.equalsIgnoreCase("popular"))
+            return taleRepository.findPublicTalesByEmailPopular(user.getEmail(), subjectId, pageable);
+        else
+            return taleRepository.findPublicTalesByEmailLatest(user.getEmail(), subjectId, pageable);
+    }
+
 }
