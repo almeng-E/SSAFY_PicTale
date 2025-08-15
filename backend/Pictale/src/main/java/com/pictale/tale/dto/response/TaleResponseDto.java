@@ -39,4 +39,8 @@ public class TaleResponseDto {
 
     @Schema(description = "작성자 닉네임", example = "story_maker")
     private String nickname;
+
+    @Schema(description = "작성자 이메일", example = "author@test.com")
+    private String email;
+
 }
