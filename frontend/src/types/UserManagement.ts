@@ -1,12 +1,10 @@
-export interface UserRecord {
+export type UserRecord = {
   id: string;
-  userId: string;
-  date: string;
-  username: string;
-  reportReason: string;
-  reportOpinion: string;
-  selected?: boolean;
-}
+  taleId: string;
+  userEmail: string;
+  reportText: string;
+  selected: boolean;
+};
 
 export interface UserManagementProps {
   users?: UserRecord[];
