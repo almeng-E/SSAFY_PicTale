@@ -69,6 +69,17 @@ public class ReactionServiceImpl implements ReactionService{
         String outputPath = "/data/uploads/reaction/reaction"+tale.getTaleId()+".png";
         try {
             ImageIO.write(ReactionBaseImage, "png", new File(outputPath));
+
+            Path path = Paths.get(outputPath);
+            Set<PosixFilePermission> perms = new HashSet<>();
+            perms.add(PosixFilePermission.OWNER_READ);
+            perms.add(PosixFilePermission.OWNER_WRITE);
+            perms.add(PosixFilePermission.GROUP_READ);
+            perms.add(PosixFilePermission.GROUP_WRITE);
+            perms.add(PosixFilePermission.OTHERS_READ);
+            perms.add(PosixFilePermission.OTHERS_WRITE);
+            Files.setPosixFilePermissions(path, perms);
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
