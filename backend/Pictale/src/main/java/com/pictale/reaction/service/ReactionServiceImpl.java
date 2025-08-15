@@ -5,7 +5,7 @@ import com.pictale.common.image.config.ImageProperties;
 import com.pictale.reaction.domain.Reaction;
 import com.pictale.reaction.dto.request.AddStickerRequestDto;
 import com.pictale.reaction.dto.request.GetReactionTableRequestDto;
-import com.pictale.reaction.exception.DuplicateReactionException;
+//import com.pictale.reaction.exception.DuplicateReactionException;
 import com.pictale.reaction.repository.ReactionRepository;
 import com.pictale.sticker.domain.Sticker;
 import com.pictale.sticker.repository.StickerRepository;
@@ -44,9 +44,9 @@ public class ReactionServiceImpl implements ReactionService{
         String reactionImage = tale.getReactionImg();
         BufferedImage ReactionBaseImage;
 
-        if (reactionRepository.existsByUserAndTale(user, tale)) {
-            throw new DuplicateReactionException();
-        }
+//        if (reactionRepository.existsByUserAndTale(user, tale)) {
+//            throw new DuplicateReactionException();
+//        }
 
         Sticker sticker = stickerRepository.findById(addStickerRequestDto.getStickerId())
                 .orElseThrow(() -> new IllegalArgumentException("스티커를 찾을 수 없습니다."));
