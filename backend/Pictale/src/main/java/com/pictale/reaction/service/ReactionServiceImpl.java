@@ -70,6 +70,7 @@ public class ReactionServiceImpl implements ReactionService{
         //https://i13b210.p.ssafy.io/uploads/{폴더명}/{파일이름}"https://i13b210.p.ssafy.io/uploads/uploads/reaction/reaction"+tale.getTaleId()+".png";
         String outputPath = "/data/uploads/reaction/reaction"+tale.getTaleId()+".png";
         try {
+            System.out.println("ReactionBaseImage: " + ReactionBaseImage.getWidth() + "x" + ReactionBaseImage.getHeight());
             ImageIO.write(ReactionBaseImage, "png", new File(outputPath));
         } catch (IOException e) {
             throw new RuntimeException(e);
