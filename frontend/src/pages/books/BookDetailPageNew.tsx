@@ -211,7 +211,7 @@ const BookDetailPageNew: React.FC = () => {
                     textAlign: "center",
                   }}
                 >
-                  {pageContent.isTitle ? "📖\n책 표지" : "🖼️\n이미지"}
+                  {pageContent.isTitle ? "📖\n내가 그린 커버" : "🖼️\n이미지"}
                 </div>
               )}
             </div>
