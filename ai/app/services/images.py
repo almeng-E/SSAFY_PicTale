@@ -116,7 +116,7 @@ async def gen_cover_image_only(
     )
     parts = [{"text": f"{prompt}\n\n{cover_directives}"}]
     try:
-        data = await gemini_image_generate(parts, want_text=False, temperature=0.6)
+        data = await gemini_image_generate(parts, want_text=False, temperature=0.6, aspect_ratio="1:1")
         imgs = gemini_image_extract_images(data)
         if not imgs: print("[COVER][WARN] Gemini returned no images for cover."); return False
         save_image_bytes(base64.b64decode(imgs[0]), out_path)
