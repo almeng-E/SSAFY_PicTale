@@ -7,7 +7,7 @@ export interface ImportTalePayload {
 }
 
 export interface ImportTaleResponse {
-  taleId?: number;
+  tale_id?: number;
 }
 
 export const StoryService = {
@@ -21,7 +21,7 @@ export const StoryService = {
     );
     const data = response.data;
     console.log(data);
-    const taleId = data.taleId;
+    const taleId = data.tale_id;
     if (typeof taleId !== "number") {
       throw new Error("서버에서 tale-id를 반환하지 않았습니다.");
     }

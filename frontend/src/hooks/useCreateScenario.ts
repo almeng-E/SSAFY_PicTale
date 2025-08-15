@@ -183,18 +183,72 @@ export const useCreateScenario = () => {
 };
 
 // 현재 Book 상태를 서버 import 포맷으로 변환하는 간단한 exporter
+type UiSelectedElement = { wordId?: number; wordImgId?: number };
+type UiWord = { selectedElement?: UiSelectedElement };
+type UiSentence = { words?: UiWord[] };
+type UiPage = {
+  pageNumber?: number;
+  background?: { id?: number; place_id?: number };
+  timeline?: { id?: number };
+  sentences?: UiSentence[];
+};
+type UiBook = {
+  subject?: { subject_id?: number; id?: number; subjectId?: number };
+  pages?: UiPage[];
+  timeline?: { id?: number };
+};
+
 function exportCurrentBookForImport(
   book: ReturnType<typeof useBook>
 ): ImportTalePayload {
-  const currentBook = book.state.currentBook;
+  const raw: UiBook = (book.state.currentBook as unknown as UiBook) ?? {};
+
+  // subject 매핑: { subject_id }
+  const subject = raw?.subject
+    ? {
+        subject_id:
+          raw.subject.subject_id ?? raw.subject.id ?? raw.subject.subjectId,
+      }
+    : undefined;
+
+  // 페이지 매핑
+  const pages = Array.isArray(raw.pages)
+    ? raw.pages.map((p: UiPage, index: number) => {
+        const bgId = p?.background?.id ?? p?.background?.place_id;
+        const timelineId = p?.timeline?.id ?? raw?.timeline?.id; // 루트 timeline을 보조로 사용해 채움
+
+        const sentences = Array.isArray(p?.sentences)
+          ? p.sentences.map((s: UiSentence) => ({
+              words: Array.isArray(s?.words)
+                ? s.words.map((w: UiWord) => {
+                    const se = (w?.selectedElement ?? {}) as UiSelectedElement;
+                    const mapped: { wordId?: number; wordImgId?: number } = {};
+                    if (typeof se.wordId === "number")
+                      mapped.wordId = se.wordId;
+                    if (typeof se.wordImgId === "number")
+                      mapped.wordImgId = se.wordImgId;
+                    return { selectedElement: mapped };
+                  })
+                : [],
+            }))
+          : [];
+
+        return {
+          pageNumber: p?.pageNumber ?? index + 1,
+          background: bgId ? { id: bgId } : undefined,
+          timeline: timelineId ? { id: timelineId } : undefined,
+          sentences,
+        };
+      })
+    : [];
+
+  const bookOut = {
+    subject,
+    pages,
+  };
+
   const payload: ImportTalePayload = {
-    book: currentBook ?? {},
-    metadata: {
-      creationMethod: "guided_selection",
-      contentFlags: {
-        hasUserDrawnImages: true,
-      },
-    },
+    book: bookOut,
   };
   console.log("payload", payload);
   return payload;
