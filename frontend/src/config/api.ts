@@ -8,6 +8,7 @@ export const endpoints = {
   talesImport: "/tales/import-and-create",
   talesCustomCover: "/tales/custom-cover",
   users: "/users",
+  reports: "/reports"
 } as const;
 
 export const buildUrl = (path: string) => `${API_BASE_URL}${path}`;
