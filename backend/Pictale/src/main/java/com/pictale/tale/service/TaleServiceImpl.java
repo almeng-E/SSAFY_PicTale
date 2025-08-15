@@ -64,7 +64,7 @@ public class TaleServiceImpl implements TaleService {
     private final SentenceService sentenceService;
     private final ElementService elementService;
 
-    @Value("image.base-url")
+    @Value("${image.base-url}")
     private String imageBaseUrl;
 
     @Override
