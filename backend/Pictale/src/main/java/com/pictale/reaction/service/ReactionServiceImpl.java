@@ -86,10 +86,7 @@ public class ReactionServiceImpl implements ReactionService {
             throw new RuntimeException(e);
         }
 
-        // DB에는 웹 접근 가능한 URL 저장
-        String outputUrl = "https://i13b210.p.ssafy.io/uploads/uploads/reaction/reaction" + tale.getTaleId() + ".png";
-
-        Reaction reaction = Reaction.of(sticker, user, tale);
+        Reaction reaction = Reaction.of(sticker,user,tale);
         reactionRepository.save(reaction);
         tale.increaseReactionCount();
         tale.updateReactionImagePath(outputUrl);
@@ -100,6 +97,7 @@ public class ReactionServiceImpl implements ReactionService {
     public String getReactionTable(GetReactionTableRequestDto reactionTableRequestDto) {
         Tale tale = taleRepository.findById(reactionTableRequestDto.getTaleId())
                 .orElseThrow(() -> new IllegalArgumentException("그림책을 찾을 수 없습니다."));
+
         return tale.getReactionImg();
     }
 
