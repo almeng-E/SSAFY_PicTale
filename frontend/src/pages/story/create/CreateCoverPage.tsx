@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useParams, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import CanvasLayout from "../../../components/layouts/DrawCanvasLayout";
 import { DrawingProvider } from "../../../contexts/DrawingContext";
 import { useDrawing } from "../../../hooks/useDrawing";
@@ -8,10 +8,7 @@ import CanvasBgUrl from "../../../assets/backgrounds/ui/CanvasBg.svg?url";
 import { StoryService } from "../../../services/story.service";
 
 // 내부 컴포넌트 (Context를 사용)
-const CreateCoverContent: React.FC<{ bookId: string; taleId?: number }> = ({
-  bookId,
-  taleId,
-}) => {
+const CreateCoverContent: React.FC<{ taleId?: number }> = ({ taleId }) => {
   const {
     selectedColor,
     selectedTool,
@@ -34,6 +31,13 @@ const CreateCoverContent: React.FC<{ bookId: string; taleId?: number }> = ({
       return;
     }
 
+    if (!taleId) {
+      alert("유효한 작품이 없습니다. 다시 시도해주세요.");
+      // taleId가 없으면 커버 업로드 요청을 보내지 않고 마이룸으로 이동
+      window.location.replace("/my/room");
+      return;
+    }
+
     try {
       setIsSaving(true);
       // PNG 형식으로 이미지 데이터 내보내기
@@ -41,23 +45,13 @@ const CreateCoverContent: React.FC<{ bookId: string; taleId?: number }> = ({
 
       // 서버 업로드 또는 로컬 다운로드
       const blob = await (await fetch(dataURL)).blob();
-      if (taleId) {
-        await StoryService.uploadTaleCover(taleId, blob);
-        alert("표지가 업로드되었습니다! 완료 페이지로 이동합니다.");
-        // TODO: 완료 페이지로 라우팅이 있다면 연결
-      } else {
-        // taleId가 없는 경우 fallback: 로컬 다운로드
-        const link = document.createElement("a");
-        link.download = `book_${bookId}_cover_${new Date().getTime()}.png`;
-        link.href = dataURL;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        alert(`책 표지가 성공적으로 저장되었습니다!`);
-      }
+      await StoryService.uploadTaleCover(taleId, blob);
+      alert("그림책 표지가 저장되었습니다.");
+      window.location.replace("/my/room");
     } catch (error) {
       console.error("이미지 저장 중 오류 발생:", error);
-      alert("이미지 저장 중 오류가 발생했습니다.");
+      alert("이미지 저장에 실패했습니다.");
+      window.location.replace("/my/room");
     } finally {
       setIsSaving(false);
     }
@@ -251,16 +245,14 @@ const CreateCoverContent: React.FC<{ bookId: string; taleId?: number }> = ({
 
 const CreateCoverPage: React.FC = () => {
   // URL에서 bookId를 가져오거나 임시로 "new" 사용
-  const { bookId } = useParams<{ bookId: string }>();
   const [searchParams] = useSearchParams();
-  const currentBookId = bookId || "new";
   const taleIdParam = searchParams.get("taleId");
   const taleId = taleIdParam ? parseInt(taleIdParam) : undefined;
 
   return (
     <DrawingProvider>
       <CanvasLayout pageTitle="표지 그리기">
-        <CreateCoverContent bookId={currentBookId} taleId={taleId} />
+        <CreateCoverContent taleId={taleId} />
       </CanvasLayout>
     </DrawingProvider>
   );

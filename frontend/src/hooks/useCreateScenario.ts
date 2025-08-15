@@ -124,8 +124,9 @@ export const useCreateScenario = () => {
           const payload: ImportTalePayload = exportCurrentBookForImport(book);
           const taleId = await StoryService.createTale(payload);
 
-          // 2) 로컬 상태 초기화 (임시 스토리 제거)
-          book.completeBook();
+          // 2) 로컬 상태 완전 초기화 (선택 + 책 + 로컬스토리지)
+          selection.clearSelections();
+          book.clearBook();
 
           // 3) 커버 그리기 페이지로 이동 (taleId 전달)
           navigate(`/story/create/cover?taleId=${taleId}`);
