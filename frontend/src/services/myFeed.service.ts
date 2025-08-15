@@ -53,5 +53,5 @@ export interface TalesPageResponse {
 }
 
 export const fetchTales = (params: FetchTalesParams) => {
-  return api.get<TalesPageResponse>("/tales", { params });
+  return api.get<TalesPageResponse>("/tales/my-page", { params });
 };

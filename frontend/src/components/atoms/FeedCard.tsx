@@ -12,28 +12,14 @@ interface FeedCardProps {
   height?: number;
 }
 
-const FeedCard: React.FC<FeedCardProps> = ({
-  imageUrl,
-  title,
-  date,
-  author,
-  onClick,
-  width,
-  height,
-}) => {
-  const handleClick = () => {
-    if (onClick) onClick();
-  };
+const FeedCard: React.FC<FeedCardProps> = ({ imageUrl, title, date, author, bookId }) => {
 
   return (
     <div
       className={styles.FeedCard}
-      onClick={handleClick}
       tabIndex={0}
       role="button"
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") handleClick();
-      }}
+
       style={{ cursor: "pointer" }}
     >
       <img
@@ -50,7 +36,7 @@ const FeedCard: React.FC<FeedCardProps> = ({
         <div className={styles.FeedCardTitle}>{title}</div>
         <div className={styles.FeedCardMeta}>
           <span className={styles.FeedCardAuthor}>{author}</span>
-          <span>{date}</span>
+          <span>{date.split('T')[0]}</span>
         </div>
       </div>
     </div>

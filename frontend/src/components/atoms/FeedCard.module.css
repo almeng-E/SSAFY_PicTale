@@ -1,7 +1,7 @@
 /* src\components\atoms\FeedCard.module.css */
 
 .FeedCard {
-  width: 100%;
+  width: 80%;
   min-width: 380px; /* 최소 너비 추가 (원하는 값으로 조정) */
   height: auto;
   display: flex;

@@ -20,7 +20,6 @@ export const FeedsProvider: React.FC<{ children: ReactNode; initialParams?: Part
   const state = useFeed(initialParams);
   const [topicFilterOpen, setTopicFilterOpen] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState(0);
-
   return (
     <FeedsContext.Provider
       value={{
@@ -28,7 +27,7 @@ export const FeedsProvider: React.FC<{ children: ReactNode; initialParams?: Part
         topicFilterOpen,
         setTopicFilterOpen,
         selectedTopic,
-        setSelectedTopic,
+        setSelectedTopic
       }}
     >
       {children}
