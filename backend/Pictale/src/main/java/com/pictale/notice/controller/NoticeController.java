@@ -4,6 +4,7 @@ import com.pictale.notice.domain.Notice;
 import com.pictale.notice.dto.request.NoticeCreateRequestDto;
 import com.pictale.notice.dto.response.NoticeResponseDto;
 import com.pictale.notice.service.NoticeService;
+import com.pictale.notice.sse.SseEmitterManager;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
@@ -24,6 +25,7 @@ import java.util.List;
 @Tag(name = "Notice API", description = "알림 API")
 public class NoticeController {
     private final NoticeService noticeService;
+    private final SseEmitterManager emitterManager;
 
     @PostMapping
     @Operation(
