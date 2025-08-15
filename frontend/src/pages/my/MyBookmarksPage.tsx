@@ -140,7 +140,6 @@ function FeedsInner() {
                 author={tale.nickname}
                 bookId={tale.taleId}
               />
-              //{" "}
             </Link>
           ))}
         </div>

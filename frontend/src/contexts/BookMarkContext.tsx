@@ -1,8 +1,8 @@
-import React, { createContext, useContext,useState } from "react";
-import type {ReactNode} from "react";
+import React, { createContext, useContext, useState } from "react";
+import type { ReactNode } from "react";
 import type { FetchTalesParams } from "../services/myBookMark.service";
 import type { UseTalesResult } from "../hooks/useBookMark";
-import {useFeed } from "../hooks/useBookMark";
+import { useFeed } from "../hooks/useBookMark";
 
 type FeedsContextValue = UseTalesResult & {
   topicFilterOpen: boolean;
@@ -13,10 +13,10 @@ type FeedsContextValue = UseTalesResult & {
 
 const FeedsContext = createContext<FeedsContextValue | undefined>(undefined);
 
-export const FeedsProvider: React.FC<{ children: ReactNode; initialParams?: Partial<FetchTalesParams> }> = ({
-  children,
-  initialParams,
-}) => {
+export const FeedsProvider: React.FC<{
+  children: ReactNode;
+  initialParams?: Partial<FetchTalesParams>;
+}> = ({ children, initialParams }) => {
   const state = useFeed(initialParams);
   const [topicFilterOpen, setTopicFilterOpen] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState(0);
@@ -38,6 +38,7 @@ export const FeedsProvider: React.FC<{ children: ReactNode; initialParams?: Part
 
 export const useFeedsContext = () => {
   const ctx = useContext(FeedsContext);
-  if (!ctx) throw new Error("useFeedsContext must be used within FeedsProvider");
+  if (!ctx)
+    throw new Error("useFeedsContext must be used within FeedsProvider");
   return ctx;
 };

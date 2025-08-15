@@ -12,14 +12,18 @@ interface FeedCardProps {
   height?: number;
 }
 
-const FeedCard: React.FC<FeedCardProps> = ({ imageUrl, title, date, author, bookId }) => {
-
+const FeedCard: React.FC<FeedCardProps> = ({
+  imageUrl,
+  title,
+  date,
+  author,
+  bookId,
+}) => {
   return (
     <div
       className={styles.FeedCard}
       tabIndex={0}
       role="button"
-
       style={{ cursor: "pointer" }}
     >
       <img
@@ -28,7 +32,7 @@ const FeedCard: React.FC<FeedCardProps> = ({ imageUrl, title, date, author, book
         className={styles.FeedCardImage}
         style={{
           width: "100%",
-          height: height ? `${height}px` : "25vh",
+          height: "25vh",
           objectFit: "cover",
         }}
       />
@@ -36,7 +40,7 @@ const FeedCard: React.FC<FeedCardProps> = ({ imageUrl, title, date, author, book
         <div className={styles.FeedCardTitle}>{title}</div>
         <div className={styles.FeedCardMeta}>
           <span className={styles.FeedCardAuthor}>{author}</span>
-          <span>{date.split('T')[0]}</span>
+          <span>{date.split("T")[0]}</span>
         </div>
       </div>
     </div>
