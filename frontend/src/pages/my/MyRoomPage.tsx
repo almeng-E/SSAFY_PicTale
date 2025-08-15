@@ -79,16 +79,56 @@ const MyRoomPage: React.FC = () => {
         )}
       </div>
       <div className={styles.menuBar}>
-        <Link to="/draw" title="단어 그리기">
+        <Link
+          to="/draw"
+          title="단어 그리기"
+          onClick={(e) => {
+            if (!isLoggedIn) {
+              e.preventDefault();
+              e.stopPropagation();
+              alert("로그인 후 이용해주세요.");
+            }
+          }}
+        >
           <img src={BtnDrawingMenu} alt="단어 그리기" />
         </Link>
-        <Link to="/my/bookmarks" title="책갈피">
+        <Link
+          to="/my/bookmarks"
+          title="책갈피"
+          onClick={(e) => {
+            if (!isLoggedIn) {
+              e.preventDefault();
+              e.stopPropagation();
+              alert("로그인 후 이용해주세요.");
+            }
+          }}
+        >
           <img src={BtnBookmarkMenu} alt="책갈피" />
         </Link>
-        <Link to="/my/feeds" title="내 그림책방">
+        <Link
+          to="/my/feeds"
+          title="내 그림책방"
+          onClick={(e) => {
+            if (!isLoggedIn) {
+              e.preventDefault();
+              e.stopPropagation();
+              alert("로그인 후 이용해주세요.");
+            }
+          }}
+        >
           <img src={BtnMineMenu} alt="내 그림책방" />
         </Link>
-        <Link to="/story/select/subject" title="시나리오">
+        <Link
+          to="/story/select/subject"
+          title="시나리오"
+          onClick={(e) => {
+            if (!isLoggedIn) {
+              e.preventDefault();
+              e.stopPropagation();
+              alert("로그인 후 이용해주세요.");
+            }
+          }}
+        >
           <img src={BtnScenarioMenu} alt="시나리오" />
         </Link>
         <Link to="/community/feeds" title="이야기 놀이터">
