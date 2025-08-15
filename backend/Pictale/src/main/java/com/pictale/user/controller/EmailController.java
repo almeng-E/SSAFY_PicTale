@@ -73,10 +73,10 @@ public class EmailController {
         return ResponseEntity.ok("인증번호 전송이 완료 되었습니다.");
     }
 
-    @PostMapping("/verifyPassword")
+    @PostMapping("/verify-password")
     @Operation(
-            summary = "이메일 인증번호 검증",
-            description = "사용자가 입력한 인증번호를 검증합니다.",
+            summary = "이메일 인증번호 검증 및 비밀 번호 재설정",
+            description = "이메일 인증이 완료되면 랜덤한 비밀번호를 설정한뒤 메일로 전송합니다.",
             responses = {
                     @ApiResponse(responseCode = "200", description = "인증 성공")
             }
