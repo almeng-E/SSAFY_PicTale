@@ -61,7 +61,7 @@ const MyRoomPage: React.FC = () => {
               className={styles.profileBadgeImg}
             />
             <span className={styles.profileBadgeText}>
-              {nickname ? `${nickname} 방` : "프로필"}
+              {nickname ? `${nickname} 방` : " "}
             </span>
           </Link>
         ) : (

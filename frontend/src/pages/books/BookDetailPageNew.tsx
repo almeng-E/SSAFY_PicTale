@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 import BookDetailLayout from "../../components/layouts/BookDetailLayout";
@@ -12,12 +12,25 @@ import Cafe24Ssurround from "../../assets/fonts/Cafe24Ssurround-v2.0.ttf";
 import KoPubWorldBatang from "../../assets/fonts/KoPubWorld Batang Medium.ttf";
 import CommentsModal from "../../components/modals/CommentsModal";
 import Modal from "../../components/modals/Modal";
+import { UserService } from "../../services/user.service";
 
 const BookDetailPageNew: React.FC = () => {
   const navigate = useNavigate();
   const [isCommentsModalOpen, setIsCommentsModalOpen] = useState(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState<string>("");
+  const [myNickname, setMyNickname] = useState<string | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const me = await UserService.getMyProfile();
+        setMyNickname(me.nickname || null);
+      } catch {
+        setMyNickname(null);
+      }
+    })();
+  }, []);
 
   // Context에서 책 데이터와 페이지 상태 가져오기
   const {
@@ -259,13 +272,16 @@ const BookDetailPageNew: React.FC = () => {
                   >
                     작가:{" "}
                     <span
-                      onClick={() =>
-                        navigate(
-                          `/community/profile/${encodeURIComponent(
-                            String(bookData.authorNickname || "")
-                          )}`
-                        )
-                      }
+                      onClick={() => {
+                        const author = String(bookData.authorNickname || "");
+                        if (myNickname && myNickname === author) {
+                          navigate("/my/profile");
+                        } else {
+                          navigate(
+                            `/community/profile/${encodeURIComponent(author)}`
+                          );
+                        }
+                      }}
                       style={{
                         color: "#007bff",
                         cursor: "pointer",
