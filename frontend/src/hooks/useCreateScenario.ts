@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelection } from "./useSelection";
 import { useBook } from "./useBook";
+import { StoryService } from "../services/story.service";
+import type { ImportTalePayload } from "../services/story.service";
 
 export const useCreateScenario = () => {
   const navigate = useNavigate();
@@ -116,10 +118,23 @@ export const useCreateScenario = () => {
         alert("책을 완성하려면 최소 한 개 이상의 단어를 추가해주세요! ✏️");
         return;
       }
+      (async () => {
+        try {
+          // 1) 현재 북/페이지/문장 상태로 서버에 저장 요청
+          const payload: ImportTalePayload = exportCurrentBookForImport(book);
+          const taleId = await StoryService.createTale(payload);
 
-      book.completeBook();
-      alert("책의 표지를 그려주세요! 🎨");
-      navigate("/story/create/cover");
+          // 2) 로컬 상태 초기화 (임시 스토리 제거)
+          book.completeBook();
+
+          // 3) 커버 그리기 페이지로 이동 (taleId 전달)
+          navigate(`/story/create/cover?taleId=${taleId}`);
+          alert("책의 표지를 그려주세요! 🎨");
+        } catch (error) {
+          console.error("책 저장 중 오류:", error);
+          alert("책 저장 중 오류가 발생했습니다. 다시 시도해주세요.");
+        }
+      })();
     },
 
     startPageBackgroundSelection: () => {
@@ -166,3 +181,75 @@ export const useCreateScenario = () => {
     },
   };
 };
+
+// 현재 Book 상태를 서버 import 포맷으로 변환하는 간단한 exporter
+type UiSelectedElement = { wordId?: number; wordImgId?: number };
+type UiWord = { selectedElement?: UiSelectedElement };
+type UiSentence = { words?: UiWord[] };
+type UiPage = {
+  pageNumber?: number;
+  background?: { id?: number; place_id?: number };
+  timeline?: { id?: number };
+  sentences?: UiSentence[];
+};
+type UiBook = {
+  subject?: { subject_id?: number; id?: number; subjectId?: number };
+  pages?: UiPage[];
+  timeline?: { id?: number };
+};
+
+function exportCurrentBookForImport(
+  book: ReturnType<typeof useBook>
+): ImportTalePayload {
+  const raw: UiBook = (book.state.currentBook as unknown as UiBook) ?? {};
+
+  // subject 매핑: { subject_id }
+  const subject = raw?.subject
+    ? {
+        subject_id:
+          raw.subject.subject_id ?? raw.subject.id ?? raw.subject.subjectId,
+      }
+    : undefined;
+
+  // 페이지 매핑
+  const pages = Array.isArray(raw.pages)
+    ? raw.pages.map((p: UiPage, index: number) => {
+        const bgId = p?.background?.id ?? p?.background?.place_id;
+        const timelineId = p?.timeline?.id ?? raw?.timeline?.id; // 루트 timeline을 보조로 사용해 채움
+
+        const sentences = Array.isArray(p?.sentences)
+          ? p.sentences.map((s: UiSentence) => ({
+              words: Array.isArray(s?.words)
+                ? s.words.map((w: UiWord) => {
+                    const se = (w?.selectedElement ?? {}) as UiSelectedElement;
+                    const mapped: { wordId?: number; wordImgId?: number } = {};
+                    if (typeof se.wordId === "number")
+                      mapped.wordId = se.wordId;
+                    if (typeof se.wordImgId === "number")
+                      mapped.wordImgId = se.wordImgId;
+                    return { selectedElement: mapped };
+                  })
+                : [],
+            }))
+          : [];
+
+        return {
+          pageNumber: p?.pageNumber ?? index + 1,
+          background: bgId ? { id: bgId } : undefined,
+          timeline: timelineId ? { id: timelineId } : undefined,
+          sentences,
+        };
+      })
+    : [];
+
+  const bookOut = {
+    subject,
+    pages,
+  };
+
+  const payload: ImportTalePayload = {
+    book: bookOut,
+  };
+  console.log("payload", payload);
+  return payload;
+}
