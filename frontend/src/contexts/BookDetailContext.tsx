@@ -24,6 +24,9 @@ export interface BookDetailContextType {
   isBookmarked: boolean;
   setIsBookmarked: (next: boolean) => void;
 
+  // 댓글/스티커 보드
+  openComments: () => Promise<void>;
+
   // 유틸리티
   getCurrentPageContent: () => {
     leftContent: string | null;

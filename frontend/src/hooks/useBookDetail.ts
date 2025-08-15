@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { BookService, type BookDetailDto } from "../services/book.service";
+import { CommentsService, type StickerDto } from "../services/comments.service";
 
 export interface UseBookDetailOptions {
   taleId?: number; // 동화 ID
@@ -18,6 +19,10 @@ export interface UseBookDetailState {
   shareBook: () => Promise<string>;
   isBookmarked: boolean;
   setIsBookmarked: (next: boolean) => void;
+  // Comments/Reaction board
+  stickers: StickerDto[];
+  reactionBackgroundUrl: string | null;
+  openComments: () => Promise<void>;
 }
 
 export function useBookDetail(
@@ -31,6 +36,10 @@ export function useBookDetail(
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [isBookmarked, setIsBookmarked] = useState<boolean>(false);
+  const [stickers, setStickers] = useState<StickerDto[]>([]);
+  const [reactionBackgroundUrl, setReactionBackgroundUrl] = useState<
+    string | null
+  >(null);
 
   // 책 상세 정보 가져오기
   const fetcher = useCallback(async () => {
@@ -52,7 +61,9 @@ export function useBookDetail(
       try {
         const ids = await BookService.getBookmarks();
         setIsBookmarked(ids.includes(taleId));
-      } catch {}
+      } catch {
+        // no-op
+      }
     } catch (e: unknown) {
       const errorMessage =
         e instanceof Error ? e.message : "책 정보를 불러오는데 실패했습니다.";
@@ -125,7 +136,10 @@ export function useBookDetail(
         try {
           const ids = await BookService.getBookmarks();
           setIsBookmarked(ids.includes(taleId));
-        } catch {}
+        } catch {
+          // no-op
+        }
+        // 스티커 목록과 리액션 배경은 모달 오픈 시 지연 로드 예정
       } catch (e: unknown) {
         const errorMessage =
           e instanceof Error ? e.message : "책 정보를 불러오는데 실패했습니다.";
@@ -139,6 +153,21 @@ export function useBookDetail(
     loadBookData();
   }, [immediate, taleId]);
 
+  // 모달 열기 전 필요한 데이터 지연 로드
+  const openComments = useCallback(async () => {
+    if (!taleId) return;
+    try {
+      const [stickersRes, bgUrl] = await Promise.all([
+        CommentsService.getStickers(),
+        CommentsService.getReactionBackground(taleId),
+      ]);
+      setStickers(stickersRes);
+      setReactionBackgroundUrl(bgUrl);
+    } catch (error) {
+      console.error("댓글/스티커 보드 로드 실패:", error);
+    }
+  }, [taleId]);
+
   return {
     bookData,
     loading,
@@ -149,5 +178,8 @@ export function useBookDetail(
     shareBook,
     isBookmarked,
     setIsBookmarked,
+    stickers,
+    reactionBackgroundUrl,
+    openComments,
   };
 }

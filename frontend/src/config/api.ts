@@ -8,6 +8,8 @@ export const endpoints = {
   talesImport: "/tales/import-and-create",
   talesCustomCover: "/tales/custom-cover",
   bookmarks: "/bookmarks",
+  stickers: "/stickers",
+  reactions: "/reactions",
   users: "/users",
   reports: "/reports",
 } as const;

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 import BookDetailLayout from "../../components/layouts/BookDetailLayout";
 import StoryBookComponent from "../../components/atoms/StoryBookComponent";
@@ -9,8 +9,11 @@ import NavArrowButton from "../../components/atoms/NavArrowButton";
 import { useBookDetailContext } from "../../contexts/BookDetailContext";
 import Cafe24Ssurround from "../../assets/fonts/Cafe24Ssurround-v2.0.ttf";
 import KoPubWorldBatang from "../../assets/fonts/KoPubWorld Batang Medium.ttf";
+import CommentsModal from "../../components/modals/CommentsModal";
 
 const BookDetailPageNew: React.FC = () => {
+  const [isCommentsModalOpen, setIsCommentsModalOpen] = useState(false);
+
   // Context에서 책 데이터와 페이지 상태 가져오기
   const {
     bookData,
@@ -24,10 +27,10 @@ const BookDetailPageNew: React.FC = () => {
     canGoPrevious,
     canGoNext,
     toggleBookmark,
-    praiseBook,
     shareBook,
     isBookmarked,
     setIsBookmarked,
+    openComments,
   } = useBookDetailContext();
 
   // 로딩 상태
@@ -319,10 +322,10 @@ const BookDetailPageNew: React.FC = () => {
                 <PraiseButton
                   onClick={async () => {
                     try {
-                      await praiseBook();
-                      console.log("칭찬하기 완료");
+                      await openComments();
+                      setIsCommentsModalOpen(true);
                     } catch (error) {
-                      console.error("칭찬하기 실패:", error);
+                      console.error("댓글/스티커판 로드 실패:", error);
                     }
                   }}
                 />
@@ -366,6 +369,13 @@ const BookDetailPageNew: React.FC = () => {
             </div>
           }
         />
+        {isCommentsModalOpen && (
+          <CommentsModal
+            isOpen={isCommentsModalOpen}
+            onClose={() => setIsCommentsModalOpen(false)}
+            bookId={String(bookData?.taleId ?? "")}
+          />
+        )}
       </BookDetailLayout>
     </>
   );
