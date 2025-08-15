@@ -21,6 +21,8 @@ export interface BookDetailContextType {
   toggleBookmark: (isBookmarked: boolean) => Promise<void>;
   praiseBook: () => Promise<void>;
   shareBook: () => Promise<string>;
+  isBookmarked: boolean;
+  setIsBookmarked: (next: boolean) => void;
 
   // 유틸리티
   getCurrentPageContent: () => {

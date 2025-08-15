@@ -16,6 +16,8 @@ export interface UseBookDetailState {
   toggleBookmark: (isBookmarked: boolean) => Promise<void>;
   praiseBook: () => Promise<void>;
   shareBook: () => Promise<string>;
+  isBookmarked: boolean;
+  setIsBookmarked: (next: boolean) => void;
 }
 
 export function useBookDetail(
@@ -28,6 +30,7 @@ export function useBookDetail(
   const [bookData, setBookData] = useState<BookDetailDto | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const [isBookmarked, setIsBookmarked] = useState<boolean>(false);
 
   // 책 상세 정보 가져오기
   const fetcher = useCallback(async () => {
@@ -45,6 +48,11 @@ export function useBookDetail(
       const data = await BookService.getBookDetail(taleId);
       setBookData(data);
       console.log("📚 책 상세 정보 로드 완료:", data);
+      // 책 상세 로드 후 북마크 목록으로 초기 상태 결정
+      try {
+        const ids = await BookService.getBookmarks();
+        setIsBookmarked(ids.includes(taleId));
+      } catch {}
     } catch (e: unknown) {
       const errorMessage =
         e instanceof Error ? e.message : "책 정보를 불러오는데 실패했습니다.";
@@ -63,6 +71,7 @@ export function useBookDetail(
       try {
         await BookService.toggleBookmark(taleId, isBookmarked);
         console.log(`📌 북마크 ${isBookmarked ? "추가" : "제거"} 완료`);
+        setIsBookmarked(isBookmarked);
       } catch (error) {
         console.error("❌ 북마크 토글 실패:", error);
         throw error;
@@ -112,6 +121,11 @@ export function useBookDetail(
         const data = await BookService.getBookDetail(taleId);
         setBookData(data);
         console.log("📚 책 상세 정보 로드 완료:", data);
+        // 초기 로드 시 북마크 상태 동기화
+        try {
+          const ids = await BookService.getBookmarks();
+          setIsBookmarked(ids.includes(taleId));
+        } catch {}
       } catch (e: unknown) {
         const errorMessage =
           e instanceof Error ? e.message : "책 정보를 불러오는데 실패했습니다.";
@@ -133,5 +147,7 @@ export function useBookDetail(
     toggleBookmark,
     praiseBook,
     shareBook,
+    isBookmarked,
+    setIsBookmarked,
   };
 }

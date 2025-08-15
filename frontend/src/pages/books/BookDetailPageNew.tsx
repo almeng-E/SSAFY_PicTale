@@ -1,19 +1,16 @@
-import React, { useState } from "react";
+import React from "react";
 
 import BookDetailLayout from "../../components/layouts/BookDetailLayout";
 import StoryBookComponent from "../../components/atoms/StoryBookComponent";
 import BookmarkButton from "../../components/atoms/BookmarkButton";
 import PraiseButton from "../../components/atoms/PraiseButton";
 import ShareButton from "../../components/atoms/ShareButton";
-import SaveButton from "../../components/atoms/SaveButton";
 import NavArrowButton from "../../components/atoms/NavArrowButton";
 import { useBookDetailContext } from "../../contexts/BookDetailContext";
 import Cafe24Ssurround from "../../assets/fonts/Cafe24Ssurround-v2.0.ttf";
 import KoPubWorldBatang from "../../assets/fonts/KoPubWorld Batang Medium.ttf";
 
 const BookDetailPageNew: React.FC = () => {
-  const [isBookmarked, setIsBookmarked] = useState(false);
-
   // Context에서 책 데이터와 페이지 상태 가져오기
   const {
     bookData,
@@ -29,6 +26,8 @@ const BookDetailPageNew: React.FC = () => {
     toggleBookmark,
     praiseBook,
     shareBook,
+    isBookmarked,
+    setIsBookmarked,
   } = useBookDetailContext();
 
   // 로딩 상태
@@ -282,8 +281,8 @@ const BookDetailPageNew: React.FC = () => {
                     fontWeight: "500",
                     color: "#333",
                     fontFamily: "KoPubWorldBatang, serif",
-                    wordSpacing: '5px',
-                    lineHeight: '180%',
+                    wordSpacing: "5px",
+                    lineHeight: "180%",
                   }}
                 >
                   {pageContent.rightContent}
@@ -308,6 +307,8 @@ const BookDetailPageNew: React.FC = () => {
                   onClick={async () => {
                     try {
                       await toggleBookmark(!isBookmarked);
+                      // setIsBookmarked는 toggleBookmark 내부에서 상태를 동기화하지만
+                      // 네트워크 지연 시 즉시 반영을 원하면 아래 줄 유지 가능
                       setIsBookmarked(!isBookmarked);
                       console.log("북마크 토글:", !isBookmarked);
                     } catch (error) {
@@ -342,6 +343,10 @@ const BookDetailPageNew: React.FC = () => {
 
               {/* 오른쪽 버튼들 */}
               <div style={{ display: "flex", gap: "1rem" }}>
+                {/* 레이아웃 균형을 위한 동일 크기의 빈자리 */}
+                <div style={{ visibility: "hidden" }}>
+                  <ShareButton onClick={() => {}} />
+                </div>
                 <ShareButton
                   onClick={async () => {
                     try {
@@ -355,12 +360,6 @@ const BookDetailPageNew: React.FC = () => {
                     } catch (error) {
                       console.error("공유하기 실패:", error);
                     }
-                  }}
-                />
-                <SaveButton
-                  onClick={() => {
-                    // TODO: 책 저장/다운로드 기능 구현
-                    console.log("저장하기 클릭");
                   }}
                 />
               </div>
