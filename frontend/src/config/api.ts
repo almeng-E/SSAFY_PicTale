@@ -5,6 +5,8 @@ export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "/api/v1";
 export const endpoints = {
   words: "/words",
   tales: "/tales",
+  talesImport: "/tales/import-and-create",
+  talesCustomCover: "/tales/custom-cover",
   users: "/users",
 } as const;
 
