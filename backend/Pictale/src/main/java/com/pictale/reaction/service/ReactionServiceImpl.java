@@ -65,7 +65,9 @@ public class ReactionServiceImpl implements ReactionService{
         Graphics2D graphics2D = ReactionBaseImage.createGraphics();
         graphics2D.drawImage(stickerBaseImage,x,y,null);
         graphics2D.dispose();
-
+        System.out.println("ReactionBaseImage: " + ReactionBaseImage.getWidth() + "x" + ReactionBaseImage.getHeight());
+        System.out.println("StickerBaseImage: " + stickerBaseImage.getWidth() + "x" + stickerBaseImage.getHeight());
+        //https://i13b210.p.ssafy.io/uploads/{폴더명}/{파일이름}"https://i13b210.p.ssafy.io/uploads/uploads/reaction/reaction"+tale.getTaleId()+".png";
         String outputPath = "/data/uploads/reaction/reaction"+tale.getTaleId()+".png";
         try {
             ImageIO.write(ReactionBaseImage, "png", new File(outputPath));
@@ -76,7 +78,7 @@ public class ReactionServiceImpl implements ReactionService{
         Reaction reaction = Reaction.of(sticker,user,tale);
         reactionRepository.save(reaction);
         tale.increaseReactionCount();
-        tale.updateReactionImagePath(outputPath);
+        tale.updateReactionImagePath("https://i13b210.p.ssafy.io/uploads/uploads/reaction/reaction"+tale.getTaleId()+".png");
         taleRepository.save(tale);
     }
 
