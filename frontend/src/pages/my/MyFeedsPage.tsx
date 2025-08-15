@@ -14,20 +14,6 @@ import {
   useMyFeedsContext,
 } from "../../contexts/MyFeedsContext";
 
-// const topics = [
-//   { id: 1, label: "일상" },
-//   { id: 2, label: "자연" },
-//   { id: 3, label: "판타지" },
-//   { id: 4, label: "과학·기술" },
-//   { id: 5, label: "모험" },
-// ];
-
-// const sortTabs = [
-//   { value: "following", label: "친구책" },
-//   { value: "popular", label: "인기순" },
-//   { value: "latest", label: "최신순" },
-// ];
-
 function MyFeedsInner() {
   const {
     tales,

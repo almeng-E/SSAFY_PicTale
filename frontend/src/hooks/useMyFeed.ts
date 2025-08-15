@@ -38,8 +38,8 @@ export function useMyFeed(initialParams?: Partial<FetchTalesParams>): UseTalesRe
     fetchTales({ page, size, sort, subject_id })
       .then((res) => {
         setTales(res.data.content);
-        setTotalElements(res.data.totalElements);
-        setTotalPages(res.data.totalPages);
+        setTotalElements(res.data.page.totalElements);
+        setTotalPages(res.data.page.totalPages);
       })
       .catch((err) => setError(err))
       .finally(() => setLoading(false));

@@ -37,12 +37,8 @@ function FeedsInner() {
   //     </div>
   //   );
   
-  console.log(totalPages, "totalPages");
   const [currentPage, setCurrentPage] = useState(0);
   const PAGE_COUNT =totalPages; // response로 받아서 제공
-console.log("PAGE_COUNT", PAGE_COUNT, "totalPages", totalPages);
-  console.log("API 요청 파라미터", { page, size, selectedTopic, sort: "latest" });
-  console.log(totalElements)
   const handlePageClick = (selectedItem: { selected: number }) => {
     setPage(selectedItem.selected + 1);
     setCurrentPage(selectedItem.selected);
