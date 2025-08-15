@@ -17,6 +17,12 @@ export const UserService = {
     return res.data;
   },
 
+  async getUserProfileByNickname(nickname: string): Promise<MyProfileDTO> {
+    const safe = encodeURIComponent(nickname);
+    const res = await api.get<MyProfileDTO>(`${endpoints.users}/${safe}`);
+    return res.data;
+  },
+
   async updateProfileImage(file: File): Promise<void> {
     const formData = new FormData();
     formData.append("file", file);
