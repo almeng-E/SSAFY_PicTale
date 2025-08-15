@@ -103,13 +103,15 @@ public class ReactionServiceImpl implements ReactionService {
     // SVG → BufferedImage 변환
     private BufferedImage convertSVGToBufferedImage(String svgUrl) {
         try (InputStream inputStream = new URL(svgUrl).openStream()) {
-
-            TranscoderInput input = new TranscoderInput(inputStream);
+            String svgContent = new String(inputStream.readAllBytes());
+            TranscoderInput input = new TranscoderInput(new StringReader(svgContent));
 
             final BufferedImage[] imagePointer = new BufferedImage[1];
             ImageTranscoder transcoder = new ImageTranscoder() {
                 @Override
                 public BufferedImage createImage(int width, int height) {
+                    if(width <= 0) width = 200;  // 기본값
+                    if(height <= 0) height = 200;
                     return new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
                 }
 
