@@ -94,7 +94,7 @@ public class ReactionServiceImpl implements ReactionService{
         Reaction reaction = Reaction.of(sticker,user,tale);
         reactionRepository.save(reaction);
         tale.increaseReactionCount();
-        tale.updateReactionImagePath("https://i13b210.p.ssafy.io/uploads/uploads/reaction/reaction"+tale.getTaleId()+".png");
+        tale.updateReactionImagePath("https://i13b210.p.ssafy.io/uploads/reaction/reaction"+tale.getTaleId()+".png");
         taleRepository.save(tale);
     }
 
