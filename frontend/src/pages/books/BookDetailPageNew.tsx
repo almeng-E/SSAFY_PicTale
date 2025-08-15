@@ -10,9 +10,12 @@ import { useBookDetailContext } from "../../contexts/BookDetailContext";
 import Cafe24Ssurround from "../../assets/fonts/Cafe24Ssurround-v2.0.ttf";
 import KoPubWorldBatang from "../../assets/fonts/KoPubWorld Batang Medium.ttf";
 import CommentsModal from "../../components/modals/CommentsModal";
+import Modal from "../../components/modals/Modal";
 
 const BookDetailPageNew: React.FC = () => {
   const [isCommentsModalOpen, setIsCommentsModalOpen] = useState(false);
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+  const [shareUrl, setShareUrl] = useState<string>("");
 
   // Context에서 책 데이터와 페이지 상태 가져오기
   const {
@@ -355,13 +358,9 @@ const BookDetailPageNew: React.FC = () => {
                 <ShareButton
                   onClick={async () => {
                     try {
-                      const shareUrl = await shareBook();
-                      // 클립보드에 복사 또는 공유 모달 표시
-                      await navigator.clipboard.writeText(shareUrl);
-                      console.log(
-                        "공유 링크가 클립보드에 복사되었습니다:",
-                        shareUrl
-                      );
+                      const url = await shareBook();
+                      setShareUrl(url);
+                      setIsShareModalOpen(true);
                     } catch (error) {
                       console.error("공유하기 실패:", error);
                     }
@@ -381,6 +380,68 @@ const BookDetailPageNew: React.FC = () => {
           />
         )}
       </BookDetailLayout>
+      {isShareModalOpen && (
+        <Modal onClose={() => setIsShareModalOpen(false)}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "1rem",
+              minWidth: 320,
+            }}
+          >
+            <h3 style={{ margin: 0 }}>공유 링크</h3>
+            <input
+              value={shareUrl}
+              readOnly
+              style={{
+                width: "100%",
+                padding: "0.5rem",
+                border: "1px solid #ddd",
+                borderRadius: 6,
+              }}
+              onFocus={(e) => e.currentTarget.select()}
+            />
+            <div
+              style={{
+                display: "flex",
+                gap: "0.5rem",
+                justifyContent: "flex-end",
+              }}
+            >
+              <button
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(shareUrl);
+                    alert("링크가 복사되었습니다.");
+                  } catch {
+                    alert("복사에 실패했습니다. 수동으로 복사해주세요.");
+                  }
+                }}
+                style={{
+                  padding: "0.5rem 0.75rem",
+                  border: "1px solid #ccc",
+                  borderRadius: 6,
+                  background: "#f7f7f7",
+                }}
+              >
+                복사하기
+              </button>
+              <button
+                onClick={() => setIsShareModalOpen(false)}
+                style={{
+                  padding: "0.5rem 0.75rem",
+                  border: "1px solid #ccc",
+                  borderRadius: 6,
+                  background: "white",
+                }}
+              >
+                닫기
+              </button>
+            </div>
+          </div>
+        </Modal>
+      )}
     </>
   );
 };
