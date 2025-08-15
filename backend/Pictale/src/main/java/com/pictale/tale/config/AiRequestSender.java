@@ -59,6 +59,7 @@ public class AiRequestSender {
             } catch (Exception ignore) {}
         }
         emitterManager.sendToUser(userEmail, "notice", "📖 그림책이 완성되었어요! 어떤 이야기가 되었을까요?");
+        noticeService.createNotice(new NoticeCreateRequestDto("그림책을 완성했어요! 어떤 이야기가 완성 되었을까요?", userEmail));
     }
 
 }
