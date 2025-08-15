@@ -31,6 +31,8 @@ const BookDetailPageNew: React.FC = () => {
     isBookmarked,
     setIsBookmarked,
     openComments,
+    stickers,
+    reactionBackgroundUrl,
   } = useBookDetailContext();
 
   // 로딩 상태
@@ -374,6 +376,8 @@ const BookDetailPageNew: React.FC = () => {
             isOpen={isCommentsModalOpen}
             onClose={() => setIsCommentsModalOpen(false)}
             bookId={String(bookData?.taleId ?? "")}
+            stickerBoardImageUrl={reactionBackgroundUrl ?? undefined}
+            stickers={stickers}
           />
         )}
       </BookDetailLayout>

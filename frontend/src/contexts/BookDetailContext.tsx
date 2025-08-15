@@ -26,6 +26,8 @@ export interface BookDetailContextType {
 
   // 댓글/스티커 보드
   openComments: () => Promise<void>;
+  stickers: Array<{ stickerId: number; stickerImage: string }>;
+  reactionBackgroundUrl: string | null;
 
   // 유틸리티
   getCurrentPageContent: () => {
