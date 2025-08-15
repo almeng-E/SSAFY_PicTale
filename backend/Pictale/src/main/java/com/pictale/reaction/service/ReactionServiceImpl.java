@@ -56,10 +56,8 @@ public class ReactionServiceImpl implements ReactionService {
 
         try {
             System.out.println("테스트시작");
-            // 배경 이미지 (PNG 등)
             reactionBaseImage = ImageIO.read(new URL(reactionImage));
             System.out.println("리액션테이블 들고오기 성공");
-            // SVG 스티커 변환
             if (stickerImage.endsWith(".svg")) {
                 stickerBaseImage = convertSVGToBufferedImage(stickerImage);
             } else {
@@ -85,7 +83,7 @@ public class ReactionServiceImpl implements ReactionService {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
+        String outputUrl = "https://i13b210.p.ssafy.io/uploads/uploads/reaction/reaction" + tale.getTaleId() + ".png";
         Reaction reaction = Reaction.of(sticker,user,tale);
         reactionRepository.save(reaction);
         tale.increaseReactionCount();
