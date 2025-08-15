@@ -16,13 +16,6 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.attribute.PosixFilePermission;
-import java.util.HashSet;
-import java.util.Set;
-
 import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -52,7 +45,9 @@ public class ReactionServiceImpl implements ReactionService{
         if (reactionRepository.existsByUserAndTale(user, tale)) {
             throw new DuplicateReactionException();
         }
-        System.out.println(user.getUserId());
+        System.out.println("테스트시작");
+        System.out.println("리액션테이블 들고오기 성공");
+        System.out.println("스티커 이미지 들고오기 성공");
 
         Sticker sticker = stickerRepository.findById(addStickerRequestDto.getStickerId())
                 .orElseThrow(() -> new IllegalArgumentException("스티커를 찾을 수 없습니다."));
@@ -76,17 +71,6 @@ public class ReactionServiceImpl implements ReactionService{
         String outputPath = "/data/uploads/reaction/reaction"+tale.getTaleId()+".png";
         try {
             ImageIO.write(ReactionBaseImage, "png", new File(outputPath));
-
-            Path path = Paths.get(outputPath);
-            Set<PosixFilePermission> perms = new HashSet<>();
-            perms.add(PosixFilePermission.OWNER_READ);
-            perms.add(PosixFilePermission.OWNER_WRITE);
-            perms.add(PosixFilePermission.GROUP_READ);
-            perms.add(PosixFilePermission.GROUP_WRITE);
-            perms.add(PosixFilePermission.OTHERS_READ);
-            perms.add(PosixFilePermission.OTHERS_WRITE);
-            Files.setPosixFilePermissions(path, perms);
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
