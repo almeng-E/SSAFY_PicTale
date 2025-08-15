@@ -11,55 +11,72 @@ import BtnScenarioMenu from "../../assets/icons/Btn_ScenarioMenu.svg";
 import BtnFeedMenu from "../../assets/icons/Btn_FeedMenu.svg";
 
 // 모달 import
-import ConfirmLogoutModal from "../../components/modals/ConfirmLogoutModal";
-import DoneLogoutModal from "../../components/modals/DoneLogoutModal";
-import NewsModal from "../../components/modals/NewsModal"; // 새로 추가
+// import ConfirmLogoutModal from "../../components/modals/ConfirmLogoutModal";
+// import DoneLogoutModal from "../../components/modals/DoneLogoutModal";
+// import NewsModal from "../../components/modals/NewsModal"; // 새로 추가
 import MyRoomLayout from "../../components/layouts/MyRoomLayout.tsx";
 import { UserService } from "../../services/user.service";
 
 const MyRoomPage: React.FC = () => {
   const navigate = useNavigate();
-  const [modalOpen, setModalOpen] = useState(false);
-  const [doneModalOpen, setDoneModalOpen] = useState(false);
-  const [newsModalOpen, setNewsModalOpen] = useState(false); // 소식함 모달
   const [nickname, setNickname] = useState<string>("");
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
 
   useEffect(() => {
-    (async () => {
-      try {
-        const profile = await UserService.getMyProfile();
-        setNickname(profile.nickname || "");
-      } catch {
-        setNickname("");
-      }
-    })();
+    const token = localStorage.getItem("accessToken");
+    const loggedIn = !!token;
+    setIsLoggedIn(loggedIn);
+    if (loggedIn) {
+      (async () => {
+        try {
+          const profile = await UserService.getMyProfile();
+          setNickname(profile.nickname || "");
+        } catch {
+          setNickname("");
+        }
+      })();
+    } else {
+      setNickname("");
+    }
   }, []);
 
-  // 로그아웃 동작 (네! 누르면 실행)
-  const handleLogout = () => {
-    setModalOpen(false);
-    setTimeout(() => setDoneModalOpen(true), 100); // 모달 전환 부드럽게
-    // 실제 로그아웃은 여기에 추가
-    // 예: navigate("/login");
-  };
+  // (미사용) 내부 로그아웃 핸들러 제거 - 레이아웃에서 처리
 
-  // OK! 누르면 done 모달 닫기
-  const handleDoneClose = () => {
-    setDoneModalOpen(false);
-    // 추가 동작(페이지 이동 등) 넣고 싶으면 여기에
-  };
+  // (미사용) 완료 모달 핸들러 제거
 
   return (
-    <MyRoomLayout pageTitle="마이룸">
+    <MyRoomLayout
+      pageTitle="마이룸"
+      onLoggedOut={() => {
+        setIsLoggedIn(false);
+        setNickname("");
+      }}
+    >
       <div className={styles.profileBadge}>
-        <Link to="/my/profile">
-          <img
-            src={BtnMyProfileMenu}
-            alt="내 정보"
-            className={styles.profileBadgeImg}
-          />
-          <span className={styles.profileBadgeText}>{nickname || "내"}방</span>
-        </Link>
+        {isLoggedIn ? (
+          <Link to="/my/profile">
+            <img
+              src={BtnMyProfileMenu}
+              alt="내 정보"
+              className={styles.profileBadgeImg}
+            />
+            <span className={styles.profileBadgeText}>
+              {nickname ? `${nickname} 방` : "프로필"}
+            </span>
+          </Link>
+        ) : (
+          <a
+            onClick={() => navigate("/onboarding/login")}
+            style={{ cursor: "pointer" }}
+          >
+            <img
+              src={BtnMyProfileMenu}
+              alt="로그인"
+              className={styles.profileBadgeImg}
+            />
+            <span className={styles.profileBadgeText}>로그인</span>
+          </a>
+        )}
       </div>
       <div className={styles.menuBar}>
         <Link to="/draw" title="단어 그리기">
