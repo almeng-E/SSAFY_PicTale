@@ -15,6 +15,7 @@ import com.pictale.user.repository.UserRepository;
 import lombok.AllArgsConstructor;
 import org.apache.batik.transcoder.TranscoderInput;
 import org.apache.batik.transcoder.TranscoderOutput;
+import org.apache.batik.transcoder.image.ImageTranscoder;
 import org.apache.batik.transcoder.image.PNGTranscoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -101,24 +102,26 @@ public class ReactionServiceImpl implements ReactionService {
 
     // SVG → BufferedImage 변환
     private BufferedImage convertSVGToBufferedImage(String svgUrl) {
-        try {
-            URL url = new URL(svgUrl);
-            InputStream inputStream = url.openStream();
+        try (InputStream inputStream = new URL(svgUrl).openStream()) {
+
             TranscoderInput input = new TranscoderInput(inputStream);
 
-            ByteArrayOutputStream ostream = new ByteArrayOutputStream();
-            TranscoderOutput output = new TranscoderOutput(ostream);
+            final BufferedImage[] imagePointer = new BufferedImage[1];
+            ImageTranscoder transcoder = new ImageTranscoder() {
+                @Override
+                public BufferedImage createImage(int width, int height) {
+                    return new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
+                }
 
-            PNGTranscoder transcoder = new PNGTranscoder();
-            transcoder.transcode(input, output);
+                @Override
+                public void writeImage(BufferedImage img, TranscoderOutput out) {
+                    imagePointer[0] = img;
+                }
+            };
 
-            ostream.flush();
-            BufferedImage image = ImageIO.read(new ByteArrayInputStream(ostream.toByteArray()));
+            transcoder.transcode(input, null);
+            return imagePointer[0];
 
-            inputStream.close();
-            ostream.close();
-
-            return image;
         } catch (Exception e) {
             throw new RuntimeException("SVG 변환 실패: " + svgUrl, e);
         }
