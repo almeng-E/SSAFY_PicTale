@@ -19,7 +19,9 @@ export const UserService = {
 
   async getUserProfileByNickname(nickname: string): Promise<MyProfileDTO> {
     const safe = encodeURIComponent(nickname);
-    const res = await api.get<MyProfileDTO>(`${endpoints.users}/${safe}`);
+    const res = await api.get<MyProfileDTO>(
+      `${endpoints.users}/nickname/${safe}`
+    );
     return res.data;
   },
 
