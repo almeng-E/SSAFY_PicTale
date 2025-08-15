@@ -1,5 +1,6 @@
 package com.pictale.user.controller;
 
+import com.pictale.auth.dto.response.LoginResponseDto;
 import com.pictale.common.image.model.FileType;
 import com.pictale.common.image.model.ImageUploadResponse;
 import com.pictale.common.image.service.ImageService;
@@ -38,9 +39,9 @@ public class UserController {
                     @ApiResponse(responseCode = "201", description = "사용자 생성 성공")
             }
     )
-    public ResponseEntity<String> register(@RequestBody @Valid UserRegisterRequestDto userRegisterRequestDto){
-        userService.registerUser(userRegisterRequestDto);
-        return ResponseEntity.status(HttpStatus.CREATED).body("회원가입 성공");
+    public ResponseEntity<LoginResponseDto> register(@RequestBody @Valid UserRegisterRequestDto userRegisterRequestDto){
+        LoginResponseDto loginResponseDto= userService.registerUser(userRegisterRequestDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(loginResponseDto);
     }
 
     @GetMapping("/mypage")
