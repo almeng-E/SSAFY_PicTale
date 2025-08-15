@@ -33,8 +33,8 @@ public class Tale {
     @Column(name = "custom_cover")
     private String customCover;
 
-    @Column(name = "publish", columnDefinition = "TINYINT(1) DEFAULT 1", nullable = false)
-    private Boolean publish;
+    @Column(name = "publish", nullable = false)
+    private boolean publish = true;
 
     @Column(name = "tale_summary")
     private String taleSummary;
