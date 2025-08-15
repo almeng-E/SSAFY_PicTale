@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from "react";
-import { useFeedsContext } from "../../contexts/FeedsContext";
 import styles from "./TopicDropdown.module.css";
 
 const topics: Record<number, string> = {
@@ -10,16 +9,20 @@ const topics: Record<number, string> = {
   5: "모험",
 };
 
-export default function TopicDropdown() {
-  const {
-    selectedTopic,
-    setSelectedTopic,
-    setSubjectId, // 추가!
-  } = useFeedsContext();
+interface TopicDropdownProps {
+  selectedTopic: number | null;
+  setSelectedTopic: (topic: number | null) => void;
+  setSubjectId?: (id: number | undefined) => void; // 필요하면 사용
+}
+
+const TopicDropdown: React.FC<TopicDropdownProps> = ({
+  selectedTopic,
+  setSelectedTopic,
+  setSubjectId,
+}) => {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
-  // 바깥 클릭 시 드롭다운 닫기
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (ref.current && !ref.current.contains(event.target as Node)) {
@@ -58,8 +61,8 @@ export default function TopicDropdown() {
           <div
             className={`${styles.topicOption} ${!selectedTopic ? styles.selected : ""}`}
             onClick={() => {
-              setSelectedTopic(0);
-              setSubjectId(undefined); // 전체 선택 시 subject_id를 undefined로
+              setSelectedTopic(null);
+              setSubjectId?.(undefined);
               setOpen(false);
             }}
           >
@@ -71,7 +74,7 @@ export default function TopicDropdown() {
               className={`${styles.topicOption} ${selectedTopic === Number(key) ? styles.selected : ""}`}
               onClick={() => {
                 setSelectedTopic(Number(key));
-                setSubjectId(Number(key)); // 주제 선택 시 subject_id 변경
+                setSubjectId?.(Number(key));
                 setOpen(false);
               }}
             >
@@ -82,4 +85,6 @@ export default function TopicDropdown() {
       )}
     </div>
   );
-}
+};
+
+export default TopicDropdown;

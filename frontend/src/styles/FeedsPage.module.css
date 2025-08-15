@@ -6,6 +6,9 @@
   position: relative;
   margin: 0 auto;
   background: transparent;
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
 }
 
 /* 상단 정렬 탭 영역 */
@@ -91,18 +94,12 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   justify-content: center;
-  align-items: start;
+  align-items: center;
+  justify-items: center;
   margin: 0 auto;
   width: 100%;
   height: 100%;
-  justify-items: center;
-  align-items: center;
   
-}
-.grid > * {
-  display: flex;           /* 내부 아이템을 flex 컨테이너로 만들고 */
-  justify-content: center; /* 가로 중앙 정렬 */
-  align-items: center;     /* 세로 중앙 정렬 */
 }
 
 /* 상단 전체 필터+정렬 영역 */

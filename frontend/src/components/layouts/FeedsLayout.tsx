@@ -4,9 +4,8 @@ import { BackButton, HomeButton } from "../ui/HeaderButtons";
 import BackgroundLayout from "./core-layouts/BackgroundLayout";
 import BasicBackground from "../../assets/backgrounds/ui/BasicBackground.png";
 
-import { useFeedsContext } from "../../contexts/FeedsContext";
+import TabMenu from "../atoms/TabMenu";
 import TopicDropdown from "../atoms/TopicDropdown";
-import { TitleS } from "../atoms/Typography";
 
 // Feeds 섹션 전용 Props
 type FeedsLayoutProps = {
@@ -16,14 +15,22 @@ type FeedsLayoutProps = {
   leftSidebar?: React.ReactNode;
   rightSidebar?: React.ReactNode;
   footerItems?: React.ReactNode[];
+  selectedTopic: number | null;
+  setSelectedTopic: (topic: number | null) => void;
+  setSubjectId?: (id: number | undefined) => void;
+  setSort?: (sort: string | undefined) => void;
 };
 
 function FeedsLayout({
   children,
-  pageTitle = "내 그림책 방", // 기본값
+  pageTitle = "이야기 놀이터", // 기본값
   leftSidebar,
   rightSidebar,
   footerItems,
+  selectedTopic,
+  setSelectedTopic,
+  setSubjectId,
+  setSort,
 }: FeedsLayoutProps) {
 
   // 뒤로가기 버튼
@@ -44,13 +51,26 @@ function FeedsLayout({
 >
   {pageTitle}
   <div
+  style={{
+  position: "absolute",
+  left: "-90%", // 오른쪽 여백
+  bottom: "-30%", // 아래 여백
+    }}
+  >
+    <TabMenu setSort={setSort} />
+  </div>
+  <div
     style={{
       position: "absolute",
-      right: "-95%", // 오른쪽 여백
+      right: "-80%", // 오른쪽 여백
       bottom: "-30%", // 아래 여백
     }}
   >
-    <TopicDropdown />
+    <TopicDropdown
+      selectedTopic={selectedTopic}
+      setSelectedTopic={setSelectedTopic}
+      setSubjectId={setSubjectId}
+    />
   </div>
 </div>
   // 마이룸으로 가는 버튼

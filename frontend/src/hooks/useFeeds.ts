@@ -37,6 +37,7 @@ export function useFeed(initialParams?: Partial<FetchTalesParams>): UseTalesResu
 
     fetchTales({ page, size, sort, subject_id })
       .then((res) => {
+        console.log("API 응답:", res.data); // ← 응답 전체 확인
         setTales(res.data.content);
         setTotalElements(res.data.totalElements);
         setTotalPages(res.data.totalPages);
@@ -48,6 +49,7 @@ export function useFeed(initialParams?: Partial<FetchTalesParams>): UseTalesResu
   // 초기 렌더 및 의존성 변경시 재호출
   useEffect(() => {
     loadTales();
+    console.log("=================",totalPages);
   }, [loadTales]);
 
   return {

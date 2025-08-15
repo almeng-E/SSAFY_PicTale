@@ -1,224 +1,156 @@
-// src/pages/my/MyBookmarksPage.tsx
-import React, { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
-
-import BackgroundLayout from "../../components/layouts/core-layouts/BackgroundLayout";
-import CommunityLayout from "../../components/layouts/CommunityLayout";
-import BasicBackground from "../../assets/backgrounds/ui/BasicBackground.png";
-
-import { Label } from "../../components/atoms/Typography";
-import FeedCard from "../../components/atoms/FeedCard";
-
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import FeedsLayout from "../../components/layouts/FeedsLayout";
 import BtnPreviousIcon from "../../assets/icons/Btn_Previous.svg";
 import BtnNextIcon from "../../assets/icons/Btn_Next.svg";
-import NavArrowButton from "../../components/atoms/NavArrowButton";
-
-import ReactPaginate from "react-paginate";
+import FeedCard from "../../components/atoms/FeedCard";
 import "../../styles/Paginate.css";
+import ReactPaginate from "react-paginate";
 import styles from "../../styles/FeedsPage.module.css";
 
-// ---- 더미 데이터 (예시) ------------------------------------------------------
-import chosunNight from "../../assets/backgrounds/stories/chosun_night.png";
-import kindergardenNoon from "../../assets/backgrounds/stories/kindergarden_noon.png";
-import lakeNight from "../../assets/backgrounds/stories/lake_night.png";
-import libraryNightDark from "../../assets/backgrounds/stories/library_night_dark.png";
+import { Label } from "../../components/atoms/Typography";
 
-const images = [chosunNight, kindergardenNoon, lakeNight, libraryNightDark];
-const authors = ["허재은", "공윤서", "오혜윤", "최원민"];
-const dummyCards = Array.from({ length: 20 }, (_, idx) => ({
-  id: idx + 1,
-  imageUrl: images[idx % images.length],
-  title: "해적선을 타자",
-  date: "2025년 7월 24일",
-  author: authors[idx % authors.length],
-}));
+import { FeedsProvider, useFeedsContext} from "../../contexts/BookMarkContext";
 
-const PAGE_SIZE = 4;
-const topics = ["일상", "자연", "판타지", "과학·기술", "모험"];
-// -----------------------------------------------------------------------------
 
-const MyBookmarksPage: React.FC = () => {
-  const navigate = useNavigate();
-
+function FeedsInner() {
+  const {
+    tales,
+    totalElements,
+    totalPages,
+    page,   // 1-based
+    size,
+    loading,
+    error,
+    setPage,
+    refetch,
+    selectedTopic,
+    setSelectedTopic,
+    setSubjectId, // 추가!
+  } = useFeedsContext();
+  
   const [currentPage, setCurrentPage] = useState(0);
-  const [topicFilterOpen, setTopicFilterOpen] = useState(false);
-  const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
 
-  // 주제 필터링 (예시로 인덱스 기반 패턴만 적용)
-  const filteredCards = useMemo(() => {
-    if (!selectedTopic) return dummyCards;
-    const idx = topics.indexOf(selectedTopic);
-    return dummyCards.filter((_, i) => i % topics.length === idx);
-  }, [selectedTopic]);
+  const PAGE_COUNT =totalPages; // response로 받아서 제공
 
-  // 페이지 수는 필터 결과 기준
-  const pageCount = Math.ceil(filteredCards.length / PAGE_SIZE);
-
-  // 현재 페이지 카드
-  const currentCards = useMemo(() => {
-    const start = currentPage * PAGE_SIZE;
-    return filteredCards.slice(start, start + PAGE_SIZE);
-  }, [filteredCards, currentPage]);
-
-  // 필터 바뀌면 첫 페이지로
-  useEffect(() => {
-    setCurrentPage(0);
-  }, [selectedTopic]);
-
-  const handlePageClick = (event: { selected: number }) => {
-    setCurrentPage(event.selected);
+  const handlePageClick = (selectedItem: { selected: number }) => {
+    setPage(selectedItem.selected + 1);
+    setCurrentPage(selectedItem.selected);
+  };
+  const goToPrev = () => {
+    if (currentPage > 0) {
+      setCurrentPage(currentPage - 1);
+      setPage(currentPage);
+    }
+  };
+  const goToNext = () => {
+    if (currentPage < PAGE_COUNT - 1) {
+      setCurrentPage(currentPage + 1);
+      setPage(currentPage + 2);
+    }
   };
 
-  const goToPrev = () => setCurrentPage((prev) => Math.max(prev - 1, 0));
-  const goToNext = () => setCurrentPage((prev) => Math.min(prev + 1, Math.max(pageCount - 1, 0)));
-
-  const prevDisabled = currentPage <= 0;
-  const nextDisabled = currentPage >= Math.max(pageCount - 1, 0);
-
-  // 좌측 사이드바 컨텐츠
-  const leftSidebarContent =(
-    <div
-      style={{
-        height: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "0",
-      }}
-    >
-      <NavArrowButton 
-        variant="prev"
-        disabled={currentPage === 0}
-        onClick={goToPrev}
-        aria-label="이전 페이지"
-      />
-    </div>
-  )
-
-  // 우측 사이드바 컨텐츠
-  const rightSidebarContent =(
-    <div
-      style={{
-        height: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "0",
-      }}
-    >
-      <NavArrowButton 
-        variant="next"
-        disabled={currentPage === pageCount - 1}
-        onClick={goToNext}
-        aria-label="다음 페이지"
-      />
-    </div>
-  )
+  // if (loading) return <div className={styles.FeedsPageContainer}>로딩 중...</div>;
+  // if (error)
+  //   return (
+  //     <div className={styles.FeedsPageContainer}>
+  //       <div>에러: {error.message}</div>
+  //       <button onClick={refetch}>다시시도</button>
+  //     </div>
+  //   );
 
   return (
-    <BackgroundLayout backgroundImage={BasicBackground}>
-      <div className={styles.FeedsPageContainer}>
-        <CommunityLayout
-          pageTitle={<Label>책갈피</Label>}
-          leftSidebar={leftSidebarContent}
-          rightSidebar={rightSidebarContent}
-          footerItems={[
-            <ReactPaginate
-              key="pagination"
-              previousLabel={""}
-              nextLabel={""}
-              breakLabel={""}
-              pageCount={pageCount}
-              marginPagesDisplayed={1}
-              pageRangeDisplayed={5}
-              onPageChange={handlePageClick}
-              containerClassName="pagination"
-              pageClassName="page"
-              activeClassName="active"
-              previousClassName="previous"
-              nextClassName="next"
-              breakClassName="break"
-              disabledClassName="disabled"
-              forcePage={Math.min(currentPage, Math.max(pageCount - 1, 0))}
-              renderOnZeroPageCount={null}
-            />,
-          ]}
+    <FeedsLayout
+      pageTitle={<Label> 책갈피 </Label>}
+      leftSidebar={
+        <button
+          onClick={goToPrev}
+          disabled={currentPage === 0}
+          aria-label="이전 페이지"
+          style={{
+            background: "none",
+            border: "none",
+            padding: 0,
+            cursor: currentPage === 0 ? "default" : "pointer",
+            opacity: currentPage === 0 ? 0.3 : 1,
+          }}
         >
-          {/* 상단: 주제 필터 */}
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "flex-end",
-              alignItems: "center",
-              width: "100%",
-              marginBottom: 32,
-            }}
-          >
-            <div style={{ position: "relative" }}>
-              <button
-                onClick={() => setTopicFilterOpen((o) => !o)}
-                className={styles.topicToggleBtn}
-              >
-                <span className={styles.topicLabel}>{selectedTopic ?? "전체"}</span>
-                <svg
-                  width="27"
-                  height="19"
-                  viewBox="0 0 27 19"
-                  style={{ marginLeft: 8, transform: "rotate(90deg)" }}
-                >
-                  <polygon points="0,0 27,0 13.5,19" fill="rgba(0,0,0,0.5)" />
-                </svg>
-              </button>
-
-              {topicFilterOpen && (
-                <div className={styles.topicDropdown}>
-                  <div
-                    onClick={() => {
-                      setSelectedTopic(null);
-                      setTopicFilterOpen(false);
-                    }}
-                    className={`${styles.topicOption} ${!selectedTopic ? styles.selected : ""}`}
-                  >
-                    전체
-                  </div>
-                  {topics.map((topic) => (
-                    <div
-                      key={topic}
-                      onClick={() => {
-                        setSelectedTopic(topic);
-                        setTopicFilterOpen(false);
-                      }}
-                      className={`${styles.topicOption} ${
-                        selectedTopic === topic ? styles.selected : ""
-                      }`}
-                    >
-                      {topic}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* 카드 그리드 */}
-          <div className={styles.grid}>
-            {currentCards.map((card) => (
+          <img src={BtnPreviousIcon} alt="이전" style={{ width: "48px", height: "48px" }} />
+        </button>
+      }
+      rightSidebar={
+        <button
+          onClick={goToNext}
+          disabled={currentPage === PAGE_COUNT - 1}
+          aria-label="다음 페이지"
+          style={{
+            background: "none",
+            border: "none",
+            padding: 0,
+            cursor: currentPage === PAGE_COUNT - 1 ? "default" : "pointer",
+            opacity: currentPage === PAGE_COUNT - 1 ? 0.3 : 1,
+          }}
+        >
+          <img src={BtnNextIcon} alt="다음" style={{ width: "48px", height: "48px" }} />
+        </button>
+      }
+      footerItems={[
+        <ReactPaginate
+          key="pagination"
+          previousLabel={""}
+          nextLabel={""}
+          breakLabel={""}
+          pageCount={PAGE_COUNT}
+          marginPagesDisplayed={1}
+          pageRangeDisplayed={5}
+          onPageChange={handlePageClick}
+          containerClassName="pagination"
+          pageClassName="page"
+          activeClassName="active"
+          previousClassName="previous"
+          nextClassName="next"
+          breakClassName="break"
+          disabledClassName="disabled"
+          forcePage={currentPage}
+          renderOnZeroPageCount={null}
+        />,
+      ]}
+      selectedTopic={selectedTopic}
+      setSelectedTopic={setSelectedTopic}
+      setSubjectId={setSubjectId}
+    >
+      <div className={styles.FeedsPageContainer}>
+        <div className={styles.grid}>
+          {tales.map((tale) => (
+            // <Link
+            //   key={tale.taleId}
+            //   to={`/book/${tale.taleId}?from=feeds`}
+            //   state={{ from: "feeds" }}
+            //   style={{ textDecoration: "none", color: "inherit" }}
+            // >
               <FeedCard
-                key={card.id}
-                imageUrl={card.imageUrl}
-                title={card.title}
-                date={card.date}
-                author={card.author}
+                imageUrl={tale.taleCover ?? ""}
+                title={tale.taleTitle}
+                date={tale.taleDate}
+                author={tale.nickname}
                 width={426}
                 height={284}
-                onClick={() => navigate(`/book/${card.id}`, { state: { from: "bookmarks" } })}
+                bookId={tale.taleId}
               />
-            ))}
-          </div>
-        </CommunityLayout>
+            // </Link>
+          ))}
+        </div>
       </div>
-    </BackgroundLayout>
+    </FeedsLayout>
+  );
+}
+
+const FeedsPage: React.FC = () => {
+  return (
+    <FeedsProvider>
+      <FeedsInner />
+    </FeedsProvider>
   );
 };
 
-export default MyBookmarksPage;
+export default FeedsPage;
