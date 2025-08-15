@@ -1,6 +1,7 @@
 package com.pictale.user.service;
 
 import com.pictale.auth.exception.UserNotFoundException;
+import com.pictale.notice.sse.SseEmitterManager;
 import com.pictale.user.domain.Follow;
 import com.pictale.user.domain.User;
 import com.pictale.user.dto.response.GetFollowListResponseDto;
@@ -20,6 +21,8 @@ import java.util.List;
 public class FollowerServiceImpl implements FollowService{
     private final UserRepository userRepository;
     private final FollowRepository followRepository;
+    private final SseEmitterManager emitterManager;
+
     @Override
     public int countUserFollowers(String email) {
         User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
@@ -33,6 +36,7 @@ public class FollowerServiceImpl implements FollowService{
 
         if(!followRepository.existsByFollowerAndFollowee(followerUser,followeeUser)){
             followRepository.save(Follow.of(followerUser,followeeUser));
+            emitterManager.sendToUser(followeeEmail,"notice","💖 " + followerUser.getNickname() + "님이 작가님을 팔로우합니다.");
         }
 
     }

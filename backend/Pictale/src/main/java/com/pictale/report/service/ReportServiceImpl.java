@@ -1,6 +1,7 @@
 package com.pictale.report.service;
 
 import com.pictale.auth.exception.UserNotFoundException;
+import com.pictale.notice.sse.SseEmitterManager;
 import com.pictale.report.domain.Report;
 import com.pictale.report.domain.ReportContents;
 import com.pictale.report.dto.request.RegistReportReqeustDto;
@@ -29,6 +30,7 @@ public class ReportServiceImpl implements ReportService{
     private final ReportRepository reportRepository;
     private final ReportContentsRepository reportContentsRepository;
     private final TaleService taleService;
+    private final SseEmitterManager sseEmitterManager;
 
     @Override
     public void registReport(String email, RegistReportReqeustDto registReportReqeustDto) {

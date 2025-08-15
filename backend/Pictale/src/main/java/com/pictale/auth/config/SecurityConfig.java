@@ -59,7 +59,8 @@ public class SecurityConfig {
                                 "/words/subject/*",
                                 "/docs/**",
                                 "/v3/api-docs/**",
-                                "/swagger-ui/**"
+                                "/swagger-ui/**",
+                                "/sse/**"
                         ).permitAll()
 
                         .requestMatchers(HttpMethod.POST,
@@ -130,6 +131,8 @@ public class SecurityConfig {
                         // notices: 작성은 ADMIN만
                         .requestMatchers(HttpMethod.POST, "/notices/**").hasRole("ADMIN")
 
+                        .requestMatchers(HttpMethod.GET, "/sse/**").permitAll()
+
                         // 기본: 그 외 요청은 인증 필요
                         .anyRequest().authenticated()
                 )
@@ -146,6 +149,8 @@ public class SecurityConfig {
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
+        config.addAllowedOriginPattern("http://localhost:3000"); // React 개발 서버
+        config.addAllowedOriginPattern("http://localhost:5173");
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**",config);

@@ -2,6 +2,7 @@ package com.pictale.tale.config;
 
 import com.pictale.notice.dto.request.NoticeCreateRequestDto;
 import com.pictale.notice.service.NoticeService;
+import com.pictale.notice.sse.SseEmitterManager;
 import com.pictale.tale.repository.TaleRepository;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
@@ -20,16 +21,18 @@ public class AiRequestSender {
     private final RestTemplate restTemplate;
     private final TaleRepository taleRepository;
     private final NoticeService noticeService;
+    private final SseEmitterManager emitterManager;
 
     @Value("${spring.ai.server.url}")
     private String aiServerUrl;
 
     public AiRequestSender(@Qualifier("aiRestTemplate") RestTemplate restTemplate,
                            TaleRepository taleRepository,
-                           NoticeService noticeService) {
+                           NoticeService noticeService, SseEmitterManager emitterManager) {
         this.restTemplate = restTemplate;
         this.taleRepository = taleRepository;
         this.noticeService = noticeService;
+        this.emitterManager = emitterManager;
     }
 
     @Async("pictaleTaskExecutor")
@@ -50,10 +53,12 @@ public class AiRequestSender {
 
             String now = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
             String msg = now + "\nAI 서버 호출이 실패했습니다.";
+            emitterManager.sendToUser(userEmail, "notice", "그림책을 만들지 못했어요😭 다시 그림책을 만들어 주세요.");
             try {
                 noticeService.createNotice(new NoticeCreateRequestDto(msg, userEmail));
             } catch (Exception ignore) {}
         }
+        emitterManager.sendToUser(userEmail, "notice", "📖 그림책이 완성되었어요! 어떤 이야기가 되었을까요?");
     }
 
 }
