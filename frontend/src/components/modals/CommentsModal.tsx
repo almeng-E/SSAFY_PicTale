@@ -164,16 +164,33 @@ const PraiseStickerModal: React.FC<PraiseStickerModalProps> = ({
     }
 
     try {
-      // 개별 스티커를 /reactions 로 전송
+      // 여러 스티커를 한 번에 /reactions 로 전송 (배열 형태)
       const taleIdNum = parseInt(bookId);
-      for (const sticker of placedStickers) {
-        const stickerIdNum = Number(sticker.id);
-        await CommentsService.addReaction({
-          stickerId: stickerIdNum,
-          taleId: taleIdNum,
-          x: Math.round(sticker.position.x),
-          y: Math.round(sticker.position.y),
-        });
+      const payload: {
+        taleId: number;
+        stickerId: number[];
+        x: number[];
+        y: number[];
+      } = {
+        taleId: taleIdNum,
+        stickerId: placedStickers.map((s) => Number(s.id)),
+        x: placedStickers.map((s) => Math.round(s.position.x)),
+        y: placedStickers.map((s) => Math.round(s.position.y)),
+      };
+      await CommentsService.addReaction(payload as unknown as never);
+      // 모든 반응 전송 후, 배경 이미지를 최신으로 한 번만 새로고침 (UI에 즉시 반영)
+      try {
+        const latestUrl = await CommentsService.getReactionBackground(
+          taleIdNum
+        );
+        if (stickerBoardRef.current && latestUrl) {
+          const bustUrl = `${latestUrl}${
+            latestUrl.includes("?") ? "&" : "?"
+          }t=${Date.now()}`;
+          stickerBoardRef.current.style.backgroundImage = `url(${bustUrl})`;
+        }
+      } catch {
+        /* no-op */
       }
       alert("칭찬 스티커가 성공적으로 붙여졌습니다!");
       onClose();
@@ -244,6 +261,7 @@ const PraiseStickerModal: React.FC<PraiseStickerModalProps> = ({
               <button
                 className={styles.stickerSelectionBtn}
                 onClick={goToStickerSelection}
+                disabled={placedStickers.length >= 3}
               >
                 <H3>스티커 고르기</H3>
               </button>
