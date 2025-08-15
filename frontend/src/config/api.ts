@@ -6,6 +6,7 @@ export const endpoints = {
   words: "/words",
   tales: "/tales",
   users: "/users",
+  reports: "/reports"
 } as const;
 
 export const buildUrl = (path: string) => `${API_BASE_URL}${path}`;
