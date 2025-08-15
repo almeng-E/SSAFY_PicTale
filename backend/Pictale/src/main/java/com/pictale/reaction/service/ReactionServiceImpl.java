@@ -61,12 +61,12 @@ public class ReactionServiceImpl implements ReactionService{
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
+        System.out.println("ReactionBaseImage: " + ReactionBaseImage.getWidth() + "x" + ReactionBaseImage.getHeight());
+        System.out.println("StickerBaseImage: " + stickerBaseImage.getWidth() + "x" + stickerBaseImage.getHeight());
         Graphics2D graphics2D = ReactionBaseImage.createGraphics();
         graphics2D.drawImage(stickerBaseImage,x,y,null);
         graphics2D.dispose();
-        System.out.println("ReactionBaseImage: " + ReactionBaseImage.getWidth() + "x" + ReactionBaseImage.getHeight());
-        System.out.println("StickerBaseImage: " + stickerBaseImage.getWidth() + "x" + stickerBaseImage.getHeight());
+
         //https://i13b210.p.ssafy.io/uploads/{폴더명}/{파일이름}"https://i13b210.p.ssafy.io/uploads/uploads/reaction/reaction"+tale.getTaleId()+".png";
         String outputPath = "/data/uploads/reaction/reaction"+tale.getTaleId()+".png";
         try {
