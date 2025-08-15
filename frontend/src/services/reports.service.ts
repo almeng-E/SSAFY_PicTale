@@ -1,4 +1,5 @@
 import api from "../config/axiosInstance";
+import { endpoints } from "../config/api";
 
 export interface ReportReason {
   reportContentId: number;
@@ -18,4 +19,4 @@ export interface CreateReportRes {
 
 // 신고 등록
 export const createReport = (payload: CreateReportReq) =>
-  api.post<CreateReportRes>("/reports", payload);
+  api.post<CreateReportRes>(endpoints.reports, payload);

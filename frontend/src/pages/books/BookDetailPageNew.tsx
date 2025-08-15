@@ -5,14 +5,17 @@ import StoryBookComponent from "../../components/atoms/StoryBookComponent";
 import BookmarkButton from "../../components/atoms/BookmarkButton";
 import PraiseButton from "../../components/atoms/PraiseButton";
 import ShareButton from "../../components/atoms/ShareButton";
-import SaveButton from "../../components/atoms/SaveButton";
 import NavArrowButton from "../../components/atoms/NavArrowButton";
 import { useBookDetailContext } from "../../contexts/BookDetailContext";
 import Cafe24Ssurround from "../../assets/fonts/Cafe24Ssurround-v2.0.ttf";
 import KoPubWorldBatang from "../../assets/fonts/KoPubWorld Batang Medium.ttf";
+import CommentsModal from "../../components/modals/CommentsModal";
+import Modal from "../../components/modals/Modal";
 
 const BookDetailPageNew: React.FC = () => {
-  const [isBookmarked, setIsBookmarked] = useState(false);
+  const [isCommentsModalOpen, setIsCommentsModalOpen] = useState(false);
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+  const [shareUrl, setShareUrl] = useState<string>("");
 
   // Context에서 책 데이터와 페이지 상태 가져오기
   const {
@@ -27,8 +30,12 @@ const BookDetailPageNew: React.FC = () => {
     canGoPrevious,
     canGoNext,
     toggleBookmark,
-    praiseBook,
     shareBook,
+    isBookmarked,
+    setIsBookmarked,
+    openComments,
+    stickers,
+    reactionBackgroundUrl,
   } = useBookDetailContext();
 
   // 로딩 상태
@@ -282,8 +289,8 @@ const BookDetailPageNew: React.FC = () => {
                     fontWeight: "500",
                     color: "#333",
                     fontFamily: "KoPubWorldBatang, serif",
-                    wordSpacing: '5px',
-                    lineHeight: '180%',
+                    wordSpacing: "5px",
+                    lineHeight: "180%",
                   }}
                 >
                   {pageContent.rightContent}
@@ -308,6 +315,8 @@ const BookDetailPageNew: React.FC = () => {
                   onClick={async () => {
                     try {
                       await toggleBookmark(!isBookmarked);
+                      // setIsBookmarked는 toggleBookmark 내부에서 상태를 동기화하지만
+                      // 네트워크 지연 시 즉시 반영을 원하면 아래 줄 유지 가능
                       setIsBookmarked(!isBookmarked);
                       console.log("북마크 토글:", !isBookmarked);
                     } catch (error) {
@@ -318,10 +327,10 @@ const BookDetailPageNew: React.FC = () => {
                 <PraiseButton
                   onClick={async () => {
                     try {
-                      await praiseBook();
-                      console.log("칭찬하기 완료");
+                      await openComments();
+                      setIsCommentsModalOpen(true);
                     } catch (error) {
-                      console.error("칭찬하기 실패:", error);
+                      console.error("댓글/스티커판 로드 실패:", error);
                     }
                   }}
                 />
@@ -342,32 +351,97 @@ const BookDetailPageNew: React.FC = () => {
 
               {/* 오른쪽 버튼들 */}
               <div style={{ display: "flex", gap: "1rem" }}>
+                {/* 레이아웃 균형을 위한 동일 크기의 빈자리 */}
+                <div style={{ visibility: "hidden" }}>
+                  <ShareButton onClick={() => {}} />
+                </div>
                 <ShareButton
                   onClick={async () => {
                     try {
-                      const shareUrl = await shareBook();
-                      // 클립보드에 복사 또는 공유 모달 표시
-                      await navigator.clipboard.writeText(shareUrl);
-                      console.log(
-                        "공유 링크가 클립보드에 복사되었습니다:",
-                        shareUrl
-                      );
+                      const url = await shareBook();
+                      setShareUrl(url);
+                      setIsShareModalOpen(true);
                     } catch (error) {
                       console.error("공유하기 실패:", error);
                     }
-                  }}
-                />
-                <SaveButton
-                  onClick={() => {
-                    // TODO: 책 저장/다운로드 기능 구현
-                    console.log("저장하기 클릭");
                   }}
                 />
               </div>
             </div>
           }
         />
+        {isCommentsModalOpen && (
+          <CommentsModal
+            isOpen={isCommentsModalOpen}
+            onClose={() => setIsCommentsModalOpen(false)}
+            bookId={String(bookData?.taleId ?? "")}
+            stickerBoardImageUrl={reactionBackgroundUrl ?? undefined}
+            stickers={stickers}
+          />
+        )}
       </BookDetailLayout>
+      {isShareModalOpen && (
+        <Modal onClose={() => setIsShareModalOpen(false)}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "1rem",
+              minWidth: 320,
+            }}
+          >
+            <h3 style={{ margin: 0 }}>공유 링크</h3>
+            <input
+              value={shareUrl}
+              readOnly
+              style={{
+                width: "100%",
+                padding: "0.5rem",
+                border: "1px solid #ddd",
+                borderRadius: 6,
+              }}
+              onFocus={(e) => e.currentTarget.select()}
+            />
+            <div
+              style={{
+                display: "flex",
+                gap: "0.5rem",
+                justifyContent: "flex-end",
+              }}
+            >
+              <button
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(shareUrl);
+                    alert("링크가 복사되었습니다.");
+                  } catch {
+                    alert("복사에 실패했습니다. 수동으로 복사해주세요.");
+                  }
+                }}
+                style={{
+                  padding: "0.5rem 0.75rem",
+                  border: "1px solid #ccc",
+                  borderRadius: 6,
+                  background: "#f7f7f7",
+                }}
+              >
+                복사하기
+              </button>
+              <button
+                onClick={() => setIsShareModalOpen(false)}
+                style={{
+                  padding: "0.5rem 0.75rem",
+                  border: "1px solid #ccc",
+                  borderRadius: 6,
+                  background: "white",
+                }}
+              >
+                닫기
+              </button>
+            </div>
+          </div>
+        </Modal>
+      )}
     </>
   );
 };

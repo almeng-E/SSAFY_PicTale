@@ -21,6 +21,13 @@ export interface BookDetailContextType {
   toggleBookmark: (isBookmarked: boolean) => Promise<void>;
   praiseBook: () => Promise<void>;
   shareBook: () => Promise<string>;
+  isBookmarked: boolean;
+  setIsBookmarked: (next: boolean) => void;
+
+  // 댓글/스티커 보드
+  openComments: () => Promise<void>;
+  stickers: Array<{ stickerId: number; stickerImage: string }>;
+  reactionBackgroundUrl: string | null;
 
   // 유틸리티
   getCurrentPageContent: () => {

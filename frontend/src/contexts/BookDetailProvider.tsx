@@ -25,6 +25,11 @@ export const BookDetailProvider: React.FC<BookDetailProviderProps> = ({
     toggleBookmark,
     praiseBook,
     shareBook,
+    isBookmarked,
+    setIsBookmarked,
+    openComments,
+    stickers,
+    reactionBackgroundUrl,
   } = useBookDetail({ taleId, immediate: true });
 
   // 총 페이지 수 계산 (표지 + 실제 페이지들)
@@ -111,6 +116,13 @@ export const BookDetailProvider: React.FC<BookDetailProviderProps> = ({
       toggleBookmark,
       praiseBook,
       shareBook,
+      // 북마크 상태
+      isBookmarked,
+      setIsBookmarked,
+      // 댓글/스티커 보드
+      openComments,
+      stickers,
+      reactionBackgroundUrl,
 
       // 유틸리티
       getCurrentPageContent,
@@ -135,6 +147,11 @@ export const BookDetailProvider: React.FC<BookDetailProviderProps> = ({
       getCurrentPageContent,
       canGoPrevious,
       canGoNext,
+      isBookmarked,
+      setIsBookmarked,
+      openComments,
+      stickers,
+      reactionBackgroundUrl,
     ]
   );
 
