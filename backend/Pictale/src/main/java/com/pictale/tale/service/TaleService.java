@@ -12,7 +12,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.util.Map;
 
 public interface TaleService {
-    void importTaleContents(String email, Map<String, Object> payload);
+    Long importTaleContents(String email, Map<String, Object> payload);
     Long createTale(String email, TaleCreateRequestDto requestDto);
     Page<TaleListResponseDto> getFilteredTales(String sort, Long subjectId, Long userId, Pageable pageable);
     TaleResponseDto getTaleById(Long taleId);

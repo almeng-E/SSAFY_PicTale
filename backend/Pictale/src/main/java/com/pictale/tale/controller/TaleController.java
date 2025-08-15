@@ -40,17 +40,26 @@ public class TaleController {
     private final TaleService taleService;
     private final UserRepository userRepository;
 
-    @PostMapping("/import-tale-contents")
-    public ResponseEntity<Void> importScenario(
+    @PostMapping("/import-and-create")
+    public ResponseEntity<Map<String, Object>> importScenario(
             @RequestBody Map<String, Object> payload,
             @AuthenticationPrincipal UserDetails userDetails
     ) {
-        if (userDetails == null) {
-            throw new UserNotFoundException();
-        }
+        if (userDetails == null) throw new UserNotFoundException();
         String email = userDetails.getUsername();
-        taleService.importTaleContents(email, payload);
-        return ResponseEntity.ok().build();
+
+        // JSON 파싱 + DB 저장 (Scenario/Scene/Sentence/Element)
+        Long scenarioId = taleService.importTaleContents(email, payload);
+
+        // 커밋 이후 새 트랜잭션에서 그림책 생성 (REQUIRES_NEW)
+        Long taleId = taleService.createTale(email, new TaleCreateRequestDto(scenarioId));
+
+        Map<String, Object> body = new HashMap<>();
+        body.put("tale_id", taleId);
+
+        return ResponseEntity.status(201)
+                .header("Location", "/tales/" + taleId)
+                .body(body);
     }
 
     @PostMapping
