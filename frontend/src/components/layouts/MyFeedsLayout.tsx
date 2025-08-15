@@ -60,7 +60,7 @@ function MyFeedsLayout({
           <div
             style={{ position: "absolute", left: "20%", bottom: 8, zIndex: 2 }}
           >
-            <TabMenu setSort={setSort} />
+            <TabMenu setSort={setSort} visibleTabs={["popular", "latest"]} />
           </div>
           <div
             style={{ position: "absolute", right: "20%", bottom: 8, zIndex: 2 }}

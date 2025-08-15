@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import FeedsLayout from "../../components/layouts/FeedsLayout";
+import MyFeedsLayout from "../../components/layouts/MyFeedsLayout";
 import BtnPreviousIcon from "../../assets/icons/Btn_Previous.svg";
 import BtnNextIcon from "../../assets/icons/Btn_Next.svg";
 import FeedCard from "../../components/atoms/FeedCard";
@@ -59,7 +59,7 @@ function FeedsInner() {
   //   );
 
   return (
-    <FeedsLayout
+    <MyFeedsLayout
       pageTitle="책갈피"
       leftSidebar={
         <button
@@ -148,7 +148,7 @@ function FeedsInner() {
           ))}
         </div>
       </div>
-    </FeedsLayout>
+    </MyFeedsLayout>
   );
 }
 
