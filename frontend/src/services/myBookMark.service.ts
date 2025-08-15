@@ -1,4 +1,5 @@
 import api from "../config/axiosInstance";
+import { endpoints } from "../config/api";
 
 // DTO: 요청 파라미터 타입
 export interface FetchTalesParams {
@@ -53,5 +54,5 @@ export interface TalesPageResponse {
 }
 
 export const fetchTales = (params: FetchTalesParams) => {
-  return api.get<TalesPageResponse>("/bookmakrs", { params });
+  return api.get<TalesPageResponse>(endpoints.bookmarks, { params });
 };
