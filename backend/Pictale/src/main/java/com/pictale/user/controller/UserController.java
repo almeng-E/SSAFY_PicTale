@@ -179,6 +179,24 @@ public class UserController {
         return ResponseEntity.ok(getUserByEmailResponseDto);
     }
 
+    @GetMapping("/nickname/{nickname}")
+    @Operation(
+            summary = "닉네임으로 사용자 조회",
+            description = "닉네임으로 사용자를 조회합니다.",
+            responses = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "조회 성공",
+                            content = @Content(schema = @Schema(implementation = GetUserByEmailResponseDto.class))
+                    ),
+                    @ApiResponse(responseCode = "400", description = "사용자를 찾을 수 없음")
+            }
+    )
+    public ResponseEntity<GetUserByEmailResponseDto> getUserByNickname(@PathVariable String nickname){
+        GetUserByEmailResponseDto getUserByEmailResponseDto = userService.getUserByNickname(nickname);
+        return ResponseEntity.ok(getUserByEmailResponseDto);
+    }
+
     @PostMapping("/check-nickname")
     @Operation(
             summary = "닉네임 중복 체크",

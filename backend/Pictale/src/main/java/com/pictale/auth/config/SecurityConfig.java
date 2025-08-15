@@ -125,6 +125,7 @@ public class SecurityConfig {
                         // users 관련: list(GET /users) 는 인증 필요, 단일 사용자 조회(GET /users/{id})는 공개
                         .requestMatchers(HttpMethod.GET, "/users").hasAnyRole(USER_ADMIN)
                         .requestMatchers(HttpMethod.GET, "/users/*").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/users/nickname/*").permitAll()
 
                         // notices: 작성은 ADMIN만
                         .requestMatchers(HttpMethod.POST, "/notices/**").hasRole("ADMIN")

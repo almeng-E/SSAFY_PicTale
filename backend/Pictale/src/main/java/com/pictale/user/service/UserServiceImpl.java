@@ -123,6 +123,34 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public GetUserByEmailResponseDto getUserByNickname(String nickname) {
+        User user = userRepository.findByNickname(nickname).orElseThrow(UserNotFoundException::new);
+        int followersCount = followService.countUserFollowers(user.getEmail());
+        int taleCount = taleRepository.countPublishedTalesByUserId(user.getUserId());
+        GetUserByEmailResponseDto getUserByEmailResponseDto;
+
+        if (!user.isState()) {
+            return GetUserByEmailResponseDto.deletedUser();
+        }
+
+        if (user.isPublish()) {
+            getUserByEmailResponseDto = GetUserByEmailResponseDto.of(user, followersCount,taleCount);
+        } else {
+            getUserByEmailResponseDto = new GetUserByEmailResponseDto(
+                    "비공개",
+                    user.getNickname(),
+                    user.getProfileImage(),
+                    user.getBirthday(),
+                    true,
+                    followersCount,
+                    taleCount
+            );
+        }
+
+        return getUserByEmailResponseDto;
+    }
+
+    @Override
     public boolean checkRegistedUser(String email) {
         return userRepository.findByEmail(email).isPresent();
     }

@@ -12,6 +12,7 @@ public interface UserService {
     void updateUserProfileImage(String profileImageUrl,String email);
     void updatePassword(String email,UpdatePasswordRequestDto updatePasswordRequestDto);
     GetUserByEmailResponseDto getUserByEmail(GetUserByEmailRequestDto getUserByEmailRequestDto);
+    GetUserByEmailResponseDto getUserByNickname(String nickname);
     boolean checkRegistedUser(String email);
     boolean checkExistNickname(CheckExistNicknameReqeustDto checkExistNicknameReqeustDto);
 }
