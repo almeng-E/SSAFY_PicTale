@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import MyFeedsLayout from "../../components/layouts/MyFeedsLayout";
-import { Label } from "../../components/atoms/Typography";
+// import { Label } from "../../components/atoms/Typography";
 import BtnPreviousIcon from "../../assets/icons/Btn_Previous.svg";
 import BtnNextIcon from "../../assets/icons/Btn_Next.svg";
 import FeedCard from "../../components/atoms/FeedCard";
@@ -17,14 +17,8 @@ import {
 function MyFeedsInner() {
   const {
     tales,
-    totalElements,
     totalPages,
-    page, // 1-based
-    size,
-    loading,
-    error,
     setPage,
-    refetch,
     selectedTopic,
     setSelectedTopic,
     setSubjectId, // 추가!
@@ -61,48 +55,62 @@ function MyFeedsInner() {
   //     </div>
   //   );
 
+  const handleSetSelectedTopic = (topic: number | null) => {
+    setSelectedTopic(topic ?? 0);
+  };
+  const handleSetSort = (s?: string) => {
+    if (
+      s === undefined ||
+      s === "popular" ||
+      s === "latest" ||
+      s === "following"
+    ) {
+      setSort(s);
+    }
+  };
+
   return (
     <MyFeedsLayout
       pageTitle="내 그림책 방"
       leftSidebar={
-        <button
-          onClick={goToPrev}
-          disabled={currentPage === 0}
-          aria-label="이전 페이지"
-          style={{
-            background: "none",
-            border: "none",
-            padding: 0,
-            cursor: currentPage === 0 ? "default" : "pointer",
-            opacity: currentPage === 0 ? 0.3 : 1,
-          }}
-        >
-          <img
-            src={BtnPreviousIcon}
-            alt="이전"
-            style={{ width: "48px", height: "48px" }}
-          />
-        </button>
+        currentPage > 0 ? (
+          <button
+            onClick={goToPrev}
+            aria-label="이전 페이지"
+            style={{
+              background: "none",
+              border: "none",
+              padding: 0,
+              cursor: "pointer",
+            }}
+          >
+            <img
+              src={BtnPreviousIcon}
+              alt="이전"
+              style={{ width: "48px", height: "48px" }}
+            />
+          </button>
+        ) : null
       }
       rightSidebar={
-        <button
-          onClick={goToNext}
-          disabled={currentPage === PAGE_COUNT - 1}
-          aria-label="다음 페이지"
-          style={{
-            background: "none",
-            border: "none",
-            padding: 0,
-            cursor: currentPage === PAGE_COUNT - 1 ? "default" : "pointer",
-            opacity: currentPage === PAGE_COUNT - 1 ? 0.3 : 1,
-          }}
-        >
-          <img
-            src={BtnNextIcon}
-            alt="다음"
-            style={{ width: "48px", height: "48px" }}
-          />
-        </button>
+        currentPage < PAGE_COUNT - 1 ? (
+          <button
+            onClick={goToNext}
+            aria-label="다음 페이지"
+            style={{
+              background: "none",
+              border: "none",
+              padding: 0,
+              cursor: "pointer",
+            }}
+          >
+            <img
+              src={BtnNextIcon}
+              alt="다음"
+              style={{ width: "48px", height: "48px" }}
+            />
+          </button>
+        ) : null
       }
       footerItems={[
         <ReactPaginate
@@ -126,9 +134,9 @@ function MyFeedsInner() {
         />,
       ]}
       selectedTopic={selectedTopic}
-      setSelectedTopic={setSelectedTopic}
+      setSelectedTopic={handleSetSelectedTopic}
       setSubjectId={setSubjectId}
-      setSort={setSort}
+      setSort={handleSetSort}
     >
       <div className={styles.FeedsPageContainer}>
         <div className={styles.grid}>
@@ -144,8 +152,7 @@ function MyFeedsInner() {
                 title={tale.taleTitle}
                 date={tale.taleDate}
                 author={tale.nickname}
-                width={426}
-                height={284}
+                bookId={tale.taleId}
               />
             </Link>
           ))}

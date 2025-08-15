@@ -8,21 +8,15 @@ import "../../styles/Paginate.css";
 import ReactPaginate from "react-paginate";
 import styles from "../../styles/FeedsPage.module.css";
 
-import { Label } from "../../components/atoms/Typography";
+// import { Label } from "../../components/atoms/Typography";
 
 import { FeedsProvider, useFeedsContext } from "../../contexts/BookMarkContext";
 
 function FeedsInner() {
   const {
     tales,
-    totalElements,
     totalPages,
-    page, // 1-based
-    size,
-    loading,
-    error,
     setPage,
-    refetch,
     selectedTopic,
     setSelectedTopic,
     setSubjectId, // 추가!
@@ -58,48 +52,52 @@ function FeedsInner() {
   //     </div>
   //   );
 
+  const handleSetSelectedTopic = (topic: number | null) => {
+    setSelectedTopic(topic ?? 0);
+  };
+
   return (
     <MyFeedsLayout
       pageTitle="책갈피"
       leftSidebar={
-        <button
-          onClick={goToPrev}
-          disabled={currentPage === 0}
-          aria-label="이전 페이지"
-          style={{
-            background: "none",
-            border: "none",
-            padding: 0,
-            cursor: currentPage === 0 ? "default" : "pointer",
-            opacity: currentPage === 0 ? 0.3 : 1,
-          }}
-        >
-          <img
-            src={BtnPreviousIcon}
-            alt="이전"
-            style={{ width: "48px", height: "48px" }}
-          />
-        </button>
+        currentPage > 0 ? (
+          <button
+            onClick={goToPrev}
+            aria-label="이전 페이지"
+            style={{
+              background: "none",
+              border: "none",
+              padding: 0,
+              cursor: "pointer",
+            }}
+          >
+            <img
+              src={BtnPreviousIcon}
+              alt="이전"
+              style={{ width: "48px", height: "48px" }}
+            />
+          </button>
+        ) : null
       }
       rightSidebar={
-        <button
-          onClick={goToNext}
-          disabled={currentPage === PAGE_COUNT - 1}
-          aria-label="다음 페이지"
-          style={{
-            background: "none",
-            border: "none",
-            padding: 0,
-            cursor: currentPage === PAGE_COUNT - 1 ? "default" : "pointer",
-            opacity: currentPage === PAGE_COUNT - 1 ? 0.3 : 1,
-          }}
-        >
-          <img
-            src={BtnNextIcon}
-            alt="다음"
-            style={{ width: "48px", height: "48px" }}
-          />
-        </button>
+        currentPage < PAGE_COUNT - 1 ? (
+          <button
+            onClick={goToNext}
+            aria-label="다음 페이지"
+            style={{
+              background: "none",
+              border: "none",
+              padding: 0,
+              cursor: "pointer",
+            }}
+          >
+            <img
+              src={BtnNextIcon}
+              alt="다음"
+              style={{ width: "48px", height: "48px" }}
+            />
+          </button>
+        ) : null
       }
       footerItems={[
         <ReactPaginate
@@ -123,28 +121,27 @@ function FeedsInner() {
         />,
       ]}
       selectedTopic={selectedTopic}
-      setSelectedTopic={setSelectedTopic}
+      setSelectedTopic={handleSetSelectedTopic}
       setSubjectId={setSubjectId}
     >
       <div className={styles.FeedsPageContainer}>
         <div className={styles.grid}>
           {tales.map((tale) => (
-            // <Link
-            //   key={tale.taleId}
-            //   to={`/book/${tale.taleId}?from=feeds`}
-            //   state={{ from: "feeds" }}
-            //   style={{ textDecoration: "none", color: "inherit" }}
-            // >
-            <FeedCard
-              imageUrl={tale.taleCover ?? ""}
-              title={tale.taleTitle}
-              date={tale.taleDate}
-              author={tale.nickname}
-              width={426}
-              height={284}
-              bookId={tale.taleId}
-            />
-            // </Link>
+            <Link
+              key={tale.taleId}
+              to={`/book/${tale.taleId}`}
+              state={{ from: "feeds" }}
+              style={{ textDecoration: "none", color: "inherit" }}
+            >
+              <FeedCard
+                imageUrl={tale.taleCover ?? ""}
+                title={tale.taleTitle}
+                date={tale.taleDate}
+                author={tale.nickname}
+                bookId={tale.taleId}
+              />
+              //{" "}
+            </Link>
           ))}
         </div>
       </div>
