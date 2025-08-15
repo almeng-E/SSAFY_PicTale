@@ -1,7 +1,7 @@
 import api from "../config/axiosInstance";
 
 export interface RequestAuthCodeDto { email: string }
-export interface VerifyAuthCodeDto { email: string; authCode: string }
+export interface VerifyAuthCodeDto { email: string; token: string }
 
 export const requestAuthCode = (data: RequestAuthCodeDto) =>
   api.post("/validate-email/password", data);
