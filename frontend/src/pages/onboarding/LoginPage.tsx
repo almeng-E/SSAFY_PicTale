@@ -1,5 +1,5 @@
 // src/pages/onboarding/LoginPage.tsx
-import React, { useState,useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 import OnboardingLayout from "../../components/layouts/OnboardingLayout";
@@ -11,7 +11,7 @@ import Kakao from "../../assets/icons/Btn_Kakao.svg";
 
 import styles from "../../styles/LoginPage.module.css";
 import { useLogin } from "../../hooks/useLogin";
-import {useOAuthLoginRegister} from "../../hooks/useOAuth";
+import { useOAuthLoginRegister } from "../../hooks/useOAuth";
 import type { OauthResponse } from "../../hooks/useOAuth";
 import { openOAuthPopup } from "./OpenOAuthPopup";
 
@@ -28,8 +28,8 @@ const LoginPage: React.FC = () => {
   const GOOGLE_REDIRECT_URI = "http://localhost:5173/onboarding/oauth-callback";
   const scope = encodeURIComponent("profile email");
 
-    const handleKakaoLogin = () => {
-   const kakaoAuthUrl = `https://kauth.kakao.com/oauth/authorize?client_id=${KAKAO_CLIENT_ID}&redirect_uri=${KAKAO_REDIRECT_URI}&response_type=code&popup_oauth=Kakao`;
+  const handleKakaoLogin = () => {
+    const kakaoAuthUrl = `https://kauth.kakao.com/oauth/authorize?client_id=${KAKAO_CLIENT_ID}&redirect_uri=${KAKAO_REDIRECT_URI}&response_type=code&popup_oauth=Kakao`;
     const popup = openOAuthPopup(kakaoAuthUrl, "KakaoLogin");
   };
 
@@ -40,49 +40,49 @@ const LoginPage: React.FC = () => {
     console.log("popup 창:", popup);
   };
 
-const handleMessage = async (e: MessageEvent) => {
-  if (e.origin !== window.location.origin) return;
-  const { code, provider } = e.data;
-  console.log("받은 메시지:", code, provider);
+  const handleMessage = async (e: MessageEvent) => {
+    if (e.origin !== window.location.origin) return;
+    const { code, provider } = e.data;
+    console.log("받은 메시지:", code, provider);
 
-  if (code && provider) {
-    setOauthCode(code);
-    setOauthProvider(provider);
-    console.log("OAuth 코드와 프로바이더 설정 완료:", code, provider);
+    if (code && provider) {
+      setOauthCode(code);
+      setOauthProvider(provider);
+      console.log("OAuth 코드와 프로바이더 설정 완료:", code, provider);
 
-    try {
-      const res: OauthResponse = await oauthLogin(provider, code);
-      console.log("OAuth 로그인 성공:", res);
+      try {
+        const res: OauthResponse = await oauthLogin(provider, code);
+        console.log("OAuth 로그인 성공:", res);
 
-      if (res.regist) {
-        // 이미 회원가입 된 유저 → 로그인 처리
-        // 예: 토큰 저장 후 메인 페이지 이동
-        localStorage.setItem("accessToken", res.accessToken);
-        localStorage.setItem("refreshToken", res.refreshToken);
-        navigate("/my/room", { replace: true });
-      } else {
-        // 회원가입 필요 → 회원가입 페이지 이동
-        // res.email, res.kakaoId, res.googleId, res.oauthProvider 등 넘기기
-        navigate("/onboarding/register", {
-          state: {
-            email: res.email,
-            kakaoId: res.kakaoId,
-            googleId: res.googleId,
-            oauthProvider: res.oauthProvider,
-          },
-        });
+        if (res.regist) {
+          // 이미 회원가입 된 유저 → 로그인 처리
+          // 예: 토큰 저장 후 메인 페이지 이동
+          localStorage.setItem("accessToken", res.accessToken);
+          localStorage.setItem("refreshToken", res.refreshToken);
+          navigate("/onboarding/complete", { replace: true });
+        } else {
+          // 회원가입 필요 → 회원가입 페이지 이동
+          // res.email, res.kakaoId, res.googleId, res.oauthProvider 등 넘기기
+          navigate("/onboarding/register", {
+            state: {
+              email: res.email,
+              kakaoId: res.kakaoId,
+              googleId: res.googleId,
+              oauthProvider: res.oauthProvider,
+            },
+          });
+        }
+      } catch (err: any) {
+        console.error("OAuth 로그인 실패:", err);
+        // 필요하면 화면에 에러 표시
       }
-    } catch (err: any) {
-      console.error("OAuth 로그인 실패:", err);
-      // 필요하면 화면에 에러 표시
     }
-  }
-};
+  };
   useEffect(() => {
     window.addEventListener("message", handleMessage);
     return () => window.removeEventListener("message", handleMessage);
-  }, );
-      
+  },);
+
   // ========================================================================================
 
   const navigate = useNavigate();
@@ -91,42 +91,42 @@ const handleMessage = async (e: MessageEvent) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-const [emailError, setEmailError] = useState<string | null>(null);
-const [passwordError, setPasswordError] = useState<string | null>(null);
-const [errorMessage, setErrorMessage] = useState<string | null>(null);
-const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-  e.preventDefault();
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
 
-  let hasError = false;
-  if (!email.trim()) {
-    setEmailError("이메일을 입력해주세요.");
-    hasError = true;
-  } else {
-    setEmailError(null);
-  }
+    let hasError = false;
+    if (!email.trim()) {
+      setEmailError("이메일을 입력해주세요.");
+      hasError = true;
+    } else {
+      setEmailError(null);
+    }
 
-  if (!password) {
-    setPasswordError("비밀번호를 입력해주세요.");
-    hasError = true;
-  } else {
-    setPasswordError(null);
-  }
+    if (!password) {
+      setPasswordError("비밀번호를 입력해주세요.");
+      hasError = true;
+    } else {
+      setPasswordError(null);
+    }
 
-  if (hasError) return;
+    if (hasError) return;
 
     try {
-    await mutate({ email: email.trim(), password });
-    navigate("/my/room", { replace: true });
-  } catch (err: any) {
-    console.error(err);
-    // 서버에서 반환한 에러 메시지를 화면에 표시
-    if (err.response?.data?.message) {
-      setErrorMessage(err.response.data.message);
-    } else {
-      setErrorMessage("이메일 또는 비밀번호가 틀렸습니다.");
+      await mutate({ email: email.trim(), password });
+      navigate("/onboarding/complete", { replace: true });
+    } catch (err: any) {
+      console.error(err);
+      // 서버에서 반환한 에러 메시지를 화면에 표시
+      if (err.response?.data?.message) {
+        setErrorMessage(err.response.data.message);
+      } else {
+        setErrorMessage("이메일 또는 비밀번호가 틀렸습니다.");
+      }
     }
-  }
-};
+  };
   return (
     <OnboardingLayout>
       <div className={styles.container}>
@@ -135,26 +135,26 @@ const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
           <TitleM className={styles.title}>PicTale</TitleM>
 
           <form className={styles.form} onSubmit={onSubmit} noValidate>
-          <LoginIdInput
-            id="login-email"
-            name="email"
-            label="이메일"
-            value={email}
-            onChange={(e: any) => setEmail(e.target.value)}
-            placeholder="이메일"
-            autoComplete="email"
-            error={emailError} // <- error prop 추가
-          />
-          <LoginPasswordInput
-            id="login-password"
-            name="password"
-            label="비밀번호"
-            value={password}
-            onChange={(e: any) => setPassword(e.target.value)}
-            placeholder="비밀번호"
-            autoComplete="current-password"
-            error={passwordError} // <- error prop 추가
-          />
+            <LoginIdInput
+              id="login-email"
+              name="email"
+              label="이메일"
+              value={email}
+              onChange={(e: any) => setEmail(e.target.value)}
+              placeholder="이메일"
+              autoComplete="email"
+              error={emailError} // <- error prop 추가
+            />
+            <LoginPasswordInput
+              id="login-password"
+              name="password"
+              label="비밀번호"
+              value={password}
+              onChange={(e: any) => setPassword(e.target.value)}
+              placeholder="비밀번호"
+              autoComplete="current-password"
+              error={passwordError} // <- error prop 추가
+            />
 
             <div className={styles.socialAndPassword}>
               <div className={styles.socialLogin}>
@@ -188,12 +188,12 @@ const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
               buttonType="outlined"
               className={styles.signupButton}
             />
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "center"  }}>
-            {!emailError && !passwordError && errorMessage && (
-              <div role="alert" style={{ color: "red", marginTop: 8 }}>
-                {errorMessage}
-              </div>
-            )}
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+              {!emailError && !passwordError && errorMessage && (
+                <div role="alert" style={{ color: "red", marginTop: 8 }}>
+                  {errorMessage}
+                </div>
+              )}
 
             </div>
             <div className={styles.skipLogin}>

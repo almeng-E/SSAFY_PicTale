@@ -1,6 +1,6 @@
 // src/pages/onboarding/RegisterPage.tsx
 import React, { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation ,useNavigate} from "react-router-dom";
 import OnboardingLayout from "../../components/layouts/OnboardingLayout";
 import { Caption, TitleS } from "../../components/atoms/Typography";
 import styles from "../../styles/SignupPage.module.css";
@@ -21,6 +21,7 @@ type OAuthState = {
 
 const RegisterPage: React.FC = () => {
   const { addNotification } = useNotification();
+  const navigate = useNavigate();
   const location = useLocation();
   const oauthState = (location.state as OAuthState) ?? null;
 
@@ -76,30 +77,25 @@ const RegisterPage: React.FC = () => {
     }
 
     const newRegisterData = {
-      ...registerData,
-      userName: name,
-      nickname,
-      birthday: `${year}-${month}-${day}`,
-    };
-
-    try {
-      if (newRegisterData.oauthProvider === "kakao" || newRegisterData.oauthProvider === "google") {
-        const loginRes = await oauthRegister(newRegisterData.oauthProvider as "kakao" | "google", newRegisterData);
-        localStorage.setItem("accessToken", loginRes.accessToken);
-        localStorage.setItem("refreshToken", loginRes.refreshToken);
-        window.location.href = "/my/room";
-      } else {
-        const res = await register(newRegisterData);
-        console.log("회원가입 성공:", res);
-        localStorage.setItem("accessToken", res.accessToken);
-        localStorage.setItem("refreshToken", res.refreshToken);
-        window.location.href = "/onboarding/complete";
-      }
-    } catch (err: any) {
-      console.error("회원가입 실패:", err);
-      addNotification(err.message || "회원가입에 실패했습니다.");
-    }
+    ...registerData,
+    userName: name,
+    nickname,
+    birthday: `${year}-${month}-${day}`,
   };
+
+  try {
+    if (newRegisterData.oauthProvider === "kakao" || newRegisterData.oauthProvider === "google") {
+      await oauthRegister(newRegisterData.oauthProvider as "kakao" | "google", newRegisterData);
+    } else {
+      await register(newRegisterData);
+    }
+
+    navigate("/onboarding/complete");
+  } catch (err: any) {
+    console.error("회원가입 실패:", err);
+    addNotification(err.message || "회원가입에 실패했습니다.");
+  }
+};
 
   // ================= 메시지 컴포넌트 =================
   const Message: React.FC<{ message?: string; type?: "error" | "success" | "info" }> = ({ message, type = "error" }) => {
