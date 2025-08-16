@@ -13,11 +13,11 @@ export const FollowsService = {
   },
 
   async follow(nickname: string): Promise<void> {
-    await api.post(endpoints.follows, { nickname });
+    await api.post(endpoints.follows, { followNickname: nickname });
   },
 
   async unfollow(nickname: string): Promise<void> {
     // axios delete with JSON body must use { data }
-    await api.delete(endpoints.follows, { data: { nickname } });
+    await api.delete(endpoints.follows, { data: { followNickname: nickname } });
   },
 };
