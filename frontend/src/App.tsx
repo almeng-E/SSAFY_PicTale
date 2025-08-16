@@ -4,6 +4,8 @@ import { BookProvider } from "./contexts/BookProvider";
 import { SelectionProvider } from "./contexts/SelectionProvider";
 import { AudioProvider } from "./contexts/AudioContext";
 import { NotificationProvider } from "./contexts/NotificationProvider";
+import { AuthProvider } from "./contexts/AuthContext";
+
 import {
   OnboardingRoutes,
   RootRoutes,
@@ -21,6 +23,7 @@ import NoticeListener from "./components/notice/NoticeListener";
 function App() {
   return (
     <NotificationProvider>
+    <AuthProvider>
     <BrowserRouter>
       <NoticeListener/>
         <AudioProvider>
@@ -65,6 +68,7 @@ function App() {
           </SelectionProvider>
         </AudioProvider>
     </BrowserRouter>
+    </AuthProvider>
     </NotificationProvider>
   );
 }

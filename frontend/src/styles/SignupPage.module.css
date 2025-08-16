@@ -84,6 +84,8 @@
     max-width: 600px;
     margin: 0px;
     padding: 0px;
+    margin-left: -5%;
+
 }
 
 .row {
@@ -93,6 +95,7 @@
 .cellSmall {
     flex: 0 0 120px;
     padding: 20px 0px 20px 20px;
+    margin-left: 10px;
     min-height: 40px;
     display: flex;
     align-items: center;
