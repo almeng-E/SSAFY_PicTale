@@ -1,0 +1,53 @@
+.topicToggleBtn {
+  width: 111px;
+  height: 53px;
+  background: rgba(255,255,255,0.1);
+  border: 4px solid rgba(0,0,0,0.5);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0;
+  cursor: pointer;
+  font-family: 'Cafe24 Ssurround', 'Pretendard', sans-serif;
+}
+
+.topicLabel {
+  font-family: 'Cafe24 Ssurround', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: #000;
+  width: 46px;
+  text-align: center;
+  line-height: 53px;
+  margin-left: 7px;
+}
+
+.topicDropdown {
+  position: absolute;
+  right: 0;
+  top: 115%;
+  background: #fff;
+  border: 2px solid #B568D5;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  z-index: 100;
+  min-width: 130px;
+  padding: 6px 0;
+}
+
+.topicOption {
+  font-family: 'Cafe24 Ssurround', sans-serif;
+  font-size: 18px;
+  padding: 10px 28px;
+  color: #B568D5;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.15s;
+}
+
+.topicOption.selected, .topicOption:hover {
+  background: #F7EAFE;
+}

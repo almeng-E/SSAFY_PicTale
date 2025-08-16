@@ -1,6 +1,9 @@
 /* src\components\atoms\FeedCard.module.css */
 
 .FeedCard {
+  width: 80%;
+  min-width: 380px; /* 최소 너비 추가 (원하는 값으로 조정) */
+  height: auto;
   display: flex;
   flex-direction: column;
   background: #fff;
@@ -8,6 +11,7 @@
   transition: box-shadow 0.15s, transform 0.1s;
   overflow: hidden;
   position: relative;
+  justify-content: center;
 }
 .FeedCard:hover {
   box-shadow: 0 4px 24px rgba(123, 85, 194, 0.18);

@@ -40,7 +40,7 @@ function MakeStoryLayout({
         leftSidebar={leftSidebar}
         rightSidebar={rightSidebar}
         footerItems={footerItems}
-        hideFooter={true} // ✅ footer 숨김으로 설정
+        // hideFooter={true} // ✅ footer 숨김으로 설정
       >
         {children}
       </BaseLayout>

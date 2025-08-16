@@ -52,14 +52,18 @@ export async function http<
       query as Record<string, string | number | boolean | undefined>
     );
 
+  // FormData인지 확인
+  const isFormData = body instanceof FormData;
+
   const res = await fetch(url, {
     method,
     headers: {
-      "Content-Type": "application/json",
+      // FormData가 아닐 때만 Content-Type 설정
+      ...(isFormData ? {} : { "Content-Type": "application/json" }),
       ...(getAuthToken() ? { Authorization: `Bearer ${getAuthToken()}` } : {}),
       ...headers,
     },
-    body: body ? JSON.stringify(body) : undefined,
+    body: isFormData ? body : body ? JSON.stringify(body) : undefined,
     signal,
   });
 

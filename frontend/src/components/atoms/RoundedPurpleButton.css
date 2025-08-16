@@ -5,7 +5,7 @@
   background: #b568d5;
   border: none;
   border-radius: 30px;
-  font-family: 'KoPubWorldDotum', sans-serif;
+  font-family: 'Cafe24 Ssurround', sans-serif;
   font-style: normal;
   font-weight: 700;
   font-size: 20px;
@@ -13,6 +13,12 @@
   text-align: center;
   color: #f9f9f9;
   cursor: pointer;
+}
+
+.rounded-purple-button:hover {
+  background: #a45cc0;        /* 호버 시 색상 변경 */
+  transform: scale(1.05);     /* 호버 시 크기 확대 */
+  transition: 0.15s ease-in-out;
 }
 
 /* 이메일 인증 버튼 사용 시 예외 처리 방법:

@@ -67,6 +67,11 @@
   height: 71px;
 }
 
+.input-group.reset-password-input .input-field {
+  width: 310px;
+  height: 71px;
+}
+
 /* 이름, 별명 Input - 작은 사이즈 */
 .input-field.small-input {
   width: 153px;

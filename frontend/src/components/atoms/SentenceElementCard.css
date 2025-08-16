@@ -1,0 +1,111 @@
+.sentence-element-card {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 180px; /* 150px -> 180px로 증가 */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.sentence-element-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* 타입별 배경색과 보더색 적용 */
+.sentence-element-card--character {
+  background-color: #db9065;
+  border-color: #c17a4f;
+  color: white;
+}
+
+.sentence-element-card--character:hover {
+  background-color: #c17a4f;
+  border-color: #a8673d;
+}
+
+.sentence-element-card--emotion {
+  background-color: #ebdc6a;
+  border-color: #d9c855;
+  color: #333;
+}
+
+.sentence-element-card--emotion:hover {
+  background-color: #d9c855;
+  border-color: #c7b341;
+}
+
+.sentence-element-card--action {
+  background-color: #89ce8c;
+  border-color: #73b876;
+  color: white;
+}
+
+.sentence-element-card--action:hover {
+  background-color: #73b876;
+  border-color: #5fa262;
+}
+
+.sentence-element-card--object {
+  background-color: #8cb1ec;
+  border-color: #759bd6;
+  color: white;
+}
+
+.sentence-element-card--object:hover {
+  background-color: #759bd6;
+  border-color: #5e85c0;
+}
+
+.sentence-element-card--normal {
+  background-color: #6c757d;
+  border-color: #5a6268;
+  color: white;
+}
+
+.sentence-element-card--normal:hover {
+  background-color: #5a6268;
+  border-color: #495057;
+}
+
+/* 이미지 영역 */
+.sentence-element-card__image {
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.sentence-element-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 텍스트 영역 */
+.sentence-element-card__text {
+  font-family: "KoPubWorldDotum", sans-serif;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .sentence-element-card {
+    max-width: 140px;
+  }
+
+  .sentence-element-card__text {
+    font-size: 0.7rem;
+  }
+}

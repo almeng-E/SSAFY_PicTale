@@ -1,0 +1,12 @@
+/* PraiseButton 스타일 */
+.praise-button {
+  transition: all 0.2s ease;
+}
+
+.praise-button:hover {
+  transform: scale(1.05);
+}
+
+.praise-button:active {
+  transform: scale(0.95);
+}

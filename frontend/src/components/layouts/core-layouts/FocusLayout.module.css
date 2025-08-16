@@ -14,7 +14,7 @@
   align-items: center;
   justify-content: space-between;
   background-color: #4a90e2;
-  color: white;
+  /* color: white; */
   padding: 0 1rem;
   flex: 1; /* 1 비율 */
   min-height: 60px;
@@ -94,7 +94,7 @@
   padding: 2rem;
   overflow-y: auto;
   overflow-x: hidden;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  /* box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); */
 }
 
 /* Footer (Control Bar) 영역 - 1 비율 */

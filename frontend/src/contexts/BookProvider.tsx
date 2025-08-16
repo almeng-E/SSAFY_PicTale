@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import type { ReactNode } from "react";
 import { BookContext } from "./BookContext";
 import type {
@@ -18,12 +18,80 @@ interface BookProviderProps {
   children: ReactNode;
 }
 
+// 임시저장 키
+const TEMP_BOOK_KEY = "pictale_temp_book";
+const TEMP_BOOK_STATE_KEY = "pictale_temp_book_state";
+
 export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
   const [state, setState] = useState<BookState>({
     currentBook: undefined,
     isCreating: false,
     currentPageId: undefined,
   });
+
+  // 컴포넌트 마운트 시 임시저장된 상태 복원
+  useEffect(() => {
+    try {
+      const tempBookData = localStorage.getItem(TEMP_BOOK_KEY);
+      const tempStateData = localStorage.getItem(TEMP_BOOK_STATE_KEY);
+
+      if (tempBookData && tempStateData) {
+        const restoredBook: Book = JSON.parse(tempBookData);
+        const restoredState: BookState = JSON.parse(tempStateData);
+
+        // Date 객체 복원
+        restoredBook.createdAt = new Date(restoredBook.createdAt);
+        restoredBook.updatedAt = new Date(restoredBook.updatedAt);
+
+        setState({
+          ...restoredState,
+          currentBook: restoredBook,
+        });
+
+        console.log("임시저장된 책 복원됨:", restoredBook.title);
+      }
+    } catch (error) {
+      console.error("임시저장 복원 실패:", error);
+      // 실패 시 localStorage 정리
+      localStorage.removeItem(TEMP_BOOK_KEY);
+      localStorage.removeItem(TEMP_BOOK_STATE_KEY);
+    }
+  }, []);
+
+  // 임시저장 함수
+  const saveToLocalStorage = (bookData: Book, stateData: BookState) => {
+    try {
+      localStorage.setItem(TEMP_BOOK_KEY, JSON.stringify(bookData));
+      localStorage.setItem(
+        TEMP_BOOK_STATE_KEY,
+        JSON.stringify({
+          isCreating: stateData.isCreating,
+          currentPageId: stateData.currentPageId,
+        })
+      );
+      console.log("📚 책 임시저장 완료");
+    } catch (error) {
+      console.error("임시저장 실패:", error);
+    }
+  };
+
+  // 임시저장 정리 함수
+  const clearLocalStorage = () => {
+    localStorage.removeItem(TEMP_BOOK_KEY);
+    localStorage.removeItem(TEMP_BOOK_STATE_KEY);
+    console.log("🗑️ 임시저장 데이터 정리됨");
+  };
+
+  // 상태 변경 시마다 임시저장 (디바운싱)
+  useEffect(() => {
+    if (state.currentBook && state.isCreating) {
+      const timeoutId = setTimeout(() => {
+        saveToLocalStorage(state.currentBook!, state);
+      }, 1000); // 1초 디바운싱
+
+      return () => clearTimeout(timeoutId);
+    }
+  }, [state]);
 
   // 유틸리티 함수들
   const generateId = () => Math.random().toString(36).substr(2, 9);
@@ -99,6 +167,8 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
       isCreating: false,
     }));
 
+    // 책 완성 시 임시저장 데이터 정리
+    clearLocalStorage();
     console.log("책 완성됨!");
   };
 
@@ -486,6 +556,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
       isCreating: false,
       currentPageId: undefined,
     });
+    clearLocalStorage();
     console.log("책 데이터 초기화됨");
   };
 

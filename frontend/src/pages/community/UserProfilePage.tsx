@@ -1,228 +1,216 @@
-import React, { useEffect, useState } from "react";
-import MyProfileLayout from "../../components/layouts/MyProfileLayout";
-import FollowIcon from "../../assets/icons/Btn_Follow.svg";
-import UnfollowIcon from "../../assets/icons/Btn_Unfollow.svg";
-import { H4Black, Label } from "../../components/atoms/Typography.tsx";
-import styles from '../../styles/ProfilePage.module.css';  // CSS 모듈 import 추가
-import ActionButton from "../../components/atoms/ActionButton.tsx";
-import { HomeButton} from '../../components/ui/HeaderButtons';
+import React, { useMemo } from "react";
+import { useParams } from "react-router-dom";
+import CommunityProfileLayout from "../../components/layouts/CommunityProfileLayout";
+import StoryBookComponent from "../../components/atoms/StoryBookComponent";
+import ActionButton from "../../components/atoms/ActionButton";
+import { UserService, type MyProfileDTO } from "../../services/user.service";
+import { FollowsService } from "../../services/follows.service";
+import Cafe24Ssurround from "../../assets/fonts/Cafe24Ssurround-v2.0.ttf";
+import { useNotification } from "../../contexts/NotificationProvider";
 
-// 친구하기 버튼 컴포넌트
-const FollowButton: React.FC<{ userId: string }> = ({ userId }) => {
-  const [isFollowing, setIsFollowing] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+import { useNavigate } from "react-router-dom";
+import { isLoggedIn } from "../../utils/auth";
 
-  // 초기 팔로우 상태 확인
-  useEffect(() => {
-    const checkFollowStatus = async () => {
+const UserProfilePage: React.FC = () => {
+  const { nickname = "" } = useParams<{ nickname: string }>();
+  const navigate = useNavigate();
+  const {addNotification} = useNotification();
+
+  const [profile, setProfile] = React.useState<MyProfileDTO | null>(null);
+  const [loading, setLoading] = React.useState(true);
+  const [error, setError] = React.useState<string | null>(null);
+  const [isFollowing, setIsFollowing] = React.useState(false);
+
+  React.useEffect(() => {
+    let mounted = true;
+    (async () => {
       try {
-        const response = await fetch(`/api/v1/follows/check/${userId}`);
-        const { isFollowing } = await response.json();
-        setIsFollowing(isFollowing);
-      } catch (error) {
-        console.error('팔로우 상태 확인 실패:', error);
+        setLoading(true);
+        const data = await UserService.getUserProfileByNickname(nickname);
+        if (!mounted) return;
+        setProfile(data);
+        // 팔로잉 여부 초기화
+        try {
+          const list = await FollowsService.getMyFollowings();
+          if (mounted) {
+            setIsFollowing(list.some((u) => u.nickname === nickname));
+          }
+        } catch {
+          // no-op
+        }
+      } catch {
+        if (!mounted) return;
+        setError("프로필을 불러오지 못했습니다.");
+      } finally {
+        if (mounted) setLoading(false);
       }
+    })();
+    return () => {
+      mounted = false;
     };
-    checkFollowStatus();
-  }, [userId]);
+  }, [nickname]);
 
-  const handleFollow = async () => {
-    if (isLoading) return;
-    
-    setIsLoading(true);
+  // 프로필 이미지 src 계산 (캐시버스터 포함)
+  const imgSrc = useMemo(() => {
+    const url = profile?.profileImage;
+    if (!url) return undefined;
+    const abs = /^https?:\/\//.test(url)
+      ? url
+      : `${import.meta.env.VITE_API_BASE_URL.replace(/\/$/, "")}/${String(
+          url
+        ).replace(/^\//, "")}`;
+    return `${abs}${abs.includes("?") ? "&" : "?"}t=${Date.now()}`;
+  }, [profile?.profileImage]);
+
+  const calculateAge = (birthday: string) => {
+    const today = new Date();
+    const birthDate = new Date(birthday);
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    if (
+      monthDiff < 0 ||
+      (monthDiff === 0 && today.getDate() < birthDate.getDate())
+    ) {
+      age--;
+    }
+    return age;
+  };
+
+  const handleUserBooks = () => {
+    // TODO: 유저의 작품 목록으로 이동
+    navigate(`/community/feeds/${nickname}`);
+  };
+
+  const handleFollowToggle = async (newFollowState: boolean) => {
     try {
-      const response = await fetch(`/api/v1/follows/${userId}`, {
-        method: isFollowing ? 'DELETE' : 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
-
-      if (response.ok) {
-        setIsFollowing(!isFollowing);
-        // 프로필 정보 업데이트를 위한 콜백
-        // onFollowChange && onFollowChange(!isFollowing);
+      if (newFollowState) {
+        await FollowsService.follow(nickname);
+      } else {
+        await FollowsService.unfollow(nickname);
       }
-    } catch (error) {
-      console.error('팔로우 처리 실패:', error);
-    } finally {
-      setIsLoading(false);
+      setIsFollowing(newFollowState);
+    } catch {
+      // 실패 시 상태 되돌림
+      setIsFollowing(!newFollowState);
+      addNotification("요청에 실패했습니다. 잠시 후 다시 시도해주세요.");
     }
   };
 
-  return (
-    <button
-      onClick={handleFollow}
-      disabled={isLoading}
-      style={{
-        background: "none",
-        border: "none",
-        cursor: isLoading ? "wait" : "pointer",
-        marginTop: "1rem",
-        opacity: isLoading ? 0.7 : 1,
-        transition: "opacity 0.2s",
-      }}
-    >
-      <img 
-        src={isFollowing ? UnfollowIcon : FollowIcon} 
-        alt={isFollowing ? "친구 끊기" : "친구하기"} 
-        style={{ width: "60px", height: "112px" }} 
-      />
-    </button>
-  );
-};
-
-type Profile = {
-  id: string;  // id 필드
-  nickname: string;
-  name: string;
-  followers: number;
-  birthday: string; // ISO string 예: "2020-05-10"
-  age: number;
-  posts: number;
-  photoUrl: string;
-};
-
-const UserProfilePage: React.FC = () => {
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [profile, setProfile] = useState<Profile | null>(null);
-
-  useEffect(() => {
-    const fetchProfile = async () => {
-      try {
-        setIsLoading(true);
-        setError(null);
-        
-        // 임시 테스트 데이터로 시작
-        const mockProfile: Profile = {
-          id: "test-id-123",
-          nickname: "테스트계정",
-          name: "홍길동",
-          followers: 42,
-          birthday: "2020-05-05",
-          age: 5,
-          posts: 10,
-          photoUrl: "https://d2phebdq64jyfk.cloudfront.net/media/article/45fec5cca31e4b1f816f54a9af0f0146.png",
-        };
-
-        // API 호출을 시뮬레이션
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        setProfile(mockProfile);
-
-      } catch (error) {
-        console.error('프로필 로딩 실패:', error);
-        setError('프로필을 불러오는데 실패했습니다.');
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchProfile();
-  }, []);
-
-  if (isLoading) {
-    return <div>로딩 중...</div>;
-  }
-
-  if (error) {
-    return <div>에러: {error}</div>;
-  }
-
-  if (!profile) {
-    return <div>프로필을 찾을 수 없습니다.</div>;
-  }
-
-  // profile이 있을 때만 렌더링
-  const headerRight = (
-    <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-      <FollowButton userId={profile.id} />
-      <HomeButton />
-    </div>
-  );
-
-  const stage: React.CSSProperties = {
-    position: "relative",
-    width: "100%",
-    minHeight: 720,        // 레이아웃 높이에 맞게 조절
-    overflow: "hidden",
-  };
+  if (loading) return <div>로딩중...</div>;
+  if (error) return <div>에러: {error}</div>;
+  if (!profile) return <div>프로필 정보 없음</div>;
 
   return (
-    <MyProfileLayout 
-      pageTitle={<Label>{profile.nickname} 방</Label>}
-      headerRight={headerRight} >
-      <div style={{ padding: "2rem", textAlign: "center" }}>
-        <div
-          style={{
-            marginTop: "2rem",
-            padding: "1rem",
-            borderRadius: "8px",
-            display: "flex",
-            flexDirection: "row", // 가로 정렬
-            justifyContent: "space-around", // 요소들 사이의 간격을 균등하게
-          }}
-        >
-          <div 
-            className="profile-stage"
-            style={{
-              display: 'flex',
-              flexDirection: 'column',  // 세로 정렬
-              gap: '20px',             // 요소들 사이의 간격
-              alignItems: 'center',    // 가로 중앙 정렬
-              position: 'relative',    // 자식 요소의 absolute 포지셔닝을 위해
-              height: '500px'         // 적절한 높이 설정
-            }}>
-              {/* 프로필 사진 */}
+    <>
+      <style>
+        {`
+          @font-face {
+            font-family: "Cafe24Ssurround";
+            src: url(${Cafe24Ssurround}) format("truetype");
+            font-weight: normal;
+            font-style: normal;
+          }
+        `}
+      </style>
+      <CommunityProfileLayout
+        pageTitle={`${profile.nickname}의 방`}
+        isFollowing={isLoggedIn() ? isFollowing : false}
+        onFollowToggle={isLoggedIn() ? handleFollowToggle : undefined}
+      >
+        <StoryBookComponent
+          leftPage={
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: "20px",
+                height: "100%",
+                justifyContent: "center",
+                paddingLeft: "40px",
+              }}
+            >
+              {/* 프로필 이미지 */}
               <img
-                src={profile.photoUrl}
-                alt="profile"
-                className="profile-photo"
-                draggable={false}
-                style={{ 
-                  width: '278px',
-                  height: '370px',
-                  objectFit: 'cover',
-                  borderRadius: '10px',
-                  backgroundColor: '#000'
+                src={imgSrc}
+                alt="프로필 사진"
+                onError={(evt) => {
+                  console.warn("이미지 로드 실패:", imgSrc);
+                  (evt.currentTarget as HTMLImageElement).src =
+                    "/fallback-profile.png";
+                }}
+                style={{
+                  aspectRatio: "3/4",
+                  width: "60%",
+                  objectFit: "cover",
+                  borderRadius: "10px",
+                  backgroundColor: "#000",
                 }}
               />
 
-              {/* 사진 바꾸기 버튼 */}
-              <ActionButton 
-                label="친구의 동화책 보기" 
-                to="/feeds/:userId" 
-                fontSize={24}
+              {/* 친구 동화책 보기 버튼 */}
+              <ActionButton
+                label="친구 동화책 보기"
+                onClick={handleUserBooks}
+                fontSize={18}
               />
-          </div>
-          {/* 텍스트 정보 */}
-          <div className={styles.info_grid}>
-            <div className={styles.info_item}>
-              <H4Black className={styles.label}>이름: </H4Black>
-              <H4Black className={styles.value}>{profile.name}</H4Black>
             </div>
-            <div className={styles.info_item}>
-              <H4Black className={styles.label}>친구들: </H4Black>
-              <H4Black className={styles.value}>{profile.followers.toLocaleString()} 명</H4Black>
-            </div>
-            <div className={styles.info_item}>
-              <H4Black className={styles.label}>생일: </H4Black>
-              <H4Black className={styles.value}>
+          }
+          rightPage={
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: "15px",
+                alignItems: "center",
+                height: "100%",
+                padding: "20px",
+                color: "black",
+                fontSize: "1.5vw",
+                fontFamily: "Cafe24Ssurround",
+              }}
+            >
+              {/* 이름 */}
+              <div style={{ textAlign: "end", fontWeight: "bold" }}>이름:</div>
+              <div style={{ textAlign: "start" }}>{profile.userName}</div>
+
+              {/* 닉네임 */}
+              <div style={{ textAlign: "end", fontWeight: "bold" }}>
+                닉네임:
+              </div>
+              <div style={{ textAlign: "start" }}>{profile.nickname}</div>
+
+              {/* 생일 */}
+              <div style={{ textAlign: "end", fontWeight: "bold" }}>생일:</div>
+              <div style={{ textAlign: "start" }}>
                 {new Date(profile.birthday).toLocaleDateString()}
-              </H4Black>
+              </div>
+
+              {/* 나이 */}
+              <div style={{ textAlign: "end", fontWeight: "bold" }}>나이:</div>
+              <div style={{ textAlign: "start" }}>
+                {calculateAge(profile.birthday)}살
+              </div>
+
+              {/* 친구 수 */}
+              <div style={{ textAlign: "end", fontWeight: "bold" }}>
+                친구들:
+              </div>
+              <div style={{ textAlign: "start" }}>
+                {profile.followerCount}명
+              </div>
+
+              {/* 그림책 수 */}
+              <div style={{ textAlign: "end", fontWeight: "bold" }}>
+                내가 만든 그림책:
+              </div>
+              <div style={{ textAlign: "start" }}>{profile.taleCount}권</div>
             </div>
-            <div className={styles.info_item}>
-              <H4Black className={styles.label}>나이: </H4Black>
-              <H4Black className={styles.value}>{profile.age} 살</H4Black>
-            </div>
-            <div className={styles.info_item}>
-              <H4Black className={styles.label}>친구가 만든 그림책: </H4Black>
-              <H4Black className={styles.value}>{profile.posts}</H4Black>
-            </div>
-          </div>
-        </div>
-      </div>
-    </MyProfileLayout>
+          }
+          bottomSection={null}
+        />
+      </CommunityProfileLayout>
+    </>
   );
 };
 

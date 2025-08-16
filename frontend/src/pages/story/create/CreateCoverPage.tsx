@@ -1,13 +1,15 @@
-import React from "react";
-import { useParams } from "react-router-dom";
+import React, { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import CanvasLayout from "../../../components/layouts/DrawCanvasLayout";
 import { DrawingProvider } from "../../../contexts/DrawingContext";
 import { useDrawing } from "../../../hooks/useDrawing";
 import { ReactSketchCanvas } from "react-sketch-canvas";
 import CanvasBgUrl from "../../../assets/backgrounds/ui/CanvasBg.svg?url";
+import { StoryService } from "../../../services/story.service";
+import { useNotification } from "../../../contexts/NotificationProvider";
 
 // 내부 컴포넌트 (Context를 사용)
-const CreateCoverContent: React.FC<{ bookId: string }> = ({ bookId }) => {
+const CreateCoverContent: React.FC<{ taleId?: number }> = ({ taleId }) => {
   const {
     selectedColor,
     selectedTool,
@@ -21,30 +23,40 @@ const CreateCoverContent: React.FC<{ bookId: string }> = ({ bookId }) => {
   const eraseMode = selectedTool === "eraser";
 
   // 저장 기능 함수 - 표지용
+  const [isSaving, setIsSaving] = useState(false);
+
+  const {addNotification} = useNotification();
+
   const handleSaveDrawing = async () => {
+    if (isSaving) return;
     if (!canvasRef.current) {
-      alert("캔버스를 찾을 수 없습니다.");
+      addNotification("캔버스를 찾을 수 없습니다.");
+      return;
+    }
+
+    if (!taleId) {
+      addNotification("유효한 작품이 없습니다. 다시 시도해주세요.");
+      // taleId가 없으면 커버 업로드 요청을 보내지 않고 마이룸으로 이동
+      window.location.replace("/my/room");
       return;
     }
 
     try {
+      setIsSaving(true);
       // PNG 형식으로 이미지 데이터 내보내기
       const dataURL = await canvasRef.current.exportImage("png");
 
-      // 다운로드 링크 생성
-      const link = document.createElement("a");
-      link.download = `book_${bookId}_cover_${new Date().getTime()}.png`;
-      link.href = dataURL;
-
-      // 다운로드 실행
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      alert(`책 표지가 성공적으로 저장되었습니다!`);
+      // 서버 업로드 또는 로컬 다운로드
+      const blob = await (await fetch(dataURL)).blob();
+      await StoryService.uploadTaleCover(taleId, blob);
+      addNotification("그림책 표지가 저장되었습니다.");
+      window.location.replace("/my/room");
     } catch (error) {
       console.error("이미지 저장 중 오류 발생:", error);
-      alert("이미지 저장 중 오류가 발생했습니다.");
+      addNotification("이미지 저장에 실패했습니다.");
+      window.location.replace("/my/room");
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -132,13 +144,15 @@ const CreateCoverContent: React.FC<{ bookId: string }> = ({ bookId }) => {
         {/* 저장 버튼 */}
         <button
           onClick={handleSaveDrawing}
+          disabled={isSaving}
           style={{
             padding: "0.6rem 1.2rem",
             backgroundColor: "rgba(0,123,255,0.12)",
             color: "#007bff",
             border: "1px solid rgba(0,123,255,0.25)",
             borderRadius: "6px",
-            cursor: "pointer",
+            cursor: isSaving ? "not-allowed" : "pointer",
+            opacity: isSaving ? 0.6 : 1,
             fontSize: "15px",
             fontWeight: 600,
             boxShadow: "none",
@@ -147,17 +161,19 @@ const CreateCoverContent: React.FC<{ bookId: string }> = ({ bookId }) => {
             marginLeft: "1rem",
           }}
           onMouseOver={(e) => {
+            if (isSaving) return;
             e.currentTarget.style.backgroundColor = "rgba(0,123,255,0.22)";
             e.currentTarget.style.borderColor = "rgba(0,123,255,0.35)";
             e.currentTarget.style.transform = "translateY(-0.5px)";
           }}
           onMouseOut={(e) => {
+            if (isSaving) return;
             e.currentTarget.style.backgroundColor = "rgba(0,123,255,0.12)";
             e.currentTarget.style.borderColor = "rgba(0,123,255,0.25)";
             e.currentTarget.style.transform = "translateY(0)";
           }}
         >
-          💾 표지 저장하기
+          {isSaving ? "⏳ 표지 저장 중..." : "💾 표지 저장하기"}
         </button>
       </div>
 
@@ -232,13 +248,14 @@ const CreateCoverContent: React.FC<{ bookId: string }> = ({ bookId }) => {
 
 const CreateCoverPage: React.FC = () => {
   // URL에서 bookId를 가져오거나 임시로 "new" 사용
-  const { bookId } = useParams<{ bookId: string }>();
-  const currentBookId = bookId || "new";
+  const [searchParams] = useSearchParams();
+  const taleIdParam = searchParams.get("taleId");
+  const taleId = taleIdParam ? parseInt(taleIdParam) : undefined;
 
   return (
     <DrawingProvider>
       <CanvasLayout pageTitle="표지 그리기">
-        <CreateCoverContent bookId={currentBookId} />
+        <CreateCoverContent taleId={taleId} />
       </CanvasLayout>
     </DrawingProvider>
   );
