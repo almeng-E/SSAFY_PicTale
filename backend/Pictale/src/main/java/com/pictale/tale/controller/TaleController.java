@@ -238,4 +238,19 @@ public class TaleController {
         return ResponseEntity.ok(result);
     }
 
+    @GetMapping("/users/nickname/{user_nickname}")
+    @Operation(summary = "다른 사람의 그림책 리스트", description = "해당 닉네임 사용자의 공개 및 생성 완료된 그림책 리스트를 최신순으로 조회합니다.")
+    public ResponseEntity<Page<TaleListResponseDto>> getUserTalesByNickname(
+            @PathVariable("user_nickname") String userNickname,
+            @RequestParam(defaultValue = "latest") String sort,
+            @RequestParam(defaultValue = "0") Long subject_id,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "4") int size
+    ) {
+        Pageable pageable = PageRequest.of(Math.max(0, page - 1), size);
+        Page<TaleListResponseDto> result = taleService.getUserTalesByNickname(userNickname, sort, subject_id, pageable);
+
+        return ResponseEntity.ok(result);
+    }
+
 }
