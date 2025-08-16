@@ -288,6 +288,15 @@ export const FindPasswordEmailInput = (props: Omit<BaseInputProps, 'type'>) => (
   />
 );
 
+export const AuthCodeIn = (props: Omit<BaseInputProps, 'type'>) => (
+  <Input
+    {...props}
+    type= "text"
+    placeholder="인증번호를 입력하세요"
+  />
+);
+
+
 interface AuthCodeInputProps extends Omit<BaseInputProps, 'type'> {
   timer?: number;
   onSendCode?: () => void;
@@ -336,7 +345,7 @@ export const AuthCodeInput = ({
           type="text"
           placeholder="인증번호를 입력하세요"
           disabled={!isCodeSent || isVerified || props.disabled}
-          style={{ width: '349px' }}
+          style={{ width: '100%' }}
           className={`input-field auth-input ${props.error ? 'input-error' : ''} ${
             !isCodeSent || isVerified || props.disabled ? 'input-disabled' : ''
           }`}
