@@ -2,7 +2,6 @@ package com.pictale.notice.controller;
 
 import com.pictale.notice.domain.Notice;
 import com.pictale.notice.dto.request.NoticeCreateRequestDto;
-import com.pictale.notice.dto.request.NoticeDeleteRequestDto;
 import com.pictale.notice.dto.response.NoticeResponseDto;
 import com.pictale.notice.service.NoticeService;
 import com.pictale.notice.sse.SseEmitterManager;
@@ -124,9 +123,9 @@ public class NoticeController {
     )
     public ResponseEntity<?> deleteNotice(
             @AuthenticationPrincipal UserDetails userDetails,
-            @RequestBody NoticeDeleteRequestDto noticeDeleteRequestDto
+            @RequestParam Long noticeId
     ) {
-        noticeService.deleteNotice(noticeDeleteRequestDto, userDetails.getUsername());
+        noticeService.deleteNotice(noticeId, userDetails.getUsername());
         return ResponseEntity.ok("알림을 삭제했습니다");
     }
 
