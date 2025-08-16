@@ -7,6 +7,7 @@ import {
   ButtonGroup,
 } from "../ui/HeaderButtons";
 import BackgroundLayout from "./core-layouts/BackgroundLayout";
+import { isLoggedIn } from "../../utils/auth";
 import MyProfileBackGround from "../../assets/backgrounds/ui/MyProfileBackGround.svg";
 
 import { Label } from "../atoms/Typography";
@@ -43,7 +44,9 @@ function ProfileLayout({
   // 헤더 오른쪽 - 커스텀 버튼들 또는 기본 버튼들
   const defaultHeaderRight = (
     <ButtonGroup>
-      <FriendButton isFollowing={isFollowing} onClick={onFollowToggle} />
+      {isLoggedIn() && (
+        <FriendButton isFollowing={isFollowing} onClick={onFollowToggle} />
+      )}
       <HomeButton />
     </ButtonGroup>
   );

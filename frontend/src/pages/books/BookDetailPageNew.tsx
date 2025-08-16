@@ -177,7 +177,7 @@ const BookDetailPageNew: React.FC = () => {
         `}
       </style>
       <BookDetailLayout
-        pageTitle={"책 정보"}
+        pageTitle={bookData.title || "책 정보"}
         taleId={bookData?.taleId.toString() || ""}
         leftSidebar={leftSidebarContent}
         rightSidebar={rightSidebarContent}

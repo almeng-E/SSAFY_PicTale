@@ -4,6 +4,7 @@ import CommunityProfileLayout from "../../components/layouts/CommunityProfileLay
 import StoryBookComponent from "../../components/atoms/StoryBookComponent";
 import ActionButton from "../../components/atoms/ActionButton";
 import { UserService, type MyProfileDTO } from "../../services/user.service";
+import { FollowsService } from "../../services/follows.service";
 import Cafe24Ssurround from "../../assets/fonts/Cafe24Ssurround-v2.0.ttf";
 
 import { useNavigate } from "react-router-dom";
@@ -25,6 +26,15 @@ const UserProfilePage: React.FC = () => {
         const data = await UserService.getUserProfileByNickname(nickname);
         if (!mounted) return;
         setProfile(data);
+        // 팔로잉 여부 초기화
+        try {
+          const list = await FollowsService.getMyFollowings();
+          if (mounted) {
+            setIsFollowing(list.some((u) => u.nickname === nickname));
+          }
+        } catch {
+          // no-op
+        }
       } catch {
         if (!mounted) return;
         setError("프로필을 불러오지 못했습니다.");
@@ -68,9 +78,19 @@ const UserProfilePage: React.FC = () => {
     navigate(`/community/feeds/${nickname}`);
   };
 
-  const handleFollowToggle = (newFollowState: boolean) => {
-    setIsFollowing(newFollowState);
-    // TODO: 친구추가/해제 API 연동
+  const handleFollowToggle = async (newFollowState: boolean) => {
+    try {
+      if (newFollowState) {
+        await FollowsService.follow(nickname);
+      } else {
+        await FollowsService.unfollow(nickname);
+      }
+      setIsFollowing(newFollowState);
+    } catch {
+      // 실패 시 상태 되돌림
+      setIsFollowing(!newFollowState);
+      alert("요청에 실패했습니다. 잠시 후 다시 시도해주세요.");
+    }
   };
 
   if (loading) return <div>로딩중...</div>;
