@@ -8,6 +8,7 @@ import com.pictale.element.dto.request.ElementCreateRequestDto;
 import com.pictale.element.service.ElementService;
 import com.pictale.notice.dto.request.NoticeCreateRequestDto;
 import com.pictale.notice.service.NoticeService;
+import com.pictale.notice.sse.SseEmitterManager;
 import com.pictale.scenario.domain.Scenario;
 import com.pictale.scenario.dto.request.ScenarioCreateRequestDto;
 import com.pictale.scenario.exception.ScenarioNotFoundException;
@@ -63,6 +64,7 @@ public class TaleServiceImpl implements TaleService {
     private final SceneService sceneService;
     private final SentenceService sentenceService;
     private final ElementService elementService;
+    private final SseEmitterManager emitterManager;
 
     @Value("${image.base-url}")
     private String imageBaseUrl;
@@ -259,7 +261,7 @@ public class TaleServiceImpl implements TaleService {
         if (isAdmin && !isOwner) {
             String noticeText = "관리자가 그림책 '" + tale.getTaleTitle() + "'을 삭제했습니다.";
             String targetEmail = tale.getUser().getEmail();
-
+            emitterManager.sendToUser(tale.getUser().getEmail(), "notice", "😭 보기 불편한 그림책이 지워졌어요. 다음엔 더 멋진 그림책을 만들 수 있을거에요!");
             noticeService.createNotice(
                     new NoticeCreateRequestDto(noticeText, targetEmail)
             );
@@ -357,6 +359,15 @@ public class TaleServiceImpl implements TaleService {
             return taleRepository.findPublicTalesByEmailPopular(email, subjectId, pageable);
         else
             return taleRepository.findPublicTalesByEmailLatest(email, subjectId, pageable);
+    }
+
+    @Override
+    public Page<TaleListResponseDto> getUserTalesByNickname(String nickname, String sort, Long subjectId, Pageable pageable) {
+        User user = userRepository.findByNickname(nickname).orElseThrow(UserNotFoundException::new);
+        if (sort.equalsIgnoreCase("popular"))
+            return taleRepository.findPublicTalesByEmailPopular(user.getEmail(), subjectId, pageable);
+        else
+            return taleRepository.findPublicTalesByEmailLatest(user.getEmail(), subjectId, pageable);
     }
 
 }

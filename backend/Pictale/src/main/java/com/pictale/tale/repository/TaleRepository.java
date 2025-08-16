@@ -63,7 +63,7 @@ public interface TaleRepository extends JpaRepository<Tale, Long> {
 
     @Query("""
         SELECT new com.pictale.tale.dto.response.TaleResponseDto(
-            t.taleId, t.taleTitle, t.taleCover, t.customCover, t.publish, t.taleSummary, t.taleDate, s.subjectName, u.nickname
+            t.taleId, t.taleTitle, t.taleCover, t.customCover, t.publish, t.taleSummary, t.taleDate, s.subjectName, u.nickname, u.email
         )
         FROM Tale t
         JOIN t.subject s
