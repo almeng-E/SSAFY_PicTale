@@ -19,8 +19,23 @@ public class SseEmitterManager {
     public SseEmitter addEmitter(String email, SseEmitter emitter) {
         System.out.println("✅ SSE 등록: " + email);
         emitters.put(email, emitter);
+
+        new Thread(() -> {
+            while (emitters.containsKey(email)) {
+                try {
+                    emitter.send(SseEmitter.event().comment("heartbeat")); // ":" 주석 이벤트
+                    Thread.sleep(30000); // 30초마다 전송
+                } catch (Exception e) {
+                    System.out.println("⚠️ heartbeat 실패, emitter 제거: " + email);
+                    emitters.remove(email);
+                    break;
+                }
+            }
+        }).start();
+
         return emitter;
     }
+
 
     public void sendToUser(String email, String eventName, Object data) {
         System.out.println("📨 알림 전송 시도: " + email);
