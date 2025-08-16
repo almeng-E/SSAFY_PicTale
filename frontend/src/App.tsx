@@ -15,10 +15,12 @@ import {
 } from "./routes";
 import BookRoutes from "./routes/BookRoutes";
 import NotFound from "./pages/error/NotFound";
+import NoticeListener from "./components/notice/NoticeListener";
 
 function App() {
   return (
     <BrowserRouter>
+    <NoticeListener/>
       <AudioProvider>
         <SelectionProvider>
           <BookProvider>
