@@ -1,6 +1,7 @@
 import api from "../config/axiosInstance";
 import { endpoints } from "../config/api";
 
+// =================== 타입 정의 ===================
 export interface LoginRequest {
   email: string;
   password: string;
@@ -11,7 +12,50 @@ export interface LoginResponse {
   refreshToken: string;
 }
 
-// 요청 body를 바로 전달
-export const login = (data: LoginRequest) => {
-  return api.post<LoginResponse>(`${endpoints.auth}/login`, data);
+export interface RegisterRequest {
+  email: string;
+  kakaoId?: string; // 카카오 로그인 시 사용
+  googleId?: string; // 구글 로그인 시 사용
+  oauthProvider?: "kakao" | "google"; // OAuth 제공자
+  password: string;
+  userName: string;
+  nickname: string;
+  birthday: string; // ISO 문자열
+}
+
+export interface OauthResponse{
+  accessToken: string;
+  refreshToken: string;
+  email: string;
+  kakaoId?: string; // 카카오 로그인 시 사용
+  kakaoNickname?: string; // 카카오 닉네임
+  googleId?: string; // 구글 로그인 시 사용
+  googleNickname?: string; // 구글 닉네임
+  oauthProvider?: "kakao" | "google"; // OAuth 제공자
+  regist : boolean; // 회원가입 여부
+}
+
+export interface RegisterResponse {
+  message: string;
+  userId?: string; // 백엔드가 반환하는 userId가 있다면
+}
+
+// 로그인
+export const login = async (data: LoginRequest): Promise<LoginResponse> => {
+  const response = await api.post<LoginResponse>(`${endpoints.auth}/login`, data);
+  return response.data;
+};
+
+// 회원가입
+export const registerUser = async (data: RegisterRequest): Promise<RegisterResponse> => {
+  try {
+    const response = await api.post<RegisterResponse>(`${endpoints.users}/register`, data);
+    return response.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw new Error(error.response.data.message || "회원가입 실패");
+    } else {
+      throw new Error("서버와 연결할 수 없습니다.");
+    }
+  }
 };

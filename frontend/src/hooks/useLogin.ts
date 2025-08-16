@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { login } from "../services/login.service";
-import type { LoginRequest, LoginResponse } from "../services/login.service";
+import { login,registerUser } from "../services/login.service";
+import type { LoginRequest, RegisterRequest,RegisterResponse} from "../services/login.service";
 import { useAuth } from "../contexts/AuthContext";
 
 export const useLogin = () => {
@@ -14,8 +14,8 @@ export const useLogin = () => {
     setError(null);
     try {
       const response = await login(params);
-      setAuthUser(response.data); // Context에 로그인 정보 저장 + 토큰 localStorage 저장
-      return response.data;
+    //   setAuthUser(response.data); // Context에 로그인 정보 저장 + 토큰 localStorage 저장
+      return response;
     } catch (err: any) {
       setError(err.response?.data?.message || "로그인 실패");
       throw err;
@@ -25,4 +25,27 @@ export const useLogin = () => {
   };
 
   return { mutate, loading, error };
+};
+
+export const useRegister = () => {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [data, setData] = useState<RegisterResponse | null>(null);
+
+  const execute = async (registerData: RegisterRequest) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await registerUser(registerData);
+      setData(response);
+      return response;
+    } catch (err: any) {
+      setError(err.message);
+      throw err;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return { execute, data, loading, error };
 };

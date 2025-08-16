@@ -1,7 +1,6 @@
 // contexts/AuthContext.tsx
 import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import type { LoginResponse } from "../services/login.service";
-import api from "../config/axiosInstance";
 
 interface User {
   email: string;
@@ -23,7 +22,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const login = (data: LoginResponse) => {
     localStorage.setItem("accessToken", data.accessToken);
     localStorage.setItem("refreshToken", data.refreshToken);
-    setUser({ email: data.email, nickname: data.nickname });
+    // setUser({ email: data.email, nickname: data.nickname });
   };
 
   const logout = () => {
@@ -32,12 +31,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(null);
   };
 
-  const setAuthUser = (data: LoginResponse) => {
-    setUser({ email: data.email, nickname: data.nickname });
-  };
+//   const setAuthUser = (data: LoginResponse) => {
+//     setUser({ email: data.email, nickname: data.nickname });
+//   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, setAuthUser }}>
+    <AuthContext.Provider value={{ user, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
