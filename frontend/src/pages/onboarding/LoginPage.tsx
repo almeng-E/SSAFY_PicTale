@@ -18,7 +18,6 @@ import { openOAuthPopup } from "./OpenOAuthPopup";
 const LoginPage: React.FC = () => {
 
   const { oauthLogin, oauthRegister, oauthLoginLoading, oauthLoginError } = useOAuthLoginRegister();
-
   const [oauthCode, setOauthCode] = useState<string | null>(null);
   const [oauthProvider, setOauthProvider] = useState<string | null>(null);
 
