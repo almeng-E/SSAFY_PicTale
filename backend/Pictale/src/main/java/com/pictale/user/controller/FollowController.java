@@ -42,7 +42,7 @@ public class FollowController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("인증된 사용자가 아닙니다.");
         }
         String email = userDetails.getUsername();
-        followService.follow(email,followRequestDto.getFolloweeEmail());
+        followService.follow(email,followRequestDto.getFollowNickname());
 
         return ResponseEntity.ok("팔로우가 완료 되었습니다.");
     }
@@ -63,7 +63,7 @@ public class FollowController {
         if(userDetails == null){
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("인증된 사용자가 아닙니다.");
         }
-        followService.deleteFollow(userDetails.getUsername(),followRequestDto.getFolloweeEmail());
+        followService.deleteFollow(userDetails.getUsername(),followRequestDto.getFollowNickname());
         return ResponseEntity.ok("팔로우 취소가 완료되었습니다.");
     }
 

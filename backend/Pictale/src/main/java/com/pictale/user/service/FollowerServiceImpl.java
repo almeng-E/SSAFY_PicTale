@@ -27,9 +27,9 @@ public class FollowerServiceImpl implements FollowService{
     }
 
     @Override
-    public void follow(String followerEmail, String followeeEmail) {
+    public void follow(String followerEmail, String followerNickname) {
         User followerUser = userRepository.findByEmail(followerEmail).orElseThrow(UserNotFoundException::new);
-        User followeeUser = userRepository.findByEmail(followeeEmail).orElseThrow(UserNotFoundException::new);
+        User followeeUser = userRepository.findByNickname(followerNickname).orElseThrow(UserNotFoundException::new);
 
         if(!followRepository.existsByFollowerAndFollowee(followerUser,followeeUser)){
             followRepository.save(Follow.of(followerUser,followeeUser));
@@ -38,10 +38,10 @@ public class FollowerServiceImpl implements FollowService{
     }
 
     @Override
-    public void deleteFollow(String followerEmail, String followeeEmail) {
+    public void deleteFollow(String followerEmail, String followNickname) {
         User follower = userRepository.findByEmail(followerEmail)
                 .orElseThrow(UserNotFoundException::new);
-        User followee = userRepository.findByEmail(followeeEmail)
+        User followee = userRepository.findByNickname(followNickname)
                 .orElseThrow(UserNotFoundException::new);
 
         Follow follow = followRepository.findByFollowerAndFollowee(follower, followee)
