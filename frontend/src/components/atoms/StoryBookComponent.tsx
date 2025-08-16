@@ -29,10 +29,14 @@ const StoryBookComponent: React.FC<StoryBookComponentProps> = ({
         {/* 상단 4 영역 - 1:1로 2분할 */}
         <div className="storybook-top-section">
           <div className="storybook-page storybook-page-left">
-            {leftPage || <div>왼쪽 페이지</div>}
+            <div className="storybook-page-inner">
+              {leftPage || <div>왼쪽 페이지</div>}
+            </div>
           </div>
           <div className="storybook-page storybook-page-right">
-            {rightPage || <div>오른쪽 페이지</div>}
+            <div className="storybook-page-inner">
+              {rightPage || <div>오른쪽 페이지</div>}
+            </div>
           </div>
         </div>
 

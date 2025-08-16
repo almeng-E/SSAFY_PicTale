@@ -10,20 +10,34 @@ type MyRoomLayoutProps = {
   children: React.ReactNode;
   pageTitle?: string; // 헤더 중앙에 표시될 제목
   footerItems?: React.ReactNode[]; // 필요시 푸터 오버라이드
+  onLoggedOut?: () => void; // 로그아웃 콜백 (옵션)
 };
 
-function MyRoomLayout({ children, pageTitle, footerItems }: MyRoomLayoutProps) {
+function MyRoomLayout({
+  children,
+  pageTitle,
+  footerItems,
+  onLoggedOut,
+}: MyRoomLayoutProps) {
   // 로그인 상태 확인
   const isLoggedIn = () => {
-    return localStorage.getItem("authToken") !== null;
+    return localStorage.getItem("accessToken") !== null;
   };
 
   // 로그아웃 핸들러
   const handleLogout = () => {
-    // TODO: 실제 로그아웃 로직 구현
-    console.log("로그아웃 처리");
-    // localStorage.removeItem("authToken");
-    // 로그아웃 후 리다이렉트 등의 로직 추가 예정
+    try {
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("refreshToken");
+      console.log("로그아웃 처리: 토큰 삭제 완료");
+    } catch {
+      // no-op
+    }
+    try {
+      onLoggedOut?.();
+    } catch {
+      // no-op
+    }
   };
 
   // 조건부 헤더 왼쪽 버튼
@@ -35,7 +49,7 @@ function MyRoomLayout({ children, pageTitle, footerItems }: MyRoomLayoutProps) {
   const headerCenter = pageTitle;
 
   // 소식함 모달 버튼
-  const headerRight = <NotificationsButton />;
+  const headerRight = isLoggedIn() ? <NotificationsButton /> : null;
 
   return (
     <BackgroundLayout backgroundImage={MyRoomBackground}>

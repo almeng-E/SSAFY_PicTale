@@ -7,6 +7,7 @@ import {
   ButtonGroup,
 } from "../ui/HeaderButtons";
 import { Label } from "../atoms/Typography";
+import { isLoggedIn } from "../../utils/auth";
 
 import BackgroundLayout from "./core-layouts/BackgroundLayout";
 import BlankBg from "../../assets/backgrounds/ui/MyProfileBgBlank.svg";
@@ -39,7 +40,7 @@ function BookDetailLayout({
   // 마이룸으로 가는 버튼과 신고 버튼
   const headerRight = (
     <ButtonGroup>
-      {taleId && <ReportButton taleId={taleId} />}
+      {taleId && isLoggedIn() && <ReportButton taleId={taleId} />}
       <HomeButton />
     </ButtonGroup>
   );

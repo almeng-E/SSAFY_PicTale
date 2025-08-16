@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 import BookDetailLayout from "../../components/layouts/BookDetailLayout";
 import StoryBookComponent from "../../components/atoms/StoryBookComponent";
@@ -11,11 +12,26 @@ import Cafe24Ssurround from "../../assets/fonts/Cafe24Ssurround-v2.0.ttf";
 import KoPubWorldBatang from "../../assets/fonts/KoPubWorld Batang Medium.ttf";
 import CommentsModal from "../../components/modals/CommentsModal";
 import Modal from "../../components/modals/Modal";
+import { UserService } from "../../services/user.service";
+import { isLoggedIn } from "../../utils/auth";
 
 const BookDetailPageNew: React.FC = () => {
+  const navigate = useNavigate();
   const [isCommentsModalOpen, setIsCommentsModalOpen] = useState(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState<string>("");
+  const [myNickname, setMyNickname] = useState<string | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const me = await UserService.getMyProfile();
+        setMyNickname(me.nickname || null);
+      } catch {
+        setMyNickname(null);
+      }
+    })();
+  }, []);
 
   // Context에서 책 데이터와 페이지 상태 가져오기
   const {
@@ -162,7 +178,7 @@ const BookDetailPageNew: React.FC = () => {
         `}
       </style>
       <BookDetailLayout
-        pageTitle={"책 정보"}
+        pageTitle={bookData.title || "책 정보"}
         taleId={bookData?.taleId.toString() || ""}
         leftSidebar={leftSidebarContent}
         rightSidebar={rightSidebarContent}
@@ -211,7 +227,7 @@ const BookDetailPageNew: React.FC = () => {
                     textAlign: "center",
                   }}
                 >
-                  {pageContent.isTitle ? "📖\n책 표지" : "🖼️\n이미지"}
+                  {pageContent.isTitle ? "📖\n내가 그린 커버" : "🖼️\n이미지"}
                 </div>
               )}
             </div>
@@ -255,7 +271,28 @@ const BookDetailPageNew: React.FC = () => {
                       fontFamily: "Cafe24Ssurround, sans-serif",
                     }}
                   >
-                    작가: {bookData.authorNickname}
+                    작가:{" "}
+                    <span
+                      onClick={() => {
+                        const author = String(bookData.authorNickname || "");
+                        if (myNickname && myNickname === author) {
+                          navigate("/my/profile");
+                        } else {
+                          navigate(
+                            `/community/profile/${encodeURIComponent(author)}`
+                          );
+                        }
+                      }}
+                      style={{
+                        color: "#007bff",
+                        cursor: "pointer",
+                        textDecoration: "underline",
+                        textUnderlineOffset: 4,
+                      }}
+                      title={`${bookData.authorNickname}의 프로필로 이동`}
+                    >
+                      {bookData.authorNickname}
+                    </span>
                   </div>
                   <div
                     style={{
@@ -310,30 +347,38 @@ const BookDetailPageNew: React.FC = () => {
             >
               {/* 왼쪽 버튼들 */}
               <div style={{ display: "flex", gap: "1rem" }}>
-                <BookmarkButton
-                  isBookmarked={isBookmarked}
-                  onClick={async () => {
-                    try {
-                      await toggleBookmark(!isBookmarked);
-                      // setIsBookmarked는 toggleBookmark 내부에서 상태를 동기화하지만
-                      // 네트워크 지연 시 즉시 반영을 원하면 아래 줄 유지 가능
-                      setIsBookmarked(!isBookmarked);
-                      console.log("북마크 토글:", !isBookmarked);
-                    } catch (error) {
-                      console.error("북마크 토글 실패:", error);
-                    }
-                  }}
-                />
-                <PraiseButton
-                  onClick={async () => {
-                    try {
-                      await openComments();
-                      setIsCommentsModalOpen(true);
-                    } catch (error) {
-                      console.error("댓글/스티커판 로드 실패:", error);
-                    }
-                  }}
-                />
+                <span
+                  style={{ visibility: isLoggedIn() ? "visible" : "hidden" }}
+                >
+                  <BookmarkButton
+                    isBookmarked={isBookmarked}
+                    onClick={async () => {
+                      if (!isLoggedIn()) return;
+                      try {
+                        await toggleBookmark(!isBookmarked);
+                        setIsBookmarked(!isBookmarked);
+                        console.log("북마크 토글:", !isBookmarked);
+                      } catch (error) {
+                        console.error("북마크 토글 실패:", error);
+                      }
+                    }}
+                  />
+                </span>
+                <span
+                  style={{ visibility: isLoggedIn() ? "visible" : "hidden" }}
+                >
+                  <PraiseButton
+                    onClick={async () => {
+                      if (!isLoggedIn()) return;
+                      try {
+                        await openComments();
+                        setIsCommentsModalOpen(true);
+                      } catch (error) {
+                        console.error("댓글/스티커판 로드 실패:", error);
+                      }
+                    }}
+                  />
+                </span>
               </div>
 
               {/* 중앙 페이지 정보 */}
@@ -370,7 +415,8 @@ const BookDetailPageNew: React.FC = () => {
             </div>
           }
         />
-        {isCommentsModalOpen && (
+        {/* 댓글/스티커 모달은 로그인일 때만 렌더 */}
+        {isLoggedIn() && isCommentsModalOpen && (
           <CommentsModal
             isOpen={isCommentsModalOpen}
             onClose={() => setIsCommentsModalOpen(false)}
