@@ -16,6 +16,7 @@ import BtnFeedMenu from "../../assets/icons/Btn_FeedMenu.svg";
 // import NewsModal from "../../components/modals/NewsModal"; // 새로 추가
 import MyRoomLayout from "../../components/layouts/MyRoomLayout.tsx";
 import { UserService } from "../../services/user.service";
+import { isLoggedIn as checkLoggedIn } from "../../utils/auth";
 
 const MyRoomPage: React.FC = () => {
   const navigate = useNavigate();
@@ -23,8 +24,7 @@ const MyRoomPage: React.FC = () => {
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
 
   useEffect(() => {
-    const token = localStorage.getItem("accessToken");
-    const loggedIn = !!token;
+    const loggedIn = checkLoggedIn();
     setIsLoggedIn(loggedIn);
     if (loggedIn) {
       (async () => {
@@ -96,7 +96,9 @@ const MyRoomPage: React.FC = () => {
           <span
             className={styles.iconMaskWrap}
             data-disabled={!isLoggedIn}
-            style={{ ["--icon-mask" as any]: `url(${BtnDrawingMenu})` }}
+            style={{
+              ["--icon-mask" as unknown as string]: `url(${BtnDrawingMenu})`,
+            }}
           >
             <img
               src={BtnDrawingMenu}
@@ -119,7 +121,9 @@ const MyRoomPage: React.FC = () => {
           <span
             className={styles.iconMaskWrap}
             data-disabled={!isLoggedIn}
-            style={{ ["--icon-mask" as any]: `url(${BtnBookmarkMenu})` }}
+            style={{
+              ["--icon-mask" as unknown as string]: `url(${BtnBookmarkMenu})`,
+            }}
           >
             <img
               src={BtnBookmarkMenu}
@@ -142,7 +146,9 @@ const MyRoomPage: React.FC = () => {
           <span
             className={styles.iconMaskWrap}
             data-disabled={!isLoggedIn}
-            style={{ ["--icon-mask" as any]: `url(${BtnMineMenu})` }}
+            style={{
+              ["--icon-mask" as unknown as string]: `url(${BtnMineMenu})`,
+            }}
           >
             <img
               src={BtnMineMenu}
@@ -165,7 +171,9 @@ const MyRoomPage: React.FC = () => {
           <span
             className={styles.iconMaskWrap}
             data-disabled={!isLoggedIn}
-            style={{ ["--icon-mask" as any]: `url(${BtnScenarioMenu})` }}
+            style={{
+              ["--icon-mask" as unknown as string]: `url(${BtnScenarioMenu})`,
+            }}
           >
             <img
               src={BtnScenarioMenu}

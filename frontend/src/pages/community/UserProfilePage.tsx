@@ -7,6 +7,7 @@ import { UserService, type MyProfileDTO } from "../../services/user.service";
 import Cafe24Ssurround from "../../assets/fonts/Cafe24Ssurround-v2.0.ttf";
 
 import { useNavigate } from "react-router-dom";
+import { isLoggedIn } from "../../utils/auth";
 
 const UserProfilePage: React.FC = () => {
   const { nickname = "" } = useParams<{ nickname: string }>();
@@ -91,8 +92,8 @@ const UserProfilePage: React.FC = () => {
       </style>
       <CommunityProfileLayout
         pageTitle={`${profile.nickname}의 방`}
-        isFollowing={isFollowing}
-        onFollowToggle={handleFollowToggle}
+        isFollowing={isLoggedIn() ? isFollowing : false}
+        onFollowToggle={isLoggedIn() ? handleFollowToggle : undefined}
       >
         <StoryBookComponent
           leftPage={
