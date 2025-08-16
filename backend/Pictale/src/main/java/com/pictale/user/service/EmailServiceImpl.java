@@ -51,6 +51,7 @@ public class EmailServiceImpl implements EmailService{
         EmailToken sendedEmailToken = emailVerificationTokenRepository.findByEmail(emailVerificationRequestDto.getEmail())
                 .orElseThrow(EmailNotRequestedException::new);
 
+
         if (!sendedEmailToken.getToken().equals(emailVerificationRequestDto.getToken())) {
             throw new InvalidEmailVerificationTokenException();
         }
