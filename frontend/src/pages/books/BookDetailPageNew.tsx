@@ -14,6 +14,7 @@ import CommentsModal from "../../components/modals/CommentsModal";
 import Modal from "../../components/modals/Modal";
 import { UserService } from "../../services/user.service";
 import { isLoggedIn } from "../../utils/auth";
+import { useNotification } from "../../contexts/NotificationProvider";
 
 const BookDetailPageNew: React.FC = () => {
   const navigate = useNavigate();
@@ -21,6 +22,7 @@ const BookDetailPageNew: React.FC = () => {
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState<string>("");
   const [myNickname, setMyNickname] = useState<string | null>(null);
+  const {addNotification} = useNotification();
 
   useEffect(() => {
     (async () => {
@@ -459,9 +461,9 @@ const BookDetailPageNew: React.FC = () => {
                 onClick={async () => {
                   try {
                     await navigator.clipboard.writeText(shareUrl);
-                    alert("링크가 복사되었습니다.");
+                    addNotification("링크가 복사되었습니다.");
                   } catch {
-                    alert("복사에 실패했습니다. 수동으로 복사해주세요.");
+                    addNotification("복사에 실패했습니다. 수동으로 복사해주세요.");
                   }
                 }}
                 style={{

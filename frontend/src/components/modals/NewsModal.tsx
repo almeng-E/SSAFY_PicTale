@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import styles from "../../styles/CommentsModal.module.css";
 import { CaptionAlarm, H3, Subtitle2 } from "../atoms/Typography";
 import FriendChoiceButton from "../atoms/FriendChoiceButton";
+import { useNotification } from "../../contexts/NotificationProvider";
 
 const dummyNews = [
   { id: 1, message: "그림책 생성이 완료되었어요.", type: "create" },
@@ -23,6 +24,7 @@ const NewsModal: React.FC<NewsModalProps> = ({ isOpen, onClose }) => {
   const handleOverlayClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget) onClose();
   };
+  const { addNotification } = useNotification();
 
   return createPortal(
     <div className={styles.overlay} onClick={handleOverlayClick}>
@@ -51,7 +53,7 @@ const NewsModal: React.FC<NewsModalProps> = ({ isOpen, onClose }) => {
                     <div className={styles.friendActions}>
                       <FriendChoiceButton 
                         label={<>친구<br />할래요!</>}
-                        onClick={() => alert("친구 수락")} 
+                        onClick={() => addNotification("친구 수락")} 
                       />
                       <FriendChoiceButton 
                         label={<>다음에<br />할래요!</>}

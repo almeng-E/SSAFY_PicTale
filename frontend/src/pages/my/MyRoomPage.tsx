@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import styles from "../../styles/MyRoomPage.module.css";
+import { useNotification } from "../../contexts/NotificationProvider.tsx";
 
 // 아이콘 import
 import BtnMyProfileMenu from "../../assets/icons/Btn_MyProfileMenu.svg";
@@ -22,6 +23,7 @@ const MyRoomPage: React.FC = () => {
   const navigate = useNavigate();
   const [nickname, setNickname] = useState<string>("");
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
+  const {addNotification} = useNotification();
 
   useEffect(() => {
     const loggedIn = checkLoggedIn();
@@ -86,7 +88,7 @@ const MyRoomPage: React.FC = () => {
             if (!isLoggedIn) {
               e.preventDefault();
               e.stopPropagation();
-              alert("로그인 후 이용해주세요.");
+              addNotification("로그인 후 이용해주세요.");
             }
           }}
           aria-disabled={!isLoggedIn}
@@ -114,7 +116,7 @@ const MyRoomPage: React.FC = () => {
             if (!isLoggedIn) {
               e.preventDefault();
               e.stopPropagation();
-              alert("로그인 후 이용해주세요.");
+              addNotification("로그인 후 이용해주세요.");
             }
           }}
         >
@@ -139,7 +141,7 @@ const MyRoomPage: React.FC = () => {
             if (!isLoggedIn) {
               e.preventDefault();
               e.stopPropagation();
-              alert("로그인 후 이용해주세요.");
+              addNotification("로그인 후 이용해주세요.");
             }
           }}
         >
@@ -164,7 +166,7 @@ const MyRoomPage: React.FC = () => {
             if (!isLoggedIn) {
               e.preventDefault();
               e.stopPropagation();
-              alert("로그인 후 이용해주세요.");
+              addNotification("로그인 후 이용해주세요.");
             }
           }}
         >

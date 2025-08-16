@@ -5,9 +5,11 @@ import { useWords } from "../../hooks/useWords";
 import ScrollFadeContainer from "../../components/ui/ScrollFadeContainer";
 import { H4Black } from "../../components/atoms/Typography";
 import { WordsService } from "../../services/words.service";
+import { useNotification } from "../../contexts/NotificationProvider";
 
 const DrawEmotionPage: React.FC = () => {
   const [isDeleteMode, setIsDeleteMode] = useState(false);
+  const {addNotification} = useNotification();
 
   const handleDelete = () => {
     setIsDeleteMode((prev) => !prev);
@@ -47,17 +49,17 @@ const DrawEmotionPage: React.FC = () => {
           ? detail.wordImage[detail.wordImage.length - 1]
           : null;
       if (!latest) {
-        alert("삭제할 그림이 없어요.");
+        addNotification("삭제할 그림이 없어요.");
         setIsDeleteMode(false);
         return;
       }
       await WordsService.deleteWordImage(latest.wordImageId);
-      alert("삭제되었어요.");
+      addNotification("삭제되었어요.");
       setIsDeleteMode(false);
       await refreshWord(wordId);
     } catch (e) {
       console.error(e);
-      alert("삭제 중 오류가 발생했어요.");
+      addNotification("삭제 중 오류가 발생했어요.");
       setIsDeleteMode(false);
     }
   };
