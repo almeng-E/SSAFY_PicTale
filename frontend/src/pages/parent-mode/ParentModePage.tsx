@@ -311,7 +311,7 @@ const ParentModePageContent: React.FC = () => {
             />
           </div>
 
-          <div
+          {/* <div
             className="toggle-item"
             style={{ alignItems: "center", display: "flex" }}
           >
@@ -320,7 +320,7 @@ const ParentModePageContent: React.FC = () => {
               onClick={() => toggleSetting("namePublic")}
               label={settings.namePublic ? "ON" : "OFF"}
             />
-          </div>
+          </div> */}
         </div>
       </section>
 
