@@ -36,7 +36,7 @@ public class FollowerServiceImpl implements FollowService{
 
         if(!followRepository.existsByFollowerAndFollowee(followerUser,followeeUser)){
             followRepository.save(Follow.of(followerUser,followeeUser));
-            emitterManager.sendToUser(followeeEmail,"notice","💖 " + followerUser.getNickname() + "님이 작가님을 팔로우합니다.");
+            emitterManager.sendToUser(followeeUser.getEmail(),"notice","💖 " + followerUser.getNickname() + "님이 작가님을 팔로우합니다.");
         }
 
     }
