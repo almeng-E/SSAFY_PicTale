@@ -12,6 +12,7 @@ export const endpoints = {
   reactions: "/reactions",
   users: "/users",
   reports: "/reports",
+  auth : "/auth",
 } as const;
 
 export const buildUrl = (path: string) => `${API_BASE_URL}${path}`;
