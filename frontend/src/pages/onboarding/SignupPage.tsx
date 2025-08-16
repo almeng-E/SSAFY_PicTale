@@ -11,7 +11,7 @@ import RoundedPurpleButton from "../../components/atoms/RoundedPurpleButton";
 import NextButton from "../../assets/icons/Btn_NextStep.svg";
 import { useRegist } from "../../contexts/RegistContext";
 import { useEmailVerification } from "../../contexts/EmailVerificationContext";
-
+import { useNotification } from "../../contexts/NotificationProvider";
 // ================= 메시지 컴포넌트 =================
 interface MessageProps {
   message?: string;
@@ -30,7 +30,7 @@ const Message: React.FC<MessageProps> = ({ message, type = "error" }) => {
 // ================= SignupPage =================
 const SignupPage: React.FC = () => {
   const navigate = useNavigate();
-
+  const { addNotification } = useNotification();
   // Email verification context
   const {
     email,

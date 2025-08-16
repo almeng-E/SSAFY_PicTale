@@ -10,6 +10,7 @@ import TextButton from "../../components/atoms/TextButton";
 import { useCheckNickname } from "../../hooks/useCheckNickname";
 import { useRegist } from "../../contexts/RegistContext";
 import { useOAuthLoginRegister } from "../../hooks/useOAuth";
+import { useNotification } from "../../contexts/NotificationProvider";
 
 type OAuthState = {
   email?: string;
@@ -19,6 +20,7 @@ type OAuthState = {
 } | null;
 
 const RegisterPage: React.FC = () => {
+  const { addNotification } = useNotification();
   const location = useLocation();
   const oauthState = (location.state as OAuthState) ?? null;
 
@@ -45,7 +47,7 @@ const RegisterPage: React.FC = () => {
 
   const handleCheckNickname = async () => {
     if (!nickname.trim()) {
-      alert("별명을 입력해주세요.");
+      addNotification("별명을 입력해주세요.");
       return;
     }
     try {
@@ -57,19 +59,19 @@ const RegisterPage: React.FC = () => {
 
   const handleComplete = async () => {
     if (!name.trim()) {
-      alert("이름을 입력해주세요.");
+      addNotification("이름을 입력해주세요.");
       return;
     }
     if (!nickname.trim()) {
-      alert("별명을 입력해주세요.");
+      addNotification("별명을 입력해주세요.");
       return;
     }
     if (!year || !month || !day) {
-      alert("생년월일을 모두 선택해주세요.");
+      addNotification("생년월일을 모두 선택해주세요.");
       return;
     }
     if (!isDuplicate) {
-      alert("이미 사용 중인 별명은 사용할 수 없습니다.");
+      addNotification("이미 사용 중인 별명은 사용할 수 없습니다.");
       return;
     }
 
@@ -95,7 +97,7 @@ const RegisterPage: React.FC = () => {
       }
     } catch (err: any) {
       console.error("회원가입 실패:", err);
-      alert(err.message || "회원가입에 실패했습니다.");
+      addNotification(err.message || "회원가입에 실패했습니다.");
     }
   };
 
