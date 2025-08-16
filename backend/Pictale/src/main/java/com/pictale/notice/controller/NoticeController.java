@@ -2,6 +2,7 @@ package com.pictale.notice.controller;
 
 import com.pictale.notice.domain.Notice;
 import com.pictale.notice.dto.request.NoticeCreateRequestDto;
+import com.pictale.notice.dto.request.NoticeDeleteRequestDto;
 import com.pictale.notice.dto.response.NoticeResponseDto;
 import com.pictale.notice.service.NoticeService;
 import com.pictale.notice.sse.SseEmitterManager;
@@ -114,6 +115,19 @@ public class NoticeController {
     ) {
         List<NoticeResponseDto> result = noticeService.getNotice(userDetails.getUsername());
         return ResponseEntity.ok(result);
+    }
+
+    @DeleteMapping
+    @Operation(
+            summary = "알림 삭제",
+            description = "로그인한 사용자의 알림을 삭제."
+    )
+    public ResponseEntity<?> deleteNotice(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @RequestBody NoticeDeleteRequestDto noticeDeleteRequestDto
+    ) {
+        noticeService.deleteNotice(noticeDeleteRequestDto, userDetails.getUsername());
+        return ResponseEntity.ok("알림을 삭제했습니다");
     }
 
 }

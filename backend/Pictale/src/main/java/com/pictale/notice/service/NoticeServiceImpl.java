@@ -3,6 +3,7 @@ package com.pictale.notice.service;
 import com.pictale.auth.exception.UserNotFoundException;
 import com.pictale.notice.domain.Notice;
 import com.pictale.notice.dto.request.NoticeCreateRequestDto;
+import com.pictale.notice.dto.request.NoticeDeleteRequestDto;
 import com.pictale.notice.dto.response.NoticeResponseDto;
 import com.pictale.notice.repository.NoticeRepository;
 import com.pictale.notice.sse.SseEmitterManager;
@@ -15,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
@@ -97,6 +99,15 @@ public class NoticeServiceImpl implements NoticeService {
                         n.getNoticeTime()
                 ))
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public void deleteNotice(NoticeDeleteRequestDto noticeDeleteRequestDto, String userEmail) {
+        Notice notice = noticeRepository.getReferenceById(noticeDeleteRequestDto.getNoticeId());
+        if(!Objects.equals(userEmail, notice.getUser().getEmail())){
+            throw new IllegalArgumentException("자신의 알림만 지울 수 있습니다.");
+        }
+        noticeRepository.delete(notice);
     }
 
 }
