@@ -2,6 +2,7 @@ package com.pictale.sentence.service;
 
 import com.pictale.element.domain.Element;
 import com.pictale.element.dto.response.ElementResponseDto;
+import com.pictale.element.repository.ElementRepository;
 import com.pictale.scene.domain.Scene;
 import com.pictale.scene.exception.SceneNotFoundException;
 import com.pictale.scene.repository.SceneRepository;
@@ -22,14 +23,16 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
-@Transactional
+@Transactional(readOnly = true)
 @RequiredArgsConstructor
 public class SentenceServiceImpl implements SentenceService{
 
+    private final ElementRepository elementRepository;
     private final SentenceRepository sentenceRepository;
     private final SceneRepository sceneRepository;
 
     @Override
+    @Transactional
     public Long createSentence(SentenceCreateRequestDto requestDto) {
         Scene scene = sceneRepository.findById(requestDto.getSceneId())
                 .orElseThrow(SceneNotFoundException::new);
@@ -43,7 +46,6 @@ public class SentenceServiceImpl implements SentenceService{
     }
 
     @Override
-    @Transactional(readOnly = true)
     public SentenceListResponseDto getSentencesBySceneId(Long sceneId) {
         List<Sentence> sentenceList = sentenceRepository.findByScene_SceneIdOrderBySentenceSeqAsc(sceneId);
 
@@ -62,6 +64,7 @@ public class SentenceServiceImpl implements SentenceService{
     }
 
     @Override
+    @Transactional
     public void updateSentenceSeq(SentenceUpdateRequestDto requestDto) {
         Sentence sentence = sentenceRepository.findById(requestDto.getSentenceId())
                 .orElseThrow(SentenceNotFoundException::new);
@@ -81,20 +84,17 @@ public class SentenceServiceImpl implements SentenceService{
     }
 
     @Override
+    @Transactional
     public void deleteSentence(SentenceDeleteRequestDto requestDto) {
         Sentence target = sentenceRepository.findById(requestDto.getSentenceId())
                 .orElseThrow(SentenceNotFoundException::new);
 
+        Long sentenceId = target.getSentenceId();
         Long sceneId = target.getScene().getSceneId();
         Long deletedSeq = target.getSentenceSeq();
 
+        elementRepository.deleteBySentence_SentenceId(sentenceId);
         sentenceRepository.delete(target);
-
-        List<Sentence> sentencesToUpdate = sentenceRepository
-                .findByScene_SceneIdAndSentenceSeqGreaterThanOrderBySentenceSeqAsc(sceneId, deletedSeq);
-
-        for (Sentence sentence : sentencesToUpdate) {
-            sentence.setSentenceSeq(sentence.getSentenceSeq() - 1);
-        }
+        sentenceRepository.compactSeqAfterDelete(sceneId, deletedSeq);
     }
 }

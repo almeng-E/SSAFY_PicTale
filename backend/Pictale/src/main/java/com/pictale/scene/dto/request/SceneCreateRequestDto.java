@@ -20,4 +20,7 @@ public class SceneCreateRequestDto {
     @Schema(description = "시간대 ID", example = "2", requiredMode = Schema.RequiredMode.REQUIRED)
     private Long timezoneId;
 
+    @Schema(description = "장면 순서", example = "4", requiredMode = Schema.RequiredMode.REQUIRED)
+    private Long sceneSeq;
+
 }

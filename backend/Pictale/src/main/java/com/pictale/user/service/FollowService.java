@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface FollowService {
     int countUserFollowers(String email);
-    void follow(String followerEmail, String followeeEmail);
+    void follow(String followerEmail, String followerNickname);
     void deleteFollow(String followerEmail,String followeeEmail);
 
     List<GetFollowListResponseDto> getFollowList(String email);
