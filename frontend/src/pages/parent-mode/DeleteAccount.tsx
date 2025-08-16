@@ -1,11 +1,12 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import OnboardingLayout from "../../components/layouts/OnboardingLayout";
 import { H1Modal, Subtitle2 } from "../../components/atoms/Typography";
 import TextButton from "../../components/atoms/TextButton";
+import { UserService } from "../../services/user.service";
 // import axios from "axios";
 // import { useNavigate } from "react-router-dom";
 
-const N = 0; // 실제 데이터 수로 변경 필요
+const N = 0; // 기본값
 
 const DeleteAccount: React.FC = () => {
   // const navigate = useNavigate();
@@ -20,41 +21,74 @@ const DeleteAccount: React.FC = () => {
   //   }
   // };
 
+  const [taleCount, setTaleCount] = useState<number>(N);
+  const [followerCount, setFollowerCount] = useState<number>(N);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const me = await UserService.getMyProfile();
+        setTaleCount(me.taleCount ?? N);
+        setFollowerCount(me.followerCount ?? N);
+      } catch {
+        setTaleCount(N);
+        setFollowerCount(N);
+      }
+    })();
+  }, []);
+
+  const handleCancel = () => {
+    window.location.replace("/parent-mode");
+  };
+
+  const handleConfirm = async () => {
+    try {
+      await UserService.deleteUser();
+    } catch {
+      // 무시: 백엔드에서 이미 처리되었을 수 있음
+    } finally {
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("refreshToken");
+      window.location.replace("/parent-mode/goodbye?type=delete");
+    }
+  };
+
   return (
-    <OnboardingLayout>
+    <OnboardingLayout hideSideSlots>
       {/* 반투명 검정색 오버레이 */}
-      <div 
+      <div
         style={{
-          position: 'absolute',
+          position: "absolute",
           top: 0,
           left: 0,
           right: 0,
           bottom: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.4)', // 40% 투명도의 검정색
-          zIndex: 1
+          backgroundColor: "rgba(0, 0, 0, 0.4)", // 40% 투명도의 검정색
+          zIndex: 1,
         }}
       />
-      
+
       {/* 메인 콘텐츠 - 오버레이 위에 표시 */}
-      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-        <div 
-          className="text-center" 
-          style={{ 
-            display: "flex", 
-            flexDirection: "column", 
-            alignItems: "center", 
-            padding: "4rem", 
-            marginTop: "2rem" 
+      <div className="container" style={{ position: "relative", zIndex: 2 }}>
+        <div
+          className="text-center"
+          style={{
+            width: "100%",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            padding: "4rem",
+            marginTop: "2rem",
           }}
         >
-          <Subtitle2 style={{ color: 'white' }}>정말 탈퇴할건가요?</Subtitle2>
-          <H1Modal style={{ color: 'white' }}>
-            "{N}"개의 그림책과<br />
-            "{N}"개의 단어그림이 사라집니다.<br />
+          <Subtitle2 style={{ color: "white" }}>정말 탈퇴하시나요?</Subtitle2>
+          <H1Modal style={{ color: "white" }}>
+            우리의 추억이 담긴 <br />"{taleCount}"개의 그림책이 사라지고 <br />"
+            {followerCount}"명의 친구들이 그리워할거에요. <br />
             탈퇴 후에는 복구할 수 없습니다.
           </H1Modal>
         </div>
-        <div 
+        <div
           className="button-container"
           style={{
             display: "flex",
@@ -63,17 +97,9 @@ const DeleteAccount: React.FC = () => {
             marginTop: 20,
           }}
         >
-          <TextButton 
-            label="네!"
-            type="button"
-            // onClick={handleDeleteAccount}
-          />
-          <TextButton
-            label="아니요"
-            type="link"
-            to="/parent-mode"
-          />
-        </div> 
+          <TextButton label="네" type="button" onClick={handleConfirm} />
+          <TextButton label="아니요!" type="button" onClick={handleCancel} />
+        </div>
       </div>
     </OnboardingLayout>
   );

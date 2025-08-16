@@ -17,7 +17,9 @@ const Goodbye: React.FC = () => {
         {isLogout ? (
           <div>
             <Subtitle1 className="subtitle">
-              로그아웃 완료!<br />다음 시간에 또 만나요
+              로그아웃 완료!
+              <br />
+              다음 시간에 또 만나요
             </Subtitle1>
             <div
               style={{
@@ -33,15 +35,17 @@ const Goodbye: React.FC = () => {
               <TextButton
                 label="OK!"
                 type="link"
-                to="/onboarding/welcome"
+                to="/my/room"
                 className="btn-go"
               />
             </div>
           </div>
-        ):(
+        ) : (
           <div>
             <Subtitle1 className="subtitle">
-              탈퇴 완료!<br />이용해주셔서 감사합니다
+              탈퇴 완료!
+              <br />
+              이용해주셔서 감사합니다
             </Subtitle1>
             <div
               style={{
@@ -56,7 +60,7 @@ const Goodbye: React.FC = () => {
               <TextButton
                 label="OK!"
                 type="link"
-                to="/onboarding/welcome"
+                to="/my/room"
                 className="btn-go"
               />
             </div>
