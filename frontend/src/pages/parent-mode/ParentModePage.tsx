@@ -76,6 +76,13 @@ const ParentModePageContent: React.FC = () => {
       localStorage.removeItem("accessToken");
       localStorage.removeItem("refreshToken");
     } finally {
+      try {
+        localStorage.removeItem("pictale_temp_selection");
+        localStorage.removeItem("pictale_temp_book");
+        localStorage.removeItem("pictale_temp_book_state");
+      } catch {
+        // no-op
+      }
       window.location.replace("/my/room");
     }
   };

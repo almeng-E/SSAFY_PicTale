@@ -38,6 +38,13 @@ const DeleteAccount: React.FC = () => {
   }, []);
 
   const handleCancel = () => {
+    try {
+      localStorage.removeItem("pictale_temp_selection");
+      localStorage.removeItem("pictale_temp_book");
+      localStorage.removeItem("pictale_temp_book_state");
+    } catch {
+      // no-op
+    }
     window.location.replace("/parent-mode");
   };
 
@@ -49,6 +56,13 @@ const DeleteAccount: React.FC = () => {
     } finally {
       localStorage.removeItem("accessToken");
       localStorage.removeItem("refreshToken");
+      try {
+        localStorage.removeItem("pictale_temp_selection");
+        localStorage.removeItem("pictale_temp_book");
+        localStorage.removeItem("pictale_temp_book_state");
+      } catch {
+        // no-op
+      }
       window.location.replace("/parent-mode/goodbye?type=delete");
     }
   };
