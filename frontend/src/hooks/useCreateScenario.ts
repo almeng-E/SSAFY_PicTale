@@ -4,11 +4,13 @@ import { useSelection } from "./useSelection";
 import { useBook } from "./useBook";
 import { StoryService } from "../services/story.service";
 import type { ImportTalePayload } from "../services/story.service";
+import { useNotification } from "../contexts/NotificationProvider";
 
 export const useCreateScenario = () => {
   const navigate = useNavigate();
   const selection = useSelection();
   const book = useBook();
+  const {addNotification} = useNotification();
 
   const [selectedSentenceId, setSelectedSentenceId] = useState<string | null>(
     null
@@ -74,7 +76,7 @@ export const useCreateScenario = () => {
       wordType: "character" | "object" | "emotion" | "action"
     ) => {
       if (!currentPage || !selectedSentenceId) {
-        alert("먼저 단어를 추가할 문장을 선택해주세요!");
+        addNotification("먼저 단어를 추가할 문장을 선택해주세요!");
         return;
       }
 
@@ -115,7 +117,7 @@ export const useCreateScenario = () => {
 
     completeBook: () => {
       if (!canCompleteBook) {
-        alert("책을 완성하려면 최소 한 개 이상의 단어를 추가해주세요! ✏️");
+        addNotification("책을 완성하려면 최소 한 개 이상의 단어를 추가해주세요! ✏️");
         return;
       }
       (async () => {
@@ -130,17 +132,17 @@ export const useCreateScenario = () => {
 
           // 3) 커버 그리기 페이지로 이동 (taleId 전달)
           navigate(`/story/create/cover?taleId=${taleId}`);
-          alert("책의 표지를 그려주세요! 🎨");
+          addNotification("책의 표지를 그려주세요! 🎨");
         } catch (error) {
           console.error("책 저장 중 오류:", error);
-          alert("책 저장 중 오류가 발생했습니다. 다시 시도해주세요.");
+          addNotification("책 저장 중 오류가 발생했습니다. 다시 시도해주세요.");
         }
       })();
     },
 
     startPageBackgroundSelection: () => {
       if (!currentPage) {
-        alert("현재 페이지를 찾을 수 없습니다!");
+        addNotification("현재 페이지를 찾을 수 없습니다!");
         return;
       }
 

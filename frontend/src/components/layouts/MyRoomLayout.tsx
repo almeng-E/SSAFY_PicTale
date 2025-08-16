@@ -34,6 +34,14 @@ function MyRoomLayout({
       // no-op
     }
     try {
+      // 임시 저장 스토리/선택 상태 정리
+      localStorage.removeItem("pictale_temp_selection");
+      localStorage.removeItem("pictale_temp_book");
+      localStorage.removeItem("pictale_temp_book_state");
+    } catch {
+      // no-op
+    }
+    try {
       onLoggedOut?.();
     } catch {
       // no-op

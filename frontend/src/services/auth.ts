@@ -24,4 +24,12 @@ export function clearAuthToken() {
   } catch {
     // ignore storage errors
   }
+  try {
+    // 임시 저장 스토리/선택 상태도 함께 정리
+    localStorage.removeItem("pictale_temp_selection");
+    localStorage.removeItem("pictale_temp_book");
+    localStorage.removeItem("pictale_temp_book_state");
+  } catch {
+    // ignore
+  }
 }

@@ -49,4 +49,8 @@ export const UserService = {
   async updateUser(payload: UpdateUserRequest): Promise<void> {
     await api.put(`${endpoints.users}`, payload);
   },
+
+  async deleteUser(): Promise<void> {
+    await api.delete(`${endpoints.users}`);
+  },
 };

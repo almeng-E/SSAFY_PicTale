@@ -6,6 +6,7 @@ import ActionButton from "../../components/atoms/ActionButton";
 import { UserService, type MyProfileDTO } from "../../services/user.service";
 import { FollowsService } from "../../services/follows.service";
 import Cafe24Ssurround from "../../assets/fonts/Cafe24Ssurround-v2.0.ttf";
+import { useNotification } from "../../contexts/NotificationProvider";
 
 import { useNavigate } from "react-router-dom";
 import { isLoggedIn } from "../../utils/auth";
@@ -13,6 +14,7 @@ import { isLoggedIn } from "../../utils/auth";
 const UserProfilePage: React.FC = () => {
   const { nickname = "" } = useParams<{ nickname: string }>();
   const navigate = useNavigate();
+  const {addNotification} = useNotification();
 
   const [profile, setProfile] = React.useState<MyProfileDTO | null>(null);
   const [loading, setLoading] = React.useState(true);
@@ -90,7 +92,7 @@ const UserProfilePage: React.FC = () => {
     } catch {
       // 실패 시 상태 되돌림
       setIsFollowing(!newFollowState);
-      alert("요청에 실패했습니다. 잠시 후 다시 시도해주세요.");
+      addNotification("요청에 실패했습니다. 잠시 후 다시 시도해주세요.");
     }
   };
 

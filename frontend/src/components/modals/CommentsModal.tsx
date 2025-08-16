@@ -6,6 +6,7 @@ import {
   CommentsService,
   type StickerDto,
 } from "../../services/comments.service";
+import { useNotification } from "../../contexts/NotificationProvider";
 
 interface Position {
   x: number;
@@ -44,6 +45,7 @@ const PraiseStickerModal: React.FC<PraiseStickerModalProps> = ({
   stickerBoardImageUrl,
   stickers: stickerDtoList,
 }) => {
+  const { addNotification } = useNotification();
   const [currentView, setCurrentView] = useState<"board" | "selection">(
     "board"
   );
@@ -159,7 +161,7 @@ const PraiseStickerModal: React.FC<PraiseStickerModalProps> = ({
   // 완료 버튼 - 백엔드에 스티커 정보 전송
   const handleComplete = async () => {
     if (placedStickers.length === 0) {
-      alert("스티커를 먼저 붙여주세요!");
+      addNotification("스티커를 먼저 붙여주세요!");
       return;
     }
 
@@ -192,11 +194,11 @@ const PraiseStickerModal: React.FC<PraiseStickerModalProps> = ({
       } catch {
         /* no-op */
       }
-      alert("칭찬 스티커가 성공적으로 붙여졌습니다!");
+      addNotification("칭찬 스티커가 성공적으로 붙여졌습니다!");
       onClose();
     } catch (error) {
       console.error("스티커 저장 오류:", error);
-      alert("스티커 저장 중 오류가 발생했습니다.");
+      addNotification("스티커 저장 중 오류가 발생했습니다.");
     }
   };
 

@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useSelection } from "./useSelection";
 import { useBook } from "./useBook";
+import { useNotification } from "../contexts/NotificationProvider";
 
 /**
  * 전체 스토리 작성 상태를 초기화하고 처음부터 시작할 수 있게 하는 훅
@@ -9,6 +10,7 @@ export const useResetStory = () => {
   const navigate = useNavigate();
   const selection = useSelection();
   const book = useBook();
+  const {addNotification} = useNotification();
 
   const resetStory = () => {
     // 확인 다이얼로그
@@ -31,7 +33,7 @@ export const useResetStory = () => {
       console.log("🔄 스토리 작성 상태가 완전히 초기화되었습니다.");
     } catch (error) {
       console.error("스토리 초기화 중 오류 발생:", error);
-      alert("초기화 중 오류가 발생했습니다. 페이지를 새로고침 해주세요.");
+      addNotification("초기화 중 오류가 발생했습니다. 페이지를 새로고침 해주세요.");
     }
   };
 

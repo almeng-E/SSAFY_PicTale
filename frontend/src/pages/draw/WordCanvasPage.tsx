@@ -6,6 +6,7 @@ import { useDrawing } from "../../hooks/useDrawing.ts";
 import { ReactSketchCanvas } from "react-sketch-canvas";
 import SketchBookUrl from "../../assets/backgrounds/ui/SketchBook.svg?url";
 import { WordsService } from "../../services/words.service";
+import { useNotification } from "../../contexts/NotificationProvider.tsx";
 
 // 내부 컴포넌트 (Context를 사용)
 const WordCanvasContent: React.FC<{ word: string; wordId: string }> = ({
@@ -22,6 +23,7 @@ const WordCanvasContent: React.FC<{ word: string; wordId: string }> = ({
     currentRandomColor,
   } = useDrawing();
   const [isSaving, setIsSaving] = useState(false);
+  const {addNotification} = useNotification();
 
   // Context의 selectedTool로 모드 판단
   const eraseMode = selectedTool === "eraser";
@@ -30,7 +32,7 @@ const WordCanvasContent: React.FC<{ word: string; wordId: string }> = ({
   const handleSaveDrawing = async () => {
     if (isSaving) return;
     if (!canvasRef.current) {
-      alert("캔버스를 찾을 수 없습니다.");
+      addNotification("캔버스를 찾을 수 없습니다.");
       return;
     }
 
@@ -74,7 +76,7 @@ const WordCanvasContent: React.FC<{ word: string; wordId: string }> = ({
       // 2) API를 통해 새 이미지 저장 (push)
       await WordsService.saveWordImage(parseInt(wordId), blob);
 
-      alert(`"${word}" 그림이 성공적으로 저장되었습니다!`);
+      addNotification(`"${word}" 그림이 성공적으로 저장되었습니다!`);
 
       // 페이지 복귀 후 빠른 부분 갱신을 위해 저장된 단어 ID 힌트 남김
       try {
@@ -95,9 +97,9 @@ const WordCanvasContent: React.FC<{ word: string; wordId: string }> = ({
     } catch (error) {
       console.error("이미지 저장 중 오류 발생:", error);
       if (error instanceof Error) {
-        alert(`이미지 저장 실패: ${error.message}`);
+        addNotification(`이미지 저장 실패: ${error.message}`);
       } else {
-        alert("이미지 저장 중 오류가 발생했습니다.");
+        addNotification("이미지 저장 중 오류가 발생했습니다.");
       }
     } finally {
       setIsSaving(false);

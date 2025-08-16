@@ -6,6 +6,7 @@ import { useDrawing } from "../../../hooks/useDrawing";
 import { ReactSketchCanvas } from "react-sketch-canvas";
 import CanvasBgUrl from "../../../assets/backgrounds/ui/CanvasBg.svg?url";
 import { StoryService } from "../../../services/story.service";
+import { useNotification } from "../../../contexts/NotificationProvider";
 
 // 내부 컴포넌트 (Context를 사용)
 const CreateCoverContent: React.FC<{ taleId?: number }> = ({ taleId }) => {
@@ -24,15 +25,17 @@ const CreateCoverContent: React.FC<{ taleId?: number }> = ({ taleId }) => {
   // 저장 기능 함수 - 표지용
   const [isSaving, setIsSaving] = useState(false);
 
+  const {addNotification} = useNotification();
+
   const handleSaveDrawing = async () => {
     if (isSaving) return;
     if (!canvasRef.current) {
-      alert("캔버스를 찾을 수 없습니다.");
+      addNotification("캔버스를 찾을 수 없습니다.");
       return;
     }
 
     if (!taleId) {
-      alert("유효한 작품이 없습니다. 다시 시도해주세요.");
+      addNotification("유효한 작품이 없습니다. 다시 시도해주세요.");
       // taleId가 없으면 커버 업로드 요청을 보내지 않고 마이룸으로 이동
       window.location.replace("/my/room");
       return;
@@ -46,11 +49,11 @@ const CreateCoverContent: React.FC<{ taleId?: number }> = ({ taleId }) => {
       // 서버 업로드 또는 로컬 다운로드
       const blob = await (await fetch(dataURL)).blob();
       await StoryService.uploadTaleCover(taleId, blob);
-      alert("그림책 표지가 저장되었습니다.");
+      addNotification("그림책 표지가 저장되었습니다.");
       window.location.replace("/my/room");
     } catch (error) {
       console.error("이미지 저장 중 오류 발생:", error);
-      alert("이미지 저장에 실패했습니다.");
+      addNotification("이미지 저장에 실패했습니다.");
       window.location.replace("/my/room");
     } finally {
       setIsSaving(false);
