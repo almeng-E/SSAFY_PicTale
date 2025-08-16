@@ -89,6 +89,8 @@ const RegisterPage: React.FC = () => {
       } else {
         const res = await register(newRegisterData);
         console.log("회원가입 성공:", res);
+        localStorage.setItem("accessToken", res.accessToken);
+        localStorage.setItem("refreshToken", res.refreshToken);
         window.location.href = "/onboarding/complete";
       }
     } catch (err: any) {

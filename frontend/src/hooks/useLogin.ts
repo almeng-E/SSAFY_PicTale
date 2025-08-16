@@ -40,12 +40,12 @@ export const useRegister = () => {
       setData(response);
       return response;
     } catch (err: any) {
-      setError(err.message);
+      setError("이메일 또는 비밀번호가 틀렸습니다.");
       throw err;
     } finally {
       setLoading(false);
     }
   };
 
-  return { execute, data, loading, error };
+  return { execute, data, loading, error,setError };
 };

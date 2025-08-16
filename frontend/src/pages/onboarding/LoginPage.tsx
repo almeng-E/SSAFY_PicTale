@@ -91,19 +91,42 @@ const handleMessage = async (e: MessageEvent) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+const [emailError, setEmailError] = useState<string | null>(null);
+const [passwordError, setPasswordError] = useState<string | null>(null);
+const [errorMessage, setErrorMessage] = useState<string | null>(null);
+const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
 
-    if (!email.trim() || !password) return;
+  let hasError = false;
+  if (!email.trim()) {
+    setEmailError("이메일을 입력해주세요.");
+    hasError = true;
+  } else {
+    setEmailError(null);
+  }
+
+  if (!password) {
+    setPasswordError("비밀번호를 입력해주세요.");
+    hasError = true;
+  } else {
+    setPasswordError(null);
+  }
+
+  if (hasError) return;
 
     try {
-      await mutate({ email: email.trim(), password }); // ✅ 로그인 API + Context 업데이트
-      navigate("/my/room", { replace: true }); // 로그인 성공 시 이동
-    } catch (err) {
-      console.error(err);
-      // mutate 내부에서 error 상태 업데이트됨
+    await mutate({ email: email.trim(), password });
+    navigate("/my/room", { replace: true });
+  } catch (err: any) {
+    console.error(err);
+    // 서버에서 반환한 에러 메시지를 화면에 표시
+    if (err.response?.data?.message) {
+      setErrorMessage(err.response.data.message);
+    } else {
+      setErrorMessage("이메일 또는 비밀번호가 틀렸습니다.");
     }
-  };
+  }
+};
   return (
     <OnboardingLayout>
       <div className={styles.container}>
@@ -112,24 +135,26 @@ const handleMessage = async (e: MessageEvent) => {
           <TitleM className={styles.title}>PicTale</TitleM>
 
           <form className={styles.form} onSubmit={onSubmit} noValidate>
-            <LoginIdInput
-              id="login-email"
-              name="email"
-              label="이메일"
-              value={email}
-              onChange={(e: any) => setEmail(e.target.value)}
-              placeholder="이메일"
-              autoComplete="email"
-            />
-            <LoginPasswordInput
-              id="login-password"
-              name="password"
-              label="비밀번호"
-              value={password}
-              onChange={(e: any) => setPassword(e.target.value)}
-              placeholder="비밀번호"
-              autoComplete="current-password"
-            />
+          <LoginIdInput
+            id="login-email"
+            name="email"
+            label="이메일"
+            value={email}
+            onChange={(e: any) => setEmail(e.target.value)}
+            placeholder="이메일"
+            autoComplete="email"
+            error={emailError} // <- error prop 추가
+          />
+          <LoginPasswordInput
+            id="login-password"
+            name="password"
+            label="비밀번호"
+            value={password}
+            onChange={(e: any) => setPassword(e.target.value)}
+            placeholder="비밀번호"
+            autoComplete="current-password"
+            error={passwordError} // <- error prop 추가
+          />
 
             <div className={styles.socialAndPassword}>
               <div className={styles.socialLogin}>
@@ -166,7 +191,7 @@ const handleMessage = async (e: MessageEvent) => {
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center"  }}>
               {error && (
                 <div role="alert" style={{ color: "red", marginTop: 8, whiteSpace: "pre-line" }}>
-                  {error}
+                  {errorMessage}
                 </div>
               )}
             </div>
