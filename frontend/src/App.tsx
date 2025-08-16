@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { BookProvider } from "./contexts/BookProvider";
 import { SelectionProvider } from "./contexts/SelectionProvider";
 import { AudioProvider } from "./contexts/AudioContext";
+import { AuthProvider } from "./contexts/AuthContext";
 import {
   OnboardingRoutes,
   RootRoutes,
@@ -19,6 +20,7 @@ import NoticeListener from "./components/notice/NoticeListener";
 
 function App() {
   return (
+    <AuthProvider>
     <BrowserRouter>
     <NoticeListener/>
       <AudioProvider>
@@ -63,6 +65,7 @@ function App() {
         </SelectionProvider>
       </AudioProvider>
     </BrowserRouter>
+    </AuthProvider>
   );
 }
 

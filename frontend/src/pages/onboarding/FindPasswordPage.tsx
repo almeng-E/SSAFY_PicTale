@@ -7,8 +7,8 @@ import {
   AuthCodeIn,
 } from "../../components/atoms/Input";
 import RoundedPurpleButton from "../../components/atoms/RoundedPurpleButton";
-// import ToLoginButton from "../../components/atoms/ToLoginButton";
-// import { useFindPassword } from "../../hooks/useFindPassword";
+import ToLoginButton from "../../components/atoms/ToLoginButton.tsx";
+import { useFindPassword } from "../../hooks/useFindPassword";
 
 const FindPasswordPage: React.FC = () => {
   const {
