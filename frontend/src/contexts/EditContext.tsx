@@ -4,6 +4,10 @@ type EditContextType = {
   isEditing: boolean;
   setIsEditing: React.Dispatch<React.SetStateAction<boolean>>;
   toggleEdit: () => void;
+  saveHandler?: () => Promise<boolean> | boolean;
+  setSaveHandler: React.Dispatch<
+    React.SetStateAction<(() => Promise<boolean> | boolean) | undefined>
+  >;
 };
 
 const EditContext = createContext<EditContextType | undefined>(undefined);

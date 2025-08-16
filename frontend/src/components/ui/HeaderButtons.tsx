@@ -175,6 +175,26 @@ export const EditButton: React.FC<EditButtonProps> = ({
   );
 };
 
+interface SaveButtonProps {
+  onSave?: () => void;
+  size?: number;
+}
+
+export const SaveButton: React.FC<SaveButtonProps> = ({
+  onSave,
+  size = 100,
+}) => {
+  return (
+    <HeaderImageButton
+      icon={SaveIcon}
+      alt="저장하기"
+      onClick={onSave}
+      variant="home"
+      size={size}
+    />
+  );
+};
+
 // 신고하기 버튼 컴포넌트
 interface ReportButtonProps {
   taleId: string; // 신고할 동화의 ID
