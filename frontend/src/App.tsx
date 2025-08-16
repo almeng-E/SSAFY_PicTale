@@ -5,6 +5,7 @@ import { SelectionProvider } from "./contexts/SelectionProvider";
 import { AudioProvider } from "./contexts/AudioContext";
 import { NotificationProvider } from "./contexts/NotificationProvider";
 import { AuthProvider } from "./contexts/AuthContext";
+import OAuthCallbackPage from "./pages/onboarding/Oauth-callback";
 import { NoticesProvider } from './contexts/NoticesContext';
 
 import {
@@ -36,6 +37,8 @@ function App() {
                 {/* 루트 라우트 (기본 페이지, 리다이렉트 등) */}
                 <Route path="/" element={<RootRoutes />} />
 
+                <Route path="/onboarding/oauth-callback" element={<OAuthCallbackPage />} />
+                <Route path="/onboarding/kakao-callback" element={<OAuthCallbackPage />} />
                 {/* 온보딩 페이지들 */}
                 <Route path="/onboarding/*" element={<OnboardingRoutes />} />
 

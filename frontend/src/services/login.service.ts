@@ -23,7 +23,7 @@ export interface RegisterRequest {
   birthday: string; // ISO 문자열
 }
 
-export interface OauthResponse{
+export interface OauthResponse {
   accessToken: string;
   refreshToken: string;
   email: string;
@@ -32,7 +32,7 @@ export interface OauthResponse{
   googleId?: string; // 구글 로그인 시 사용
   googleNickname?: string; // 구글 닉네임
   oauthProvider?: "kakao" | "google"; // OAuth 제공자
-  regist : boolean; // 회원가입 여부
+  regist: boolean; // 회원가입 여부
 }
 
 export interface RegisterResponse {
@@ -101,3 +101,55 @@ export const checkNicknameDuplicate = async (nickname: string): Promise<boolean>
     }
   }
 };
+
+export const KakaoOAuthLogin = async (code: string): Promise<OauthResponse> => {
+  try {
+    const response = await api.post<OauthResponse>(`${endpoints.oauth}/kakao/login`,{ code });
+    return response.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw new Error(error.response.data?.message ?? "카카오 로그인 실패");
+    } else {
+      throw new Error("서버와 연결할 수 없습니다.");
+    }
+  }
+}
+
+export const GoogleOAuthLogin = async (code: string): Promise<OauthResponse> => {
+  try {
+    const response = await api.post<OauthResponse>(`${endpoints.oauth}/google/login`, { code });
+    return response.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw new Error(error.response.data?.message ?? "구글 로그인 실패");
+    } else {
+      throw new Error("서버와 연결할 수 없습니다.");
+    }
+  }
+}
+
+export const KakaoOAuthRegister = async (data: RegisterRequest): Promise<LoginResponse> => {
+  try {
+    const response = await api.post<LoginResponse>(`${endpoints.oauth}/kakao/regist`, data);
+    return response.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw new Error(error.response.data?.message ?? "회원가입 실패");
+    } else {
+      throw new Error("서버와 연결할 수 없습니다.");
+    }
+  }
+}
+
+export const GoogleOAuthRegister = async (data: RegisterRequest): Promise<LoginResponse> => {
+  try {
+    const response = await api.post<LoginResponse>(`${endpoints.oauth}/google/regist`, data);
+    return response.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw new Error(error.response.data?.message ?? "회원가입 실패");
+    } else {
+      throw new Error("서버와 연결할 수 없습니다.");
+    }
+  }
+}
