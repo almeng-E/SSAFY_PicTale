@@ -9,6 +9,7 @@ import { Label } from "../atoms/Typography";
 import TabMenu from "../atoms/TabMenu";
 import TopicDropdown from "../atoms/TopicDropdown";
 import HeaderPortal from "./core-layouts/HeaderPortal";
+import { isLoggedIn } from "../../utils/auth";
 
 // Feeds 섹션 전용 Props
 type FeedsLayoutProps = {
@@ -59,7 +60,14 @@ function FeedsLayout({
           <div
             style={{ position: "absolute", left: "20%", bottom: 8, zIndex: 2 }}
           >
-            <TabMenu setSort={setSort} />
+            <TabMenu
+              setSort={setSort}
+              visibleTabs={
+                isLoggedIn()
+                  ? ["popular", "latest", "following"]
+                  : ["popular", "latest"]
+              }
+            />
           </div>
           <div
             style={{ position: "absolute", right: "20%", bottom: 8, zIndex: 2 }}
