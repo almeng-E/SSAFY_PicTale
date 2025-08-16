@@ -11,7 +11,6 @@ import { isLoggedIn } from "../../utils/auth";
 import MyProfileBackGround from "../../assets/backgrounds/ui/MyProfileBackGround.svg";
 
 import { Label } from "../atoms/Typography";
-import { isLoggedIn } from "../../utils/auth";
 
 // MyProfile 섹션 전용 Props
 type ProfileLayoutProps = {
