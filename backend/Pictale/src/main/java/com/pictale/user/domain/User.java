@@ -69,6 +69,7 @@ public class User {
         this.oauthId = oauthId;
         this.nickname = nickname;
         this.birthday = birthday;
+        this.state = true;
     }
     public static User of(String email, String password, String userName, String nickname, LocalDate birthday) {
         return User.builder()
