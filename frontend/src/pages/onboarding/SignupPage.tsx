@@ -106,11 +106,11 @@ const SignupPage: React.FC = () => {
 
   const handleNext = () => {
     if (!registerData.email) {
-      alert("이메일을 입력하세요.");
+      addNotification("이메일을 입력하세요.");
       return;
     }
     if (!registerData.password) {
-      alert("비밀번호를 입력하세요.");
+      addNotification("비밀번호를 입력하세요.");
       return;
     }
     if (passwordConfirm !== registerData.password) {
@@ -118,7 +118,7 @@ const SignupPage: React.FC = () => {
       return;
     }
     if (verifySuccess !== true) {
-      alert("이메일 인증을 완료해주세요.");
+      addNotification("이메일 인증을 완료해주세요.");
       return;
     }
 
