@@ -11,6 +11,8 @@ import { H1Modal, TitleS } from "../atoms/Typography";
 
 import api from "../../config/axiosInstance";
 
+import { useNotification } from "../../contexts/NotificationProvider";
+
 interface ReportModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -47,6 +49,7 @@ const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, taleId }) =>
   const [serverReasons, setServerReasons] = useState<ServerReason[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [loadingReasons, setLoadingReasons] = useState(false);
+  const {addNotification} = useNotification();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -112,12 +115,12 @@ const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, taleId }) =>
   const handleSubmit = async () => {
     if (showParentMode) {
         if (!selectedParentReason.trim()) {
-          alert("신고 사유를 선택해주세요.");
+          addNotification("신고 사유를 선택해주세요.");
           return;
         }
     } else {
         if (!selectedReason) {
-          alert("신고 사유를 선택해주세요.");
+          addNotification("신고 사유를 선택해주세요.");
           return;
         }
     }
@@ -133,7 +136,7 @@ const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, taleId }) =>
     }
 
     if (!reportContentId) {
-      alert(loadError ?? "신고 사유를 해석할 수 없습니다.");
+      addNotification(loadError ?? "신고 사유를 해석할 수 없습니다.");
       return;
     }
 
@@ -149,11 +152,11 @@ const ReportModal: React.FC<ReportModalProps> = ({ isOpen, onClose, taleId }) =>
         reportText,
       });
 
-      alert("신고가 완료되었습니다.");
+      addNotification("신고가 완료되었습니다.");
       handleClose();
     } catch (error) {
       console.error("신고 접수 오류:", error);
-      alert("신고 접수 중 오류가 발생했습니다. 다시 시도해주세요.");
+      addNotification("신고 접수 중 오류가 발생했습니다. 다시 시도해주세요.");
     } finally {
       setIsSubmitting(false);
     }

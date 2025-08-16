@@ -2,6 +2,7 @@
 // 테스트용 모달 컴포넌트
 
 import Modal from "./Modal";
+import { useNotification } from "../../contexts/NotificationProvider";
 
 type TestModalProps = {
   isOpen: boolean;
@@ -9,6 +10,8 @@ type TestModalProps = {
 };
 
 function TestModal({ isOpen, onClose }: TestModalProps) {
+  const { addNotification } = useNotification();
+
   if (!isOpen) return null;
 
   return (
@@ -104,7 +107,7 @@ function TestModal({ isOpen, onClose }: TestModalProps) {
           </button>
           <button
             onClick={() => {
-              alert("확인 버튼이 클릭되었습니다!");
+              addNotification("확인 버튼이 클릭되었습니다!");
               onClose();
             }}
             style={{
