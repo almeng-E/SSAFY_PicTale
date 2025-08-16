@@ -22,10 +22,13 @@ export const RegistProvider: React.FC<{ children: ReactNode }> = ({ children }) 
     userName: "",
     nickname: "",
     birthday: "",
+    kakaoId: undefined,
+    googleId: undefined,
+    oauthProvider: undefined,
   });
-
-  const register = async () => {
-    return await executeRegister(registerData);
+  const register = async (data?: RegisterRequest) => {
+    const payload = data ?? registerData;
+    return await executeRegister(payload);
   };
 
   return (

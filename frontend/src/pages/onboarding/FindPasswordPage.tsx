@@ -4,7 +4,7 @@ import { Caption, TitleS } from "../../components/atoms/Typography";
 import styles from "../../styles/SignupPage.module.css";
 import { FindPasswordEmailInput, AuthCodeIn } from "../../components/atoms/Input";
 import RoundedPurpleButton from "../../components/atoms/RoundedPurpleButton";
-import ToLoginButton from "../../components/atoms/ToLoginButton";
+import ToLoginButton from "../../components/atoms/ToLoginButton.tsx";
 import { useFindPassword } from "../../hooks/useFindPassword";
 
 const FindPasswordPage: React.FC = () => {

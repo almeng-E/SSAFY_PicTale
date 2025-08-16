@@ -49,11 +49,53 @@ export const login = async (data: LoginRequest): Promise<LoginResponse> => {
 // 회원가입
 export const registerUser = async (data: RegisterRequest): Promise<RegisterResponse> => {
   try {
-    const response = await api.post<RegisterResponse>(`${endpoints.users}/register`, data);
+    const response = await api.post<RegisterResponse>(`${endpoints.users}`, data);
     return response.data;
   } catch (error: any) {
     if (error.response) {
       throw new Error(error.response.data.message || "회원가입 실패");
+    } else {
+      throw new Error("서버와 연결할 수 없습니다.");
+    }
+  }
+};
+
+export const emailDuplicateCheck = async (email: string): Promise<boolean> => {
+  try {
+    // 서버가 boolean을 바로 반환한다고 가정. 아니라면 타입/처리 변경 필요
+    const response = await api.post<boolean>(`${endpoints.emailVerification}`, { email });
+    return response.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw new Error(error.response.data?.message ?? "이메일 중복 확인 실패");
+    } else {
+      throw new Error("서버와 연결할 수 없습니다.");
+    }
+  }
+};
+
+export const emailVerification = async (payload: { email: string; token: string }): Promise<void> => {
+  try {
+    // verify 엔드포인트로 이메일+토큰 전송
+    await api.post<void>(`${endpoints.emailVerification}/verify`, payload);
+    return;
+  } catch (error: any) {
+    if (error.response) {
+      throw new Error(error.response.data?.message ?? "코드가 유효하지 않습니다.");
+    } else {
+      throw new Error("서버와 연결할 수 없습니다.");
+    }
+  }
+};
+
+
+export const checkNicknameDuplicate = async (nickname: string): Promise<boolean> => {
+  try {
+    const response = await api.post<boolean>(`${endpoints.users}/check-nickname`, { nickname });
+    return response.data;
+  } catch (error: any) {
+    if (error.response) {
+      throw new Error(error.response.data?.message ?? "코드가 유효하지 않습니다.");
     } else {
       throw new Error("서버와 연결할 수 없습니다.");
     }
