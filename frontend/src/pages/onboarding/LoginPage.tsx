@@ -91,13 +91,13 @@ const LoginPage: React.FC = () => {
               buttonType="outlined"
               className={styles.signupButton}
             />
-
-            {error && (
-              <div role="alert" style={{ color: "red", marginTop: 8, whiteSpace: "pre-line" }}>
-                {error}
-              </div>
-            )}
-
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center"  }}>
+              {error && (
+                <div role="alert" style={{ color: "red", marginTop: 8, whiteSpace: "pre-line" }}>
+                  {error}
+                </div>
+              )}
+            </div>
             <div className={styles.skipLogin}>
               <a href="/" className={styles.skipLoginLink}>
                 로그인 없이 이용할게요

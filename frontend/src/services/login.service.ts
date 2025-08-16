@@ -7,8 +7,6 @@ export interface LoginRequest {
 }
 
 export interface LoginResponse {
-  email: string;
-  nickname: string;
   accessToken: string;
   refreshToken: string;
 }
