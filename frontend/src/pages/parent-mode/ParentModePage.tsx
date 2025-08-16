@@ -13,13 +13,6 @@ import RoundedPurpleButton from "../../components/atoms/RoundedPurpleButton";
 import { useEdit } from "../../contexts/EditContext";
 import { useAudio } from "../../contexts/AudioContext";
 import { UserService } from "../../services/user.service";
-import Button from "../../components/ui/Button";
-
-interface Settings {
-  // bgMusic: boolean;
-  // soundEffects: boolean;
-  namePublic: boolean;
-}
 
 // This component must be rendered *inside* ParentModeLayout so useEdit() works.
 const ParentModePageContent: React.FC = () => {
@@ -30,12 +23,6 @@ const ParentModePageContent: React.FC = () => {
     toggleBgMusic,
     toggleSoundEffects,
   } = useAudio();
-
-  const [settings, setSettings] = useState<Settings>({
-    // bgMusic: true,
-    // soundEffects: false,
-    namePublic: true,
-  });
 
   const [name, setName] = useState<string>("");
   const [nickname, setNickname] = useState<string>("");
@@ -75,10 +62,6 @@ const ParentModePageContent: React.FC = () => {
     };
     loadProfile();
   }, []);
-
-  const toggleSetting = (key: keyof Settings) => {
-    setSettings((prev) => ({ ...prev, [key]: !prev[key] }));
-  };
 
   const handleBgMusicToggle = () => {
     toggleBgMusic();
@@ -169,24 +152,17 @@ const ParentModePageContent: React.FC = () => {
     }
   };
 
-  const canSave = (): boolean => {
-    const hasName = !!name.trim();
-    const hasBirthday = !!birthYear && !!birthMonth && !!birthDay;
-    const nicknameOk = nickname === originalNickname || nicknameCheck === "ok";
-    return hasName && hasBirthday && nicknameOk;
-  };
-
   useEffect(() => {
     setSaveHandler(() => handleSave);
     return () => {
       setSaveHandler(undefined);
     };
-    // handleSave는 위 상태들에만 의존. setSaveHandler는 컨텍스트 setter로 안정적.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [name, nickname, birthYear, birthMonth, birthDay, nicknameCheck]);
 
   return (
     <div className={styles.container}>
+      {isEditing && <div className={styles.editingOverlay} />}
       <div>
         <div className="page-title" style={{ marginBottom: 50 }}>
           <TitleS className={styles.title}>보호자 모드</TitleS>
@@ -246,7 +222,15 @@ const ParentModePageContent: React.FC = () => {
             <div className={styles.cellSmall}>
               <Caption>별명</Caption>
             </div>
-            <div>
+            <div
+              className={
+                nicknameCheck === "ok"
+                  ? styles.nicknameOk
+                  : nicknameCheck === "duplicated"
+                  ? styles.nicknameDuplicated
+                  : undefined
+              }
+            >
               <NicknameInput
                 id="parent-nickname"
                 name="parentNickname"
@@ -273,11 +257,14 @@ const ParentModePageContent: React.FC = () => {
             </div>
 
             <RoundedPurpleButton
-              label="중복 확인"
+              label={nicknameCheck === "ok" ? "확인 완료" : "중복 확인"}
               onClick={isEditing ? handleCheckNickname : undefined}
               style={{
                 marginLeft: 30,
                 visibility: isEditing ? "visible" : "hidden",
+                opacity: nicknameCheck === "checking" ? 0.7 : 1,
+                backgroundColor: nicknameCheck === "ok" ? "#60a5fa" : undefined,
+                zIndex: 20,
               }}
             />
           </div>
@@ -310,17 +297,6 @@ const ParentModePageContent: React.FC = () => {
               label={isSoundEffectsEnabled ? "ON" : "OFF"}
             />
           </div>
-
-          {/* <div
-            className="toggle-item"
-            style={{ alignItems: "center", display: "flex" }}
-          >
-            <H4White className="toggle-label">실명 공개</H4White>
-            <OnOffButton
-              onClick={() => toggleSetting("namePublic")}
-              label={settings.namePublic ? "ON" : "OFF"}
-            />
-          </div> */}
         </div>
       </section>
 
@@ -328,7 +304,6 @@ const ParentModePageContent: React.FC = () => {
         className="action-buttons"
         style={{ alignItems: "center", display: "flex" }}
       >
-        {/* <SettingButton label="금칙어 설정" to="/parent-mode/filtering" /> */}
         <SettingButton to="#" label="로그아웃" onClick={handleLogout} />
 
         <SettingButton

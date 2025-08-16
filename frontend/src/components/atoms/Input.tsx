@@ -1,14 +1,14 @@
 // src/components/atoms/Input.tsx
-import React, { useState } from 'react';
-import type { InputHTMLAttributes } from 'react';
-import '../../styles/Input.css'; // CSS 파일 import
-import { Caption } from './Typography';
+import React, { useState } from "react";
+import type { InputHTMLAttributes } from "react";
+import "../../styles/Input.css"; // CSS 파일 import
+import { Caption } from "./Typography";
 
 /* =========================================================
  * 기본 Input Props
  * ======================================================= */
 export interface BaseInputProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'className'> {
+  extends Omit<InputHTMLAttributes<HTMLInputElement>, "className"> {
   id: string;
   name: string;
   label?: string;
@@ -27,13 +27,13 @@ export interface BaseInputProps
 export const Input = ({
   id,
   name,
-  type = 'text',
+  type = "text",
   label,
   error,
   helpText,
   required,
   disabled,
-  className = '',
+  className = "",
   ...props
 }: BaseInputProps & { type?: string }) => {
   return (
@@ -51,9 +51,13 @@ export const Input = ({
         type={type}
         disabled={disabled}
         required={required}
-        className={`input-field ${error ? 'input-error' : ''} ${disabled ? 'input-disabled' : ''}`}
-        aria-invalid={error ? 'true' : 'false'}
-        aria-describedby={error ? `${id}-error` : helpText ? `${id}-help` : undefined}
+        className={`input-field ${error ? "input-error" : ""} ${
+          disabled ? "input-disabled" : ""
+        }`}
+        aria-invalid={error ? "true" : "false"}
+        aria-describedby={
+          error ? `${id}-error` : helpText ? `${id}-help` : undefined
+        }
         {...props}
       />
 
@@ -74,7 +78,7 @@ export const Input = ({
 /* =========================================================
  * 로그인용 인풋
  * ======================================================= */
-export const LoginIdInput = (props: Omit<BaseInputProps, 'type'>) => (
+export const LoginIdInput = (props: Omit<BaseInputProps, "type">) => (
   <Input
     {...props}
     type="text"
@@ -83,7 +87,7 @@ export const LoginIdInput = (props: Omit<BaseInputProps, 'type'>) => (
   />
 );
 
-export const LoginPasswordInput = (props: Omit<BaseInputProps, 'type'>) => (
+export const LoginPasswordInput = (props: Omit<BaseInputProps, "type">) => (
   <Input
     {...props}
     type="password"
@@ -95,7 +99,7 @@ export const LoginPasswordInput = (props: Omit<BaseInputProps, 'type'>) => (
 /* =========================================================
  * 회원가입/계정 관련 인풋
  * ======================================================= */
-export const SignupEmailInput = (props: Omit<BaseInputProps, 'type'>) => (
+export const SignupEmailInput = (props: Omit<BaseInputProps, "type">) => (
   <Input
     {...props}
     type="email"
@@ -105,7 +109,7 @@ export const SignupEmailInput = (props: Omit<BaseInputProps, 'type'>) => (
   />
 );
 
-export const ResetPasswordInput = (props: Omit<BaseInputProps, 'type'>) => (
+export const ResetPasswordInput = (props: Omit<BaseInputProps, "type">) => (
   <Input
     {...props}
     type="password"
@@ -115,7 +119,7 @@ export const ResetPasswordInput = (props: Omit<BaseInputProps, 'type'>) => (
   />
 );
 
-export const SignupPasswordInput = (props: Omit<BaseInputProps, 'type'>) => (
+export const SignupPasswordInput = (props: Omit<BaseInputProps, "type">) => (
   <Input
     {...props}
     type="password"
@@ -125,7 +129,7 @@ export const SignupPasswordInput = (props: Omit<BaseInputProps, 'type'>) => (
   />
 );
 
-export const PasswordConfirmInput = (props: Omit<BaseInputProps, 'type'>) => (
+export const PasswordConfirmInput = (props: Omit<BaseInputProps, "type">) => (
   <Input
     {...props}
     type="password"
@@ -134,7 +138,7 @@ export const PasswordConfirmInput = (props: Omit<BaseInputProps, 'type'>) => (
   />
 );
 
-export const NameInput = (props: Omit<BaseInputProps, 'type'>) => (
+export const NameInput = (props: Omit<BaseInputProps, "type">) => (
   <Input
     {...props}
     type="text"
@@ -144,7 +148,7 @@ export const NameInput = (props: Omit<BaseInputProps, 'type'>) => (
   />
 );
 
-export const NicknameInput = (props: Omit<BaseInputProps, 'type'>) => (
+export const NicknameInput = (props: Omit<BaseInputProps, "type">) => (
   <Input
     {...props}
     type="text"
@@ -219,11 +223,13 @@ export const BirthdateSelect = ({
         <select
           id={`${id}-year`}
           name={`${name}-year`}
-          value={year || ''}
+          value={year || ""}
           onChange={(e) => onYearChange?.(e.target.value)}
           disabled={disabled}
           required={required}
-          className={`select-field year-select ${error ? 'input-error' : ''}`}
+          className={`select-field year-select ${error ? "input-error" : ""} ${
+            disabled ? "input-disabled" : ""
+          }`}
         >
           <option value="">년</option>
           {years.map((y) => (
@@ -237,11 +243,13 @@ export const BirthdateSelect = ({
         <select
           id={`${id}-month`}
           name={`${name}-month`}
-          value={month || ''}
+          value={month || ""}
           onChange={(e) => onMonthChange?.(e.target.value)}
           disabled={disabled}
           required={required}
-          className={`select-field month-select ${error ? 'input-error' : ''}`}
+          className={`select-field month-select ${error ? "input-error" : ""} ${
+            disabled ? "input-disabled" : ""
+          }`}
         >
           <option value="">월</option>
           {months.map((m) => (
@@ -255,11 +263,13 @@ export const BirthdateSelect = ({
         <select
           id={`${id}-day`}
           name={`${name}-day`}
-          value={day || ''}
+          value={day || ""}
           onChange={(e) => onDayChange?.(e.target.value)}
           disabled={disabled}
           required={required}
-          className={`select-field day-select ${error ? 'input-error' : ''}`}
+          className={`select-field day-select ${error ? "input-error" : ""} ${
+            disabled ? "input-disabled" : ""
+          }`}
         >
           <option value="">일</option>
           {days.map((d) => (
@@ -279,7 +289,7 @@ export const BirthdateSelect = ({
 /* =========================================================
  * 기타 폼 컴포넌트
  * ======================================================= */
-export const FindPasswordEmailInput = (props: Omit<BaseInputProps, 'type'>) => (
+export const FindPasswordEmailInput = (props: Omit<BaseInputProps, "type">) => (
   <Input
     {...props}
     type="email"
@@ -288,16 +298,11 @@ export const FindPasswordEmailInput = (props: Omit<BaseInputProps, 'type'>) => (
   />
 );
 
-export const AuthCodeIn = (props: Omit<BaseInputProps, 'type'>) => (
-  <Input
-    {...props}
-    type= "text"
-    placeholder="인증번호를 입력하세요"
-  />
+export const AuthCodeIn = (props: Omit<BaseInputProps, "type">) => (
+  <Input {...props} type="text" placeholder="인증번호를 입력하세요" />
 );
 
-
-interface AuthCodeInputProps extends Omit<BaseInputProps, 'type'> {
+interface AuthCodeInputProps extends Omit<BaseInputProps, "type"> {
   timer?: number;
   onSendCode?: () => void;
   onVerifyCode?: () => void;
@@ -327,7 +332,7 @@ export const AuthCodeInput = ({
   const formatTime = (seconds: number) => {
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
-    return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+    return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`;
   };
 
   return (
@@ -345,9 +350,11 @@ export const AuthCodeInput = ({
           type="text"
           placeholder="인증번호를 입력하세요"
           disabled={!isCodeSent || isVerified || props.disabled}
-          style={{ width: '100%' }}
-          className={`input-field auth-input ${props.error ? 'input-error' : ''} ${
-            !isCodeSent || isVerified || props.disabled ? 'input-disabled' : ''
+          style={{ width: "100%" }}
+          className={`input-field auth-input ${
+            props.error ? "input-error" : ""
+          } ${
+            !isCodeSent || isVerified || props.disabled ? "input-disabled" : ""
           }`}
         />
         <button
@@ -355,10 +362,12 @@ export const AuthCodeInput = ({
           onClick={isCodeSent ? onVerifyCode : onSendCode}
           disabled={isVerified || (isCodeSent && timeLeft === 0)}
           className={`auth-button ${
-            isVerified || (isCodeSent && timeLeft === 0) ? 'auth-button-disabled' : ''
+            isVerified || (isCodeSent && timeLeft === 0)
+              ? "auth-button-disabled"
+              : ""
           }`}
         >
-          {isVerified ? '인증완료' : isCodeSent ? '인증확인' : '전송'}
+          {isVerified ? "인증완료" : isCodeSent ? "인증확인" : "전송"}
         </button>
       </div>
 
@@ -371,7 +380,7 @@ export const AuthCodeInput = ({
   );
 };
 
-export const ParentQuizInput = (props: Omit<BaseInputProps, 'type'>) => (
+export const ParentQuizInput = (props: Omit<BaseInputProps, "type">) => (
   <Input
     {...props}
     type="number"
@@ -381,7 +390,7 @@ export const ParentQuizInput = (props: Omit<BaseInputProps, 'type'>) => (
   />
 );
 
-export const ForbiddenWordInput = (props: Omit<BaseInputProps, 'type'>) => (
+export const ForbiddenWordInput = (props: Omit<BaseInputProps, "type">) => (
   <Input
     {...props}
     type="text"
@@ -434,7 +443,9 @@ export const ReportCommentInput = ({
         maxLength={maxLength}
         rows={4}
         placeholder="추가로 신고하고 싶은 내용이 있다면 작성해주세요"
-        className={`textarea-field ${error ? 'input-error' : ''} ${disabled ? 'input-disabled' : ''}`}
+        className={`textarea-field ${error ? "input-error" : ""} ${
+          disabled ? "input-disabled" : ""
+        }`}
       />
       <div className="textarea-footer">
         <div className="textarea-error">
@@ -471,15 +482,15 @@ export const ReportCategorySelect = ({
   onChange,
 }: ReportCategorySelectProps) => {
   const reportCategories = [
-    { value: 'spam', label: '스팸/광고' },
-    { value: 'inappropriate', label: '부적절한 내용' },
-    { value: 'harassment', label: '괴롭힘/따돌림' },
-    { value: 'violence', label: '폭력적 내용' },
-    { value: 'hate', label: '혐오 발언' },
-    { value: 'privacy', label: '개인정보 노출' },
-    { value: 'copyright', label: '저작권 침해' },
-    { value: 'misinformation', label: '허위정보' },
-    { value: 'other', label: '기타' },
+    { value: "spam", label: "스팸/광고" },
+    { value: "inappropriate", label: "부적절한 내용" },
+    { value: "harassment", label: "괴롭힘/따돌림" },
+    { value: "violence", label: "폭력적 내용" },
+    { value: "hate", label: "혐오 발언" },
+    { value: "privacy", label: "개인정보 노출" },
+    { value: "copyright", label: "저작권 침해" },
+    { value: "misinformation", label: "허위정보" },
+    { value: "other", label: "기타" },
   ];
 
   return (
@@ -493,11 +504,13 @@ export const ReportCategorySelect = ({
       <select
         id={id}
         name={name}
-        value={value || ''}
+        value={value || ""}
         onChange={onChange}
         disabled={disabled}
         required={required}
-        className={`select-field ${error ? 'input-error' : ''} ${disabled ? 'input-disabled' : ''}`}
+        className={`select-field ${error ? "input-error" : ""} ${
+          disabled ? "input-disabled" : ""
+        }`}
       >
         <option value="">신고 항목을 선택하세요</option>
         {reportCategories.map((category) => (
@@ -522,6 +535,6 @@ export const SignupPasswordConfirmInput = PasswordConfirmInput;
 // 과거에 'SignupUserNameInput', 'SignupNicknameInput', 'SignupBirthdayInput' 등을 썼을 수 있어 매핑 제공
 export const SignupUserNameInput = NameInput;
 export const SignupNicknameInput = NicknameInput;
-export const SignupBirthdayInput = (props: Omit<BaseInputProps, 'type'>) => (
+export const SignupBirthdayInput = (props: Omit<BaseInputProps, "type">) => (
   <Input {...props} type="date" autoComplete="bday" />
 );
