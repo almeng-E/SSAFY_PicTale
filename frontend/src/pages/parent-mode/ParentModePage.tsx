@@ -15,8 +15,6 @@ import { useAudio } from "../../contexts/AudioContext";
 import { UserService } from "../../services/user.service";
 import Button from "../../components/ui/Button";
 
-// UserInfo 인터페이스는 사용되지 않아 제거
-
 interface Settings {
   // bgMusic: boolean;
   // soundEffects: boolean;
@@ -25,7 +23,7 @@ interface Settings {
 
 // This component must be rendered *inside* ParentModeLayout so useEdit() works.
 const ParentModePageContent: React.FC = () => {
-  const { isEditing } = useEdit();
+  const { isEditing, setSaveHandler } = useEdit();
   const {
     isBgMusicEnabled,
     isSoundEffectsEnabled,
@@ -41,16 +39,28 @@ const ParentModePageContent: React.FC = () => {
 
   const [name, setName] = useState<string>("");
   const [nickname, setNickname] = useState<string>("");
+  const [originalNickname, setOriginalNickname] = useState<string>("");
   const [birthYear, setBirthYear] = useState<string>("");
   const [birthMonth, setBirthMonth] = useState<string>("");
   const [birthDay, setBirthDay] = useState<string>("");
+  const [nameError, setNameError] = useState<string | undefined>(undefined);
+  const [nicknameError, setNicknameError] = useState<string | undefined>(
+    undefined
+  );
+  const [birthError, setBirthError] = useState<string | undefined>(undefined);
+  const [nicknameCheck, setNicknameCheck] = useState<
+    "idle" | "checking" | "ok" | "duplicated"
+  >("idle");
 
   useEffect(() => {
     const loadProfile = async () => {
       try {
         const profile = await UserService.getMyProfile();
         setName(profile.userName || "");
-        setNickname(profile.nickname || "");
+        const loadedNickname = profile.nickname || "";
+        setNickname(loadedNickname);
+        setOriginalNickname(loadedNickname);
+        setNicknameCheck("ok");
         // birthday 예상 형식: YYYY-MM-DD 또는 YYYY.MM.DD 등 분리 처리
         if (profile.birthday) {
           const normalized = profile.birthday.replace(/\./g, "-");
@@ -87,6 +97,94 @@ const ParentModePageContent: React.FC = () => {
     }
   };
 
+  const handleCheckNickname = async () => {
+    if (!nickname) {
+      setNicknameError("별명을 입력하세요.");
+      setNicknameCheck("idle");
+      return;
+    }
+    if (nickname === originalNickname) {
+      setNicknameError(undefined);
+      setNicknameCheck("ok");
+      return;
+    }
+    try {
+      setNicknameCheck("checking");
+      const isAvailable = await UserService.checkNickname(nickname);
+      if (isAvailable) {
+        setNicknameError(undefined);
+        setNicknameCheck("ok");
+      } else {
+        setNicknameError("이미 사용 중입니다.");
+        setNicknameCheck("duplicated");
+      }
+    } catch {
+      setNicknameError("중복 확인에 실패했어요. 잠시 후 다시 시도해주세요.");
+      setNicknameCheck("idle");
+    }
+  };
+
+  const zeroPad = (v: string) => v.toString().padStart(2, "0");
+
+  const handleSave = async (): Promise<boolean> => {
+    let valid = true;
+    if (!name.trim()) {
+      setNameError("이름을 입력하세요.");
+      valid = false;
+    } else {
+      setNameError(undefined);
+    }
+    if (!birthYear || !birthMonth || !birthDay) {
+      setBirthError("생년월일을 모두 선택하세요.");
+      valid = false;
+    } else {
+      setBirthError(undefined);
+    }
+    const nicknameOk = nickname === originalNickname || nicknameCheck === "ok";
+    if (!nicknameOk) {
+      if (!nickname) setNicknameError("별명을 입력하세요.");
+      else if (nicknameCheck === "duplicated")
+        setNicknameError("이미 사용 중입니다.");
+      else setNicknameError("닉네임 중복 확인이 필요해요.");
+      valid = false;
+    }
+    if (!valid) return false;
+
+    const birthday = `${birthYear}-${zeroPad(birthMonth)}-${zeroPad(birthDay)}`;
+    try {
+      await UserService.updateUser({
+        userName: name.trim(),
+        birthday,
+        nickname: nickname.trim(),
+      });
+      setOriginalNickname(nickname.trim());
+      setNicknameCheck("ok");
+      setBirthError(undefined);
+      setNameError(undefined);
+      setNicknameError(undefined);
+      return true;
+    } catch {
+      setNicknameError("저장에 실패했어요. 잠시 후 다시 시도해주세요.");
+      return false;
+    }
+  };
+
+  const canSave = (): boolean => {
+    const hasName = !!name.trim();
+    const hasBirthday = !!birthYear && !!birthMonth && !!birthDay;
+    const nicknameOk = nickname === originalNickname || nicknameCheck === "ok";
+    return hasName && hasBirthday && nicknameOk;
+  };
+
+  useEffect(() => {
+    setSaveHandler(() => handleSave);
+    return () => {
+      setSaveHandler(undefined);
+    };
+    // handleSave는 위 상태들에만 의존. setSaveHandler는 컨텍스트 setter로 안정적.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [name, nickname, birthYear, birthMonth, birthDay, nicknameCheck]);
+
   return (
     <div className={styles.container}>
       <div>
@@ -107,9 +205,13 @@ const ParentModePageContent: React.FC = () => {
                 id="parent-name"
                 name="parentName"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (nameError) setNameError(undefined);
+                }}
                 style={{ width: "153px" }}
                 disabled={!isEditing}
+                error={nameError}
               />
             </div>
           </div>
@@ -132,6 +234,7 @@ const ParentModePageContent: React.FC = () => {
                 onMonthChange={(v) => setBirthMonth(v)}
                 onDayChange={(v) => setBirthDay(v)}
                 disabled={!isEditing}
+                error={birthError}
               />
             </div>
           </div>
@@ -148,9 +251,20 @@ const ParentModePageContent: React.FC = () => {
                 id="parent-nickname"
                 name="parentNickname"
                 value={nickname}
-                onChange={(e) => setNickname(e.target.value)}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  setNickname(value);
+                  if (value === originalNickname) {
+                    setNicknameCheck("ok");
+                    setNicknameError(undefined);
+                  } else {
+                    setNicknameCheck("idle");
+                    setNicknameError(undefined);
+                  }
+                }}
                 style={{ width: "153px" }}
                 disabled={!isEditing}
+                error={nicknameError}
               />
             </div>
 
@@ -160,15 +274,12 @@ const ParentModePageContent: React.FC = () => {
 
             <RoundedPurpleButton
               label="중복 확인"
+              onClick={isEditing ? handleCheckNickname : undefined}
               style={{
                 marginLeft: 30,
                 visibility: isEditing ? "visible" : "hidden",
               }}
             />
-          </div>
-
-          <div className={styles.duplicateText}>
-            해당 별명은 이미 사용중입니다.
           </div>
         </div>
       </div>
@@ -221,6 +332,16 @@ const ParentModePageContent: React.FC = () => {
         <Button onClick={handleLogout} variant="secondary" size="medium">
           로그아웃
         </Button>
+        {isEditing && (
+          <Button
+            onClick={handleSave}
+            variant="primary"
+            size="medium"
+            disabled={!canSave()}
+          >
+            저장하기
+          </Button>
+        )}
         <SettingButton label="비밀번호 재설정" to="/parent-mode/password" />
         <SettingButton label="회원탈퇴" to="/parent-mode/delete-account" />
       </section>

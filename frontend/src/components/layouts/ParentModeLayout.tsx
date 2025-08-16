@@ -23,24 +23,48 @@ const ParentModeLayout: React.FC<ParentModeLayoutProps> = ({
   showEditButton = true,
 }) => {
   const [isEditing, setIsEditing] = useState(false);
-  const toggleEdit = () => setIsEditing((prev) => !prev);
+  const [saveHandler, setSaveHandler] = useState<
+    (() => Promise<boolean> | boolean) | undefined
+  >(undefined);
+  const toggleEdit = async () => {
+    // 저장 아이콘일 때 (isEditing=true → 저장)
+    if (isEditing && saveHandler) {
+      const result = await Promise.resolve(saveHandler());
+      if (result) {
+        setIsEditing(false);
+      }
+      return;
+    }
+    setIsEditing((prev) => !prev);
+  };
 
   const headerLeft = <BackButton />;
   const headerCenter = pageTitle;
   const headerRight = (
     <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-      {/* HeaderButtons implementation may accept different prop names; pass toggle in both names for compatibility */}
       {showEditButton && (
-        <EditButton isEditing={isEditing} onToggle={toggleEdit} onEdit={toggleEdit} />
+        <EditButton isEditing={isEditing} onToggle={toggleEdit} />
       )}
       <HomeButton />
     </div>
   );
 
   return (
-    <EditProvider value={{ isEditing, setIsEditing, toggleEdit }}>
+    <EditProvider
+      value={{
+        isEditing,
+        setIsEditing,
+        toggleEdit,
+        saveHandler,
+        setSaveHandler,
+      }}
+    >
       <div className="parent-mode-background">
-        <BackgroundLayout overlay={true} backgroundImage={OnboardingBg} overlayOpacity={0.3}>
+        <BackgroundLayout
+          overlay={true}
+          backgroundImage={OnboardingBg}
+          overlayOpacity={0.3}
+        >
           <BaseLayout
             headerLeft={headerLeft}
             headerCenter={headerCenter}
