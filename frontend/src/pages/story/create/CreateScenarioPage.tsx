@@ -552,7 +552,6 @@ const CreateScenarioPage: React.FC = () => {
                           return "none";
                         })(),
                         backgroundSize: "100% auto", // width를 컨테이너에 맞게 고정
-                      
                       }}
                     >
                       {/* 문장 목록 */}

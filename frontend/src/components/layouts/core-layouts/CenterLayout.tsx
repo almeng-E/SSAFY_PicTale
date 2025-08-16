@@ -8,7 +8,8 @@ type CenterLayoutProps = {
   leftSlot?: React.ReactNode;
   centerSlot?: React.ReactNode;
   rightSlot?: React.ReactNode;
-  pageTitle?: string; // 페이지 타이틀 추가 (선택사항)
+  pageTitle?: React.ReactNode; // 페이지 타이틀 추가 (선택사항)
+  hideSideSlots?: boolean; // 좌우 슬롯 숨김 (선택사항)
 };
 
 function CenterLayout({
@@ -16,6 +17,7 @@ function CenterLayout({
   centerSlot,
   rightSlot,
   pageTitle,
+  hideSideSlots = false,
 }: CenterLayoutProps) {
   return (
     <div
@@ -27,9 +29,11 @@ function CenterLayout({
       }}
     >
       {/* Left Slot - 1 */}
-      <div className={styles.leftSlot}>
-        {leftSlot || <div className={styles.placeholder}>Left</div>}
-      </div>
+      {!hideSideSlots && (
+        <div className={styles.leftSlot}>
+          {leftSlot || <div className={styles.placeholder}>Left</div>}
+        </div>
+      )}
 
       {/* Center Slot - 2 */}
       <div className={styles.centerSlot}>
@@ -46,9 +50,11 @@ function CenterLayout({
       </div>
 
       {/* Right Slot - 1 */}
-      <div className={styles.rightSlot}>
-        {rightSlot || <div className={styles.placeholder}>Right</div>}
-      </div>
+      {!hideSideSlots && (
+        <div className={styles.rightSlot}>
+          {rightSlot || <div className={styles.placeholder}>Right</div>}
+        </div>
+      )}
     </div>
   );
 }

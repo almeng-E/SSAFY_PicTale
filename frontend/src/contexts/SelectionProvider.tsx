@@ -194,11 +194,11 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
         returnPath,
       },
       // 현재 선택 상태 초기화 (새로운 배경 선택을 위해)
-      currentSelections: {
-        ...prev.currentSelections,
-        background: undefined,
-        timeline: undefined,
-      },
+      // currentSelections: {
+      //   ...prev.currentSelections,
+      //   background: undefined,
+      //   timeline: undefined,
+      // },
     }));
     console.log(`페이지 ${pageId}의 배경 선택 시작됨`);
   };
