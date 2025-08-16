@@ -6,6 +6,7 @@ import com.pictale.notice.sse.SseEmitterManager;
 import com.pictale.tale.repository.TaleRepository;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ResponseEntity;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
@@ -44,22 +45,37 @@ public class AiRequestSender {
 
         final String url = aiServerUrl + "/tales/generate";
         try {
-            restTemplate.postForEntity(url, body, Void.class);
-        } catch (Exception e) {
-            taleRepository.findById(taleId).ifPresent(t -> {
-                t.setTaleState(false);
-                taleRepository.save(t);
-            });
+            ResponseEntity<Map> response = restTemplate.postForEntity(url, body, Map.class);
 
-            String now = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-            String msg = now + "\nAI 서버 호출이 실패했습니다.";
-            emitterManager.sendToUser(userEmail, "notice", "그림책을 만들지 못했어요😭 다시 그림책을 만들어 주세요.");
-            try {
-                noticeService.createNotice(new NoticeCreateRequestDto(msg, userEmail));
-            } catch (Exception ignore) {}
+            if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
+                // 성공 알림
+                emitterManager.sendToUser(userEmail, "notice", "📖 그림책이 완성되었어요! 어떤 이야기가 되었을까요?");
+                noticeService.createNotice(
+                        new NoticeCreateRequestDto("그림책을 완성했어요! 어떤 이야기가 완성 되었을까요?", userEmail)
+                );
+            } else {
+                // 실패 처리
+                handleFail(taleId, userEmail, "AI 서버 응답이 올바르지 않습니다.");
+            }
+
+        } catch (Exception e) {
+            // 실패 처리
+            handleFail(taleId, userEmail, "AI 서버 호출이 실패했습니다.");
         }
-        emitterManager.sendToUser(userEmail, "notice", "📖 그림책이 완성되었어요! 어떤 이야기가 되었을까요?");
-        noticeService.createNotice(new NoticeCreateRequestDto("그림책을 완성했어요! 어떤 이야기가 완성 되었을까요?", userEmail));
     }
+
+    private void handleFail(Long taleId, String userEmail, String msg) {
+        taleRepository.findById(taleId).ifPresent(t -> {
+            t.setTaleState(false);
+            taleRepository.save(t);
+        });
+
+        String now = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+        emitterManager.sendToUser(userEmail, "notice", "그림책을 만들지 못했어요😭 다시 그림책을 만들어 주세요.");
+        try {
+            noticeService.createNotice(new NoticeCreateRequestDto(now + "\n" + msg, userEmail));
+        } catch (Exception ignore) {}
+    }
+
 
 }
