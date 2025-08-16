@@ -77,9 +77,6 @@ public class GoogleOAuthServiceImpl implements GoogleOAuthService {
         String name = (String) body.get("name");
         String picture = (String) body.get("picture");
 
-        log.info("Google User Email: " + email);
-        log.info("Google User Name: " + name);
-
         return new GoogleUserInfoResponseDto(email, googleId, name);
     }
 
@@ -107,7 +104,7 @@ public class GoogleOAuthServiceImpl implements GoogleOAuthService {
         );
         userRepository.save(user);
 
-        String accessToken = jwtTokenProvider.createAccessToken(user.getEmail(), false);
+        String accessToken = jwtTokenProvider.createAccessToken(user.getEmail(), user.isRole());
         String refreshToken = jwtTokenProvider.createRefreshToken();
 
         refreshTokenRepository.save(new RefreshToken(user.getEmail(), refreshToken));

@@ -111,7 +111,7 @@ public class KakaoOAuthServiceImpl implements KakaoOAuthService {
                 kakaoUserRegistReqeustDto.getBirthday()
                 );
         userRepository.save(user);
-        String accessToken = jwtTokenProvider.createAccessToken(user.getEmail(),false);
+        String accessToken = jwtTokenProvider.createAccessToken(user.getEmail(),user.isRole());
         String refreshToken = jwtTokenProvider.createRefreshToken();
 
         refreshTokenRepository.save(new RefreshToken(user.getEmail(),refreshToken));
