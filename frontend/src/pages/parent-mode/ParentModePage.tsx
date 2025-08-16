@@ -313,8 +313,10 @@ const ParentModePageContent: React.FC = () => {
         />
         <SettingButton
           label="회원탈퇴"
-          to="/parent-mode/delete-account"
-          onClick={() => {}}
+          to="#"
+          onClick={() => {
+            window.location.replace("/parent-mode/delete-account");
+          }}
         />
       </section>
     </div>
