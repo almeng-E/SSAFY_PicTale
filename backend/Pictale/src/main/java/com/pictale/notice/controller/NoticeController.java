@@ -15,6 +15,8 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -40,7 +42,7 @@ public class NoticeController {
         return ResponseEntity.ok("알림 성공");
     }
 
-    @GetMapping
+    @GetMapping("/search")
     @Operation(
             summary = "알림 검색",
             description = "사용자 이메일과(또는) 텍스트로 알림을 검색합니다.",
@@ -88,6 +90,30 @@ public class NoticeController {
             @PathVariable Long noticeId
     ) {
         return ResponseEntity.ok(noticeService.getNotice(noticeId));
+    }
+
+
+    @GetMapping
+    @Operation(
+            summary = "알림 조회",
+            description = "로그인한 사용자의 알림을 조회합니다.",
+            responses = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "검색 성공",
+                            content = @Content(
+                                    mediaType = "application/json",
+                                    array = @ArraySchema(schema = @Schema
+                                            (implementation = NoticeResponseDto.class))
+                            )
+                    )
+            }
+    )
+    public ResponseEntity<List<NoticeResponseDto>> getNotice(
+            @AuthenticationPrincipal UserDetails userDetails
+    ) {
+        List<NoticeResponseDto> result = noticeService.getNotice(userDetails.getUsername());
+        return ResponseEntity.ok(result);
     }
 
 }

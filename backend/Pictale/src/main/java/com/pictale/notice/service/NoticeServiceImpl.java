@@ -84,4 +84,19 @@ public class NoticeServiceImpl implements NoticeService {
                 .collect(Collectors.toList());
     }
 
+    @Override
+    public List<NoticeResponseDto> getNotice(String recipientEmail) {
+        List<Notice> notices = noticeRepository
+                .findByUser_EmailOrderByNoticeTimeDesc(recipientEmail);
+
+        return notices.stream()
+                .map(n -> new NoticeResponseDto(
+                        n.getNoticeId(),
+                        n.getNoticeText(),
+                        n.getUser().getEmail(),
+                        n.getNoticeTime()
+                ))
+                .collect(Collectors.toList());
+    }
+
 }

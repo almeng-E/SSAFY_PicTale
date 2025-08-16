@@ -10,5 +10,6 @@ public interface NoticeService {
     Notice createNotice(NoticeCreateRequestDto request);
     NoticeResponseDto getNotice(Long id);
     List<NoticeResponseDto> searchNotices(String recipientEmail, String text);
+    List<NoticeResponseDto> getNotice(String recipientEmail);
 
 }
