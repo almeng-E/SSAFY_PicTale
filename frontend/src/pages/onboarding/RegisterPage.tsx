@@ -99,6 +99,30 @@ const RegisterPage: React.FC = () => {
     }
   };
 
+  // ================= 메시지 컴포넌트 =================
+  const Message: React.FC<{ message?: string; type?: "error" | "success" | "info" }> = ({ message, type = "error" }) => {
+    if (!message) return null;
+
+    let color = "red";
+    if (type === "success") color = "green";
+    else if (type === "info") color = "blue";
+
+    return (
+      <div
+        style={{
+          color,
+          marginTop: -4,
+          marginBottom: 20,
+          fontSize: 14,
+          textAlign: "center",
+          width: "100%",
+        }}
+      >
+        {message}
+      </div>
+    );
+  };
+
   return (
     <OnboardingLayout>
       <div className={styles.container}>
@@ -107,6 +131,7 @@ const RegisterPage: React.FC = () => {
           <TitleS className={styles.title}>작가 등록</TitleS>
 
           <div className={styles.rowContainer}>
+            {/* 이름 */}
             <div className={styles.row} style={{ marginBottom: 25, marginTop: 25 }}>
               <div className={styles.cellSmall}>
                 <Caption>이름</Caption>
@@ -116,6 +141,7 @@ const RegisterPage: React.FC = () => {
               </div>
             </div>
 
+            {/* 생년월일 */}
             <div className={styles.row} style={{ marginBottom: 25, marginTop: 25 }}>
               <div className={styles.cellSmall}>
                 <Caption>생년월일</Caption>
@@ -132,6 +158,7 @@ const RegisterPage: React.FC = () => {
               </div>
             </div>
 
+            {/* 별명 */}
             <div className={styles.row} style={{ marginBottom: 25, marginTop: 25 }}>
               <div className={styles.cellSmall}>
                 <Caption>별명</Caption>
@@ -152,12 +179,31 @@ const RegisterPage: React.FC = () => {
               />
             </div>
 
-            <div className={styles.duplicateText} style={{ minHeight: "24px" }}>
-              {loading && "중복 확인 중..."}
-              {!loading && error && <span style={{ color: "red" }}>{error}</span>}
-              {!loading && isDuplicate === false && "해당 별명은 이미 사용 중입니다."}
-              {!loading && isDuplicate === true && "사용 가능한 별명입니다."}
-            </div>
+            {/* 메시지 */}
+            <Message
+              message={
+                loading
+                  ? "중복 확인 중..."
+                  : error
+                  ? error
+                  : isDuplicate === false
+                  ? "해당 별명은 이미 사용 중입니다."
+                  : isDuplicate === true
+                  ? "사용 가능한 별명입니다."
+                  : ""
+              }
+              type={
+                loading
+                  ? "info"
+                  : error
+                  ? "error"
+                  : isDuplicate === false
+                  ? "error"
+                  : isDuplicate === true
+                  ? "success"
+                  : "info"
+              }
+            />
           </div>
 
           <TextButton label="완료" type="button" onClick={handleComplete} className={styles.nextButton} disabled={loading} />

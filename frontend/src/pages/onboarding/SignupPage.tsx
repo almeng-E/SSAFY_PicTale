@@ -12,6 +12,22 @@ import NextButton from "../../assets/icons/Btn_NextStep.svg";
 import { useRegist } from "../../contexts/RegistContext";
 import { useEmailVerification } from "../../contexts/EmailVerificationContext";
 
+// ================= 메시지 컴포넌트 =================
+interface MessageProps {
+  message?: string;
+  type?: "error" | "success" | "info";
+}
+
+const Message: React.FC<MessageProps> = ({ message, type = "error" }) => {
+  if (!message) return null;
+  let color = "red";
+  if (type === "success") color = "green";
+  else if (type === "info") color = "blue";
+
+  return <div style={{ color, marginTop: 0,padding:0, fontSize: 14,textAlign: "center" }}>{message}</div>;
+};
+
+// ================= SignupPage =================
 const SignupPage: React.FC = () => {
   const navigate = useNavigate();
 
@@ -31,26 +47,23 @@ const SignupPage: React.FC = () => {
 
   // Shared register data context
   const { registerData, setRegisterData } = useRegist();
+
   const [authCodeSent, setAuthCodeSent] = useState(false);
-  // local states
   const [token, setToken] = useState<string>("");
   const [passwordConfirm, setPasswordConfirm] = useState<string>("");
-
   const [passwordError, setPasswordError] = useState<string | null>(null);
 
-  // 이메일 입력 핸들러
+  // ================= Handlers =================
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const v = e.target.value;
     setEmail(v);
     setRegisterData((prev) => ({ ...prev, email: v }));
   };
 
-  // 인증코드 input 핸들러
   const handleTokenChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setToken(e.target.value);
   };
 
-  // 비밀번호 입력 핸들러
   const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const v = e.target.value;
     setRegisterData((prev) => ({ ...prev, password: v }));
@@ -62,7 +75,6 @@ const SignupPage: React.FC = () => {
     }
   };
 
-  // 비밀번호 확인 핸들러 (실시간 검사)
   const handlePasswordConfirmChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const v = e.target.value;
     setPasswordConfirm(v);
@@ -74,7 +86,6 @@ const SignupPage: React.FC = () => {
     }
   };
 
-  // 중복 확인 클릭: checkDuplicate (서버 호출)
   const handleCheckDuplicate = async () => {
     try {
       await checkDuplicate();
@@ -85,7 +96,6 @@ const SignupPage: React.FC = () => {
     }
   };
 
-  // 인증 확인 클릭
   const handleVerify = async () => {
     try {
       await verifyCode(token);
@@ -94,7 +104,6 @@ const SignupPage: React.FC = () => {
     }
   };
 
-  // 다음 버튼 클릭 핸들러 (유효성 검사 후 navigate)
   const handleNext = () => {
     if (!registerData.email) {
       alert("이메일을 입력하세요.");
@@ -116,26 +125,29 @@ const SignupPage: React.FC = () => {
     navigate("/onboarding/register");
   };
 
+  // ================= JSX =================
   return (
     <OnboardingLayout>
       <div className={styles.container}>
         <div className={styles.overlay} />
         <div className={styles.content}>
           {(duplicateLoading || verifyLoading) && (
-            <div className={styles.loadingOverlay} style={{ position: "absolute", inset: 0, zIndex: 30 }}>
+            <div
+              className={styles.loadingOverlay}
+              style={{ position: "absolute", inset: 0, zIndex: 30 }}
+            >
               <div>전송 중...</div>
             </div>
           )}
 
           <div>
             <TitleS className={styles.title}>회원가입</TitleS>
+
             <div className={styles.rowContainer}>
               {/* 이메일 입력 + 중복 확인 */}
               <div className={styles.row}>
                 <div className={styles.cellSmall}>
-                  <Caption className={styles.SignupEmailInput} style={{ fontSize: "20px" }}>
-                    이메일
-                  </Caption>
+                  <Caption style={{ fontSize: "20px" }}>이메일</Caption>
                 </div>
                 <div className={styles.cellLarge}>
                   <SignupEmailInput value={registerData.email ?? ""} onChange={handleEmailChange} />
@@ -144,24 +156,41 @@ const SignupPage: React.FC = () => {
                   <RoundedPurpleButton
                     label={duplicateLoading ? "확인중..." : "중복 확인"}
                     type="button"
-                    className={styles.duplicateCheckButton}
                     onClick={handleCheckDuplicate}
                     disabled={duplicateLoading || !registerData.email}
                   />
                 </div>
               </div>
 
-              <div style={{ marginTop: 8 }}>
-                {duplicateError && <div className={styles.duplicateText}>{duplicateError}</div>}
-                {isDuplicate === false && <div className={styles.duplicateText} style={{ color: "green" }}>사용 가능한 이메일입니다.</div>}
-                {isDuplicate === true && <div className={styles.duplicateText} style={{ color: "red" }}>이미 사용중인 이메일입니다.</div>}
-                {authCodeSent && <div className={styles.duplicateText} style={{ color: "blue" }}>인증번호가 발송되었습니다.</div>}
-              </div>
+              <Message
+                message={
+                  duplicateError
+                    ? duplicateError
+                    : isDuplicate === false
+                    ? "사용 가능한 이메일입니다."
+                    : isDuplicate === true
+                    ? "이미 사용중인 이메일입니다."
+                    : authCodeSent
+                    ? "인증번호가 발송되었습니다."
+                    : ""
+                }
+                type={
+                  duplicateError
+                    ? "error"
+                    : isDuplicate === false
+                    ? "success"
+                    : isDuplicate === true
+                    ? "error"
+                    : authCodeSent
+                    ? "info"
+                    : "error"
+                }
+              />
 
               {/* 인증 코드 입력 + 인증 확인 */}
               <div className={styles.row} style={{ marginTop: 12 }}>
                 <div className={styles.cellSmall}>
-                  <Caption className={styles.SignupEmailInput} style={{ fontSize: "20px" }}>인증코드</Caption>
+                  <Caption style={{ fontSize: "20px" }}>인증코드</Caption>
                 </div>
                 <div className={styles.cellLarge}>
                   <SignupEmailInput value={token} onChange={handleTokenChange} />
@@ -170,22 +199,21 @@ const SignupPage: React.FC = () => {
                   <RoundedPurpleButton
                     label={verifyLoading ? "확인중..." : "인증 확인"}
                     type="button"
-                    className={styles.duplicateCheckButton}
                     onClick={handleVerify}
                     disabled={verifyLoading || !token}
                   />
                 </div>
               </div>
 
-              <div style={{ marginTop: 8 }}>
-                {verifyError && <div className={styles.duplicateText} style={{ color: "red" }}>{verifyError}</div>}
-                {verifySuccess && <div className={styles.duplicateText} style={{ color: "green" }}>이메일 인증이 완료되었습니다.</div>}
-              </div>
+              <Message
+                message={verifyError ?? (verifySuccess ? "이메일 인증이 완료되었습니다." : "")}
+                type={verifyError ? "error" : verifySuccess ? "success" : "info"}
+              />
 
-              {/* 비밀번호 */}
+              {/* 비밀번호 입력 */}
               <div className={styles.row} style={{ marginTop: 12 }}>
                 <div className={styles.cellSmall}>
-                  <Caption className={styles.PasswordConfirmInput} style={{ fontSize: "20px" }}>비밀번호</Caption>
+                  <Caption style={{ fontSize: "20px" }}>비밀번호</Caption>
                 </div>
                 <div className={styles.cellLarge} style={{ flex: 4 }}>
                   <SignupPasswordInput
@@ -199,13 +227,10 @@ const SignupPage: React.FC = () => {
               {/* 비밀번호 확인 */}
               <div className={styles.row} style={{ marginTop: 12 }}>
                 <div className={styles.cellSmall}>
-                  <div className={styles.cellContent}>
-                    <Caption className={styles.PasswordConfirmInput} style={{ fontSize: "20px" }}>
-                      비밀번호
-                      <br />
-                      확인
-                    </Caption>
-                  </div>
+                  <Caption style={{ fontSize: "20px" }}>
+                    비밀번호<br />
+                    확인
+                  </Caption>
                 </div>
                 <div className={styles.cellLarge} style={{ flex: 4 }}>
                   <SignupPasswordInput
@@ -216,13 +241,18 @@ const SignupPage: React.FC = () => {
                 </div>
               </div>
 
-              {passwordError && <div style={{ color: "red", marginTop: 4 }}>{passwordError}</div>}
+              <Message message={passwordError ?? ""} type="error" />
             </div>
           </div>
 
-          {/* 여기서는 Link 대신 img onClick 사용 (요청하신 대로) */}
+          {/* 다음 버튼 */}
           <div className={styles.nextButton} style={{ cursor: "pointer" }}>
-            <img src={NextButton} alt="다음" style={{ width: 91, height: 84 }} onClick={handleNext} />
+            <img
+              src={NextButton}
+              alt="다음"
+              style={{ width: 91, height: 84 }}
+              onClick={handleNext}
+            />
           </div>
         </div>
       </div>
