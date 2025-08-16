@@ -1,5 +1,5 @@
 // src/pages/onboarding/LoginPage.tsx
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 import OnboardingLayout from "../../components/layouts/OnboardingLayout";
@@ -11,9 +11,17 @@ import Kakao from "../../assets/icons/Btn_Kakao.svg";
 
 import styles from "../../styles/LoginPage.module.css";
 import { useLogin } from "../../hooks/useLogin";
-import { openOAuthPopup } from "./openOAuthPopup";
+import {useOAuthLoginRegister} from "../../hooks/useOAuth";
+import type { OauthResponse } from "../../hooks/useOAuth";
+import { openOAuthPopup } from "./OpenOAuthPopup";
 
 const LoginPage: React.FC = () => {
+
+  const { oauthLogin, oauthRegister, oauthLoginLoading, oauthLoginError } = useOAuthLoginRegister();
+
+  const [oauthCode, setOauthCode] = useState<string | null>(null);
+  const [oauthProvider, setOauthProvider] = useState<string | null>(null);
+
   const KAKAO_CLIENT_ID = "22ffaf933cdb2c17284a09423f0be31b";
   const GOOGLE_CLIENT_ID = "976909833585-v93mrmmmdn2deg73opqcsuf90b9gtqhd.apps.googleusercontent.com";
   const KAKAO_REDIRECT_URI = "http://localhost:5173/onboarding/kakao-callback";
@@ -21,30 +29,61 @@ const LoginPage: React.FC = () => {
   const scope = encodeURIComponent("profile email");
 
     const handleKakaoLogin = () => {
-    const kakaoAuthUrl = `https://kauth.kakao.com/oauth/authorize?client_id=${KAKAO_CLIENT_ID}&redirect_uri=${KAKAO_REDIRECT_URI}&response_type=code`;
+   const kakaoAuthUrl = `https://kauth.kakao.com/oauth/authorize?client_id=${KAKAO_CLIENT_ID}&redirect_uri=${KAKAO_REDIRECT_URI}&response_type=code&popup_oauth=Kakao`;
     const popup = openOAuthPopup(kakaoAuthUrl, "KakaoLogin");
   };
 
   const handleGoogleLogin = () => {
     const scope = encodeURIComponent("profile email");
-    const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${GOOGLE_CLIENT_ID}&redirect_uri=${GOOGLE_REDIRECT_URI}&response_type=code&scope=${scope}`;
+    const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${GOOGLE_CLIENT_ID}&redirect_uri=${GOOGLE_REDIRECT_URI}&response_type=code&scope=${scope}&popup_oauth=Google`;
     const popup = openOAuthPopup(googleAuthUrl, "GoogleLogin");
     console.log("popup 창:", popup);
-
-    window.addEventListener("message", function handler(event) {
-      if (event.origin !== window.location.origin) return; // 안전 체크
-      const { code, provider } = event.data;
-      if (code && provider === "google") {
-        console.log("받은 code:", code);
-        popup?.close();
-        window.removeEventListener("message", handler);
-        console.log("window.opener:", window.opener);
-
-        // 백엔드로 code 전송 후 로그인 처리
-        // loginWithOAuth(code, provider);
-      }
-    });
   };
+
+const handleMessage = async (e: MessageEvent) => {
+  if (e.origin !== window.location.origin) return;
+  const { code, provider } = e.data;
+  console.log("받은 메시지:", code, provider);
+
+  if (code && provider) {
+    setOauthCode(code);
+    setOauthProvider(provider);
+    console.log("OAuth 코드와 프로바이더 설정 완료:", code, provider);
+
+    try {
+      const res: OauthResponse = await oauthLogin(provider, code);
+      console.log("OAuth 로그인 성공:", res);
+
+      if (res.regist) {
+        // 이미 회원가입 된 유저 → 로그인 처리
+        // 예: 토큰 저장 후 메인 페이지 이동
+        localStorage.setItem("accessToken", res.accessToken);
+        localStorage.setItem("refreshToken", res.refreshToken);
+        navigate("/my/room", { replace: true });
+      } else {
+        // 회원가입 필요 → 회원가입 페이지 이동
+        // res.email, res.kakaoId, res.googleId, res.oauthProvider 등 넘기기
+        navigate("/onboarding/register", {
+          state: {
+            email: res.email,
+            kakaoId: res.kakaoId,
+            googleId: res.googleId,
+            oauthProvider: res.oauthProvider,
+          },
+        });
+      }
+    } catch (err: any) {
+      console.error("OAuth 로그인 실패:", err);
+      // 필요하면 화면에 에러 표시
+    }
+  }
+};
+  useEffect(() => {
+    window.addEventListener("message", handleMessage);
+    return () => window.removeEventListener("message", handleMessage);
+  }, );
+      
+  // ========================================================================================
 
   const navigate = useNavigate();
   const { mutate, loading, error } = useLogin(); // ✅ useLogin 훅 사용
