@@ -5,6 +5,7 @@ import com.pictale.notice.domain.Notice;
 import com.pictale.notice.dto.request.NoticeCreateRequestDto;
 import com.pictale.notice.dto.response.NoticeResponseDto;
 import com.pictale.notice.repository.NoticeRepository;
+import com.pictale.notice.sse.SseEmitterManager;
 import com.pictale.user.domain.User;
 import com.pictale.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +24,7 @@ public class NoticeServiceImpl implements NoticeService {
     private final NoticeRepository noticeRepository;
     private final UserRepository userRepository;
     private final KafkaTemplate<String, String> kafkaTemplate;
+    private final SseEmitterManager emitterManager;
 
     @Override
     public Notice createNotice(NoticeCreateRequestDto request) {
@@ -38,7 +40,6 @@ public class NoticeServiceImpl implements NoticeService {
         Notice saved = noticeRepository.save(notice);
 
         String text  = saved.getNoticeText();
-
         String TOPIC = "notice-mail";
         kafkaTemplate.send(TOPIC,                // 토픽
                 user.getEmail(),                // 메시지 키로 이메일
