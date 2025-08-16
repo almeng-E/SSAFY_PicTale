@@ -16,6 +16,7 @@ import BtnFeedMenu from "../../assets/icons/Btn_FeedMenu.svg";
 // import NewsModal from "../../components/modals/NewsModal"; // 새로 추가
 import MyRoomLayout from "../../components/layouts/MyRoomLayout.tsx";
 import { UserService } from "../../services/user.service";
+import { isLoggedIn as checkLoggedIn } from "../../utils/auth";
 
 const MyRoomPage: React.FC = () => {
   const navigate = useNavigate();
@@ -23,8 +24,7 @@ const MyRoomPage: React.FC = () => {
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
 
   useEffect(() => {
-    const token = localStorage.getItem("accessToken");
-    const loggedIn = !!token;
+    const loggedIn = checkLoggedIn();
     setIsLoggedIn(loggedIn);
     if (loggedIn) {
       (async () => {
@@ -89,8 +89,23 @@ const MyRoomPage: React.FC = () => {
               alert("로그인 후 이용해주세요.");
             }
           }}
+          aria-disabled={!isLoggedIn}
+          data-disabled={!isLoggedIn}
+          style={{ cursor: !isLoggedIn ? "not-allowed" : "pointer" }}
         >
-          <img src={BtnDrawingMenu} alt="단어 그리기" />
+          <span
+            className={styles.iconMaskWrap}
+            data-disabled={!isLoggedIn}
+            style={{
+              ["--icon-mask" as unknown as string]: `url(${BtnDrawingMenu})`,
+            }}
+          >
+            <img
+              src={BtnDrawingMenu}
+              alt="단어 그리기"
+              className={styles.iconImg}
+            />
+          </span>
         </Link>
         <Link
           to="/my/bookmarks"
@@ -103,7 +118,19 @@ const MyRoomPage: React.FC = () => {
             }
           }}
         >
-          <img src={BtnBookmarkMenu} alt="책갈피" />
+          <span
+            className={styles.iconMaskWrap}
+            data-disabled={!isLoggedIn}
+            style={{
+              ["--icon-mask" as unknown as string]: `url(${BtnBookmarkMenu})`,
+            }}
+          >
+            <img
+              src={BtnBookmarkMenu}
+              alt="책갈피"
+              className={styles.iconImg}
+            />
+          </span>{" "}
         </Link>
         <Link
           to="/my/feeds"
@@ -116,7 +143,19 @@ const MyRoomPage: React.FC = () => {
             }
           }}
         >
-          <img src={BtnMineMenu} alt="내 그림책방" />
+          <span
+            className={styles.iconMaskWrap}
+            data-disabled={!isLoggedIn}
+            style={{
+              ["--icon-mask" as unknown as string]: `url(${BtnMineMenu})`,
+            }}
+          >
+            <img
+              src={BtnMineMenu}
+              alt="내 그림책방"
+              className={styles.iconImg}
+            />
+          </span>{" "}
         </Link>
         <Link
           to="/story/select/subject"
@@ -129,7 +168,19 @@ const MyRoomPage: React.FC = () => {
             }
           }}
         >
-          <img src={BtnScenarioMenu} alt="시나리오" />
+          <span
+            className={styles.iconMaskWrap}
+            data-disabled={!isLoggedIn}
+            style={{
+              ["--icon-mask" as unknown as string]: `url(${BtnScenarioMenu})`,
+            }}
+          >
+            <img
+              src={BtnScenarioMenu}
+              alt="시나리오"
+              className={styles.iconImg}
+            />
+          </span>{" "}
         </Link>
         <Link to="/community/feeds" title="이야기 놀이터">
           <img src={BtnFeedMenu} alt="이야기 놀이터" />

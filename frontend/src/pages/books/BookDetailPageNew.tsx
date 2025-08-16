@@ -13,6 +13,7 @@ import KoPubWorldBatang from "../../assets/fonts/KoPubWorld Batang Medium.ttf";
 import CommentsModal from "../../components/modals/CommentsModal";
 import Modal from "../../components/modals/Modal";
 import { UserService } from "../../services/user.service";
+import { isLoggedIn } from "../../utils/auth";
 
 const BookDetailPageNew: React.FC = () => {
   const navigate = useNavigate();
@@ -346,30 +347,38 @@ const BookDetailPageNew: React.FC = () => {
             >
               {/* 왼쪽 버튼들 */}
               <div style={{ display: "flex", gap: "1rem" }}>
-                <BookmarkButton
-                  isBookmarked={isBookmarked}
-                  onClick={async () => {
-                    try {
-                      await toggleBookmark(!isBookmarked);
-                      // setIsBookmarked는 toggleBookmark 내부에서 상태를 동기화하지만
-                      // 네트워크 지연 시 즉시 반영을 원하면 아래 줄 유지 가능
-                      setIsBookmarked(!isBookmarked);
-                      console.log("북마크 토글:", !isBookmarked);
-                    } catch (error) {
-                      console.error("북마크 토글 실패:", error);
-                    }
-                  }}
-                />
-                <PraiseButton
-                  onClick={async () => {
-                    try {
-                      await openComments();
-                      setIsCommentsModalOpen(true);
-                    } catch (error) {
-                      console.error("댓글/스티커판 로드 실패:", error);
-                    }
-                  }}
-                />
+                <span
+                  style={{ visibility: isLoggedIn() ? "visible" : "hidden" }}
+                >
+                  <BookmarkButton
+                    isBookmarked={isBookmarked}
+                    onClick={async () => {
+                      if (!isLoggedIn()) return;
+                      try {
+                        await toggleBookmark(!isBookmarked);
+                        setIsBookmarked(!isBookmarked);
+                        console.log("북마크 토글:", !isBookmarked);
+                      } catch (error) {
+                        console.error("북마크 토글 실패:", error);
+                      }
+                    }}
+                  />
+                </span>
+                <span
+                  style={{ visibility: isLoggedIn() ? "visible" : "hidden" }}
+                >
+                  <PraiseButton
+                    onClick={async () => {
+                      if (!isLoggedIn()) return;
+                      try {
+                        await openComments();
+                        setIsCommentsModalOpen(true);
+                      } catch (error) {
+                        console.error("댓글/스티커판 로드 실패:", error);
+                      }
+                    }}
+                  />
+                </span>
               </div>
 
               {/* 중앙 페이지 정보 */}
@@ -406,7 +415,8 @@ const BookDetailPageNew: React.FC = () => {
             </div>
           }
         />
-        {isCommentsModalOpen && (
+        {/* 댓글/스티커 모달은 로그인일 때만 렌더 */}
+        {isLoggedIn() && isCommentsModalOpen && (
           <CommentsModal
             isOpen={isCommentsModalOpen}
             onClose={() => setIsCommentsModalOpen(false)}
