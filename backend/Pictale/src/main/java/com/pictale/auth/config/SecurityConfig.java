@@ -112,7 +112,8 @@ public class SecurityConfig {
                                 "/words/**",
                                 "/stickers/**",
                                 "/follows/**",
-                                "/bookmarks/**"
+                                "/bookmarks/**",
+                                "/notices"
                         ).hasAnyRole(USER_ADMIN)
 
                         // --- 일부 조회는 인증 필요  ---
