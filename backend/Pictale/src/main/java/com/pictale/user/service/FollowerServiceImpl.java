@@ -1,6 +1,8 @@
 package com.pictale.user.service;
 
 import com.pictale.auth.exception.UserNotFoundException;
+import com.pictale.notice.domain.Notice;
+import com.pictale.notice.repository.NoticeRepository;
 import com.pictale.notice.sse.SseEmitterManager;
 import com.pictale.user.domain.Follow;
 import com.pictale.user.domain.User;
@@ -12,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,6 +25,7 @@ public class FollowerServiceImpl implements FollowService{
     private final UserRepository userRepository;
     private final FollowRepository followRepository;
     private final SseEmitterManager emitterManager;
+    private final NoticeRepository noticeRepository;
 
     @Override
     public int countUserFollowers(String email) {
@@ -36,6 +40,7 @@ public class FollowerServiceImpl implements FollowService{
 
         if(!followRepository.existsByFollowerAndFollowee(followerUser,followeeUser)){
             followRepository.save(Follow.of(followerUser,followeeUser));
+            noticeRepository.save(new Notice(followerUser.getNickname() + "님이 작가님을 팔로우합니다.",followeeUser, LocalDateTime.now()));
             emitterManager.sendToUser(followeeUser.getEmail(),"notice","💖 " + followerUser.getNickname() + "님이 작가님을 팔로우합니다.");
         }
 
