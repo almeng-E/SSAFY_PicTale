@@ -5,6 +5,7 @@ import { SelectionProvider } from "./contexts/SelectionProvider";
 import { AudioProvider } from "./contexts/AudioContext";
 import { NotificationProvider } from "./contexts/NotificationProvider";
 import { AuthProvider } from "./contexts/AuthContext";
+import { NoticesProvider } from './contexts/NoticesContext';
 
 import {
   OnboardingRoutes,
@@ -30,6 +31,7 @@ function App() {
           <SelectionProvider>
             <BookProvider>
               <GlobalAudioPlayer />
+              <NoticesProvider>
               <Routes>
                 {/* 루트 라우트 (기본 페이지, 리다이렉트 등) */}
                 <Route path="/" element={<RootRoutes />} />
@@ -38,7 +40,7 @@ function App() {
                 <Route path="/onboarding/*" element={<OnboardingRoutes />} />
 
                 {/* 마이 페이지들 */}
-                <Route path="/my/*" element={<MyRoutes />} />
+                <Route path="/my/*" element={<MyRoutes />} />                
 
                 {/* 드로잉 관련 페이지들 */}
                 <Route path="/draw/*" element={<DrawRoutes />} />
@@ -64,6 +66,7 @@ function App() {
                 {/* 에러 페이지 */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
+              </NoticesProvider>
             </BookProvider>
           </SelectionProvider>
         </AudioProvider>
