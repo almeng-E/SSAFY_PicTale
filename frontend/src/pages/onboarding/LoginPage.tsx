@@ -11,8 +11,41 @@ import Kakao from "../../assets/icons/Btn_Kakao.svg";
 
 import styles from "../../styles/LoginPage.module.css";
 import { useLogin } from "../../hooks/useLogin";
+import { openOAuthPopup } from "./openOAuthPopup";
 
 const LoginPage: React.FC = () => {
+  const KAKAO_CLIENT_ID = "22ffaf933cdb2c17284a09423f0be31b";
+  const GOOGLE_CLIENT_ID = "976909833585-v93mrmmmdn2deg73opqcsuf90b9gtqhd.apps.googleusercontent.com";
+  const KAKAO_REDIRECT_URI = "http://localhost:5173/onboarding/kakao-callback";
+  const GOOGLE_REDIRECT_URI = "http://localhost:5173/onboarding/oauth-callback";
+  const scope = encodeURIComponent("profile email");
+
+    const handleKakaoLogin = () => {
+    const kakaoAuthUrl = `https://kauth.kakao.com/oauth/authorize?client_id=${KAKAO_CLIENT_ID}&redirect_uri=${KAKAO_REDIRECT_URI}&response_type=code`;
+    const popup = openOAuthPopup(kakaoAuthUrl, "KakaoLogin");
+  };
+
+  const handleGoogleLogin = () => {
+    const scope = encodeURIComponent("profile email");
+    const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${GOOGLE_CLIENT_ID}&redirect_uri=${GOOGLE_REDIRECT_URI}&response_type=code&scope=${scope}`;
+    const popup = openOAuthPopup(googleAuthUrl, "GoogleLogin");
+    console.log("popup 창:", popup);
+
+    window.addEventListener("message", function handler(event) {
+      if (event.origin !== window.location.origin) return; // 안전 체크
+      const { code, provider } = event.data;
+      if (code && provider === "google") {
+        console.log("받은 code:", code);
+        popup?.close();
+        window.removeEventListener("message", handler);
+        console.log("window.opener:", window.opener);
+
+        // 백엔드로 code 전송 후 로그인 처리
+        // loginWithOAuth(code, provider);
+      }
+    });
+  };
+
   const navigate = useNavigate();
   const { mutate, loading, error } = useLogin(); // ✅ useLogin 훅 사용
 
@@ -63,10 +96,10 @@ const LoginPage: React.FC = () => {
               <div className={styles.socialLogin}>
                 <span className={styles.socialLoginLabel}>소셜 로그인</span>
                 <div className={styles.socialButtons}>
-                  <button className={styles.socialButton} type="button">
+                  <button className={styles.socialButton} type="button" onClick={handleGoogleLogin}>
                     <img src={Google} alt="구글" className={styles.socialIcon} />
                   </button>
-                  <button className={styles.socialButton} type="button">
+                  <button className={styles.socialButton} type="button" onClick={handleKakaoLogin}>
                     <img src={Kakao} alt="카카오" className={styles.socialIcon} />
                   </button>
                 </div>
