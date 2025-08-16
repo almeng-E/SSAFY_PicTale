@@ -2,6 +2,7 @@ package com.pictale.auth.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.http.converter.FormHttpMessageConverter;
 import org.springframework.http.converter.HttpMessageConverter;
 import org.springframework.web.client.RestTemplate;
@@ -22,4 +23,21 @@ public class RestTemplateConfig {
 
         return restTemplate;
     }
+
+    // AI 서버 전용 Bean
+    @Bean(name = "aiRestTemplate")
+    public RestTemplate aiRestTemplate() {
+        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+        factory.setConnectTimeout(2000);
+        factory.setReadTimeout(2000);
+
+        RestTemplate rt = new RestTemplate(factory);
+        boolean hasForm = rt.getMessageConverters().stream()
+                .anyMatch(c -> c instanceof FormHttpMessageConverter);
+        if (!hasForm) {
+            rt.getMessageConverters().add(new FormHttpMessageConverter());
+        }
+        return rt;
+    }
+
 }

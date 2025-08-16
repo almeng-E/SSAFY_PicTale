@@ -5,6 +5,7 @@ import com.pictale.notice.domain.Notice;
 import com.pictale.notice.dto.request.NoticeCreateRequestDto;
 import com.pictale.notice.dto.response.NoticeResponseDto;
 import com.pictale.notice.repository.NoticeRepository;
+import com.pictale.notice.sse.SseEmitterManager;
 import com.pictale.user.domain.User;
 import com.pictale.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -14,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
@@ -23,6 +25,7 @@ public class NoticeServiceImpl implements NoticeService {
     private final NoticeRepository noticeRepository;
     private final UserRepository userRepository;
     private final KafkaTemplate<String, String> kafkaTemplate;
+    private final SseEmitterManager emitterManager;
 
     @Override
     public Notice createNotice(NoticeCreateRequestDto request) {
@@ -38,7 +41,6 @@ public class NoticeServiceImpl implements NoticeService {
         Notice saved = noticeRepository.save(notice);
 
         String text  = saved.getNoticeText();
-
         String TOPIC = "notice-mail";
         kafkaTemplate.send(TOPIC,                // 토픽
                 user.getEmail(),                // 메시지 키로 이메일
@@ -81,6 +83,30 @@ public class NoticeServiceImpl implements NoticeService {
                         n.getNoticeTime()
                 ))
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<NoticeResponseDto> getNotice(String recipientEmail) {
+        List<Notice> notices = noticeRepository
+                .findByUser_EmailOrderByNoticeTimeDesc(recipientEmail);
+
+        return notices.stream()
+                .map(n -> new NoticeResponseDto(
+                        n.getNoticeId(),
+                        n.getNoticeText(),
+                        n.getUser().getEmail(),
+                        n.getNoticeTime()
+                ))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public void deleteNotice(Long noticeId, String userEmail) {
+        Notice notice = noticeRepository.getReferenceById(noticeId);
+        if(!Objects.equals(userEmail, notice.getUser().getEmail())){
+            throw new IllegalArgumentException("자신의 알림만 지울 수 있습니다.");
+        }
+        noticeRepository.delete(notice);
     }
 
 }

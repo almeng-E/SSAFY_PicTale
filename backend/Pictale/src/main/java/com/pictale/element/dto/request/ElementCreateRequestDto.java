@@ -17,11 +17,11 @@ public class ElementCreateRequestDto {
     @NotNull(message = "문장 ID는 필수입니다.")
     private Long sentenceId;
 
-    @Schema(description = "요소 내용", example = "245", requiredMode = Schema.RequiredMode.REQUIRED)
+    @Schema(description = "단어 ID", example = "245", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "단어 ID는 필수입니다.")
     private Long wordId;
 
-    @Schema(description = "요소 순서", example = "1", requiredMode = Schema.RequiredMode.REQUIRED)
+    @Schema(description = "단어 이미지 ID", example = "1", requiredMode = Schema.RequiredMode.REQUIRED)
     @Nullable
     private Long wordImgId;
 
