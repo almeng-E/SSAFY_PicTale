@@ -1,4 +1,3 @@
-// contexts/NoticesContext.tsx
 import React, { createContext, useContext, ReactNode } from 'react';
 import { useNotices } from '../hooks/useNotice';
 import type { Notice } from '../hooks/useNotice';
@@ -8,7 +7,7 @@ interface NoticesContextType {
   loading: boolean;
   error: string | null;
   fetchNotices: (token?: string) => Promise<void>;
-  removeNotice: (noticeId: number) => void;
+  removeNotice: (noticeId: number, token?: string) => Promise<void>; // 🔥 수정
   clearError: () => void;
   // 유틸리티 함수들
   isFriendRequest: (noticeText: string) => boolean;
