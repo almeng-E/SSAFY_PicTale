@@ -56,6 +56,7 @@ public class SecurityConfig {
                                 "/reactions/**",
                                 "/places",
                                 "/timezones",
+                                "/notices",
                                 "/notices/**",
                                 "/words/subject/*",
                                 "/docs/**",
