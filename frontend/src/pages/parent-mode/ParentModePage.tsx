@@ -329,21 +329,18 @@ const ParentModePageContent: React.FC = () => {
         style={{ alignItems: "center", display: "flex" }}
       >
         {/* <SettingButton label="금칙어 설정" to="/parent-mode/filtering" /> */}
-        <Button onClick={handleLogout} variant="secondary" size="medium">
-          로그아웃
-        </Button>
-        {isEditing && (
-          <Button
-            onClick={handleSave}
-            variant="primary"
-            size="medium"
-            disabled={!canSave()}
-          >
-            저장하기
-          </Button>
-        )}
-        <SettingButton label="비밀번호 재설정" to="/parent-mode/password" />
-        <SettingButton label="회원탈퇴" to="/parent-mode/delete-account" />
+        <SettingButton to="#" label="로그아웃" onClick={handleLogout} />
+
+        <SettingButton
+          label="비밀번호 재설정"
+          to="/parent-mode/password"
+          onClick={() => {}}
+        />
+        <SettingButton
+          label="회원탈퇴"
+          to="/parent-mode/delete-account"
+          onClick={() => {}}
+        />
       </section>
     </div>
   );

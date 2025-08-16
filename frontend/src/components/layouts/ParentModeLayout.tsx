@@ -1,6 +1,11 @@
 import React, { useState } from "react";
 import BaseLayout from "./core-layouts/BaseLayout";
-import { BackButton, HomeButton, EditButton } from "../ui/HeaderButtons";
+import {
+  BackButton,
+  HomeButton,
+  EditButton,
+  SaveButton,
+} from "../ui/HeaderButtons";
 import BackgroundLayout from "./core-layouts/BackgroundLayout";
 import OnboardingBg from "../../assets/backgrounds/ui/OnboardingBackground.png";
 import { EditProvider } from "../../contexts/EditContext";
@@ -26,24 +31,24 @@ const ParentModeLayout: React.FC<ParentModeLayoutProps> = ({
   const [saveHandler, setSaveHandler] = useState<
     (() => Promise<boolean> | boolean) | undefined
   >(undefined);
-  const toggleEdit = async () => {
-    // 저장 아이콘일 때 (isEditing=true → 저장)
-    if (isEditing && saveHandler) {
-      const result = await Promise.resolve(saveHandler());
-      if (result) {
-        setIsEditing(false);
-      }
-      return;
-    }
-    setIsEditing((prev) => !prev);
-  };
+  const toggleEdit = () => setIsEditing((prev) => !prev);
 
   const headerLeft = <BackButton />;
   const headerCenter = pageTitle;
   const headerRight = (
     <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-      {showEditButton && (
-        <EditButton isEditing={isEditing} onToggle={toggleEdit} />
+      {showEditButton && !isEditing && (
+        <EditButton isEditing={false} onToggle={toggleEdit} />
+      )}
+      {showEditButton && isEditing && (
+        <SaveButton
+          onSave={async () => {
+            if (saveHandler) {
+              const ok = await Promise.resolve(saveHandler());
+              if (ok) setIsEditing(false);
+            }
+          }}
+        />
       )}
       <HomeButton />
     </div>
