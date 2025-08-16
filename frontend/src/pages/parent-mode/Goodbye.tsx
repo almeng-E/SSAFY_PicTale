@@ -5,9 +5,11 @@ import { Subtitle1, TitleL } from "../../components/atoms/Typography";
 import TextButton from "../../components/atoms/TextButton";
 
 const Goodbye: React.FC = () => {
-  // location.state에서 구분값을 받아옴 (예: { isLogout: true/false })
+  // location의 쿼리(type=delete | logout) 우선, 없으면 state 사용
   const location = useLocation();
-  const isLogout = location.state?.isLogout ?? true; // 기본값: 로그아웃
+  const params = new URLSearchParams(location.search);
+  const type = params.get("type");
+  const isLogout = type ? type !== "delete" : location.state?.isLogout ?? true; // 기본: 로그아웃
 
   return (
     <OnboardingLayout>
