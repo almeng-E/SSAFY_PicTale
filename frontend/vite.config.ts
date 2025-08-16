@@ -4,6 +4,7 @@ import react from "@vitejs/plugin-react";
 
 // 개발 중 CORS를 피하기 위해 프록시 사용
 export default defineConfig({
+  assetsInclude: ['**/*.ttf', '**/*.woff', '**/*.woff2'],
   plugins: [react()],
   server: {
     proxy: {
