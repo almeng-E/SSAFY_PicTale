@@ -189,11 +189,12 @@ const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
               className={styles.signupButton}
             />
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center"  }}>
-              {error && (
-                <div role="alert" style={{ color: "red", marginTop: 8, whiteSpace: "pre-line" }}>
-                  {errorMessage}
-                </div>
-              )}
+            {!emailError && !passwordError && errorMessage && (
+              <div role="alert" style={{ color: "red", marginTop: 8 }}>
+                {errorMessage}
+              </div>
+            )}
+
             </div>
             <div className={styles.skipLogin}>
               <a href="/" className={styles.skipLoginLink}>
