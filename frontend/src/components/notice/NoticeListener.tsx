@@ -12,8 +12,8 @@ export const NoticeListener: React.FC = () => {
     sse = new EventSourcePolyfill(`${SERVER_URL}/sse/subscribe`, {
       headers: { Authorization: `Bearer ${token}` },
       withCredentials: true,
+      heartbeatTimeout: 3600000, // 1시간
     });
-
 
     sse.addEventListener("notice", (event) => {
       addNotification(`${event.data}`);
