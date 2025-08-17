@@ -151,7 +151,6 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource(){
         CorsConfiguration config = new CorsConfiguration();
-        CorsConfiguration config = new CorsConfiguration();
         config.addAllowedOriginPattern("https://i13b210.p.ssafy.io");
         config.addAllowedOriginPattern("http://localhost:3000");
         config.addAllowedOriginPattern("http://localhost:5173");
