@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 import uuid
 import asyncio
+from fastapi.responses import Response
 from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -221,11 +222,4 @@ async def generate_picturebook_for_tale(payload: TaleGenerateRequest, db=Depends
         logger.exception("[DB] save failed: %s", e)
         raise HTTPException(status_code=500, detail="DB save failed")
 
-    return {
-        "tale_id": payload.tale_id,
-        "scenario_id": scenario_id,
-        "title": title_ko,
-        "summary": summary_ko,
-        "cover": cover_url,
-        "pages": out_pages,
-    }
+    return Response(status_code=200)
