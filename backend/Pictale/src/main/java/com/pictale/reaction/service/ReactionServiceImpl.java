@@ -84,8 +84,8 @@ public class ReactionServiceImpl implements ReactionService{
 
         for (int i = 0; i < stickerIds.size(); i++) {
             Long sid = stickerIds.get(i);
-            int px = xs.get(i);
-            int py = ys.get(i);
+            int px = xs.get(i)+200;
+            int py = ys.get(i)+200;
 
             Sticker sticker = stickerRepository.findById(sid)
                     .orElseThrow(() -> new IllegalArgumentException("스티커를 찾을 수 없습니다. id=" + sid));
