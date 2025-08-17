@@ -35,7 +35,6 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       if (tempSelectionData) {
         const restoredState: SelectionState = JSON.parse(tempSelectionData);
         setState(restoredState);
-        console.log("임시저장된 선택 상태 복원됨");
       }
     } catch (error) {
       console.error("선택 상태 복원 실패:", error);
@@ -47,7 +46,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
   const saveToLocalStorage = (selectionState: SelectionState) => {
     try {
       localStorage.setItem(TEMP_SELECTION_KEY, JSON.stringify(selectionState));
-      console.log("🎯 선택 상태 임시저장 완료");
+      // no-op
     } catch (error) {
       console.error("선택 상태 임시저장 실패:", error);
     }
@@ -56,7 +55,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
   // 임시저장 정리 함수
   const clearLocalStorage = () => {
     localStorage.removeItem(TEMP_SELECTION_KEY);
-    console.log("🗑️ 선택 상태 임시저장 데이터 정리됨");
+    // no-op
   };
 
   // 상태 변경 시마다 임시저장 (디바운싱)
@@ -74,7 +73,6 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       currentSelections: { ...prev.currentSelections, subject },
     }));
-    console.log("주제 선택됨:", subject.label);
   };
 
   const setCharacter = (character: CharacterOption) => {
@@ -82,7 +80,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       currentSelections: { ...prev.currentSelections, character },
     }));
-    console.log("등장인물 선택됨:", character.wordText);
+    // no-op
   };
 
   const setBackground = (background: BackgroundOption) => {
@@ -90,7 +88,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       currentSelections: { ...prev.currentSelections, background },
     }));
-    console.log("배경 선택됨:", background.place_name_kr);
+    // no-op
   };
 
   const setTimeline = (timeline: TimelineOption) => {
@@ -98,7 +96,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       currentSelections: { ...prev.currentSelections, timeline },
     }));
-    console.log("시간대 선택됨:", timeline.text);
+    // no-op
   };
 
   // 배경 이미지의 시간대 (noon/night) 설정
@@ -110,7 +108,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
         backgroundTimeline: timeline,
       },
     }));
-    console.log("배경 시간대 설정됨:", timeline);
+    // no-op
   };
 
   const setObject = (object: ObjectOption) => {
@@ -118,7 +116,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       currentSelections: { ...prev.currentSelections, object },
     }));
-    console.log("사물 선택됨:", object.wordText);
+    // no-op
   };
 
   const setEmotion = (emotion: EmotionOption) => {
@@ -126,7 +124,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       currentSelections: { ...prev.currentSelections, emotion },
     }));
-    console.log("감정 선택됨:", emotion.wordText);
+    // no-op
   };
 
   const setAction = (action: ActionOption) => {
@@ -134,7 +132,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       currentSelections: { ...prev.currentSelections, action },
     }));
-    console.log("행동 선택됨:", action.wordText);
+    // no-op
   };
 
   // 단어 선택 플로우 관리
@@ -155,7 +153,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
         returnPath,
       },
     }));
-    console.log(`단어 선택 시작: ${wordType} (${wordId})`);
+    // no-op
   };
 
   const completeWordSelection = (
@@ -167,7 +165,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
   ) => {
     if (!state.pendingWordSelection) return;
 
-    console.log("단어 선택 완료:", selectedElement);
+    // no-op
 
     // BookContext에서 실제 단어 업데이트는 별도로 처리됨
     // 여기서는 선택 완료만 처리
@@ -182,7 +180,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       pendingWordSelection: undefined,
     }));
-    console.log("단어 선택 취소됨");
+    // no-op
   };
 
   // 페이지별 배경 선택 플로우 관리
@@ -200,7 +198,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       //   timeline: undefined,
       // },
     }));
-    console.log(`페이지 ${pageId}의 배경 선택 시작됨`);
+    // no-op
   };
 
   const completePageBackgroundSelection = () => {
@@ -220,7 +218,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
         timeline: undefined,
       },
     }));
-    console.log("페이지 배경 선택 취소됨");
+    // no-op
   };
 
   // 유틸리티 함수들
@@ -231,7 +229,6 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       pendingPageBackgroundSelection: undefined,
     });
     clearLocalStorage();
-    console.log("모든 선택 초기화됨");
   };
 
   const getSelectionsSummary = (): string[] => {

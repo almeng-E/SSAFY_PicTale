@@ -16,8 +16,8 @@ import type { OauthResponse } from "../../hooks/useOAuth";
 import { openOAuthPopup } from "./OpenOAuthPopup";
 
 const LoginPage: React.FC = () => {
-
-  const { oauthLogin, oauthRegister, oauthLoginLoading, oauthLoginError } = useOAuthLoginRegister();
+  const { oauthLogin, oauthRegister, oauthLoginLoading, oauthLoginError } =
+    useOAuthLoginRegister();
   const [oauthCode, setOauthCode] = useState<string | null>(null);
   const [oauthProvider, setOauthProvider] = useState<string | null>(null);
 
@@ -36,22 +36,22 @@ const LoginPage: React.FC = () => {
     const scope = encodeURIComponent("profile email");
     const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${GOOGLE_CLIENT_ID}&redirect_uri=${GOOGLE_REDIRECT_URI}&response_type=code&scope=${scope}&popup_oauth=Google`;
     const popup = openOAuthPopup(googleAuthUrl, "GoogleLogin");
-    console.log("popup 창:", popup);
+    // no-op
   };
 
   const handleMessage = async (e: MessageEvent) => {
     if (e.origin !== window.location.origin) return;
     const { code, provider } = e.data;
-    console.log("받은 메시지:", code, provider);
+    // no-op
 
     if (code && provider) {
       setOauthCode(code);
       setOauthProvider(provider);
-      console.log("OAuth 코드와 프로바이더 설정 완료:", code, provider);
+      // no-op
 
       try {
         const res: OauthResponse = await oauthLogin(provider, code);
-        console.log("OAuth 로그인 성공:", res);
+        // no-op
 
         if (res.regist) {
           // 이미 회원가입 된 유저 → 로그인 처리
@@ -80,7 +80,7 @@ const LoginPage: React.FC = () => {
   useEffect(() => {
     window.addEventListener("message", handleMessage);
     return () => window.removeEventListener("message", handleMessage);
-  },);
+  });
 
   // ========================================================================================
 
@@ -117,7 +117,7 @@ const LoginPage: React.FC = () => {
       await mutate({ email: email.trim(), password });
       navigate("/onboarding/complete", { replace: true });
     } catch (err: any) {
-      console.error(err);
+      // no-op
       // 서버에서 반환한 에러 메시지를 화면에 표시
       if (err.response?.data?.message) {
         setErrorMessage(err.response.data.message);
@@ -159,11 +159,27 @@ const LoginPage: React.FC = () => {
               <div className={styles.socialLogin}>
                 <span className={styles.socialLoginLabel}>소셜 로그인</span>
                 <div className={styles.socialButtons}>
-                  <button className={styles.socialButton} type="button" onClick={handleGoogleLogin}>
-                    <img src={Google} alt="구글" className={styles.socialIcon} />
+                  <button
+                    className={styles.socialButton}
+                    type="button"
+                    onClick={handleGoogleLogin}
+                  >
+                    <img
+                      src={Google}
+                      alt="구글"
+                      className={styles.socialIcon}
+                    />
                   </button>
-                  <button className={styles.socialButton} type="button" onClick={handleKakaoLogin}>
-                    <img src={Kakao} alt="카카오" className={styles.socialIcon} />
+                  <button
+                    className={styles.socialButton}
+                    type="button"
+                    onClick={handleKakaoLogin}
+                  >
+                    <img
+                      src={Kakao}
+                      alt="카카오"
+                      className={styles.socialIcon}
+                    />
                   </button>
                 </div>
               </div>
@@ -187,13 +203,18 @@ const LoginPage: React.FC = () => {
               buttonType="outlined"
               className={styles.signupButton}
             />
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+              }}
+            >
               {!emailError && !passwordError && errorMessage && (
                 <div role="alert" style={{ color: "red", marginTop: 8 }}>
                   {errorMessage}
                 </div>
               )}
-
             </div>
             <div className={styles.skipLogin}>
               <a href="/my/room" className={styles.skipLoginLink}>

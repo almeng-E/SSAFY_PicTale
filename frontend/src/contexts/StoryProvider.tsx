@@ -42,7 +42,7 @@ export const StoryProvider: React.FC<StoryProviderProps> = ({ children }) => {
 
   const clearSelections = () => {
     setSelections({});
-    console.log("모든 선택 초기화됨");
+    // no-op
   };
 
   const getSelectionsSummary = () => {

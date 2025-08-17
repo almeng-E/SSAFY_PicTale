@@ -29,7 +29,6 @@ function MyRoomLayout({
     try {
       localStorage.removeItem("accessToken");
       localStorage.removeItem("refreshToken");
-      console.log("로그아웃 처리: 토큰 삭제 완료");
     } catch {
       // no-op
     }

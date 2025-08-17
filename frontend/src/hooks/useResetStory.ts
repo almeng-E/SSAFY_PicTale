@@ -10,7 +10,7 @@ export const useResetStory = () => {
   const navigate = useNavigate();
   const selection = useSelection();
   const book = useBook();
-  const {addNotification} = useNotification();
+  const { addNotification } = useNotification();
 
   const resetStory = () => {
     // 확인 다이얼로그
@@ -29,11 +29,11 @@ export const useResetStory = () => {
 
       // 3. 첫 페이지로 이동
       navigate("/story/select/subject", { replace: true });
-
-      console.log("🔄 스토리 작성 상태가 완전히 초기화되었습니다.");
     } catch (error) {
       console.error("스토리 초기화 중 오류 발생:", error);
-      addNotification("초기화 중 오류가 발생했습니다. 페이지를 새로고침 해주세요.");
+      addNotification(
+        "초기화 중 오류가 발생했습니다. 페이지를 새로고침 해주세요."
+      );
     }
   };
 

@@ -7,7 +7,6 @@ import { useParams } from "react-router-dom";
 // BookDetailPage를 Provider로 감싸는 래퍼 컴포넌트
 function BookDetailPageWrapper() {
   const { bookId } = useParams<{ bookId: string }>();
-  console.log("📍 useParams raw:", bookId);
 
   const taleId = parseInt(bookId || "", 10);
   if (!bookId || Number.isNaN(taleId) || taleId <= 0) {
@@ -15,7 +14,7 @@ function BookDetailPageWrapper() {
     return <Navigate to="/my/feeds" replace />;
   }
 
-  console.log("🔍 BookRoutes - bookId:", bookId, "taleId:", taleId);
+  // no-op
 
   return (
     <BookDetailProvider taleId={taleId}>

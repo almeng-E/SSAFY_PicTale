@@ -10,7 +10,7 @@ export const useCreateScenario = () => {
   const navigate = useNavigate();
   const selection = useSelection();
   const book = useBook();
-  const {addNotification} = useNotification();
+  const { addNotification } = useNotification();
 
   const [selectedSentenceId, setSelectedSentenceId] = useState<string | null>(
     null
@@ -117,7 +117,9 @@ export const useCreateScenario = () => {
 
     completeBook: () => {
       if (!canCompleteBook) {
-        addNotification("책을 완성하려면 최소 한 개 이상의 단어를 추가해주세요! ✏️");
+        addNotification(
+          "책을 완성하려면 최소 한 개 이상의 단어를 추가해주세요! ✏️"
+        );
         return;
       }
       (async () => {
@@ -253,6 +255,5 @@ function exportCurrentBookForImport(
   const payload: ImportTalePayload = {
     book: bookOut,
   };
-  console.log("payload", payload);
   return payload;
 }

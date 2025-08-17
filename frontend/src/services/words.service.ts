@@ -136,11 +136,7 @@ export const WordsService = {
    * @returns Promise<void>
    */
   async saveWordImage(wordId: number, imageBlob: Blob): Promise<void> {
-    console.log("🚀 이미지 저장 시작:", {
-      wordId,
-      blobSize: imageBlob.size,
-      blobType: imageBlob.type,
-    });
+    // no-op
 
     try {
       const formData = new FormData();
@@ -178,7 +174,6 @@ export const WordsService = {
           "Content-Type": "application/json",
         },
       });
-      console.log("✅ 이미지 삭제 성공", { wordImageId });
     } catch (error) {
       console.error("🔥 이미지 삭제 실패:", error);
       throw error;
