@@ -8,8 +8,8 @@ export const NoticeListener: React.FC = () => {
     let sse: EventSourcePolyfill | null = null;
     const token = localStorage.getItem("accessToken");
     if (!token) return;
-
-    sse = new EventSourcePolyfill("http://i13b210.p.ssafy.io:8082/api/v1/sse/subscribe", {
+    const SERVER_URL = import.meta.env.VITE_SERVER_URL;
+    sse = new EventSourcePolyfill(`${SERVER_URL}/sse/subscribe`, {
       headers: { Authorization: `Bearer ${token}` },
       withCredentials: true,
     });
