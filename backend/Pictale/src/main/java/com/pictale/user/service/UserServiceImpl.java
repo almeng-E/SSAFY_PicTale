@@ -14,6 +14,7 @@ import com.pictale.user.exception.EmailAlreadyExistsException;
 import com.pictale.user.exception.NicknameAlreadyExistsException;
 import com.pictale.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,6 +24,7 @@ import java.time.LocalDate;
 @Service
 @RequiredArgsConstructor
 @Transactional
+@Slf4j
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
@@ -32,12 +34,15 @@ public class UserServiceImpl implements UserService {
     private final RefreshTokenRepository refreshTokenRepository;
     @Override
     public LoginResponseDto registerUser(UserRegisterRequestDto userRegisterRequestDto) {
+        log.info("회원가입 요청: {}", userRegisterRequestDto);
+        String accessToken="";
+        String refreshToken="";
+        try{
         String email = userRegisterRequestDto.getEmail();
         String password = userRegisterRequestDto.getPassword();
         String userName = userRegisterRequestDto.getUserName();
         String nickname = userRegisterRequestDto.getNickname();
         LocalDate birthDay = userRegisterRequestDto.getBirthday();
-
 
         userRepository.findByEmail(email).ifPresent(user -> {
             if (user.isState()) {
@@ -53,9 +58,12 @@ public class UserServiceImpl implements UserService {
         User user = User.of(email, encodedPassword, userName, nickname, birthDay);
         userRepository.save(user);
 
-        String accessToken = jwtTokenProvider.createAccessToken(user.getEmail(),user.isRole());
-        String refreshToken = jwtTokenProvider.createRefreshToken();
-        refreshTokenRepository.save(new RefreshToken(user.getEmail(),refreshToken));
+        accessToken = jwtTokenProvider.createAccessToken(user.getEmail(),user.isRole());
+        refreshToken = jwtTokenProvider.createRefreshToken();
+        refreshTokenRepository.save(new RefreshToken(user.getEmail(),refreshToken));}
+        catch (Exception e){
+            log.error("회원가입 실패", e); // 에러 로그 추가
+        }
         return new LoginResponseDto(accessToken,refreshToken);
     }
 
