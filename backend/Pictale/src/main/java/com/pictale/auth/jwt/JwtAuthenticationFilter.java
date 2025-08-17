@@ -31,6 +31,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         if (request.getRequestURI().equals("/api/v1/auth/login")) {
             filterChain.doFilter(request, response);
             return;
+        }else if (request.getRequestURI().equals("/api/v1/oauth/kakao/login")) {
+            filterChain.doFilter(request, response);
+            return;
+        }else if (request.getRequestURI().equals("/api/v1/oauth/google/login")) {
+            filterChain.doFilter(request, response);
+            return;
         }
 
         String token = resolveToken(request);
