@@ -14,6 +14,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -26,6 +27,7 @@ import javax.validation.Valid;
 @RestController
 @RequestMapping("/users")
 @RequiredArgsConstructor
+@Slf4j
 @Tag(name = "User API", description = "사용자 관련 API")
 public class UserController {
     private final UserService userService;
@@ -40,6 +42,7 @@ public class UserController {
             }
     )
     public ResponseEntity<LoginResponseDto> register(@RequestBody @Valid UserRegisterRequestDto userRegisterRequestDto){
+        log.info("회원가입 요청 시작: {}", userRegisterRequestDto.getEmail());
         LoginResponseDto loginResponseDto= userService.registerUser(userRegisterRequestDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(loginResponseDto);
     }

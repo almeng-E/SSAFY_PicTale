@@ -34,37 +34,58 @@ public class UserServiceImpl implements UserService {
     private final RefreshTokenRepository refreshTokenRepository;
     @Override
     public LoginResponseDto registerUser(UserRegisterRequestDto userRegisterRequestDto) {
-        log.info("회원가입 요청: {}", userRegisterRequestDto);
-        String accessToken="";
-        String refreshToken="";
-        try{
+        log.info("회원가입 요청 시작: {}", userRegisterRequestDto);
+
+        String accessToken = "";
+        String refreshToken = "";
+
         String email = userRegisterRequestDto.getEmail();
         String password = userRegisterRequestDto.getPassword();
         String userName = userRegisterRequestDto.getUserName();
         String nickname = userRegisterRequestDto.getNickname();
         LocalDate birthDay = userRegisterRequestDto.getBirthday();
 
-        userRepository.findByEmail(email).ifPresent(user -> {
-            if (user.isState()) {
-                throw new EmailAlreadyExistsException();
-            }
-        });
+        try {
+            log.info("이메일 중복 체크 시작: {}", email);
+            userRepository.findByEmail(email).ifPresent(user -> {
+                if (user.isState()) {
+                    log.warn("이미 존재하는 이메일: {}", email);
+                    throw new EmailAlreadyExistsException();
+                }
+            });
+            log.info("이메일 중복 체크 완료");
 
-        userRepository.findByNickname(nickname).ifPresent(user -> {
-            throw new NicknameAlreadyExistsException();
-        });
-        String encodedPassword = passwordEncoder.encode(password);
+            log.info("닉네임 중복 체크 시작: {}", nickname);
+            userRepository.findByNickname(nickname).ifPresent(user -> {
+                log.warn("이미 존재하는 닉네임: {}", nickname);
+                throw new NicknameAlreadyExistsException();
+            });
+            log.info("닉네임 중복 체크 완료");
 
-        User user = User.of(email, encodedPassword, userName, nickname, birthDay);
-        userRepository.save(user);
+            log.info("패스워드 인코딩 시작");
+            String encodedPassword = passwordEncoder.encode(password);
+            log.info("패스워드 인코딩 완료");
 
-        accessToken = jwtTokenProvider.createAccessToken(user.getEmail(),user.isRole());
-        refreshToken = jwtTokenProvider.createRefreshToken();
-        refreshTokenRepository.save(new RefreshToken(user.getEmail(),refreshToken));}
-        catch (Exception e){
-            log.error("회원가입 실패", e); // 에러 로그 추가
+            User user = User.of(email, encodedPassword, userName, nickname, birthDay);
+            log.info("User 객체 생성 완료: {}", user);
+
+            userRepository.save(user);
+            log.info("User 저장 완료");
+
+            accessToken = jwtTokenProvider.createAccessToken(user.getEmail(), user.isRole());
+            refreshToken = jwtTokenProvider.createRefreshToken();
+            refreshTokenRepository.save(new RefreshToken(user.getEmail(), refreshToken));
+            log.info("토큰 생성 완료 - accessToken: {}, refreshToken: {}", accessToken, refreshToken);
+
+        } catch (EmailAlreadyExistsException | NicknameAlreadyExistsException e) {
+            log.error("회원가입 실패 - 중복 예외: {}", e.getMessage());
+            throw e; // 예외를 다시 던져서 컨트롤러에서 처리 가능
+        } catch (Exception e) {
+            log.error("회원가입 실패 - 기타 예외", e);
         }
-        return new LoginResponseDto(accessToken,refreshToken);
+
+        log.info("회원가입 요청 종료");
+        return new LoginResponseDto(accessToken, refreshToken);
     }
 
     @Override
