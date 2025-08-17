@@ -10,7 +10,7 @@ import axios from "axios";
 // });
 
 const api = axios.create({
-  baseURL: "http://localhost:8081/api/v1", 
+  baseURL: "i13b210.p.ssafy.io", 
   headers: {
     "Content-Type": "application/json",
   },
