@@ -346,8 +346,14 @@
    ============================================== */
 
 /* Label */
+@font-face {
+    font-family: 'GangwonEduPowerExtraBoldA';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2201-2@1.0/GangwonEduPowerExtraBoldA.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+} 
 .label {
-  font-family: var(--font-gangwon);
+  font-family: 'GangwonEduPowerExtraBoldA';
   font-weight: 400;
   font-size: 48px;
   line-height: 17px;
