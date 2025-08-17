@@ -28,8 +28,8 @@ public class RestTemplateConfig {
     @Bean(name = "aiRestTemplate")
     public RestTemplate aiRestTemplate() {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
-        factory.setConnectTimeout(2000);
-        factory.setReadTimeout(2000);
+        factory.setConnectTimeout(10000);
+        factory.setReadTimeout(300000);
 
         RestTemplate rt = new RestTemplate(factory);
         boolean hasForm = rt.getMessageConverters().stream()
