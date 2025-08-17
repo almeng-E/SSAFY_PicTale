@@ -1,7 +1,3 @@
-/* 사용 예시 (TSX)
-<StickerButton label="칭찬 스티커판" fontSize={40} onClick={() => console.log("칭찬")} />
-<StickerButton label="스티커 붙이기" fontSize={32} onClick={() => console.log("붙이기")} />
-*/
 
 .sticker-button {
   width: 288px;

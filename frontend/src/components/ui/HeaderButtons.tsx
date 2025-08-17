@@ -47,7 +47,7 @@ interface LogoutButtonProps {
 }
 
 export const LogoutButton: React.FC<LogoutButtonProps> = ({
-  onClick = () => console.log("로그아웃 버튼 클릭"),
+  onClick = () => {},
 }) => {
   return (
     <HeaderImageButton
@@ -273,7 +273,7 @@ export const DeleteImageButton: React.FC<DeleteImageButtonProps> = ({
     } else {
       // 기본 삭제 로직
       if (window.confirm("정말 삭제하시겠습니까?")) {
-        console.log("삭제 실행");
+        // no-op
       }
     }
   };
@@ -295,7 +295,7 @@ interface AddFriendButtonProps {
 }
 
 export const AddFriendButton: React.FC<AddFriendButtonProps> = ({
-  onClick = () => console.log("친구추가 버튼 클릭"),
+  onClick = () => {},
 }) => {
   return (
     <button

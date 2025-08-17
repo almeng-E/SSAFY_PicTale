@@ -48,7 +48,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
           currentBook: restoredBook,
         });
 
-        console.log("임시저장된 책 복원됨:", restoredBook.title);
+        // no-op
       }
     } catch (error) {
       console.error("임시저장 복원 실패:", error);
@@ -69,7 +69,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
           currentPageId: stateData.currentPageId,
         })
       );
-      console.log("📚 책 임시저장 완료");
+      // no-op
     } catch (error) {
       console.error("임시저장 실패:", error);
     }
@@ -79,7 +79,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
   const clearLocalStorage = () => {
     localStorage.removeItem(TEMP_BOOK_KEY);
     localStorage.removeItem(TEMP_BOOK_STATE_KEY);
-    console.log("🗑️ 임시저장 데이터 정리됨");
+    // no-op
   };
 
   // 상태 변경 시마다 임시저장 (디바운싱)
@@ -134,7 +134,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
       currentPageId: firstPageId,
     }));
 
-    console.log("새 책 생성됨:", newBook.title);
+    // no-op
   };
 
   const updateBookTitle = (title: string) => {
@@ -169,7 +169,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
 
     // 책 완성 시 임시저장 데이터 정리
     clearLocalStorage();
-    console.log("책 완성됨!");
+    // no-op
   };
 
   // 페이지 관리
@@ -209,7 +209,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
       currentPageId: newPageId,
     }));
 
-    console.log(`새 페이지 추가됨: ${newPageNumber}페이지`);
+    // no-op
   };
 
   const deletePage = (pageId: string) => {
@@ -311,7 +311,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
         : undefined,
     }));
 
-    console.log("새 문장 추가됨");
+    // no-op
   };
 
   const deleteSentence = (pageId: string, sentenceId: string) => {
@@ -416,7 +416,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
         : undefined,
     }));
 
-    console.log(`새 단어 추가됨: ${text} (${type})`);
+    // no-op
   };
 
   const updateWord = (
@@ -463,7 +463,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
         : undefined,
     }));
 
-    console.log("단어 선택 요소 업데이트됨:", selectedElement);
+    // no-op
   };
 
   // 선택된 요소를 새 단어로 문장에 추가
@@ -515,7 +515,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
         : undefined,
     }));
 
-    console.log(`새 단어가 문장에 추가됨: ${wordText} (${wordType})`);
+    // no-op
   };
 
   const deleteWord = (pageId: string, sentenceId: string, wordId: string) => {
@@ -557,7 +557,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
       currentPageId: undefined,
     });
     clearLocalStorage();
-    console.log("책 데이터 초기화됨");
+    // no-op
   };
 
   const getBookProgress = () => {
@@ -604,10 +604,6 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
           }
         : undefined,
     }));
-
-    console.log(
-      `페이지 ${pageId}의 배경이 변경됨: ${background.place_name_kr} - ${timeline.text}`
-    );
   };
 
   const getPageBackground = (pageId: string) => {
