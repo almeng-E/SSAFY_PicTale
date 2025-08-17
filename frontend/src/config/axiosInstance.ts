@@ -1,21 +1,21 @@
 import axios from "axios";
 
 // Vite 개발 서버 프록시 설정을 사용하여 API 요청을 처리합니다.
-// const api = axios.create({
-//   baseURL: "/api/v1", // Vite 개발 서버 프록시가 타겟 서버로 요청을 전달해줌
-//   headers: {
-//     "Content-Type": "application/json",
-//   },
-//   withCredentials: true, // 쿠키 기반 인증 필요시 true (필요 없으면 제거)
-// });
-
 const api = axios.create({
-  baseURL: "/api", 
+  baseURL: "/api/v1", // Vite 개발 서버 프록시가 타겟 서버로 요청을 전달해줌
   headers: {
     "Content-Type": "application/json",
   },
-  withCredentials: true, // 백엔드가 쿠키 기반 인증이면 true (필요에 따라 변경)
+  withCredentials: true, // 쿠키 기반 인증 필요시 true (필요 없으면 제거)
 });
+
+// const api = axios.create({
+//   baseURL: "/api", 
+//   headers: {
+//     "Content-Type": "application/json",
+//   },
+//   withCredentials: true, // 백엔드가 쿠키 기반 인증이면 true (필요에 따라 변경)
+// });
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("accessToken");
