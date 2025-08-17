@@ -1,0 +1,160 @@
+/* LoginPage.module.css */
+.container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.form {
+  width: 100%;
+  max-width: 510px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 소셜 로그인과 비밀번호 찾기 가로 배치 */
+.socialAndPassword {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  height: 80px;
+
+  margin-left: 20px;   /* 왼쪽 여백 */
+  margin-right: 20px;  /* 오른쪽 여백 */
+  margin-bottom: 0;    /* 하단 여백 0으로 */
+  margin-top: 0;       /* 상단 여백 0으로 */
+}
+
+
+/* 소셜 로그인 */
+.socialLogin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.socialLoginLabel {
+  color: white;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.socialButtons {
+  display: flex;
+  gap: 8px;
+}
+
+.socialButton {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  border: none;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.socialButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.socialIcon {
+  width:45px;
+  height: 45px;
+}
+
+/* 비밀번호 찾기 */
+.forgotPassword {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.forgotPassword a {
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.forgotPassword a:hover {
+  opacity: 0.8;
+}
+
+/* 개별 버튼 스타일 */
+.loginButton,
+.signupButton {
+  width: 100%;
+  margin: 2px 0;
+}
+
+/* 로그인 없이 이용하기 */
+.skipLogin {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.skipLogin a {
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.skipLogin a:hover {
+  opacity: 0.8;
+}
+
+/* 반응형 */
+@media (max-width: 480px) {
+  .title {
+    font-size: 36px;
+    margin-bottom: 12px;
+  }
+  
+  .form {
+    max-width: 90%;
+    gap: 6px;
+  }
+  
+  .login-button {
+    height: 55px;
+    font-size: 16px;
+  }
+  
+  .socialButtons {
+    gap: 6px;
+  }
+  
+  .socialButton {
+    width: 40px;
+    height: 40px;
+  }
+}

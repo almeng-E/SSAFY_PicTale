@@ -1,0 +1,178 @@
+.myRoomContainer {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  margin: 0 auto;
+  background: transparent;
+  overflow: hidden;
+}
+
+.topBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+.iconBack {
+  width: 82px;
+  height: 112px;
+  margin-left: 32px;
+}
+
+.title {
+  flex: 1;
+  text-align: center;
+  font-family: "GangwonEduPower", sans-serif;
+  font-size: 48px;
+  font-weight: 400;
+  color: #000;
+  letter-spacing: -2px;
+}
+
+.iconNotif {
+  width: 100px;
+  height: 112px;
+  margin-right: 44px;
+}
+
+.profileBadge {
+  position: absolute;
+  left: 12vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transform: translateY(-10%);
+  width: 15%;
+  top: 20%;
+}
+
+.profileBadgeImg {
+  width: 100%;
+  height: auto;
+}
+
+.profileBadgeText {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 23%;
+  text-align: center;
+  color: #fff;
+  font-family: "Cafe24 Ssurround";
+  font-weight: 700;
+  font-size: 2.6vw;
+  text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.3);
+  background: transparent;
+  pointer-events: none;
+}
+@media (min-width: 2000px) {
+  .profileBadgeText {
+    font-size: 1.7vw;
+  }
+}
+
+.menuBar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.menuBar a {
+  position: absolute;
+  pointer-events: auto;
+  display: block;
+  transform: translate(-50%, -50%);
+}
+
+.menuBar a[title="단어 그리기"] {
+  left: 60%;
+  top: 32%;
+  width: 22vw;
+  display: block;
+}
+
+/* 
+.menuBar a[title="단어 그리기"] {
+  width: 80%;
+  height: auto;
+  display: block;
+} */
+
+.menuBar a[title="책갈피"] {
+  left: 90%;
+  top: 58%;
+  width: clamp(60px, 7.5vw, 120px);
+}
+
+.menuBar a[title="내 그림책방"] {
+  left: 25%;
+  top: 82%;
+  width: clamp(80px, 12vw, 180px);
+}
+
+.menuBar a[title="시나리오"] {
+  left: 50%;
+  top: 77%;
+  width: clamp(120px, 15vw, 320px);
+}
+
+.menuBar a[title="이야기 놀이터"] {
+  left: 75%;
+  top: 84%;
+  width: clamp(100px, 12vw, 260px);
+}
+
+.menuBar a img {
+  position: static !important;
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(4px 4px 4px rgba(0, 0, 0, 0.25));
+}
+
+.iconMaskWrap {
+  position: relative;
+  display: inline-block;
+  line-height: 0; /* 여백 제거 */
+}
+
+/* 실제 아이콘 이미지 */
+.iconImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 비활성화면 아이콘 모양대로 반투명 회색 레이어 얹기 */
+.iconMaskWrap[data-disabled="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4); /* 회색 강도 조절 가능 */
+  -webkit-mask: var(--icon-mask) center / contain no-repeat;
+  mask: var(--icon-mask) center / contain no-repeat;
+  pointer-events: none; /* 클릭 처리막지 않음 */
+}
+
+/* 마스크 미지원 브라우저 폴백: 그레이스케일 처리 */
+@supports not (-webkit-mask: url("")) {
+  .iconMaskWrap[data-disabled="true"] .iconImg {
+    filter: grayscale(100%) brightness(0.8) contrast(0.9);
+    opacity: 0.75;
+  }
+}
+
+/* 비활성화일 때 커서 */
+.menuBar a[data-disabled="true"] {
+  cursor: not-allowed;
+}

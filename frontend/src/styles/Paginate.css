@@ -1,0 +1,48 @@
+.pagination {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  height: 40px;
+  margin: 30px 0 0 0;
+  user-select: none;
+}
+.pagination li {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+}
+.pagination .page,
+.pagination li > a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-family: 'Cafe24 Ssurround', 'Pretendard', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 31px;
+  color: #B568D5;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* 활성(선택) 페이지 */
+.pagination .active a,
+.pagination li.selected a,
+.pagination li.active a {
+  background: linear-gradient(0deg, rgba(255,255,255,0.3), rgba(255,255,255,0.3)), #B568D5 !important;
+  color: #fff !important;
+  border-radius: 50% !important;
+}
+/* 기본 화살표 숨김 */
+.pagination .previous,
+.pagination .next {
+  display: none !important;
+}

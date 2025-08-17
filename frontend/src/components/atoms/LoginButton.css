@@ -1,0 +1,44 @@
+/* LoginButton.css */
+.login-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 506px;
+  height: 71px;
+  border-radius: 30px;
+  font-family: 'KoPubWorldDotum', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 31px;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease-in-out;
+  text-decoration: none;
+}
+
+.login-button.filled {
+  background-color: #B568D5;
+  color: white;
+}
+
+.login-button.filled:hover {
+  background-color: #a055c4;
+  transform: translateY(-1px);
+}
+
+.login-button.outlined {
+  background-color: white;
+  color: #7B7B7B;
+  border: 1px solid #DCDCDC;
+}
+
+.login-button.outlined:hover {
+  background-color: #f8f8f8;
+  transform: translateY(-1px);
+}
+
+.login-button:active {
+  transform: translateY(0);
+}

@@ -1,0 +1,12 @@
+/* SaveButton 스타일 */
+.save-button {
+  transition: all 0.2s ease;
+}
+
+.save-button:hover {
+  transform: scale(1.05);
+}
+
+.save-button:active {
+  transform: scale(0.95);
+}

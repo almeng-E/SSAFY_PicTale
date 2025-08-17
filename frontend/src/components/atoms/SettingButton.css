@@ -1,0 +1,25 @@
+@import url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2104@1.0/KoPubWorldDotum.css');
+
+.setting-button {
+  width: 200px;
+  height: 70px;
+  background-color: #B568D5;
+  border: none;
+  border-radius: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  cursor: pointer;
+  margin: 30px;
+}
+
+.setting-button-text {
+  color: #F9F9F9;
+  font-family: 'KoPubWorldDotum', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  white-space: pre-line; /* 줄바꿈 적용 */
+  line-height: 1.4;
+  text-align: center;
+}

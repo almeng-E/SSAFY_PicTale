@@ -1,0 +1,112 @@
+/* src/pages/community/FeedsPage.module.css */
+
+.FeedsPageContainer {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  margin: 0 auto;
+  background: transparent;
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
+}
+
+/* 상단 정렬 탭 영역 */
+.tabs {
+  display: flex;
+  gap: 22px;
+}
+.tabBtn {
+  font-family: 'GangwonEduPower', 'Pretendard', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 17px;
+  color: #000;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  border-radius: 20px;
+  padding: 10px 38px;
+  margin: 0;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.tabBtn.selected {
+  background: #B568D5;
+  box-shadow: 0 0 0 4px #f5e8fb;
+  color: #fff;
+}
+
+/* 전체(주제별) 토글버튼 */
+.topicToggleBtn {
+  width: 111px;
+  height: 53px;
+  background: rgba(255,255,255,0.1);
+  border: 4px solid rgba(0,0,0,0.5);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0;
+  cursor: pointer;
+  font-family: 'Cafe24 Ssurround', 'Pretendard', sans-serif;
+}
+.topicLabel {
+  font-family: 'Cafe24 Ssurround', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: #000;
+  width: 46px;
+  text-align: center;
+  line-height: 53px;
+  margin-left: 7px;
+}
+
+/* 주제 토글 드롭다운 */
+.topicDropdown {
+  position: absolute;
+  right: 0;
+  top: 115%;
+  background: #fff;
+  border: 2px solid #B568D5;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px #0002;
+  z-index: 100;
+  min-width: 130px;
+  padding: 6px 0;
+}
+.topicOption {
+  font-family: 'Cafe24 Ssurround', sans-serif;
+  font-size: 18px;
+  padding: 10px 28px;
+  color: #B568D5;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.15s;
+}
+.topicOption.selected, .topicOption:hover {
+  background: #F7EAFE;
+}
+
+/* 메인 그리드 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
+  margin: 0 auto;
+  width: 100%;
+  height: 100%;
+  
+}
+
+/* 상단 전체 필터+정렬 영역 */
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 28px 0;
+  padding: 0 6px 0 6px;
+}

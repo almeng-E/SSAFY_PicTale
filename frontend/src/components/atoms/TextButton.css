@@ -1,0 +1,59 @@
+.text-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 139px;
+  height: 71px;
+
+  background: #b568d5;
+  border: 4px solid #ffffff;
+  border-radius: 25px;
+
+  font-family: 'Cafe24 Ssurround', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 52px;
+  text-align: center;
+  color: #ffffff;
+
+  cursor: pointer;
+  text-decoration: none;
+  transition: 0.15s ease-in-out;
+}
+
+.text-button:hover {
+  transform: scale(1.05);
+}
+
+.to-login-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 70%;
+  height: 71px;
+
+  margin-top: 6%;
+
+  background: #b568d5;
+  border: 4px solid #ffffff;
+  border-radius: 25px;
+
+  font-family: 'Cafe24 Ssurround', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 52px;
+  text-align: center;
+  color: #ffffff;
+
+  cursor: pointer;
+  text-decoration: none;
+  transition: 0.15s ease-in-out;
+}
+
+.to-login-button:hover {
+  transform: scale(1.05);
+}
