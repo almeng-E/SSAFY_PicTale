@@ -36,8 +36,8 @@ export interface OauthResponse {
 }
 
 export interface RegisterResponse {
-  message: string;
-  userId?: string; // 백엔드가 반환하는 userId가 있다면
+  accessToken: string;
+  refreshToken: string; // 백엔드가 반환하는 userId가 있다면
 }
 
 // 로그인

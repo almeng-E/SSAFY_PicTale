@@ -34,16 +34,15 @@ export const useNotices = (): UseNoticesReturn => {
         throw new Error('로그인이 필요합니다.');
       }
 
-      const response = await fetch(
-        'http://i13b210.p.ssafy.io:8082/api/v1/notices',
-        {
-          method: 'GET',
-          headers: {
-            'accept': 'application/json',
-            'Authorization': `Bearer ${authToken}`, // Bearer 토큰 방식
-          },
-        }
-      );
+      const SERVER_URL = import.meta.env.VITE_SERVER_URL;
+
+      const response = await fetch(`${SERVER_URL}/notices`, {
+        method: 'GET',
+        headers: {
+          'accept': 'application/json',
+          'Authorization': `Bearer ${authToken}`,
+        },
+      });
 
       if (!response.ok) {
         if (response.status === 401) {
@@ -62,10 +61,37 @@ export const useNotices = (): UseNoticesReturn => {
     }
   }, []);
 
-  const removeNotice = useCallback((noticeId: number) => {
-    setNotices(prev => prev.filter(notice => notice.noticeId !== noticeId));
-    // TODO: 실제 삭제 API 호출
-    // await deleteNoticeAPI(noticeId);
+  const removeNotice = useCallback(async (noticeId: number, token?: string) => {
+    try {
+      // 토큰 가져오기
+      const authToken = token || localStorage.getItem('accessToken') || sessionStorage.getItem('accessToken');
+      if (!authToken) {
+        throw new Error('로그인이 필요합니다.');
+      }
+      const SERVER_URL = import.meta.env.VITE_SERVER_URL;
+      const response = await fetch(`${SERVER_URL}/notices?noticeId=${noticeId}`, {
+        method: 'DELETE',
+        headers: {
+          'accept': 'application/json',
+          'Authorization': `Bearer ${authToken}`,
+        },
+      });
+
+
+      if (!response.ok) {
+        if (response.status === 401) {
+          throw new Error('인증이 만료되었습니다. 다시 로그인해주세요.');
+        }
+        throw new Error(`삭제 실패! status: ${response.status}`);
+      }
+
+      // 성공적으로 삭제됐으면 로컬 상태 업데이트
+      setNotices(prev => prev.filter(notice => notice.noticeId !== noticeId));
+
+    } catch (err) {
+      setError(err instanceof Error ? err.message : '알림 삭제에 실패했습니다.');
+      console.error('Failed to delete notice:', err);
+    }
   }, []);
 
   const clearError = useCallback(() => {

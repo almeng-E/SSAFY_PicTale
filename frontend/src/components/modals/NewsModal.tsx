@@ -1,4 +1,4 @@
-// components/NewsModal.tsx - Provider 버전
+// components/modals/NewsModal.tsx
 import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
 import styles from "../../styles/CommentsModal.module.css";
@@ -6,11 +6,12 @@ import { CaptionAlarm, H3, Subtitle2 } from "../atoms/Typography";
 import FriendChoiceButton from "../atoms/FriendChoiceButton";
 import { useNotification } from "../../contexts/NotificationProvider";
 import { useNoticesContext } from "../../contexts/NoticesContext";
+import { FollowsService } from "../../services/follows.service"; // ✅ follow API 사용
 
 interface NewsModalProps {
   isOpen: boolean;
   onClose: () => void;
-  token?: string; // 선택적으로 토큰 전달
+  token?: string;
 }
 
 const NewsModal: React.FC<NewsModalProps> = ({ isOpen, onClose, token }) => {
@@ -26,14 +27,20 @@ const NewsModal: React.FC<NewsModalProps> = ({ isOpen, onClose, token }) => {
     formatTime,
   } = useNoticesContext();
 
-  // 모달이 열릴 때마다 API 호출
+  // 닉네임 추출 유틸
+  const extractNickname = (noticeText: string): string | null => {
+    const match = noticeText.match(/^(.*?)님이 /);
+    return match ? match[1] : null;
+  };
+
+  // 모달 열릴 때마다 알림 fetch
   useEffect(() => {
     if (isOpen) {
       fetchNotices(token);
     }
   }, [isOpen, token, fetchNotices]);
 
-  // 모달이 닫힐 때 에러 클리어
+  // 모달 닫힐 때 에러 초기화
   useEffect(() => {
     if (!isOpen && error) {
       clearError();
@@ -44,17 +51,42 @@ const NewsModal: React.FC<NewsModalProps> = ({ isOpen, onClose, token }) => {
     if (e.target === e.currentTarget) onClose();
   };
 
-  // 친구 수락 기능 주석 처리
-  // const handleFriendAccept = (noticeId: number, noticeText: string) => {
-  //   addNotification("친구 수락");
-  //   removeNotice(noticeId);
-  // };
+  const handleFriendAccept = async (noticeId: number, noticeText: string) => {
+    const nickname = extractNickname(noticeText);
+    if (!nickname) {
+      addNotification("닉네임을 확인할 수 없어 요청을 처리하지 못했습니다.");
+      return;
+    }
+
+    try {
+      await FollowsService.follow(nickname); // ✅ follow API
+      await removeNotice(noticeId, token);   // ✅ 삭제 API까지 호출
+      addNotification(`${nickname}님을 친구로 추가했습니다.`);
+    } catch {
+      addNotification("친구 요청 수락에 실패했습니다.");
+    }
+  };
+
+const handleFriendDecline = async (noticeId: number, noticeText: string) => {
+  const nickname = extractNickname(noticeText);
+  try {
+    await removeNotice(noticeId, token);   // ✅ 삭제 API까지 호출
+    addNotification(`${nickname ?? "사용자"}님의 친구 요청을 거절했습니다.`);
+  } catch {
+    addNotification("친구 요청 거절에 실패했습니다.");
+  }
+};
+
 
   if (!isOpen) return null;
+
+  const modalRoot = document.getElementById("modal-root");
+  if (!modalRoot) return null;
 
   return createPortal(
     <div className={styles.overlay} onClick={handleOverlayClick}>
       <div className={styles.modal}>
+        {/* 헤더 */}
         <div className={styles.header}>
           <H3>소식함</H3>
           <button className={styles.backBtn} onClick={onClose}>
@@ -62,6 +94,7 @@ const NewsModal: React.FC<NewsModalProps> = ({ isOpen, onClose, token }) => {
           </button>
         </div>
 
+        {/* 알림 목록 */}
         <div className={styles.newsContainer}>
           {loading ? (
             <div className={styles.emptyState}>
@@ -79,22 +112,48 @@ const NewsModal: React.FC<NewsModalProps> = ({ isOpen, onClose, token }) => {
           ) : (
             notices.map((notice) => (
               <div className={styles.newsItem} key={notice.noticeId}>
+                {/* 알림 텍스트 + 시간 */}
                 <div className={styles.newsContent}>
-                  <CaptionAlarm align="center">{notice.noticeText}</CaptionAlarm>
-                  <div className={styles.timeStamp}>
-                    <CaptionAlarm>{formatTime(notice.noticeTime)}</CaptionAlarm>
-                  </div>
+                  <CaptionAlarm align="left">{notice.noticeText}</CaptionAlarm>
+                  <CaptionAlarm className={styles.timeStamp}>
+                    {formatTime(notice.noticeTime)}
+                  </CaptionAlarm>
                 </div>
 
+                {/* 액션 버튼 */}
                 <div className={styles.newsActions}>
-                  {/* 친구 수락 버튼 주석 처리 */}
-                  
+                  {isFriendRequest(notice.noticeText) && (
+                    <div className={styles.friendActions}>
+                      <FriendChoiceButton
+                        label={
+                          <>
+                            친구<br />할래요!
+                          </>
+                        }
+                        onClick={() =>
+                          handleFriendAccept(notice.noticeId, notice.noticeText)
+                        }
+                      />
+                      <FriendChoiceButton
+                        label={
+                          <>
+                            다음에<br />할래요!
+                          </>
+                        }
+                        onClick={() =>
+                          handleFriendDecline(notice.noticeId, notice.noticeText)
+                        }
+                      />
+                    </div>
+                  )}
+
                   <button
                     className={styles.removeBtn}
-                    onClick={() => removeNotice(notice.noticeId)}
+                    onClick={() => { removeNotice(notice.noticeId, token); }}
                   >
                     <CaptionAlarm>×</CaptionAlarm>
                   </button>
+
                 </div>
               </div>
             ))
@@ -102,7 +161,7 @@ const NewsModal: React.FC<NewsModalProps> = ({ isOpen, onClose, token }) => {
         </div>
       </div>
     </div>,
-    document.getElementById("modal-root") as HTMLElement
+    modalRoot
   );
 };
 

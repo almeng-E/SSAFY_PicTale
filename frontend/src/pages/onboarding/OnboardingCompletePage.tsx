@@ -40,7 +40,7 @@ const OnboardingCompletePage: React.FC = () => {
           <TextButton
           label="OK!"
           type="link"
-          to="/"
+          to="/my/room"
           className={styles.btnGo} />
         </div>
       </div>

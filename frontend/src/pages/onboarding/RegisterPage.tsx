@@ -1,6 +1,6 @@
 // src/pages/onboarding/RegisterPage.tsx
 import React, { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import OnboardingLayout from "../../components/layouts/OnboardingLayout";
 import { Caption, TitleS } from "../../components/atoms/Typography";
 import styles from "../../styles/SignupPage.module.css";
@@ -21,6 +21,7 @@ type OAuthState = {
 
 const RegisterPage: React.FC = () => {
   const { addNotification } = useNotification();
+  const navigate = useNavigate();
   const location = useLocation();
   const oauthState = (location.state as OAuthState) ?? null;
 
@@ -83,18 +84,16 @@ const RegisterPage: React.FC = () => {
     };
 
     try {
+      let response: LoginResponse;
+
       if (newRegisterData.oauthProvider === "kakao" || newRegisterData.oauthProvider === "google") {
-        const loginRes = await oauthRegister(newRegisterData.oauthProvider as "kakao" | "google", newRegisterData);
-        localStorage.setItem("accessToken", loginRes.accessToken);
-        localStorage.setItem("refreshToken", loginRes.refreshToken);
-        window.location.href = "/my/room";
+        response = await oauthRegister(newRegisterData.oauthProvider as "kakao" | "google", newRegisterData);
       } else {
-        const res = await register(newRegisterData);
-        console.log("회원가입 성공:", res);
-        localStorage.setItem("accessToken", res.accessToken);
-        localStorage.setItem("refreshToken", res.refreshToken);
-        window.location.href = "/onboarding/complete";
+        response = await register(newRegisterData);
       }
+      localStorage.setItem("accessToken", response.accessToken);
+      localStorage.setItem("refreshToken", response.refreshToken);
+      navigate("/onboarding/complete");
     } catch (err: any) {
       console.error("회원가입 실패:", err);
       addNotification(err.message || "회원가입에 실패했습니다.");
@@ -187,23 +186,23 @@ const RegisterPage: React.FC = () => {
                 loading
                   ? "중복 확인 중..."
                   : error
-                  ? error
-                  : isDuplicate === false
-                  ? "해당 별명은 이미 사용 중입니다."
-                  : isDuplicate === true
-                  ? "사용 가능한 별명입니다."
-                  : ""
+                    ? error
+                    : isDuplicate === false
+                      ? "해당 별명은 이미 사용 중입니다."
+                      : isDuplicate === true
+                        ? "사용 가능한 별명입니다."
+                        : ""
               }
               type={
                 loading
                   ? "info"
                   : error
-                  ? "error"
-                  : isDuplicate === false
-                  ? "error"
-                  : isDuplicate === true
-                  ? "success"
-                  : "info"
+                    ? "error"
+                    : isDuplicate === false
+                      ? "error"
+                      : isDuplicate === true
+                        ? "success"
+                        : "info"
               }
             />
           </div>

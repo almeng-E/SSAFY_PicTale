@@ -14,14 +14,9 @@ export const NoticeListener: React.FC = () => {
       withCredentials: true,
     });
 
-    // 연결됐을 때 알림 → 한 번만 띄우고 싶으면 주석 처리 가능
-    sse.onopen = () => {
-      console.log("📡 SSE 연결 성공");
-      // addNotification("📡 알림 서비스가 시작되었어요!");
-    };
 
     sse.addEventListener("notice", (event) => {
-      addNotification(`🎉 ${event.data}`);
+      addNotification(`${event.data}`);
     });
 
     return () => {
