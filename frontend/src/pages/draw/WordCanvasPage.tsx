@@ -23,7 +23,7 @@ const WordCanvasContent: React.FC<{ word: string; wordId: string }> = ({
     currentRandomColor,
   } = useDrawing();
   const [isSaving, setIsSaving] = useState(false);
-  const {addNotification} = useNotification();
+  const { addNotification } = useNotification();
 
   // Context의 selectedTool로 모드 판단
   const eraseMode = selectedTool === "eraser";
@@ -38,24 +38,12 @@ const WordCanvasContent: React.FC<{ word: string; wordId: string }> = ({
 
     try {
       setIsSaving(true);
-      console.log("🎨 캔버스 저장 시작:", { wordId, word });
 
       // PNG 형식으로 이미지 데이터 내보내기
       const dataURL = await canvasRef.current.exportImage("png");
-      console.log("📸 dataURL 생성:", {
-        length: dataURL.length,
-        prefix: dataURL.substring(0, 50),
-        isPNG: dataURL.startsWith("data:image/png;base64,"),
-      });
 
       // dataURL을 간단하게 Blob으로 변환 (브라우저 내장 변환 사용)
       const blob = await (await fetch(dataURL)).blob();
-
-      console.log("🔄 Blob 생성:", {
-        size: blob.size,
-        type: blob.type,
-        isEmpty: blob.size < 1000,
-      });
 
       // 빈 이미지 체크
       if (blob.size < 1000) {
@@ -68,9 +56,8 @@ const WordCanvasContent: React.FC<{ word: string; wordId: string }> = ({
       // 1) 기존 최신 이미지를 pop (삭제)해서 이전 이미지가 보이는 문제 방지
       try {
         await WordsService.popLatestWordImage(parseInt(wordId));
-        console.log("🧹 기존 최신 이미지 pop 성공");
       } catch (e) {
-        console.warn("기존 이미지 pop 중 문제 발생 (무시하고 진행):", e);
+        // no-op
       }
 
       // 2) API를 통해 새 이미지 저장 (push)
@@ -95,7 +82,7 @@ const WordCanvasContent: React.FC<{ word: string; wordId: string }> = ({
         navigate(-1);
       }
     } catch (error) {
-      console.error("이미지 저장 중 오류 발생:", error);
+      // no-op
       if (error instanceof Error) {
         addNotification(`이미지 저장 실패: ${error.message}`);
       } else {

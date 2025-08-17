@@ -30,8 +30,6 @@ export function useBookDetail(
 ): UseBookDetailState {
   const { taleId, immediate = true } = options;
 
-  console.log("📘 useBookDetail - taleId:", taleId, "immediate:", immediate);
-
   const [bookData, setBookData] = useState<BookDetailDto | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -43,8 +41,6 @@ export function useBookDetail(
 
   // 책 상세 정보 가져오기
   const fetcher = useCallback(async () => {
-    console.log("🔄 fetcher 호출 - taleId:", taleId);
-
     if (!taleId) {
       setError("동화 ID가 필요합니다.");
       return;
@@ -56,7 +52,6 @@ export function useBookDetail(
     try {
       const data = await BookService.getBookDetail(taleId);
       setBookData(data);
-      console.log("📚 책 상세 정보 로드 완료:", data);
       // 책 상세 로드 후 북마크 목록으로 초기 상태 결정
       try {
         const ids = await BookService.getBookmarks();
@@ -81,7 +76,6 @@ export function useBookDetail(
 
       try {
         await BookService.toggleBookmark(taleId, isBookmarked);
-        console.log(`📌 북마크 ${isBookmarked ? "추가" : "제거"} 완료`);
         setIsBookmarked(isBookmarked);
       } catch (error) {
         console.error("❌ 북마크 토글 실패:", error);
@@ -97,7 +91,6 @@ export function useBookDetail(
 
     try {
       await BookService.praiseBook(taleId);
-      console.log("👏 칭찬하기 완료");
     } catch (error) {
       console.error("❌ 칭찬하기 실패:", error);
       throw error;
@@ -110,7 +103,6 @@ export function useBookDetail(
 
     try {
       const shareUrl = await BookService.shareBook(taleId);
-      console.log("🔗 공유 링크 생성 완료:", shareUrl);
       return shareUrl;
     } catch (error) {
       console.error("❌ 공유하기 실패:", error);
@@ -122,8 +114,6 @@ export function useBookDetail(
   useEffect(() => {
     if (!immediate || !taleId) return;
 
-    console.log("🚀 useEffect 실행 - 초기 데이터 로드");
-
     const loadBookData = async () => {
       setLoading(true);
       setError(null);
@@ -131,7 +121,6 @@ export function useBookDetail(
       try {
         const data = await BookService.getBookDetail(taleId);
         setBookData(data);
-        console.log("📚 책 상세 정보 로드 완료:", data);
         // 초기 로드 시 북마크 상태 동기화
         try {
           const ids = await BookService.getBookmarks();
@@ -164,7 +153,7 @@ export function useBookDetail(
       setStickers(stickersRes);
       setReactionBackgroundUrl(bgUrl);
     } catch (error) {
-      console.error("댓글/스티커 보드 로드 실패:", error);
+      // no-op
     }
   }, [taleId]);
 

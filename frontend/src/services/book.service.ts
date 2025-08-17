@@ -85,7 +85,6 @@ export const BookService = {
   async praiseBook(taleId: number): Promise<void> {
     try {
       // TODO: 실제 칭찬 API 엔드포인트로 교체
-      console.log(`책 ${taleId} 칭찬하기`);
       // await api.post(`${endpoints.tales}/${taleId}/praise`);
     } catch (error) {
       console.error(`책 ${taleId} 칭찬하기 실패:`, error);
@@ -100,7 +99,6 @@ export const BookService = {
   async shareBook(taleId: number): Promise<string> {
     try {
       // TODO: 실제 공유 API 엔드포인트로 교체
-      console.log(`책 ${taleId} 공유하기`);
       // const response = await api.get(`${endpoints.tales}/${taleId}/share`);
       // return response.data.shareUrl;
       return `${window.location.origin}/books/${taleId}`;

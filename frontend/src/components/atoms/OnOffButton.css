@@ -13,8 +13,3 @@
   cursor: pointer;
   margin: 30px;
 }
-
-/* 사용 예시 (TSX)
-<OnOffButton label="ON" onClick={() => console.log('On Clicked')} />
-<OnOffButton label="OFF" onClick={() => console.log('Off Clicked')} />
-*/

@@ -80,9 +80,7 @@ const WordCard: React.FC<WordCardProps> = ({
                 // 실패한 이미지 요소 숨기기
                 e.currentTarget.style.display = "none";
               }}
-              onLoad={() => {
-                console.log(`✅ 이미지 로딩 성공: ${displayImage}`);
-              }}
+              onLoad={() => {}}
             />
             {/* 사용자가 그린 이미지인 경우 표시 */}
             {/* {hasUserImage && userDrawnImage && (

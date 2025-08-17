@@ -12,7 +12,7 @@ export const BookDetailProvider: React.FC<BookDetailProviderProps> = ({
   children,
   taleId,
 }) => {
-  console.log("🎯 BookDetailProvider - taleId:", taleId);
+  // no-op
 
   const [currentPage, setCurrentPage] = useState(0); // 0: 표지, 1~N: 실제 페이지
 
@@ -42,7 +42,7 @@ export const BookDetailProvider: React.FC<BookDetailProviderProps> = ({
     (page: number) => {
       if (page >= 0 && page < totalPages) {
         setCurrentPage(page);
-        console.log(`📖 페이지 이동: ${page + 1}/${totalPages}`);
+        // no-op
       }
     },
     [totalPages]
@@ -51,14 +51,14 @@ export const BookDetailProvider: React.FC<BookDetailProviderProps> = ({
   const goToPreviousPage = useCallback(() => {
     if (currentPage > 0) {
       setCurrentPage((prev) => prev - 1);
-      console.log(`📖 이전 페이지로: ${currentPage}/${totalPages}`);
+      // no-op
     }
   }, [currentPage, totalPages]);
 
   const goToNextPage = useCallback(() => {
     if (currentPage < totalPages - 1) {
       setCurrentPage((prev) => prev + 1);
-      console.log(`📖 다음 페이지로: ${currentPage + 2}/${totalPages}`);
+      // no-op
     }
   }, [currentPage, totalPages]);
 

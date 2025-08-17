@@ -22,7 +22,7 @@ const BookDetailPageNew: React.FC = () => {
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState<string>("");
   const [myNickname, setMyNickname] = useState<string | null>(null);
-  const {addNotification} = useNotification();
+  const { addNotification } = useNotification();
 
   useEffect(() => {
     (async () => {
@@ -359,7 +359,6 @@ const BookDetailPageNew: React.FC = () => {
                       try {
                         await toggleBookmark(!isBookmarked);
                         setIsBookmarked(!isBookmarked);
-                        console.log("북마크 토글:", !isBookmarked);
                       } catch (error) {
                         console.error("북마크 토글 실패:", error);
                       }
@@ -463,7 +462,9 @@ const BookDetailPageNew: React.FC = () => {
                     await navigator.clipboard.writeText(shareUrl);
                     addNotification("링크가 복사되었습니다.");
                   } catch {
-                    addNotification("복사에 실패했습니다. 수동으로 복사해주세요.");
+                    addNotification(
+                      "복사에 실패했습니다. 수동으로 복사해주세요."
+                    );
                   }
                 }}
                 style={{
