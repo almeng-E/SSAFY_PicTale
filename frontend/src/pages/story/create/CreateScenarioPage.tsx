@@ -2,7 +2,9 @@ import React from "react";
 import CreateScenarioLayout from "../../../components/layouts/StoryCreateScenarioLayout";
 import NavArrowButton from "../../../components/atoms/NavArrowButton";
 import ScrollFadeContainer from "../../../components/ui/ScrollFadeContainer";
+import SentenceElementCard from "../../../components/atoms/SentenceElementCard";
 import { useCreateScenario } from "../../../hooks/useCreateScenario";
+import { useResetStory } from "../../../hooks/useResetStory";
 import { getStoryImageWithTimeline } from "../../../data/storyImages";
 import CreateBookBgUrl from "../../../assets/backgrounds/ui/CreateBookBg.svg?url";
 
@@ -29,6 +31,8 @@ const CreateScenarioPage: React.FC = () => {
     canCompleteBook,
     handlers,
   } = useCreateScenario();
+
+  const { resetStory } = useResetStory();
 
   // 기본 선택사항이 없으면 선택 페이지로 리다이렉트
   if (!isReadyToCreateBook) {
@@ -112,19 +116,49 @@ const CreateScenarioPage: React.FC = () => {
       rightSidebar={rightSidebarContent}
     >
       {" "}
-      <div style={{ textAlign: "center", color: "#666" }}>
-        <strong>주제:</strong> {currentBook!.subject.label} |{" "}
-        <strong>배경:</strong>{" "}
-        {currentPage?.background?.place_name_kr ||
-          currentBook!.background.place_name_kr}{" "}
-        | <strong>시간대:</strong>{" "}
-        {currentPage?.timeline?.text || currentBook!.timeline.text}
-        <br />
-        <span style={{ fontSize: "0.9rem" }}>
-          <strong>진행상황:</strong> {progress.totalPages}페이지 중{" "}
-          {progress.completedPages}페이지 완성 ({progress.completedSentences}
-          문장 작성됨)
-        </span>
+      <div style={{ textAlign: "center", color: "#666", marginBottom: "1rem" }}>
+        <div style={{ marginBottom: "0.5rem" }}>
+          <strong>주제:</strong> {currentBook!.subject.label} |{" "}
+          <strong>배경:</strong>{" "}
+          {currentPage?.background?.place_name_kr ||
+            currentBook!.background.place_name_kr}{" "}
+          | <strong>시간대:</strong>{" "}
+          {currentPage?.timeline?.text || currentBook!.timeline.text}
+        </div>
+
+        <div style={{ marginBottom: "0.5rem" }}>
+          <span style={{ fontSize: "0.9rem" }}>
+            <strong>진행상황:</strong> {progress.totalPages}페이지 중{" "}
+            {progress.completedPages}페이지 완성 ({progress.completedSentences}
+            문장 작성됨)
+          </span>
+        </div>
+
+        {/* 초기화 버튼 */}
+        <button
+          onClick={resetStory}
+          style={{
+            padding: "0.3rem 0.7rem",
+            fontSize: "0.75rem",
+            backgroundColor: "#6c757d",
+            color: "white",
+            border: "none",
+            borderRadius: "4px",
+            cursor: "pointer",
+            transition: "all 0.2s ease",
+            opacity: 0.6,
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = "#5a6268";
+            e.currentTarget.style.opacity = "1";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = "#6c757d";
+            e.currentTarget.style.opacity = "0.6";
+          }}
+        >
+          🔄 처음부터 다시 시작하기
+        </button>
       </div>
       {/* 2x2 그리드 컨테이너 */}
       <div
@@ -169,24 +203,6 @@ const CreateScenarioPage: React.FC = () => {
           {/* 페이지 & 문장 관리 버튼들 */}
           <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
             <img
-              src={BtnAddPageIcon}
-              alt="페이지 추가"
-              onClick={handlers.addPage}
-              style={{
-                width: "auto",
-                height: "40px",
-                cursor: "pointer",
-                transition: "transform 0.2s ease",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "scale(1.05)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "scale(1)";
-              }}
-            />
-
-            <img
               src={BtnAddSentenceIcon}
               alt="문장 추가"
               onClick={handlers.addSentence}
@@ -202,6 +218,23 @@ const CreateScenarioPage: React.FC = () => {
                 if (currentPage) {
                   e.currentTarget.style.transform = "scale(1.05)";
                 }
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = "scale(1)";
+              }}
+            />
+            <img
+              src={BtnAddPageIcon}
+              alt="페이지 추가"
+              onClick={handlers.addPage}
+              style={{
+                width: "auto",
+                height: "40px",
+                cursor: "pointer",
+                transition: "transform 0.2s ease",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = "scale(1.05)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = "scale(1)";
@@ -519,28 +552,6 @@ const CreateScenarioPage: React.FC = () => {
                           return "none";
                         })(),
                         backgroundSize: "100% auto", // width를 컨테이너에 맞게 고정
-                        // backgroundPosition: (() => {
-                        //   // 문장 수에 따라 배경 위치 조정
-                        //   const sentenceCount = currentPage.sentences.length;
-                        //   if (sentenceCount === 0) return "center top";
-
-                        //   // 문장이 많아질수록 아래쪽을 보여줌 (최대 80%까지)
-                        //   const maxOffset = 80;
-                        //   const offsetPercentage = Math.min(
-                        //     sentenceCount * 10,
-                        //     maxOffset
-                        //   );
-
-                        //   // 만약 offsetPercentage가 maxOffset에 도달하면 다시 위쪽으로 순환
-                        //   const cycleOffset =
-                        //     offsetPercentage > maxOffset
-                        //       ? Math.max(0, maxOffset - (sentenceCount - 8) * 5)
-                        //       : offsetPercentage;
-
-                        //   return `center ${cycleOffset}%`;
-                        // })(),
-                        // backgroundRepeat: "no-repeat",
-                        // backgroundAttachment: "local", // 스크롤 시 배경도 함께 움직임
                       }}
                     >
                       {/* 문장 목록 */}
@@ -603,10 +614,25 @@ const CreateScenarioPage: React.FC = () => {
                                     }}
                                   >
                                     {sentence.words.map((word) => (
-                                      <span
+                                      <SentenceElementCard
                                         key={word.id}
+                                        text={word.text}
+                                        image={
+                                          word.selectedElement?.imgUrl ||
+                                          undefined
+                                        }
+                                        userDrawnImage={
+                                          word.selectedElement
+                                            ?.userDrawnImage || undefined
+                                        }
+                                        size="small"
+                                        wordType={
+                                          word.type === "normal"
+                                            ? "normal"
+                                            : word.type
+                                        }
                                         onClick={(e) => {
-                                          e.stopPropagation();
+                                          e?.stopPropagation?.();
                                           handlers.deleteWord(
                                             currentPage.id,
                                             sentence.id,
@@ -614,49 +640,7 @@ const CreateScenarioPage: React.FC = () => {
                                             word.text
                                           );
                                         }}
-                                        style={{
-                                          padding: "0.2rem 0.5rem",
-                                          backgroundColor:
-                                            word.type === "normal"
-                                              ? "#e9ecef"
-                                              : word.type === "character"
-                                              ? "#ffebee"
-                                              : word.type === "object"
-                                              ? "#e3f2fd"
-                                              : word.type === "emotion"
-                                              ? "#f3e5f5"
-                                              : word.type === "action"
-                                              ? "#fff3e0"
-                                              : "#e9ecef",
-                                          borderRadius: "12px",
-                                          fontSize: "0.8rem",
-                                          border: "1px solid #ddd",
-                                          cursor: "pointer",
-                                          transition: "all 0.2s ease",
-                                          position: "relative",
-                                        }}
-                                        title={`"${word.text}" 클릭하여 삭제`}
-                                      >
-                                        {word.text}
-                                        {word.type !== "normal" && (
-                                          <span
-                                            style={{
-                                              marginLeft: "0.2rem",
-                                              fontSize: "0.7rem",
-                                            }}
-                                          >
-                                            {word.type === "character"
-                                              ? "👤"
-                                              : word.type === "object"
-                                              ? "📦"
-                                              : word.type === "emotion"
-                                              ? "😊"
-                                              : word.type === "action"
-                                              ? "🏃"
-                                              : ""}
-                                          </span>
-                                        )}
-                                      </span>
+                                      />
                                     ))}
                                   </div>
                                 ) : (

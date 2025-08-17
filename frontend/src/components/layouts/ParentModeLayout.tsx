@@ -1,55 +1,90 @@
-import React from "react";
+import React, { useState } from "react";
 import BaseLayout from "./core-layouts/BaseLayout";
-import { BackButton, HomeButton } from "../ui/HeaderButtons";
-import OnboardingBackground from "../../assets/backgrounds/ui/OnboardingBackground.png";
+import {
+  BackButton,
+  HomeButton,
+  EditButton,
+  SaveButton,
+} from "../ui/HeaderButtons";
+import BackgroundLayout from "./core-layouts/BackgroundLayout";
+import OnboardingBg from "../../assets/backgrounds/ui/OnboardingBackground.png";
+import { EditProvider } from "../../contexts/EditContext";
 
-// ParentMode 섹션 전용 Props
 type ParentModeLayoutProps = {
   children: React.ReactNode;
-  pageTitle?: string; // 페이지 제목 ("부모 설정", "아이 관리" 등)
-  // 필요시 오버라이드할 수 있는 다른 슬롯들
+  pageTitle?: string;
   leftSidebar?: React.ReactNode;
   rightSidebar?: React.ReactNode;
   footerItems?: React.ReactNode[];
+  showEditButton?: boolean;
 };
 
-function ParentModeLayout({
+const ParentModeLayout: React.FC<ParentModeLayoutProps> = ({
   children,
-  pageTitle = "보호자 모드",
+  pageTitle,
   leftSidebar,
   rightSidebar,
   footerItems,
-}: ParentModeLayoutProps) {
-  // 뒤로가기 버튼
+  showEditButton = true,
+}) => {
+  const [isEditing, setIsEditing] = useState(false);
+  const [saveHandler, setSaveHandler] = useState<
+    (() => Promise<boolean> | boolean) | undefined
+  >(undefined);
+  const toggleEdit = () => setIsEditing((prev) => !prev);
+
   const headerLeft = <BackButton />;
-
-  // 헤더 중앙 - 페이지 제목
   const headerCenter = pageTitle;
-
-  // 마이룸으로 가는 버튼
-  const headerRight = <HomeButton />;
-
-  return (
-    <div
-      style={{
-        backgroundImage: `url(${OnboardingBackground})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-      className="parent-mode-background">
-      <BaseLayout
-        headerLeft={headerLeft}
-        headerCenter={headerCenter}
-        headerRight={headerRight}
-        leftSidebar={leftSidebar}
-        rightSidebar={rightSidebar}
-        footerItems={footerItems}
-        hideFooter={true} // 부모 모드에서는 푸터 숨김
-      >
-        {children}
-      </BaseLayout>
+  const headerRight = (
+    <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+      {showEditButton && !isEditing && (
+        <EditButton isEditing={false} onToggle={toggleEdit} />
+      )}
+      {showEditButton && isEditing && (
+        <SaveButton
+          onSave={async () => {
+            if (saveHandler) {
+              const ok = await Promise.resolve(saveHandler());
+              if (ok) setIsEditing(false);
+            }
+          }}
+        />
+      )}
+      <HomeButton />
     </div>
   );
-}
+
+  return (
+    <EditProvider
+      value={{
+        isEditing,
+        setIsEditing,
+        toggleEdit,
+        saveHandler,
+        setSaveHandler,
+      }}
+    >
+      <div className="parent-mode-background">
+        <BackgroundLayout
+          overlay={true}
+          backgroundImage={OnboardingBg}
+          overlayOpacity={0.3}
+        >
+          <BaseLayout
+            headerLeft={headerLeft}
+            headerCenter={headerCenter}
+            headerRight={headerRight}
+            leftSidebar={leftSidebar}
+            rightSidebar={rightSidebar}
+            footerItems={footerItems}
+            hideFooter={true}
+          >
+            {children}
+          </BaseLayout>
+        </BackgroundLayout>
+      </div>
+    </EditProvider>
+  );
+};
 
 export default ParentModeLayout;

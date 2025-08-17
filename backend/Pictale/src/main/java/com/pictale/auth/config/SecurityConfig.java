@@ -20,6 +20,7 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.Collections;
 import java.util.List;
 
 @Configuration
@@ -48,6 +49,7 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
                         // --- public endpoints ---
                         .requestMatchers(HttpMethod.GET,
@@ -55,11 +57,13 @@ public class SecurityConfig {
                                 "/reactions/**",
                                 "/places",
                                 "/timezones",
+                                "/notices",
                                 "/notices/**",
                                 "/words/subject/*",
                                 "/docs/**",
                                 "/v3/api-docs/**",
-                                "/swagger-ui/**"
+                                "/swagger-ui/**",
+                                "/sse/**"
                         ).permitAll()
 
                         .requestMatchers(HttpMethod.POST,
@@ -109,7 +113,8 @@ public class SecurityConfig {
                                 "/words/**",
                                 "/stickers/**",
                                 "/follows/**",
-                                "/bookmarks/**"
+                                "/bookmarks/**",
+                                "/notices"
                         ).hasAnyRole(USER_ADMIN)
 
                         // --- 일부 조회는 인증 필요  ---
@@ -125,15 +130,20 @@ public class SecurityConfig {
                         // users 관련: list(GET /users) 는 인증 필요, 단일 사용자 조회(GET /users/{id})는 공개
                         .requestMatchers(HttpMethod.GET, "/users").hasAnyRole(USER_ADMIN)
                         .requestMatchers(HttpMethod.GET, "/users/*").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/users/nickname/*").permitAll()
 
                         // notices: 작성은 ADMIN만
                         .requestMatchers(HttpMethod.POST, "/notices/**").hasRole("ADMIN")
 
+                        .requestMatchers(HttpMethod.GET, "/sse/**").permitAll()
+
                         // 기본: 그 외 요청은 인증 필요
                         .anyRequest().authenticated()
+
                 )
                 .addFilterBefore(new JwtAuthenticationFilter(jwtTokenProvider, customUserDetailsService),
                         UsernamePasswordAuthenticationFilter.class);
+
 
         return http.build();
     }
@@ -141,11 +151,13 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource(){
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:80")); //프론트포트번호
-        config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+        config.addAllowedOriginPattern("https://i13b210.p.ssafy.io");
+        config.addAllowedOriginPattern("http://localhost:3000");
+        config.addAllowedOriginPattern("http://localhost:5173");
+        config.setAllowedMethods(List.of("GET","POST","PUT","PATCH","DELETE","OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
-
+        config.setExposedHeaders(List.of("Authorization"));
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**",config);
         return source;

@@ -5,9 +5,11 @@ import { Subtitle1, TitleL } from "../../components/atoms/Typography";
 import TextButton from "../../components/atoms/TextButton";
 
 const Goodbye: React.FC = () => {
-  // location.state에서 구분값을 받아옴 (예: { isLogout: true/false })
+  // location의 쿼리(type=delete | logout) 우선, 없으면 state 사용
   const location = useLocation();
-  const isLogout = location.state?.isLogout ?? true; // 기본값: 로그아웃
+  const params = new URLSearchParams(location.search);
+  const type = params.get("type");
+  const isLogout = type ? type !== "delete" : location.state?.isLogout ?? true; // 기본: 로그아웃
 
   return (
     <OnboardingLayout>
@@ -17,7 +19,9 @@ const Goodbye: React.FC = () => {
         {isLogout ? (
           <div>
             <Subtitle1 className="subtitle">
-              로그아웃 완료!<br />다음 시간에 또 만나요
+              로그아웃 완료!
+              <br />
+              다음 시간에 또 만나요
             </Subtitle1>
             <div
               style={{
@@ -33,15 +37,17 @@ const Goodbye: React.FC = () => {
               <TextButton
                 label="OK!"
                 type="link"
-                to="/onboarding/welcome"
+                to="/my/room"
                 className="btn-go"
               />
             </div>
           </div>
-        ):(
+        ) : (
           <div>
             <Subtitle1 className="subtitle">
-              탈퇴 완료!<br />이용해주셔서 감사합니다
+              탈퇴 완료!
+              <br />
+              이용해주셔서 감사합니다
             </Subtitle1>
             <div
               style={{
@@ -56,7 +62,7 @@ const Goodbye: React.FC = () => {
               <TextButton
                 label="OK!"
                 type="link"
-                to="/onboarding/welcome"
+                to="/my/room"
                 className="btn-go"
               />
             </div>

@@ -7,6 +7,7 @@ import CategoryCharacterImage from "../../assets/categoryCardImages/CategoryChar
 import CategoryEmotionImage from "../../assets/categoryCardImages/CategoryEmotionImage.png";
 import CategoryObjectImage from "../../assets/categoryCardImages/CategoryObjectImage.png";
 import CategoryActionImage from "../../assets/categoryCardImages/CategoryActionImage.png";
+import { H4Black } from "../../components/atoms/Typography.tsx";
 
 const DrawSelectPage: React.FC = () => {
   // 카테고리 데이터
@@ -50,7 +51,7 @@ const DrawSelectPage: React.FC = () => {
   return (
     <DrawSelectLayout pageTitle="주제 선택">
       <div className="draw-select-container">
-        <h1 className="draw-select-title">우리 어떤 주제를 그려볼까요?</h1>
+        <H4Black className="draw-select-title">우리 어떤 주제를 그려볼까요?</H4Black>
 
         {/* 카테고리 카드 그리드 */}
         <div className="category-grid">

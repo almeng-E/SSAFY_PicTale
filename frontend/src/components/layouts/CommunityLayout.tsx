@@ -1,11 +1,6 @@
 import React from "react";
 import BaseLayout from "./core-layouts/BaseLayout";
-import {
-  BackButton,
-  HomeButton,
-  AddFriendButton,
-  ButtonGroup,
-} from "../ui/HeaderButtons";
+import { BackButton, HomeButton, ButtonGroup } from "../ui/HeaderButtons";
 
 // Community 섹션 전용 Props
 type CommunityLayoutProps = {
@@ -35,8 +30,7 @@ function CommunityLayout({
     <ButtonGroup>
       <HomeButton label="마이룸" />
     </ButtonGroup>
-);
-
+  );
 
   return (
     <BaseLayout

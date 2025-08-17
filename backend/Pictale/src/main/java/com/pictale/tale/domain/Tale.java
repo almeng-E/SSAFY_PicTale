@@ -4,7 +4,12 @@ import com.pictale.scenario.domain.Scenario;
 import com.pictale.subject.domain.Subject;
 import com.pictale.user.domain.User;
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDateTime;
 
@@ -33,14 +38,15 @@ public class Tale {
     @Column(name = "custom_cover")
     private String customCover;
 
-    @Column(name = "publish", columnDefinition = "TINYINT(1) DEFAULT 1", nullable = false)
-    private Boolean publish;
+    @Column(name = "publish", nullable = false)
+    @JdbcTypeCode(SqlTypes.TINYINT)
+    private Boolean publish = true;
 
     @Column(name = "tale_summary")
     private String taleSummary;
 
     @Column(name = "tale_date", nullable = false)
-    private LocalDateTime taleDate;
+    private LocalDateTime taleDate = LocalDateTime.now();
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "subject_id", nullable = false)
@@ -53,11 +59,12 @@ public class Tale {
     @Column(name = "reaction_img", nullable = false)
     private String reactionImg;
 
-    @Column(name = "tale_state", columnDefinition = "TINYINT(1) DEFAULT 0", nullable = false)
-    private Boolean taleState;
+    @Column(name = "tale_state", nullable = false)
+    @JdbcTypeCode(SqlTypes.TINYINT)
+    private Boolean taleState = true;
 
     @Column(name = "reaction_count",nullable = false)
-    private Long reactionCount;
+    private Long reactionCount = 0L;
 
     public Tale(Scenario scenario, String taleTitle, String taleCover, Boolean publish,
                 String taleSummary, LocalDateTime taleDate, Subject subject, User user,
@@ -92,15 +99,15 @@ public class Tale {
         this.publish = publish;
     }
 
+    public void setTaleState(Boolean taleState) { this.taleState = taleState; }
+
     public void increaseReactionCount(){
         this.reactionCount += 1;
     }
 
     public void updateCustomCover(String path) { this.customCover = path; }
 
-
     public void updateReactionImagePath(String outputPath) {
         this.reactionImg = outputPath;
     }
-
 }

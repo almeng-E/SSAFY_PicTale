@@ -18,6 +18,9 @@
   z-index: 1;
 }
 
+.Title {
+  margin-bottom: 10rem;
+}
 
 /* 사용자 정보 스타일 */
 .user-info-section {
@@ -52,7 +55,7 @@
   align-items: center;
   color: white;
   font-weight: bold;
-  background-color: rgba(255,255,255,0.1);
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 /* 이름 */
@@ -294,15 +297,15 @@
   .parent-mode-content {
     padding: 1.5rem 1rem;
   }
-  
+
   .toggle-group {
     gap: 1.5rem;
   }
-  
+
   .action-buttons {
     gap: 1rem;
   }
-  
+
   .action-btn {
     min-width: 4.375rem;
     padding: 0.625rem 1.25rem;
@@ -314,22 +317,120 @@
   .info-row {
     gap: 0.5rem;
   }
-  
+
   .info-label {
     font-size: 1rem;
   }
-  
+
   .toggle-group {
     flex-direction: column;
     gap: 1rem;
   }
-  
+
   .action-buttons {
     flex-direction: column;
     align-items: center;
   }
-  
+
   .action-btn {
     width: 7.5rem;
   }
+}
+
+.overlay {
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+/* 중복확인 버튼 */
+.duplicateCheckButton {
+  flex-shrink: 0; /* 버튼 크기 고정 */
+  height: fit-content;
+  align-self: flex-end; /* 입력 필드와 맞춤 */
+}
+
+.rowContainer {
+  max-width: 600px;
+  margin: 0px;
+  padding: 0px;
+  margin-left: -40px;
+}
+
+.row {
+  display: flex;
+}
+
+.cellSmall {
+  flex: 0 0 120px;
+  padding: 20px 0px 20px 0px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0px 0px 0px 0px;
+}
+
+.cellLarge {
+  flex: 3;
+  padding: 10px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: left;
+}
+
+.cellSmall:hover,
+.cellLarge:hover {
+  cursor: pointer;
+}
+
+.cellContent {
+  font-size: 14px;
+}
+
+.duplicateText {
+  align-items: center;
+  text-align: left;
+  padding-left: 100px;
+  margin-top: -20px;
+  margin-bottom: 20px;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  flex-direction: column;
+  display: flex;
+  justify-items: center;
+  align-items: center;
+}
+
+.content {
+}
+
+/* 편집 모드 오버레이 (콘텐츠 아래에 위치) */
+.editingOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 오버레이 위에 표시될 콘텐츠 래퍼 */
+.contentWrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* 닉네임 중복 확인 상태 색상 */
+.nicknameOk .input-field,
+.nicknameOk .select-field {
+  border-color: #60a5fa !important; /* 파란색 */
+  box-shadow: 0 0 10px rgba(96, 165, 250, 0.35);
+}
+
+.nicknameDuplicated .input-field {
+  border-color: #ff6b6b !important; /* 빨간색 */
 }

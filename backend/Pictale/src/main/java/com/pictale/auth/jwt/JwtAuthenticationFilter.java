@@ -27,8 +27,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             @NonNull HttpServletResponse response,
             @NonNull FilterChain filterChain
     ) throws ServletException, IOException {
-
-        if (request.getRequestURI().equals("/api/v1/auth/login")) {
+        String uri = request.getRequestURI();
+        if (uri.endsWith("/login") || uri.equals("/api/v1/auth/login")) {
+            filterChain.doFilter(request, response);
+            return;
+        }else if (uri.equals("/api/v1/oauth/kakao/login")) {
+            filterChain.doFilter(request, response);
+            return;
+        }else if (uri.equals("/api/v1/oauth/google/login")) {
             filterChain.doFilter(request, response);
             return;
         }

@@ -16,8 +16,7 @@ public interface TaleRepository extends JpaRepository<Tale, Long> {
     // 최신순
     @Query("""
         SELECT new com.pictale.tale.dto.response.TaleListResponseDto(
-            t.taleId, t.taleTitle, t.taleCover, t.publish, t.taleSummary,
-            t.taleDate, s.subjectName, u.nickname
+            t.taleId, t.taleTitle, t.taleCover, t.publish, t.taleSummary, t.taleDate, s.subjectName, u.nickname
         )
         FROM Tale t
         JOIN t.subject s
@@ -32,8 +31,7 @@ public interface TaleRepository extends JpaRepository<Tale, Long> {
     // 인기순
     @Query("""
         SELECT new com.pictale.tale.dto.response.TaleListResponseDto(
-            t.taleId, t.taleTitle, t.taleCover, t.publish, t.taleSummary,
-            t.taleDate, s.subjectName, u.nickname
+            t.taleId, t.taleTitle, t.taleCover, t.publish, t.taleSummary, t.taleDate, s.subjectName, u.nickname
         )
         FROM Tale t
         JOIN t.subject s
@@ -48,8 +46,7 @@ public interface TaleRepository extends JpaRepository<Tale, Long> {
     // 친구책
     @Query("""
         SELECT new com.pictale.tale.dto.response.TaleListResponseDto(
-            t.taleId, t.taleTitle, t.taleCover, t.publish, t.taleSummary,
-            t.taleDate, s.subjectName, u.nickname
+            t.taleId, t.taleTitle, t.taleCover, t.publish, t.taleSummary, t.taleDate, s.subjectName, u.nickname
         )
         FROM Tale t
         JOIN t.subject s
@@ -66,8 +63,7 @@ public interface TaleRepository extends JpaRepository<Tale, Long> {
 
     @Query("""
         SELECT new com.pictale.tale.dto.response.TaleResponseDto(
-            t.taleId, t.taleTitle, t.taleCover, t.customCover, t.publish,
-            t.taleSummary, t.taleDate, s.subjectName, u.nickname
+            t.taleId, t.taleTitle, t.taleCover, t.customCover, t.publish, t.taleSummary, t.taleDate, s.subjectName, u.nickname, u.email
         )
         FROM Tale t
         JOIN t.subject s
@@ -83,5 +79,79 @@ public interface TaleRepository extends JpaRepository<Tale, Long> {
         AND t.publish = true
     """)
     int countPublishedTalesByUserId(@Param("userId") Long userId);
+
+    boolean existsByScenario_ScenarioId(Long scenarioId);
+
+    // 내 그림책 - 최신순
+    @Query("""
+        SELECT new com.pictale.tale.dto.response.TaleListResponseDto(
+            t.taleId, t.taleTitle, t.taleCover, t.publish, t.taleSummary, t.taleDate, s.subjectName, u.nickname
+        )
+        FROM Tale t
+        JOIN t.subject s
+        JOIN t.user u
+        WHERE t.publish = true
+        AND t.taleState = true
+        AND u.email = :email
+        AND (:subjectId = 0 OR t.subject.subjectId = :subjectId)
+        ORDER BY t.taleDate DESC
+    """)
+    Page<TaleListResponseDto> findMyTalesLatest(@Param("email") String email,
+                                                @Param("subjectId") Long subjectId,
+                                                Pageable pageable);
+
+    // 내 그림책 - 인기순
+    @Query("""
+        SELECT new com.pictale.tale.dto.response.TaleListResponseDto(
+            t.taleId, t.taleTitle, t.taleCover, t.publish, t.taleSummary, t.taleDate, s.subjectName, u.nickname
+        )
+        FROM Tale t
+        JOIN t.subject s
+        JOIN t.user u
+        WHERE t.publish = true
+        AND t.taleState = true
+        AND u.email = :email
+        AND (:subjectId = 0 OR t.subject.subjectId = :subjectId)
+        ORDER BY t.reactionCount DESC
+    """)
+    Page<TaleListResponseDto> findMyTalesPopular(@Param("email") String email,
+                                                 @Param("subjectId") Long subjectId,
+                                                 Pageable pageable);
+
+    // {userId}의 그램책 - 최신순
+    @Query("""
+        SELECT new com.pictale.tale.dto.response.TaleListResponseDto(
+            t.taleId, t.taleTitle, t.taleCover, t.publish, t.taleSummary, t.taleDate, s.subjectName, u.nickname
+        )
+        FROM Tale t
+        JOIN t.subject s
+        JOIN t.user u
+        WHERE t.publish = true
+        AND t.taleState = true
+        AND u.email = :email
+        AND (:subjectId = 0 OR t.subject.subjectId = :subjectId)
+        ORDER BY t.taleDate DESC
+    """)
+    Page<TaleListResponseDto> findPublicTalesByEmailLatest(@Param("email") String email,
+                                                           @Param("subjectId") Long subjectId,
+                                                           Pageable pageable);
+
+    // {userId}의 그램책 - 인기순
+    @Query("""
+        SELECT new com.pictale.tale.dto.response.TaleListResponseDto(
+            t.taleId, t.taleTitle, t.taleCover, t.publish, t.taleSummary, t.taleDate, s.subjectName, u.nickname
+        )
+        FROM Tale t
+        JOIN t.subject s
+        JOIN t.user u
+        WHERE t.publish = true
+        AND t.taleState = true
+        AND u.email = :email
+        AND (:subjectId = 0 OR t.subject.subjectId = :subjectId)
+        ORDER BY t.reactionCount DESC
+    """)
+    Page<TaleListResponseDto> findPublicTalesByEmailPopular(@Param("email") String email,
+                                                            @Param("subjectId") Long subjectId,
+                                                            Pageable pageable);
 
 }

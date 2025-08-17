@@ -50,7 +50,7 @@
   cursor: pointer;
   transition: all 0.2s ease;
   background: transparent;
-  padding: 0.5rem;
+  padding: 2.5rem 0.5rem 0.5rem 0.5rem; /* paddingTop 추가 */
   text-decoration: none;
 }
 
@@ -80,6 +80,10 @@
 
 .header-image-button--delete:hover {
   background-color: rgba(255, 0, 0, 0.1);
+}
+
+.header-image-button--default:hover {
+  background-color: rgba(108, 117, 125, 0.1);
 }
 
 /* 반응형 */

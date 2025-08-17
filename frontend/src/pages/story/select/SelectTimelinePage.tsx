@@ -6,6 +6,7 @@ import { useSelection } from "../../../hooks/useSelection";
 import { useBook } from "../../../hooks/useBook";
 import { getStoryImageWithTimeline } from "../../../data/storyImages";
 import NavArrowButton from "../../../components/atoms/NavArrowButton";
+import { H4Black } from "../../../components/atoms/Typography";
 
 const SelectTimelinePage: React.FC = () => {
   const navigate = useNavigate();
@@ -135,7 +136,7 @@ const SelectTimelinePage: React.FC = () => {
         }}
       >
         {/* 설명: 상단 고정 */}
-        <h3 style={{ margin: 0 }}>이야기가 펼쳐질 시간대를 선택해주세요!</h3>
+        <H4Black>이야기가 펼쳐질 시간대를 선택해주세요!</H4Black>
 
         {/* 카드 영역: 페이지 중앙 정렬 */}
         <div
