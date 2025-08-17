@@ -44,25 +44,23 @@ public class AiRequestSender {
         body.put("user_email", userEmail);
 
         final String url = aiServerUrl + "/tales/generate";
-        try {
-            ResponseEntity<Map> response = restTemplate.postForEntity(url, body, Map.class);
 
-            if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
-                // 성공 알림
-                emitterManager.sendToUser(userEmail, "notice", "📖 그림책이 완성되었어요! 어떤 이야기가 되었을까요?");
-                noticeService.createNotice(
-                        new NoticeCreateRequestDto("그림책을 완성했어요! 어떤 이야기가 완성 되었을까요?", userEmail)
-                );
-            } else {
-                // 실패 처리
-                handleFail(taleId, userEmail, "AI 서버 응답이 올바르지 않습니다.");
-            }
+        ResponseEntity<Void> response =
+                restTemplate.postForEntity(url, body, Void.class);
 
-        } catch (Exception e) {
-            // 실패 처리
-            handleFail(taleId, userEmail, "AI 서버 호출이 실패했습니다.");
+        if (response.getStatusCode().is2xxSuccessful()) {
+            // 성공 알림
+            emitterManager.sendToUser(userEmail, "notice", "📖 그림책이 완성되었어요! 어떤 이야기가 되었을까요?");
+            noticeService.createNotice(
+                    new NoticeCreateRequestDto("그림책을 완성했어요! 어떤 이야기가 완성 되었을까요?", userEmail)
+            );
+        } else {
+            // 400, 500 계열만 실패 처리
+            handleFail(taleId, userEmail, "AI 서버 응답 상태 코드: " + response.getStatusCode());
         }
+
     }
+
 
     private void handleFail(Long taleId, String userEmail, String msg) {
         taleRepository.findById(taleId).ifPresent(t -> {
