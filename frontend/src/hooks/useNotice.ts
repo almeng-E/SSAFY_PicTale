@@ -34,16 +34,15 @@ export const useNotices = (): UseNoticesReturn => {
         throw new Error('로그인이 필요합니다.');
       }
 
-      const response = await fetch(
-        'http://i13b210.p.ssafy.io:8082/api/v1/notices',
-        {
-          method: 'GET',
-          headers: {
-            'accept': 'application/json',
-            'Authorization': `Bearer ${authToken}`, // Bearer 토큰 방식
-          },
-        }
-      );
+      const SERVER_URL = import.meta.env.VITE_SERVER_URL;
+
+      const response = await fetch(`${SERVER_URL}/notices`, {
+        method: 'GET',
+        headers: {
+          'accept': 'application/json',
+          'Authorization': `Bearer ${authToken}`,
+        },
+      });
 
       if (!response.ok) {
         if (response.status === 401) {
@@ -69,17 +68,14 @@ export const useNotices = (): UseNoticesReturn => {
       if (!authToken) {
         throw new Error('로그인이 필요합니다.');
       }
-
-      const response = await fetch(
-        `http://i13b210.p.ssafy.io:8082/api/v1/notices?noticeId=${noticeId}`, // ← 쿼리 파라미터
-        {
-          method: 'DELETE',
-          headers: {
-            'accept': 'application/json',
-            'Authorization': `Bearer ${authToken}`,
-          },
-        }
-      );
+      const SERVER_URL = import.meta.env.VITE_SERVER_URL;
+      const response = await fetch(`${SERVER_URL}/notices?noticeId=${noticeId}`, {
+        method: 'DELETE',
+        headers: {
+          'accept': 'application/json',
+          'Authorization': `Bearer ${authToken}`,
+        },
+      });
 
 
       if (!response.ok) {

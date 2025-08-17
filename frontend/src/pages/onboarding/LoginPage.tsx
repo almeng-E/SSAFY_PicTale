@@ -21,10 +21,10 @@ const LoginPage: React.FC = () => {
   const [oauthCode, setOauthCode] = useState<string | null>(null);
   const [oauthProvider, setOauthProvider] = useState<string | null>(null);
 
-  const KAKAO_CLIENT_ID = "22ffaf933cdb2c17284a09423f0be31b";
-  const GOOGLE_CLIENT_ID = "976909833585-v93mrmmmdn2deg73opqcsuf90b9gtqhd.apps.googleusercontent.com";
-  const KAKAO_REDIRECT_URI = "http://localhost:5173/onboarding/kakao-callback";
-  const GOOGLE_REDIRECT_URI = "http://localhost:5173/onboarding/oauth-callback";
+  const KAKAO_CLIENT_ID = import.meta.env.VITE_KAKAO_CLIENT_ID;
+  const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+  const KAKAO_REDIRECT_URI = import.meta.env.VITE_KAKAO_REDIRECT_URI;
+  const GOOGLE_REDIRECT_URI = import.meta.env.VITE_GOOGLE_REDIRECT_URI;
   const scope = encodeURIComponent("profile email");
 
   const handleKakaoLogin = () => {
@@ -196,7 +196,7 @@ const LoginPage: React.FC = () => {
 
             </div>
             <div className={styles.skipLogin}>
-              <a href="/" className={styles.skipLoginLink}>
+              <a href="/my/room" className={styles.skipLoginLink}>
                 로그인 없이 이용할게요
               </a>
             </div>
