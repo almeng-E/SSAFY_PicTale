@@ -197,7 +197,7 @@ public class TaleServiceImpl implements TaleService {
                 .orElseThrow(ScenarioNotFoundException::new);
 
         String defaultTitle = "그림책 생성 중";
-        String defaultReactionImg = imageBaseUrl + "data/uploads/reaction/reaction_table.png";
+        String defaultReactionImg = imageBaseUrl + "/reaction/reaction_table.png";
 
         Tale tale = new Tale(scenario, defaultTitle, scenario.getSubject(), user, defaultReactionImg);
         Tale saved = taleRepository.save(tale);
