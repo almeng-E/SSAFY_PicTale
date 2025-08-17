@@ -27,7 +27,7 @@ function CreateScenarioLayout({
   const headerLeft = <BackButton />;
 
   // 헤더 중앙
-  const headerCenter = pageTitle || "시나리오 생성하기";
+  const headerCenter = pageTitle || "그림책 생성하기";
 
   // 마이룸으로 가는 버튼
   const headerRight = <HomeButton />;
