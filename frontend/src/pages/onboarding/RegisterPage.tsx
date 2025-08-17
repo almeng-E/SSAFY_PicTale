@@ -76,11 +76,13 @@ const RegisterPage: React.FC = () => {
       return;
     }
 
+    const pad = (v: string | number) => v.toString().padStart(2, "0");
+
     const newRegisterData = {
       ...registerData,
       userName: name,
       nickname,
-      birthday: `${year}-${month}-${day}`,
+      birthday: `${year}-${pad(month)}-${pad(day)}`, // 항상 두 자리로!
     };
 
     try {
