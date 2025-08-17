@@ -8,9 +8,7 @@ type Props = {
   inline?: boolean;       // 버튼/작은 영역
   progressText?: string;  // 보조 진행 문구
   variant?: "kids" | "default";   // 기본 kids
-  /** ★ 추가: 카드 전체 스케일(1.0=기본). full 오버레이에서 1.25~1.4 추천 */
   scale?: number;
-  /** ★ 추가: 별 안의 얼굴 노출 여부 (기본 false = 제거) */
   showFace?: boolean;
 };
 
@@ -36,7 +34,6 @@ function ensureKidsStyles() {
     --kids-cloud: #fff7fb;
   }
   .kids-card {
-    /* ★ 스케일을 CSS 변수로 받아서 애니메이션과 함께 적용 */
     --kids-scale: 1;
     display:flex; align-items:center; gap:18px;
     padding:20px 24px; border-radius:22px; background:var(--kids-cloud);
@@ -63,7 +60,6 @@ function ensureKidsStyles() {
 
   @keyframes kids-bounce { 0%,80%,100%{transform:translateY(0); opacity:.8;} 40%{transform:translateY(-6px); opacity:1;} }
 
-  /* ★ 애니메이션 내에서도 scale 변수 적용 */
   @keyframes kids-float {
     0%,100%{ transform: translateY(0) scale(var(--kids-scale)); }
     50%    { transform: translateY(-6px) scale(var(--kids-scale)); }
@@ -85,8 +81,8 @@ export default function LoadingSpinner({
   inline = false,
   progressText,
   variant = "kids",
-  scale = 1.25,          // ★ full 상황에서 살짝 크게
-  showFace = false,      // ★ 기본적으로 얼굴 제거
+  scale = 1.25,
+  showFace = false,
 }: Props) {
   if (variant === "kids") ensureKidsStyles();
 
@@ -96,7 +92,6 @@ export default function LoadingSpinner({
       role="status"
       aria-live="polite"
       aria-busy="true"
-      /* ★ 인라인일 땐 스케일 고정, 오버레이에서는 scale 적용 */
       style={{ ["--kids-scale" as any]: String(inline ? 1 : scale) }}
     >
       <div className="kids-star-wrap" aria-hidden="true">
@@ -112,7 +107,6 @@ export default function LoadingSpinner({
             fill="url(#kids-g1)"
           />
         </svg>
-        {/* ★ 요청사항: 얼굴 제거 (원하면 showFace=true로 다시 보이게 가능) */}
         {showFace && <div className="kids-face">ʕ•ᴥ•ʔ</div>}
       </div>
 
