@@ -90,8 +90,7 @@ public interface TaleRepository extends JpaRepository<Tale, Long> {
         FROM Tale t
         JOIN t.subject s
         JOIN t.user u
-        WHERE t.publish = true
-        AND t.taleState = true
+        WHERE  t.taleState = true
         AND u.email = :email
         AND (:subjectId = 0 OR t.subject.subjectId = :subjectId)
         ORDER BY t.taleDate DESC
@@ -108,8 +107,7 @@ public interface TaleRepository extends JpaRepository<Tale, Long> {
         FROM Tale t
         JOIN t.subject s
         JOIN t.user u
-        WHERE t.publish = true
-        AND t.taleState = true
+        WHERE  t.taleState = true
         AND u.email = :email
         AND (:subjectId = 0 OR t.subject.subjectId = :subjectId)
         ORDER BY t.reactionCount DESC
