@@ -1,4 +1,5 @@
 import axios from "axios";
+import { loadingManager } from "../utils/loadingManager";
 
 // Vite 개발 서버 프록시 설정을 사용하여 API 요청을 처리합니다.
 // const api = axios.create({
@@ -18,17 +19,28 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
+  loadingManager.show();
+  
   const token = localStorage.getItem("accessToken");
   if (token && config.url !== "/auth/login" && config.headers) {
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
-});
+  },
+  (error) => {
+    loadingManager.hide();
+    return Promise.reject(error);
+  }
+);
 
 // 응답 인터셉터 (401 처리 등)
 api.interceptors.response.use(
-  (res) => res,
+  (res) => {
+    loadingManager.hide();
+    return res;
+  },
   (err) => {
+    loadingManager.hide();
     // 예: 인증 에러 자동 처리(리프레시 토큰 로직 등을 추가 가능)
     return Promise.reject(err);
   }
