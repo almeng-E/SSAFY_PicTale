@@ -1,6 +1,6 @@
 package com.pictale.subject.service;
 
-import com.pictale.subject.dto.SubjectResponseDto;
+import com.pictale.subject.dto.response.SubjectResponseDto;
 
 import java.util.List;
 

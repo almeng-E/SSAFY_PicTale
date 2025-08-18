@@ -346,8 +346,14 @@
    ============================================== */
 
 /* Label */
+@font-face {
+    font-family: 'GangwonEduPowerExtraBoldA';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2201-2@1.0/GangwonEduPowerExtraBoldA.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+} 
 .label {
-  font-family: var(--font-gangwon);
+  font-family: 'GangwonEduPowerExtraBoldA';
   font-weight: 400;
   font-size: 48px;
   line-height: 17px;
@@ -404,7 +410,7 @@
     -3px  0px 0 #7710A2,
     -3px -1px 0 #7710A2,
     -3px -2px 0 #7710A2;
-  align-items: flex-end;
+  align-items: flex-start;
 }
 
 /* Badge - 글자 외곽선 (4px, #B568D5) */

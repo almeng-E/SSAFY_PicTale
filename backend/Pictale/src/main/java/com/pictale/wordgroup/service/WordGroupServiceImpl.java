@@ -4,7 +4,7 @@ package com.pictale.wordgroup.service;
 import com.pictale.common.exception.ErrorCode;
 import com.pictale.common.exception.NotFoundException;
 import com.pictale.wordgroup.domain.WordGroup;
-import com.pictale.wordgroup.dto.WordGroupResponseDto;
+import com.pictale.wordgroup.dto.response.WordGroupResponseDto;
 import com.pictale.wordgroup.repository.WordGroupRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

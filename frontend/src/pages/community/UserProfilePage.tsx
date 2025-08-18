@@ -1,84 +1,216 @@
-import React from "react";
-import CommunityLayout from "../../components/layouts/CommunityLayout";
+import React, { useMemo } from "react";
+import { useParams } from "react-router-dom";
+import CommunityProfileLayout from "../../components/layouts/CommunityProfileLayout";
+import StoryBookComponent from "../../components/atoms/StoryBookComponent";
+import ActionButton from "../../components/atoms/ActionButton";
+import { UserService, type MyProfileDTO } from "../../services/user.service";
+import { FollowsService } from "../../services/follows.service";
+import Cafe24Ssurround from "../../assets/fonts/Cafe24Ssurround-v2.0.ttf";
+import { useNotification } from "../../contexts/NotificationProvider";
 
-interface UserProfilePageProps {
-  nickname?: string; // 프로필 주인의 닉네임
-}
+import { useNavigate } from "react-router-dom";
+import { isLoggedIn } from "../../utils/auth";
 
-const UserProfilePage: React.FC<UserProfilePageProps> = ({
-  nickname = "사용자", // 기본값
-}) => {
+const UserProfilePage: React.FC = () => {
+  const { nickname = "" } = useParams<{ nickname: string }>();
+  const navigate = useNavigate();
+  const {addNotification} = useNotification();
+
+  const [profile, setProfile] = React.useState<MyProfileDTO | null>(null);
+  const [loading, setLoading] = React.useState(true);
+  const [error, setError] = React.useState<string | null>(null);
+  const [isFollowing, setIsFollowing] = React.useState(false);
+
+  React.useEffect(() => {
+    let mounted = true;
+    (async () => {
+      try {
+        setLoading(true);
+        const data = await UserService.getUserProfileByNickname(nickname);
+        if (!mounted) return;
+        setProfile(data);
+        // 팔로잉 여부 초기화
+        try {
+          const list = await FollowsService.getMyFollowings();
+          if (mounted) {
+            setIsFollowing(list.some((u) => u.nickname === nickname));
+          }
+        } catch {
+          // no-op
+        }
+      } catch {
+        if (!mounted) return;
+        setError("프로필을 불러오지 못했습니다.");
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    })();
+    return () => {
+      mounted = false;
+    };
+  }, [nickname]);
+
+  // 프로필 이미지 src 계산 (캐시버스터 포함)
+  const imgSrc = useMemo(() => {
+    const url = profile?.profileImage;
+    if (!url) return undefined;
+    const abs = /^https?:\/\//.test(url)
+      ? url
+      : `${import.meta.env.VITE_API_BASE_URL.replace(/\/$/, "")}/${String(
+          url
+        ).replace(/^\//, "")}`;
+    return `${abs}${abs.includes("?") ? "&" : "?"}t=${Date.now()}`;
+  }, [profile?.profileImage]);
+
+  const calculateAge = (birthday: string) => {
+    const today = new Date();
+    const birthDate = new Date(birthday);
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    if (
+      monthDiff < 0 ||
+      (monthDiff === 0 && today.getDate() < birthDate.getDate())
+    ) {
+      age--;
+    }
+    return age;
+  };
+
+  const handleUserBooks = () => {
+    // TODO: 유저의 작품 목록으로 이동
+    navigate(`/community/feeds/${nickname}`);
+  };
+
+  const handleFollowToggle = async (newFollowState: boolean) => {
+    try {
+      if (newFollowState) {
+        await FollowsService.follow(nickname);
+      } else {
+        await FollowsService.unfollow(nickname);
+      }
+      setIsFollowing(newFollowState);
+    } catch {
+      // 실패 시 상태 되돌림
+      setIsFollowing(!newFollowState);
+      addNotification("요청에 실패했습니다. 잠시 후 다시 시도해주세요.");
+    }
+  };
+
+  if (loading) return <div>로딩중...</div>;
+  if (error) return <div>에러: {error}</div>;
+  if (!profile) return <div>프로필 정보 없음</div>;
+
   return (
-    <CommunityLayout pageTitle={`${nickname}의 프로필`}>
-      <div style={{ padding: "2rem", textAlign: "center" }}>
-        <h1>{nickname}의 프로필</h1>
-        <p>{nickname}님의 상세 프로필을 확인해보세요!</p>
-
-        <div
-          style={{
-            marginTop: "2rem",
-            padding: "2rem",
-            border: "2px solid #6c5ce7",
-            borderRadius: "12px",
-            backgroundColor: "#f8f7ff",
-          }}
-        >
-          <div style={{ marginBottom: "1.5rem" }}>
+    <>
+      <style>
+        {`
+          @font-face {
+            font-family: "Cafe24Ssurround";
+            src: url(${Cafe24Ssurround}) format("truetype");
+            font-weight: normal;
+            font-style: normal;
+          }
+        `}
+      </style>
+      <CommunityProfileLayout
+        pageTitle={`${profile.nickname}의 방`}
+        isFollowing={isLoggedIn() ? isFollowing : false}
+        onFollowToggle={isLoggedIn() ? handleFollowToggle : undefined}
+      >
+        <StoryBookComponent
+          leftPage={
             <div
               style={{
-                width: "80px",
-                height: "80px",
-                borderRadius: "50%",
-                backgroundColor: "#ddd",
-                margin: "0 auto 1rem",
                 display: "flex",
+                flexDirection: "column",
                 alignItems: "center",
+                gap: "20px",
+                height: "100%",
                 justifyContent: "center",
-                fontSize: "2rem",
+                paddingLeft: "40px",
               }}
             >
-              👤
+              {/* 프로필 이미지 */}
+              <img
+                src={imgSrc}
+                alt="프로필 사진"
+                onError={(evt) => {
+                  console.warn("이미지 로드 실패:", imgSrc);
+                  (evt.currentTarget as HTMLImageElement).src =
+                    "/fallback-profile.png";
+                }}
+                style={{
+                  aspectRatio: "3/4",
+                  width: "60%",
+                  objectFit: "cover",
+                  borderRadius: "10px",
+                  backgroundColor: "#000",
+                }}
+              />
+
+              {/* 친구 동화책 보기 버튼 */}
+              <ActionButton
+                label="친구 동화책 보기"
+                onClick={handleUserBooks}
+                fontSize={18}
+              />
             </div>
-            <h2 style={{ color: "#6c5ce7", margin: "0.5rem 0" }}>{nickname}</h2>
-            <p style={{ color: "#666", margin: 0 }}>활발한 그림책 작가</p>
-          </div>
-        </div>
+          }
+          rightPage={
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: "15px",
+                alignItems: "center",
+                height: "100%",
+                padding: "20px",
+                color: "black",
+                fontSize: "1.5vw",
+                fontFamily: "Cafe24Ssurround",
+              }}
+            >
+              {/* 이름 */}
+              <div style={{ textAlign: "end", fontWeight: "bold" }}>이름:</div>
+              <div style={{ textAlign: "start" }}>{profile.userName}</div>
 
-        <div
-          style={{
-            marginTop: "2rem",
-            padding: "1rem",
-            border: "1px dashed #ccc",
-            borderRadius: "8px",
-          }}
-        >
-          <p>TODO: 프로필 기능 구현</p>
-          <ul
-            style={{ textAlign: "left", maxWidth: "400px", margin: "0 auto" }}
-          >
-            <li>프로필 이미지 업로드</li>
-            <li>자기소개 편집</li>
-            <li>작품 갤러리</li>
-            <li>활동 통계</li>
-            <li>배지 시스템</li>
-            <li>친구 관계 설정</li>
-          </ul>
-        </div>
+              {/* 닉네임 */}
+              <div style={{ textAlign: "end", fontWeight: "bold" }}>
+                닉네임:
+              </div>
+              <div style={{ textAlign: "start" }}>{profile.nickname}</div>
 
-        <div
-          style={{
-            marginTop: "1rem",
-            padding: "1rem",
-            backgroundColor: "#fff0f8",
-            borderRadius: "8px",
-          }}
-        >
-          <p style={{ margin: 0, color: "#d63384" }}>
-            ✨ {nickname}님의 창작 여정을 함께 응원해요!
-          </p>
-        </div>
-      </div>
-    </CommunityLayout>
+              {/* 생일 */}
+              <div style={{ textAlign: "end", fontWeight: "bold" }}>생일:</div>
+              <div style={{ textAlign: "start" }}>
+                {new Date(profile.birthday).toLocaleDateString()}
+              </div>
+
+              {/* 나이 */}
+              <div style={{ textAlign: "end", fontWeight: "bold" }}>나이:</div>
+              <div style={{ textAlign: "start" }}>
+                {calculateAge(profile.birthday)}살
+              </div>
+
+              {/* 친구 수 */}
+              <div style={{ textAlign: "end", fontWeight: "bold" }}>
+                친구들:
+              </div>
+              <div style={{ textAlign: "start" }}>
+                {profile.followerCount}명
+              </div>
+
+              {/* 그림책 수 */}
+              <div style={{ textAlign: "end", fontWeight: "bold" }}>
+                내가 만든 그림책:
+              </div>
+              <div style={{ textAlign: "start" }}>{profile.taleCount}권</div>
+            </div>
+          }
+          bottomSection={null}
+        />
+      </CommunityProfileLayout>
+    </>
   );
 };
 

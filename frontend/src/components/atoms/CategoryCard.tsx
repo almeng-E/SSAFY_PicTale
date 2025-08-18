@@ -12,6 +12,8 @@ interface CategoryCardProps {
   onClick?: () => void; // 클릭 핸들러 (선택사항)
   size?: "small" | "medium" | "large"; // 카드 크기
   variant?: "default" | "rounded" | "square"; // 카드 스타일
+  cardStyle?: React.CSSProperties; // 개별 카드 크기/여백 오버라이드 (선택)
+  imageHeight?: number; // 이미지 영역 높이 오버라이드(px)
 }
 
 const CategoryCard: React.FC<CategoryCardProps> = ({
@@ -24,6 +26,8 @@ const CategoryCard: React.FC<CategoryCardProps> = ({
   onClick,
   size = "medium",
   variant = "default",
+  cardStyle,
+  imageHeight,
 }) => {
   const navigate = useNavigate();
 
@@ -43,10 +47,17 @@ const CategoryCard: React.FC<CategoryCardProps> = ({
     <div
       className={`category-card category-card--${size} category-card--${variant}`}
       onClick={handleClick}
+      style={cardStyle}
       data-id={id}
     >
       {/* 이미지 영역 */}
-      <div className="category-card__image" style={{ backgroundColor }}>
+      <div
+        className="category-card__image"
+        style={{
+          backgroundColor,
+          ...(imageHeight ? { height: imageHeight } : {}),
+        }}
+      >
         {image ? (
           <img src={image} alt={label} className="category-card__img" />
         ) : (

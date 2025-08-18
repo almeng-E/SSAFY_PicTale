@@ -1,6 +1,7 @@
 package com.pictale.report.service;
 
 import com.pictale.auth.exception.UserNotFoundException;
+import com.pictale.notice.sse.SseEmitterManager;
 import com.pictale.report.domain.Report;
 import com.pictale.report.domain.ReportContents;
 import com.pictale.report.dto.request.RegistReportReqeustDto;
@@ -10,6 +11,7 @@ import com.pictale.report.repository.ReportContentsRepository;
 import com.pictale.report.repository.ReportRepository;
 import com.pictale.tale.domain.Tale;
 import com.pictale.tale.repository.TaleRepository;
+import com.pictale.tale.service.TaleService;
 import com.pictale.user.domain.User;
 import com.pictale.user.repository.UserRepository;
 import lombok.AllArgsConstructor;
@@ -27,6 +29,9 @@ public class ReportServiceImpl implements ReportService{
     private final TaleRepository taleRepository;
     private final ReportRepository reportRepository;
     private final ReportContentsRepository reportContentsRepository;
+    private final TaleService taleService;
+    private final SseEmitterManager sseEmitterManager;
+
     @Override
     public void registReport(String email, RegistReportReqeustDto registReportReqeustDto) {
         User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
@@ -54,5 +59,13 @@ public class ReportServiceImpl implements ReportService{
         return reports.stream()
                 .map(GetReportByTaleIdResponseDto::of)
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public void deleteReport(Long taleId) {
+        Tale tale = taleRepository.findById(taleId)
+                .orElseThrow(() -> new IllegalArgumentException("잘못된 그림책 아이디입니다."));
+        reportRepository.deleteReportsByTaleTaleId(taleId);
+        taleService.deleteTale(taleId, tale.getUser().getEmail(), "1");
     }
 }

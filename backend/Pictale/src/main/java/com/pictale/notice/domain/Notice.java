@@ -31,4 +31,10 @@ public class Notice {
     @Column(name = "notice_time", nullable = false)
     private LocalDateTime noticeTime;
 
+    public Notice(String noticeText, User user, LocalDateTime noticeTime) {
+        this.noticeText = noticeText;
+        this.user = user;
+        this.noticeTime = noticeTime;
+    }
+
 }

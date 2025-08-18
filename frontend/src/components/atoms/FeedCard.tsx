@@ -1,10 +1,13 @@
 import React from "react";
+import styles from "./FeedCard.module.css";
 
 interface FeedCardProps {
   imageUrl: string;
   title: string;
   date: string;
   author: string;
+  bookId?: number; // 내부 네비게이션 제거. 필요시 상위에서 Link로 감싸거나 onClick 전달
+  onClick?: () => void;
   width?: number;
   height?: number;
 }
@@ -14,96 +17,34 @@ const FeedCard: React.FC<FeedCardProps> = ({
   title,
   date,
   author,
-  width = 426,
-  height = 284,
-}) => (
-  <div
-    style={{
-      width,
-      height,
-      backgroundImage: `url(${imageUrl})`,
-      backgroundSize: "cover",
-      backgroundPosition: "center",
-      border: "10px solid #fff",
-      boxShadow: "0px 4px 4px rgba(0,0,0,0.25)",
-      borderRadius: 10,
-      position: "relative",
-      overflow: "hidden",
-      display: "flex",
-      flexDirection: "column",
-      justifyContent: "flex-end",
-      alignItems: "flex-start",
-      margin: "0 auto",
-      padding: 0,
-    }}
-  >
-    {/* 제목 */}
-    <div style={{
-      margin: "20px 0 0 20px",
-      fontFamily: "'Cafe24 Ssurround', sans-serif",
-      fontWeight: 700,
-      fontSize: 24,
-      lineHeight: "17px",
-      color: "#fff",
-      border: "3px solid #7710A2",
-      padding: "7px 20px 7px 20px",
-      background: "rgba(119,16,162,0.38)",
-      borderRadius: "7px",
-      display: "flex",
-      alignItems: "center",
-      boxSizing: "border-box",
-    }}>
-      {title}
+  bookId,
+}) => {
+  return (
+    <div
+      className={styles.FeedCard}
+      tabIndex={0}
+      role="button"
+      style={{ cursor: "pointer" }}
+    >
+      <img
+        src={imageUrl}
+        alt={title}
+        className={styles.FeedCardImage}
+        style={{
+          width: "100%",
+          height: "25vh",
+          objectFit: "cover",
+        }}
+      />
+      <div className={styles.FeedCardInfo}>
+        <div className={styles.FeedCardTitle}>{title}</div>
+        <div className={styles.FeedCardMeta}>
+          <span className={styles.FeedCardAuthor}>{author}</span>
+          <span>{date.split("T")[0]}</span>
+        </div>
+      </div>
     </div>
-    {/* 저자/날짜 */}
-    <div style={{
-      width: "100%",
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "flex-end",
-      position: "absolute",
-      bottom: 18,
-      left: 0,
-      padding: "0 24px",
-      boxSizing: "border-box",
-      gap: 16,
-    }}>
-      {/* 날짜 */}
-      <span style={{
-        fontFamily: "'Cafe24 Ssurround', sans-serif",
-        fontWeight: 700,
-        fontSize: 20,
-        lineHeight: "17px",
-        color: "#fff",
-        border: "3px solid #7710A2",
-        padding: "4px 18px",
-        borderRadius: "7px",
-        background: "rgba(119,16,162,0.38)",
-        display: "flex",
-        alignItems: "center",
-        boxSizing: "border-box",
-      }}>
-        {date}
-      </span>
-      {/* 저자 */}
-      <span style={{
-        fontFamily: "'Cafe24 Ssurround', sans-serif",
-        fontWeight: 700,
-        fontSize: 20,
-        lineHeight: "17px",
-        color: "#fff",
-        border: "3px solid #7710A2",
-        padding: "4px 18px",
-        borderRadius: "7px",
-        background: "rgba(119,16,162,0.38)",
-        display: "flex",
-        alignItems: "center",
-        boxSizing: "border-box",
-      }}>
-        {author}
-      </span>
-    </div>
-  </div>
-);
+  );
+};
 
 export default FeedCard;

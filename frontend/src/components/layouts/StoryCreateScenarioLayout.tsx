@@ -1,6 +1,7 @@
 import React from "react";
 import BaseLayout from "./core-layouts/BaseLayout";
 import { BackButton, HomeButton } from "../ui/HeaderButtons";
+import { Label } from "../atoms/Typography";
 
 import BackgroundLayout from "./core-layouts/BackgroundLayout";
 import BasicBg from "../../assets/backgrounds/ui/BasicBackground.png";
@@ -26,7 +27,7 @@ function CreateScenarioLayout({
   const headerLeft = <BackButton />;
 
   // 헤더 중앙
-  const headerCenter = pageTitle || "시나리오 생성하기";
+  const headerCenter = pageTitle || "그림책 생성하기";
 
   // 마이룸으로 가는 버튼
   const headerRight = <HomeButton />;
@@ -35,7 +36,7 @@ function CreateScenarioLayout({
     <BackgroundLayout backgroundImage={BasicBg}>
       <BaseLayout
         headerLeft={headerLeft}
-        headerCenter={headerCenter}
+        headerCenter={<Label>{headerCenter}</Label>}
         headerRight={headerRight}
         leftSidebar={leftSidebar}
         rightSidebar={rightSidebar}

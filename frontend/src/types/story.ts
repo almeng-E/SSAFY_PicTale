@@ -68,6 +68,9 @@ export interface Page {
   pageNumber: number;
   sentences: Sentence[];
   isComplete: boolean;
+  // 페이지별 배경 정보 추가
+  background?: BackgroundOption;
+  timeline?: TimelineOption;
 }
 
 // 책 (전체 스토리)
@@ -94,6 +97,11 @@ export interface SelectionState {
     wordId: string;
     wordType: "character" | "object" | "emotion" | "action";
     returnPath: string; // 선택 완료 후 돌아갈 경로
+  };
+  // 페이지별 배경 선택용 상태 추가
+  pendingPageBackgroundSelection?: {
+    pageId: string;
+    returnPath: string; // 배경 선택 완료 후 돌아갈 경로
   };
 }
 

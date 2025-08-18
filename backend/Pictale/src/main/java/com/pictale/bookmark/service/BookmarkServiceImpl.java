@@ -12,12 +12,10 @@ import com.pictale.tale.repository.TaleRepository;
 import com.pictale.user.domain.User;
 import com.pictale.user.repository.UserRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
 
 @Service
 @AllArgsConstructor
@@ -56,22 +54,12 @@ public class BookmarkServiceImpl implements BookmarkService{
     }
 
     @Override
-    public List<BookmarkedListResponseDto> getAllBookmarked(String email) {
-        User user = userRepository.findByEmail(email)
-                .orElseThrow(UserNotFoundException::new);
+    public Page<BookmarkedListResponseDto> getAllBookmarked(String email, String sort, Long subjectId, Pageable pageable) {
+        userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
 
-        List<Bookmark> bookmarks = bookmarkRepository.findAllByUserUserId(user.getUserId());
-        List<BookmarkedListResponseDto> responseDtos = new ArrayList<>();
-        for(Bookmark bookmark : bookmarks){
-            Optional<Tale> optionalTale = taleRepository.findById(bookmark.getTale().getTaleId());
-            if (optionalTale.isEmpty()) {
-                continue;
-            }
-
-            Tale tale = optionalTale.get();
-            responseDtos.add(BookmarkedListResponseDto.of(tale));
-        }
-
-        return responseDtos;
+        if (sort.equalsIgnoreCase("popular"))
+            return bookmarkRepository.findMyBookmarksPopular(email, subjectId, pageable);
+        else
+            return bookmarkRepository.findMyBookmarksLatest(email, subjectId, pageable);
     }
 }

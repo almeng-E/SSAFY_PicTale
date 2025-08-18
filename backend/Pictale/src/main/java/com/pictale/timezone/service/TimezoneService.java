@@ -1,6 +1,6 @@
 package com.pictale.timezone.service;
 
-import com.pictale.timezone.dto.TimezoneResponseDto;
+import com.pictale.timezone.dto.response.TimezoneResponseDto;
 
 import java.util.List;
 

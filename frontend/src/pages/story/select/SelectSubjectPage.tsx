@@ -1,13 +1,26 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import MakeStoryLayout from "../../../components/layouts/StoryMakeLayout";
 import CategoryCard from "../../../components/atoms/CategoryCard";
 import { useSelection } from "../../../hooks/useSelection";
+import { useResetStory } from "../../../hooks/useResetStory";
+import { useBook } from "../../../hooks/useBook";
 import { SUBJECTS } from "../../../data";
+import NavArrowButton from "../../../components/atoms/NavArrowButton";
+import { H4Black } from "../../../components/atoms/Typography";
 
 const SelectSubjectPage: React.FC = () => {
   const navigate = useNavigate();
   const selection = useSelection();
+  const { resetStory } = useResetStory();
+  const book = useBook();
+
+  // 이미 작성 중인 스토리가 있으면 시나리오 작성 페이지로 이동 (선택 상태만으로는 이동하지 않음)
+  useEffect(() => {
+    if (book.state.currentBook) {
+      navigate("/story/create", { replace: true });
+    }
+  }, [book.state.currentBook, navigate]);
 
   // 주제 클릭 핸들러 - 상태 저장만
   const handleSubjectClick = (subjectId: string) => {
@@ -20,44 +33,29 @@ const SelectSubjectPage: React.FC = () => {
         backgroundColor: selectedSubject.backgroundColor,
         placeholder: selectedSubject.placeholder,
       });
+      // 선택 즉시 다음 단계로 이동
+      navigate("/story/select/background");
     }
-  }; // 다음 단계로 이동하는 핸들러
-  const handleNextStep = () => {
-    navigate("/story/select/background");
   };
 
   // 우측 사이드바 컨텐츠
   const rightSidebarContent = (
-    <div style={{ padding: "1rem", textAlign: "center" }}>
-      <h3 style={{ fontSize: "1rem", marginBottom: "1rem", color: "#333" }}>
-        선택 진행상황
-      </h3>
-      <div style={{ fontSize: "0.9rem", color: "#666", marginBottom: "1rem" }}>
-        <div>1. 주제 선택 ← 현재</div>
-        <div>2. 배경 선택</div>
-        <div>3. 시간대 선택</div>
-        <div>4. 책 만들기</div>
-      </div>
-
-      {selection.state.currentSelections.subject && (
-        <button
-          onClick={handleNextStep}
-          style={{
-            width: "100%",
-            padding: "0.8rem 1rem",
-            backgroundColor: "#007bff",
-            color: "white",
-            border: "none",
-            borderRadius: "8px",
-            fontSize: "0.9rem",
-            fontWeight: "bold",
-            cursor: "pointer",
-            transition: "background-color 0.2s",
-          }}
-        >
-          배경 선택 →
-        </button>
-      )}
+    <div
+      style={{
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "0",
+      }}
+    >
+      {(() => {
+        const hasBook = !!book.state.currentBook;
+        const hasSubject = !!selection.state.currentSelections.subject;
+        const to = hasBook ? "/story/create" : "/story/select/background";
+        const disabled = hasBook ? false : !hasSubject;
+        return <NavArrowButton variant="next" to={to} disabled={disabled} />;
+      })()}
     </div>
   );
 
@@ -66,97 +64,87 @@ const SelectSubjectPage: React.FC = () => {
       pageTitle="주제를 선택해주세요"
       rightSidebar={rightSidebarContent}
     >
-      <div style={{ padding: "2rem", textAlign: "center" }}>
-        <h1>그림책 주제 선택</h1>
-        <p>어떤 주제로 그림책을 만들까요?</p>
+      <div
+        style={{
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          padding: "2rem",
+          textAlign: "center",
+        }}
+      >
+        {/* 설명과 초기화 버튼: 상단 고정 */}
+        <div>
+          <H4Black>어떤 주제로 그림책을 만들까요?</H4Black>
 
-        {/* 현재 선택된 주제 표시 */}
-        {selection.state.currentSelections.subject && (
+          {/* 작성중인 스토리가 있을 때만 초기화 버튼 표시 */}
+          {(selection.state.currentSelections.subject ||
+            selection.state.currentSelections.background ||
+            selection.state.currentSelections.timeline) && (
+            <button
+              onClick={resetStory}
+              style={{
+                padding: "0.4rem 0.8rem",
+                fontSize: "0.8rem",
+                backgroundColor: "#6c757d",
+                color: "white",
+                border: "none",
+                borderRadius: "4px",
+                cursor: "pointer",
+                transition: "all 0.2s ease",
+                marginTop: "0.2rem",
+                opacity: 0.7,
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = "#5a6268";
+                e.currentTarget.style.opacity = "1";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = "#6c757d";
+                e.currentTarget.style.opacity = "0.7";
+              }}
+            >
+              🔄 처음부터 다시 시작하기
+            </button>
+          )}
+        </div>
+        {/* 카드 영역: 페이지 중앙 정렬 */}
+        <div
+          style={{
+            flex: 1,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
           <div
             style={{
-              marginBottom: "1rem",
-              padding: "0.5rem 1rem",
-              backgroundColor:
-                selection.state.currentSelections.subject.backgroundColor,
-              borderRadius: "20px",
-              display: "inline-block",
-              fontSize: "0.9rem",
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "stretch",
+              gap: "1.5rem",
+              flexWrap: "wrap",
+              maxWidth: "1200px",
             }}
           >
-            ✅ 선택됨: {selection.state.currentSelections.subject.label}{" "}
-            {selection.state.currentSelections.subject.placeholder}
+            {SUBJECTS.map((subject) => (
+              <CategoryCard
+                key={subject.id}
+                id={subject.id}
+                label={subject.label}
+                backgroundColor={subject.backgroundColor}
+                placeholder={subject.placeholder}
+                onClick={() => handleSubjectClick(subject.id)}
+                size="small"
+                variant={
+                  selection.state.currentSelections.subject?.id === subject.id
+                    ? "rounded"
+                    : "default"
+                }
+              />
+            ))}
           </div>
-        )}
-
-        {/* 주제 카드 1x5 행 레이아웃 */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "center",
-            alignItems: "stretch",
-            gap: "1.5rem",
-            marginTop: "3rem",
-            marginBottom: "2rem",
-            flexWrap: "wrap",
-            maxWidth: "1200px",
-            margin: "3rem auto 2rem auto",
-          }}
-        >
-          {SUBJECTS.map((subject) => (
-            <CategoryCard
-              key={subject.id}
-              id={subject.id}
-              label={subject.label}
-              backgroundColor={subject.backgroundColor}
-              placeholder={subject.placeholder}
-              onClick={() => handleSubjectClick(subject.id)}
-              size="small" // medium → small로 변경
-              variant={
-                selection.state.currentSelections.subject?.id === subject.id
-                  ? "rounded"
-                  : "default"
-              }
-            />
-          ))}
-        </div>
-
-        <div
-          style={{
-            marginTop: "2rem",
-            padding: "1rem",
-            border: "1px dashed #ccc",
-            borderRadius: "8px",
-            maxWidth: "600px",
-            margin: "2rem auto",
-          }}
-        >
-          <p>💡 주제를 선택하고 오른쪽 버튼으로 다음 단계로 이동하세요</p>
-          <ul
-            style={{
-              textAlign: "left",
-              maxWidth: "400px",
-              margin: "1rem auto 0",
-              fontSize: "0.9rem",
-              color: "#666",
-            }}
-          >
-            <li>
-              <strong>일상</strong>: 가족, 친구, 학교 이야기
-            </li>
-            <li>
-              <strong>자연</strong>: 동물, 식물, 계절 이야기
-            </li>
-            <li>
-              <strong>판타지</strong>: 마법, 요정, 상상의 세계
-            </li>
-            <li>
-              <strong>과학기술</strong>: 로봇, 우주, 미래 이야기
-            </li>
-            <li>
-              <strong>모험</strong>: 탐험, 여행, 도전 이야기
-            </li>
-          </ul>
         </div>
       </div>
     </MakeStoryLayout>

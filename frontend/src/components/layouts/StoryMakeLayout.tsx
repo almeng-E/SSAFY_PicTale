@@ -3,6 +3,7 @@ import BaseLayout from "./core-layouts/BaseLayout";
 import { BackButton, HomeButton } from "../ui/HeaderButtons";
 import BackgroundLayout from "./core-layouts/BackgroundLayout";
 import BasicBg from "../../assets/backgrounds/ui/BasicBackground.png";
+import { Label } from "../atoms/Typography";
 
 // MakeStory 섹션 전용 Props
 type MakeStoryLayoutProps = {
@@ -34,12 +35,12 @@ function MakeStoryLayout({
     <BackgroundLayout backgroundImage={BasicBg}>
       <BaseLayout
         headerLeft={headerLeft}
-        headerCenter={headerCenter}
+        headerCenter={<Label>{headerCenter}</Label>}
         headerRight={headerRight}
         leftSidebar={leftSidebar}
         rightSidebar={rightSidebar}
         footerItems={footerItems}
-        hideFooter={true} // ✅ footer 숨김으로 설정
+        // hideFooter={true} // ✅ footer 숨김으로 설정
       >
         {children}
       </BaseLayout>

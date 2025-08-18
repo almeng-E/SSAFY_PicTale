@@ -1,0 +1,83 @@
+:root {
+  --white: #fff;
+  --text: #ffffff;
+  --ghost: rgba(255, 255, 255, 0.1);
+  --purple: #b06cf3;
+  --purple-press: #9a54e6;
+}
+
+/* 레이아웃 안에서 절대 배치 가능하도록 캔버스 확보 */
+.profile-canvas {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 100px); /* 레이아웃 헤더 높이에 맞춰 조절 */
+  color: var(--text);
+  background: transparent; /* 레이아웃 배경 사용 */
+  overflow: hidden;
+}
+
+
+.hidden-file {
+  display: none;
+}
+
+/* 오른쪽 정보 카드 그리드 */
+.info-grid {
+  position: absolute;
+  left: 700px;
+  top: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+.info_item {
+  display: flex;
+  flex-direction: row;     /* 가로 정렬 */
+  align-items: center;     /* 세로 중앙 정렬 */
+  gap: 12px;              /* label과 value 사이 간격 */
+  min-width: 300px;       /* 최소 너비 설정 */
+}
+
+.info_item .label,
+.info_item .value {
+  font-size: 32pt !important;  /* 기본 글씨 크기 유지 */
+  line-height: inherit !important;  /* 기본 줄 높이 유지 */
+}
+
+.info_item .label {
+  flex-shrink: 0;         /* label 너비 고정 */
+  white-space: nowrap;    /* label 텍스트 줄바꿈 방지 */
+}
+
+.info_item .value {
+  flex: 1;               /* 남은 공간 모두 차지 */
+  text-align: left;      /* value 텍스트 왼쪽 정렬 */
+}
+
+.info-item {
+  box-sizing: border-box;
+  height: 86px;
+  background: var(--ghost);
+  border: 3px solid var(--white);
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.label {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.value {
+  margin-top: 6px;
+  font-size: 24px;
+  font-weight: 800;
+}

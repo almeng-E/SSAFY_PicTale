@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import type { ReactNode } from "react";
 import { SelectionContext } from "./SelectionContext";
 import type {
@@ -16,6 +16,9 @@ interface SelectionProviderProps {
   children: ReactNode;
 }
 
+// 임시저장 키
+const TEMP_SELECTION_KEY = "pictale_temp_selection";
+
 export const SelectionProvider: React.FC<SelectionProviderProps> = ({
   children,
 }) => {
@@ -24,13 +27,52 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
     pendingWordSelection: undefined,
   });
 
+  // 컴포넌트 마운트 시 임시저장된 상태 복원
+  useEffect(() => {
+    try {
+      const tempSelectionData = localStorage.getItem(TEMP_SELECTION_KEY);
+
+      if (tempSelectionData) {
+        const restoredState: SelectionState = JSON.parse(tempSelectionData);
+        setState(restoredState);
+      }
+    } catch (error) {
+      console.error("선택 상태 복원 실패:", error);
+      localStorage.removeItem(TEMP_SELECTION_KEY);
+    }
+  }, []);
+
+  // 임시저장 함수
+  const saveToLocalStorage = (selectionState: SelectionState) => {
+    try {
+      localStorage.setItem(TEMP_SELECTION_KEY, JSON.stringify(selectionState));
+      // no-op
+    } catch (error) {
+      console.error("선택 상태 임시저장 실패:", error);
+    }
+  };
+
+  // 임시저장 정리 함수
+  const clearLocalStorage = () => {
+    localStorage.removeItem(TEMP_SELECTION_KEY);
+    // no-op
+  };
+
+  // 상태 변경 시마다 임시저장 (디바운싱)
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      saveToLocalStorage(state);
+    }, 500); // 500ms 디바운싱
+
+    return () => clearTimeout(timeoutId);
+  }, [state]);
+
   // 기본 선택 액션들
   const setSubject = (subject: SubjectOption) => {
     setState((prev) => ({
       ...prev,
       currentSelections: { ...prev.currentSelections, subject },
     }));
-    console.log("주제 선택됨:", subject.label);
   };
 
   const setCharacter = (character: CharacterOption) => {
@@ -38,7 +80,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       currentSelections: { ...prev.currentSelections, character },
     }));
-    console.log("등장인물 선택됨:", character.wordText);
+    // no-op
   };
 
   const setBackground = (background: BackgroundOption) => {
@@ -46,7 +88,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       currentSelections: { ...prev.currentSelections, background },
     }));
-    console.log("배경 선택됨:", background.place_name_kr);
+    // no-op
   };
 
   const setTimeline = (timeline: TimelineOption) => {
@@ -54,7 +96,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       currentSelections: { ...prev.currentSelections, timeline },
     }));
-    console.log("시간대 선택됨:", timeline.text);
+    // no-op
   };
 
   // 배경 이미지의 시간대 (noon/night) 설정
@@ -66,7 +108,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
         backgroundTimeline: timeline,
       },
     }));
-    console.log("배경 시간대 설정됨:", timeline);
+    // no-op
   };
 
   const setObject = (object: ObjectOption) => {
@@ -74,7 +116,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       currentSelections: { ...prev.currentSelections, object },
     }));
-    console.log("사물 선택됨:", object.wordText);
+    // no-op
   };
 
   const setEmotion = (emotion: EmotionOption) => {
@@ -82,7 +124,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       currentSelections: { ...prev.currentSelections, emotion },
     }));
-    console.log("감정 선택됨:", emotion.wordText);
+    // no-op
   };
 
   const setAction = (action: ActionOption) => {
@@ -90,7 +132,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       currentSelections: { ...prev.currentSelections, action },
     }));
-    console.log("행동 선택됨:", action.wordText);
+    // no-op
   };
 
   // 단어 선택 플로우 관리
@@ -111,7 +153,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
         returnPath,
       },
     }));
-    console.log(`단어 선택 시작: ${wordType} (${wordId})`);
+    // no-op
   };
 
   const completeWordSelection = (
@@ -123,7 +165,7 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
   ) => {
     if (!state.pendingWordSelection) return;
 
-    console.log("단어 선택 완료:", selectedElement);
+    // no-op
 
     // BookContext에서 실제 단어 업데이트는 별도로 처리됨
     // 여기서는 선택 완료만 처리
@@ -138,7 +180,45 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
       ...prev,
       pendingWordSelection: undefined,
     }));
-    console.log("단어 선택 취소됨");
+    // no-op
+  };
+
+  // 페이지별 배경 선택 플로우 관리
+  const startPageBackgroundSelection = (pageId: string, returnPath: string) => {
+    setState((prev) => ({
+      ...prev,
+      pendingPageBackgroundSelection: {
+        pageId,
+        returnPath,
+      },
+      // 현재 선택 상태 초기화 (새로운 배경 선택을 위해)
+      // currentSelections: {
+      //   ...prev.currentSelections,
+      //   background: undefined,
+      //   timeline: undefined,
+      // },
+    }));
+    // no-op
+  };
+
+  const completePageBackgroundSelection = () => {
+    setState((prev) => ({
+      ...prev,
+      pendingPageBackgroundSelection: undefined,
+    }));
+  };
+
+  const cancelPageBackgroundSelection = () => {
+    setState((prev) => ({
+      ...prev,
+      pendingPageBackgroundSelection: undefined,
+      currentSelections: {
+        ...prev.currentSelections,
+        background: undefined,
+        timeline: undefined,
+      },
+    }));
+    // no-op
   };
 
   // 유틸리티 함수들
@@ -146,8 +226,9 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
     setState({
       currentSelections: {},
       pendingWordSelection: undefined,
+      pendingPageBackgroundSelection: undefined,
     });
-    console.log("모든 선택 초기화됨");
+    clearLocalStorage();
   };
 
   const getSelectionsSummary = (): string[] => {
@@ -196,6 +277,9 @@ export const SelectionProvider: React.FC<SelectionProviderProps> = ({
         startWordSelection,
         completeWordSelection,
         cancelWordSelection,
+        startPageBackgroundSelection,
+        completePageBackgroundSelection,
+        cancelPageBackgroundSelection,
         clearSelections,
         getSelectionsSummary,
         isReadyToCreateBook,

@@ -27,7 +27,8 @@ public class Sentence {
     private Scene scene;
 
     @Getter
-    @OneToMany(mappedBy = "sentence", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "sentence", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @OrderBy("wordSeq ASC")
     private List<Element> elements = new ArrayList<>();
 
     public static Sentence of(Long sentenceSeq, Scene scene) {

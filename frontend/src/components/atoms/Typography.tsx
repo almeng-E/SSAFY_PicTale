@@ -39,9 +39,9 @@ const getDefaultComponent = (variant: TypographyVariant): keyof JSX.IntrinsicEle
     
     // UI Elements
     label: 'label',
-    caption: 'span',
+    caption: 'p',
     captionAlarm: 'span',
-    captionCover: 'span',
+    captionCover: 'label',
     badge: 'span',
   };
   return componentMap[variant] || 'p';

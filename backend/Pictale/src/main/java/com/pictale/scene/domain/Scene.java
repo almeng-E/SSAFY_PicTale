@@ -36,10 +36,11 @@ public class Scene {
     @JoinColumn(name = "scenario_id", nullable = false)
     private Scenario scenario;
 
-    @OneToMany(mappedBy = "scene", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "scene", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @OrderBy("sentenceSeq ASC")
     private List<Sentence> sentences = new ArrayList<>();
 
-    public Scene(Long sceneSeq, Timezone timezone, Place place, Scenario scenario) {
+    public Scene(Scenario scenario, Place place, Timezone timezone, Long sceneSeq) {
         this.sceneSeq = sceneSeq;
         this.timezone = timezone;
         this.place = place;
@@ -51,4 +52,5 @@ public class Scene {
         this.timezone = timezone;
         this.place = place;
     }
+
 }

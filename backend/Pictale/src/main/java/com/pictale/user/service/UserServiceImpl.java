@@ -1,6 +1,11 @@
 package com.pictale.user.service;
 
+import com.pictale.auth.domain.RefreshToken;
+import com.pictale.auth.dto.response.LoginResponseDto;
 import com.pictale.auth.exception.UserNotFoundException;
+import com.pictale.auth.jwt.JwtTokenProvider;
+import com.pictale.auth.repository.RefreshTokenRepository;
+import com.pictale.tale.repository.TaleRepository;
 import com.pictale.user.domain.User;
 import com.pictale.user.dto.request.*;
 import com.pictale.user.dto.response.GetUserByEmailResponseDto;
@@ -18,45 +23,55 @@ import java.time.LocalDate;
 @Service
 @RequiredArgsConstructor
 @Transactional
-public class UserServiceImpl implements UserService{
+public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final FollowService followService;
+    private final TaleRepository taleRepository;
+    private final JwtTokenProvider jwtTokenProvider;
+    private final RefreshTokenRepository refreshTokenRepository;
     @Override
-    public void registerUser(UserRegisterRequestDto userRegisterRequestDto) {
-        //todo : 재가입자 처리
+    public LoginResponseDto registerUser(UserRegisterRequestDto userRegisterRequestDto) {
         String email = userRegisterRequestDto.getEmail();
         String password = userRegisterRequestDto.getPassword();
         String userName = userRegisterRequestDto.getUserName();
         String nickname = userRegisterRequestDto.getNickname();
         LocalDate birthDay = userRegisterRequestDto.getBirthday();
 
-        userRepository.findByEmail(email).ifPresent(user ->{
-            throw new EmailAlreadyExistsException();
+
+        userRepository.findByEmail(email).ifPresent(user -> {
+            if (user.isState()) {
+                throw new EmailAlreadyExistsException();
+            }
         });
 
-        userRepository.findByNickname(nickname).ifPresent(user ->{
+        userRepository.findByNickname(nickname).ifPresent(user -> {
             throw new NicknameAlreadyExistsException();
         });
         String encodedPassword = passwordEncoder.encode(password);
 
         User user = User.of(email, encodedPassword, userName, nickname, birthDay);
         userRepository.save(user);
+
+        String accessToken = jwtTokenProvider.createAccessToken(user.getEmail(),user.isRole());
+        String refreshToken = jwtTokenProvider.createRefreshToken();
+        refreshTokenRepository.save(new RefreshToken(user.getEmail(),refreshToken));
+        return new LoginResponseDto(accessToken,refreshToken);
     }
 
     @Override
-    public void updateUser(String email,UserUpdateRequestDto userUpdateRequestDto) {
-        String userName= userUpdateRequestDto.getUserName();
-        LocalDate birthday=userUpdateRequestDto.getBirthday();
-        String nickname=userUpdateRequestDto.getNickname();
-        
+    public void updateUser(String email, UserUpdateRequestDto userUpdateRequestDto) {
+        String userName = userUpdateRequestDto.getUserName();
+        LocalDate birthday = userUpdateRequestDto.getBirthday();
+        String nickname = userUpdateRequestDto.getNickname();
+
         User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
 
         user.updateUserInfo(userName, birthday, nickname);
 
     }
 
-    public void deleteUser(String email){
+    public void deleteUser(String email) {
         User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
 
         if (!user.isState()) {
@@ -70,17 +85,18 @@ public class UserServiceImpl implements UserService{
     public UserMyInfoResponseDto getMyInfo(String email) {
         User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
         int followerCount = followService.countUserFollowers(user.getEmail());
-        return UserMyInfoResponseDto.of(user,followerCount);
+        int taleCount = taleRepository.countPublishedTalesByUserId(user.getUserId());
+        return UserMyInfoResponseDto.of(user, followerCount,taleCount);
     }
 
     @Override
-    public void updateUserProfileImage(String profileImageUrl,String email){
+    public void updateUserProfileImage(String profileImageUrl, String email) {
         User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
         user.updateUserProfileImage(profileImageUrl);
     }
 
     @Override
-    public void updatePassword(String email,UpdatePasswordRequestDto updatePasswordRequestDto) {
+    public void updatePassword(String email, UpdatePasswordRequestDto updatePasswordRequestDto) {
         User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
 
         String newEncodedPassword = passwordEncoder.encode(updatePasswordRequestDto.getNewPassword());
@@ -92,24 +108,52 @@ public class UserServiceImpl implements UserService{
     public GetUserByEmailResponseDto getUserByEmail(GetUserByEmailRequestDto getUserByEmailRequestDto) {
         User user = userRepository.findByEmail(getUserByEmailRequestDto.getEmail()).orElseThrow(UserNotFoundException::new);
         int followersCount = followService.countUserFollowers(user.getEmail());
+        int taleCount = taleRepository.countPublishedTalesByUserId(user.getUserId());
         GetUserByEmailResponseDto getUserByEmailResponseDto;
 
         if (!user.isState()) {
-            // 삭제된 사용자 처리
             return GetUserByEmailResponseDto.deletedUser();
         }
 
-        if(user.isPublish()){
-            getUserByEmailResponseDto = GetUserByEmailResponseDto.of(user,followersCount);
-        }
-        else{
+        if (user.isPublish()) {
+            getUserByEmailResponseDto = GetUserByEmailResponseDto.of(user, followersCount,taleCount);
+        } else {
             getUserByEmailResponseDto = new GetUserByEmailResponseDto(
                     "비공개",
                     user.getNickname(),
                     user.getProfileImage(),
                     user.getBirthday(),
                     true,
-                    followersCount
+                    followersCount,
+                    taleCount
+            );
+        }
+
+        return getUserByEmailResponseDto;
+    }
+
+    @Override
+    public GetUserByEmailResponseDto getUserByNickname(String nickname) {
+        User user = userRepository.findByNickname(nickname).orElseThrow(UserNotFoundException::new);
+        int followersCount = followService.countUserFollowers(user.getEmail());
+        int taleCount = taleRepository.countPublishedTalesByUserId(user.getUserId());
+        GetUserByEmailResponseDto getUserByEmailResponseDto;
+
+        if (!user.isState()) {
+            return GetUserByEmailResponseDto.deletedUser();
+        }
+
+        if (user.isPublish()) {
+            getUserByEmailResponseDto = GetUserByEmailResponseDto.of(user, followersCount,taleCount);
+        } else {
+            getUserByEmailResponseDto = new GetUserByEmailResponseDto(
+                    "비공개",
+                    user.getNickname(),
+                    user.getProfileImage(),
+                    user.getBirthday(),
+                    true,
+                    followersCount,
+                    taleCount
             );
         }
 

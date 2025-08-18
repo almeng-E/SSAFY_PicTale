@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import type { ReactNode } from "react";
 import { BookContext } from "./BookContext";
 import type {
@@ -18,12 +18,80 @@ interface BookProviderProps {
   children: ReactNode;
 }
 
+// 임시저장 키
+const TEMP_BOOK_KEY = "pictale_temp_book";
+const TEMP_BOOK_STATE_KEY = "pictale_temp_book_state";
+
 export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
   const [state, setState] = useState<BookState>({
     currentBook: undefined,
     isCreating: false,
     currentPageId: undefined,
   });
+
+  // 컴포넌트 마운트 시 임시저장된 상태 복원
+  useEffect(() => {
+    try {
+      const tempBookData = localStorage.getItem(TEMP_BOOK_KEY);
+      const tempStateData = localStorage.getItem(TEMP_BOOK_STATE_KEY);
+
+      if (tempBookData && tempStateData) {
+        const restoredBook: Book = JSON.parse(tempBookData);
+        const restoredState: BookState = JSON.parse(tempStateData);
+
+        // Date 객체 복원
+        restoredBook.createdAt = new Date(restoredBook.createdAt);
+        restoredBook.updatedAt = new Date(restoredBook.updatedAt);
+
+        setState({
+          ...restoredState,
+          currentBook: restoredBook,
+        });
+
+        // no-op
+      }
+    } catch (error) {
+      console.error("임시저장 복원 실패:", error);
+      // 실패 시 localStorage 정리
+      localStorage.removeItem(TEMP_BOOK_KEY);
+      localStorage.removeItem(TEMP_BOOK_STATE_KEY);
+    }
+  }, []);
+
+  // 임시저장 함수
+  const saveToLocalStorage = (bookData: Book, stateData: BookState) => {
+    try {
+      localStorage.setItem(TEMP_BOOK_KEY, JSON.stringify(bookData));
+      localStorage.setItem(
+        TEMP_BOOK_STATE_KEY,
+        JSON.stringify({
+          isCreating: stateData.isCreating,
+          currentPageId: stateData.currentPageId,
+        })
+      );
+      // no-op
+    } catch (error) {
+      console.error("임시저장 실패:", error);
+    }
+  };
+
+  // 임시저장 정리 함수
+  const clearLocalStorage = () => {
+    localStorage.removeItem(TEMP_BOOK_KEY);
+    localStorage.removeItem(TEMP_BOOK_STATE_KEY);
+    // no-op
+  };
+
+  // 상태 변경 시마다 임시저장 (디바운싱)
+  useEffect(() => {
+    if (state.currentBook && state.isCreating) {
+      const timeoutId = setTimeout(() => {
+        saveToLocalStorage(state.currentBook!, state);
+      }, 1000); // 1초 디바운싱
+
+      return () => clearTimeout(timeoutId);
+    }
+  }, [state]);
 
   // 유틸리티 함수들
   const generateId = () => Math.random().toString(36).substr(2, 9);
@@ -49,6 +117,9 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
           pageNumber: 1,
           sentences: [],
           isComplete: false,
+          // 첫 페이지에 기본 배경 설정
+          background,
+          timeline,
         },
       ],
       createdAt: new Date(),
@@ -63,7 +134,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
       currentPageId: firstPageId,
     }));
 
-    console.log("새 책 생성됨:", newBook.title);
+    // no-op
   };
 
   const updateBookTitle = (title: string) => {
@@ -96,7 +167,9 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
       isCreating: false,
     }));
 
-    console.log("책 완성됨!");
+    // 책 완성 시 임시저장 데이터 정리
+    clearLocalStorage();
+    // no-op
   };
 
   // 페이지 관리
@@ -105,6 +178,13 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
 
     const newPageId = generateId();
     const newPageNumber = state.currentBook.pages.length + 1;
+
+    // 가장 최근 페이지(마지막 페이지)의 배경 정보를 가져옴
+    const lastPage =
+      state.currentBook.pages[state.currentBook.pages.length - 1];
+    const inheritedBackground =
+      lastPage?.background || state.currentBook.background;
+    const inheritedTimeline = lastPage?.timeline || state.currentBook.timeline;
 
     setState((prev) => ({
       ...prev,
@@ -118,6 +198,9 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
                 pageNumber: newPageNumber,
                 sentences: [],
                 isComplete: false,
+                // 새 페이지는 가장 최근 페이지의 배경을 상속
+                background: inheritedBackground,
+                timeline: inheritedTimeline,
               },
             ],
             updatedAt: new Date(),
@@ -126,7 +209,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
       currentPageId: newPageId,
     }));
 
-    console.log(`새 페이지 추가됨: ${newPageNumber}페이지`);
+    // no-op
   };
 
   const deletePage = (pageId: string) => {
@@ -228,7 +311,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
         : undefined,
     }));
 
-    console.log("새 문장 추가됨");
+    // no-op
   };
 
   const deleteSentence = (pageId: string, sentenceId: string) => {
@@ -333,7 +416,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
         : undefined,
     }));
 
-    console.log(`새 단어 추가됨: ${text} (${type})`);
+    // no-op
   };
 
   const updateWord = (
@@ -380,7 +463,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
         : undefined,
     }));
 
-    console.log("단어 선택 요소 업데이트됨:", selectedElement);
+    // no-op
   };
 
   // 선택된 요소를 새 단어로 문장에 추가
@@ -432,7 +515,7 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
         : undefined,
     }));
 
-    console.log(`새 단어가 문장에 추가됨: ${wordText} (${wordType})`);
+    // no-op
   };
 
   const deleteWord = (pageId: string, sentenceId: string, wordId: string) => {
@@ -473,7 +556,8 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
       isCreating: false,
       currentPageId: undefined,
     });
-    console.log("책 데이터 초기화됨");
+    clearLocalStorage();
+    // no-op
   };
 
   const getBookProgress = () => {
@@ -492,6 +576,44 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
     );
 
     return { totalPages, completedPages, completedSentences };
+  };
+
+  // 페이지별 배경 관리
+  const setPageBackground = (
+    pageId: string,
+    background: BackgroundOption,
+    timeline: TimelineOption
+  ) => {
+    if (!state.currentBook) return;
+
+    setState((prev) => ({
+      ...prev,
+      currentBook: prev.currentBook
+        ? {
+            ...prev.currentBook,
+            pages: prev.currentBook.pages.map((page) =>
+              page.id === pageId
+                ? {
+                    ...page,
+                    background,
+                    timeline,
+                  }
+                : page
+            ),
+            updatedAt: new Date(),
+          }
+        : undefined,
+    }));
+  };
+
+  const getPageBackground = (pageId: string) => {
+    if (!state.currentBook) return {};
+
+    const page = state.currentBook.pages.find((p) => p.id === pageId);
+    return {
+      background: page?.background,
+      timeline: page?.timeline,
+    };
   };
 
   return (
@@ -516,6 +638,8 @@ export const BookProvider: React.FC<BookProviderProps> = ({ children }) => {
         addWordToSentence,
         updateWord,
         deleteWord,
+        setPageBackground,
+        getPageBackground,
         clearBook,
         getBookProgress,
       }}

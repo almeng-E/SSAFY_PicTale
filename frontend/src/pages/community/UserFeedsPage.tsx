@@ -1,41 +1,164 @@
-import React from "react";
-import CommunityLayout from "../../components/layouts/CommunityLayout";
+import React, { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import MyFeedsLayout from "../../components/layouts/MyFeedsLayout";
+import BtnPreviousIcon from "../../assets/icons/Btn_Previous.svg";
+import BtnNextIcon from "../../assets/icons/Btn_Next.svg";
+import FeedCard from "../../components/atoms/FeedCard";
+import "../../styles/Paginate.css";
+import ReactPaginate from "react-paginate";
+import styles from "../../styles/FeedsPage.module.css";
+import { fetchUserTalesByNickname } from "../../services/userFeeds.service";
+import type { TaleResponseDto } from "../../services/myFeed.service";
 
-interface UserFeedsPageProps {
-  nickname?: string; // 특정 유저의 닉네임
-}
+const UserFeedsPage: React.FC = () => {
+  const { nickname = "" } = useParams<{ nickname: string }>();
 
-const UserFeedsPage: React.FC<UserFeedsPageProps> = ({
-  nickname = "사용자", // 기본값
-}) => {
+  const [tales, setTales] = useState<TaleResponseDto[]>([]);
+  const [totalPages, setTotalPages] = useState(0);
+  const [currentPage, setCurrentPage] = useState(0); // 0-based for UI
+  const [selectedTopic, setSelectedTopic] = useState<number | null>(null);
+  const [subjectId, setSubjectId] = useState<number | undefined>(undefined);
+  const [sort, setSort] = useState<
+    "popular" | "latest" | "following" | undefined
+  >(undefined);
+
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      const res = await fetchUserTalesByNickname(nickname, {
+        sort,
+        subject_id: subjectId,
+        page: currentPage + 1, // backend 1-based
+      });
+      if (!mounted) return;
+      setTales(res.data.content);
+      setTotalPages(res.data.totalPages);
+    })();
+    return () => {
+      mounted = false;
+    };
+  }, [nickname, sort, subjectId, currentPage]);
+
+  const PAGE_COUNT = totalPages;
+
+  const handlePageClick = (selectedItem: { selected: number }) => {
+    setCurrentPage(selectedItem.selected);
+  };
+  const goToPrev = () => {
+    if (currentPage > 0) {
+      setCurrentPage(currentPage - 1);
+    }
+  };
+  const goToNext = () => {
+    if (currentPage < PAGE_COUNT - 1) {
+      setCurrentPage(currentPage + 1);
+    }
+  };
+
+  const handleSetSelectedTopic = (topic: number | null) => {
+    setSelectedTopic(topic ?? 0);
+  };
+  const handleSetSort = (s?: string) => {
+    if (
+      s === undefined ||
+      s === "popular" ||
+      s === "latest" ||
+      s === "following"
+    ) {
+      setSort(s as typeof sort);
+    }
+  };
+
   return (
-    <CommunityLayout pageTitle={`${nickname}의 피드`}>
-      <div style={{ padding: "2rem", textAlign: "center" }}>
-        <h1>{nickname}의 피드</h1>
-        <p>{nickname}님의 활동과 작품을 확인해보세요!</p>
-
-        <div
-          style={{
-            marginTop: "2rem",
-            padding: "1rem",
-            border: "1px dashed #ccc",
-            borderRadius: "8px",
-          }}
-        >
-          <p>TODO: 유저 피드 기능 구현</p>
-          <ul
-            style={{ textAlign: "left", maxWidth: "400px", margin: "0 auto" }}
+    <MyFeedsLayout
+      pageTitle={`${nickname}의 그림책 방`}
+      leftSidebar={
+        currentPage > 0 ? (
+          <button
+            onClick={goToPrev}
+            aria-label="이전 페이지"
+            style={{
+              background: "none",
+              border: "none",
+              padding: 0,
+              cursor: "pointer",
+            }}
           >
-            <li>{nickname}님의 활동 타임라인</li>
-            <li>작품별 상세 보기</li>
-            <li>좋아요 및 댓글 기록</li>
-            <li>팔로우/언팔로우</li>
-            <li>개인 메시지 보내기</li>
-            <li>작품 공유하기</li>
-          </ul>
+            <img
+              src={BtnPreviousIcon}
+              alt="이전"
+              style={{ width: "48px", height: "48px" }}
+            />
+          </button>
+        ) : null
+      }
+      rightSidebar={
+        currentPage < PAGE_COUNT - 1 ? (
+          <button
+            onClick={goToNext}
+            aria-label="다음 페이지"
+            style={{
+              background: "none",
+              border: "none",
+              padding: 0,
+              cursor: "pointer",
+            }}
+          >
+            <img
+              src={BtnNextIcon}
+              alt="다음"
+              style={{ width: "48px", height: "48px" }}
+            />
+          </button>
+        ) : null
+      }
+      footerItems={[
+        <ReactPaginate
+          key="pagination"
+          previousLabel={""}
+          nextLabel={""}
+          breakLabel={""}
+          pageCount={PAGE_COUNT}
+          marginPagesDisplayed={1}
+          pageRangeDisplayed={5}
+          onPageChange={handlePageClick}
+          containerClassName="pagination"
+          pageClassName="page"
+          activeClassName="active"
+          previousClassName="previous"
+          nextClassName="next"
+          breakClassName="break"
+          disabledClassName="disabled"
+          forcePage={currentPage}
+          renderOnZeroPageCount={null}
+        />,
+      ]}
+      selectedTopic={selectedTopic}
+      setSelectedTopic={handleSetSelectedTopic}
+      setSubjectId={setSubjectId}
+      setSort={handleSetSort}
+    >
+      <div className={styles.FeedsPageContainer}>
+        <div className={styles.grid}>
+          {tales.map((tale) => (
+            <Link
+              key={tale.taleId}
+              to={`/book/${tale.taleId}`}
+              state={{ from: "userfeeds" }}
+              style={{ textDecoration: "none", color: "inherit" }}
+            >
+              <FeedCard
+                imageUrl={tale.taleCover ?? ""}
+                title={tale.taleTitle}
+                date={tale.taleDate}
+                author={tale.nickname}
+                bookId={tale.taleId}
+              />
+            </Link>
+          ))}
         </div>
       </div>
-    </CommunityLayout>
+    </MyFeedsLayout>
   );
 };
 

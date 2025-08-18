@@ -1,30 +1,92 @@
-import React from "react";
+import React, { useState } from "react";
+import { Caption, TitleS } from "../../components/atoms/Typography";
+import styles from "../../styles/SignupPage.module.css";
+import {
+  SignupPasswordInput,
+  ResetPasswordInput,
+} from "../../components/atoms/Input";
+import RoundedPurpleButton from "../../components/atoms/RoundedPurpleButton";
+import TextButton from "../../components/atoms/TextButton";
 import ParentModeLayout from "../../components/layouts/ParentModeLayout";
 
 const SetPasswordPage: React.FC = () => {
   return (
-    <ParentModeLayout pageTitle="비밀번호 재설정">
-      <div style={{ padding: "2rem", textAlign: "center" }}>
-        <h1>비밀번호 재설정</h1>
-        <p>보호자 모드 접근을 위한 비밀번호를 설정하세요.</p>
-        <div
-          style={{
-            marginTop: "2rem",
-            padding: "1rem",
-            border: "1px dashed #ccc",
-            borderRadius: "8px",
-          }}
-        >
-          <p>TODO: 비밀번호 재설정 기능 구현</p>
-          <ul
-            style={{ textAlign: "left", maxWidth: "400px", margin: "0 auto" }}
+    <ParentModeLayout
+    pageTitle=""
+    showEditButton={false}>
+      <div className={styles.container}>
+        <div className={styles.overlay}/>
+        <div className={styles.content}>
+          
+        <div style={{ marginBottom: 100 }}>
+          <div className="page-title" style={{ marginBottom: 60 }}>
+            <TitleS className={styles.title}>비밀번호 재설정</TitleS>
+          </div>
+          
+          <div className={styles.rowContainer}>
+              <div className={styles.row}>
+                  <div className={styles.cellSmall}>
+                        <Caption className={styles.SignupEmailInput}
+                        style={{ fontSize: '20px' }}
+                        > 현재 
+                        <br/>
+                        비밀번호</Caption>
+                  </div>
+                  <div className={styles.cellLarge}>
+                        <ResetPasswordInput/>
+                  </div>
+                  <div className={styles.cellSmall}>
+                        <RoundedPurpleButton
+                          label="확인"
+                          type="button"
+                          className={styles.duplicateCheckButton}
+                        />
+                  </div>
+              </div>
+              <div className={styles.row}>
+                  <div className={styles.cellSmall}>
+                      <Caption
+                        className={styles.PasswordConfirmInput}
+                        style={{ fontSize: '20px' }}
+                      >비밀번호</Caption>
+                  </div>
+                  <div className={styles.cellLarge} style={{flex: 4}}>
+                      <SignupPasswordInput style={{ 
+                        justifyContent:"center"
+                        }}/>
+                  </div>
+              </div>
+              <div className={styles.row}>
+                  <div className={styles.cellSmall}>
+                      <div className={styles.cellContent}>
+                        <Caption className={styles.PasswordConfirmInput}
+                        style={{ fontSize: '20px' }}>
+                          비밀번호
+                          <br />
+                          확인
+                        </Caption>
+                      </div>
+                  </div>
+                  <div className={styles.cellLarge} style={{flex: 4}}>
+                      <SignupPasswordInput style={{ 
+                        justifyContent:"center"
+                        }}/>
+                  </div>
+              </div>
+          </div>
+        </div>
+          <button
+            type="submit"
+            onClick={() => (window.location.href = "/onboarding/register")}
+            className={styles.nextButton}
           >
-            <li>현재 비밀번호 확인</li>
-            <li>새 비밀번호 입력</li>
-            <li>비밀번호 확인</li>
-            <li>보안 질문 설정</li>
-            <li>변경 완료 확인</li>
-          </ul>
+            <TextButton
+              label="완료"
+              type="submit"
+              onClick={() => window.location.href = '/onboarding/complete'}
+              className={styles.nextButton}
+            />
+          </button>
         </div>
       </div>
     </ParentModeLayout>

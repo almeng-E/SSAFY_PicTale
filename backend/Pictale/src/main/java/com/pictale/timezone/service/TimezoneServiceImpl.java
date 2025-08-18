@@ -3,7 +3,7 @@ package com.pictale.timezone.service;
 import com.pictale.common.exception.ErrorCode;
 import com.pictale.common.exception.NotFoundException;
 import com.pictale.timezone.domain.Timezone;
-import com.pictale.timezone.dto.TimezoneResponseDto;
+import com.pictale.timezone.dto.response.TimezoneResponseDto;
 import com.pictale.timezone.repository.TimezoneRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

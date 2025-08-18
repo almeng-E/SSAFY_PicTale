@@ -3,6 +3,7 @@ package com.pictale.scene.service;
 import com.pictale.element.domain.Element;
 import com.pictale.element.dto.response.ElementResponseDto;
 import com.pictale.element.repository.ElementRepository;
+import com.pictale.scenario.exception.ScenarioNotFoundException;
 import com.pictale.scene.domain.Scene;
 import com.pictale.scene.dto.request.SceneCreateRequestDto;
 import com.pictale.scene.dto.request.SceneDeleteRequestDto;
@@ -34,7 +35,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-@Transactional
+@Transactional(readOnly = true)
 public class SceneServiceImpl implements SceneService {
 
     private final SceneRepository sceneRepository;
@@ -45,9 +46,10 @@ public class SceneServiceImpl implements SceneService {
     private final ScenarioRepository scenarioRepository;
 
     @Override
-    public void createScene(SceneCreateRequestDto requestDto) {
+    @Transactional
+    public Long createScene(SceneCreateRequestDto requestDto) {
         Scenario scenario = scenarioRepository.findById(requestDto.getScenarioId())
-                .orElseThrow(() -> new IllegalArgumentException("해당 시나리오가 존재하지 않습니다."));
+                .orElseThrow(ScenarioNotFoundException::new);
 
         Place place = placeRepository.findById(requestDto.getPlaceId())
                 .orElseThrow(() -> new IllegalArgumentException("해당 장소가 존재하지 않습니다."));
@@ -55,18 +57,25 @@ public class SceneServiceImpl implements SceneService {
         Timezone timezone = timezoneRepository.findById(requestDto.getTimezoneId())
                 .orElseThrow(() -> new IllegalArgumentException("해당 시간대가 존재하지 않습니다."));
 
-        Scene scene = new Scene(
-                requestDto.getSceneSeq(),
-                timezone,
-                place,
-                scenario
-        );
+        Long scenarioId = scenario.getScenarioId();
+        Long maxSeq = sceneRepository.findMaxSceneSeqByScenarioId(scenarioId);
+        long currentMax = (maxSeq == null) ? 0L : maxSeq;
 
+        Long desired = requestDto.getSceneSeq();
+        long insertSeq = (desired == null)
+                ? currentMax + 1
+                : Math.max(1L, Math.min(desired, currentMax + 1));
+
+        if (insertSeq <= currentMax) {
+            sceneRepository.shiftRightFrom(scenarioId, insertSeq);
+        }
+
+        Scene scene = new Scene(scenario, place, timezone, insertSeq);
         sceneRepository.save(scene);
+        return scene.getSceneId();
     }
 
     @Override
-    @Transactional(readOnly = true)
     public SceneResponseDto getScene(Long sceneId) {
         Scene scene = sceneRepository.findById(sceneId)
                 .orElseThrow(SceneNotFoundException::new);
@@ -97,6 +106,7 @@ public class SceneServiceImpl implements SceneService {
     }
 
     @Override
+    @Transactional
     public void updateScene(SceneUpdateRequestDto requestDto) {
         Scene scene = sceneRepository.findById(requestDto.getSceneId())
                 .orElseThrow(SceneNotFoundException::new);
@@ -111,11 +121,24 @@ public class SceneServiceImpl implements SceneService {
     }
 
     @Override
+    @Transactional
     public void deleteScene(SceneDeleteRequestDto requestDto) {
-        Scene scene = sceneRepository.findById(requestDto.getSceneId())
-                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 장면입니다."));
+        Scene target = sceneRepository.findById(requestDto.getSceneId())
+                .orElseThrow(SceneNotFoundException::new);
 
-        sceneRepository.delete(scene);
+        Long sceneId   = target.getSceneId();
+        Long scenarioId = target.getScenario().getScenarioId();
+        Long deletedSeq = target.getSceneSeq();
+
+        List<Long> sentenceIds = sentenceRepository.findIdsBySceneId(sceneId);
+
+        if (!sentenceIds.isEmpty()) {
+            elementRepository.deleteBySentence_SentenceIdIn(sentenceIds);
+            sentenceRepository.deleteByScene_SceneId(sceneId);
+        }
+
+        sceneRepository.delete(target);
+        sceneRepository.compactSeqAfterDelete(scenarioId, deletedSeq);
     }
 
 }

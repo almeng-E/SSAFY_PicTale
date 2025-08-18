@@ -71,6 +71,8 @@ public class KakaoOAuthServiceImpl implements KakaoOAuthService {
 
         Map<String, Object> kakaoAccount = (Map<String, Object>) userInfoResponse.getBody().get("kakao_account");
         String email = (String) kakaoAccount.get("email");
+        email = email.trim().toLowerCase();
+
         Long kakaoId = Long.valueOf(userInfoResponse.getBody().get("id").toString());
         Map<String, Object> profile = (Map<String, Object>) kakaoAccount.get("profile");
         String kakaoNickname = (String) profile.get("nickname");
@@ -103,7 +105,7 @@ public class KakaoOAuthServiceImpl implements KakaoOAuthService {
     @Override
     public LoginResponseDto kakaoRegist(KakaoUserRegistReqeustDto kakaoUserRegistReqeustDto) {
         User user = new User(
-                kakaoUserRegistReqeustDto.getEmail(),
+                kakaoUserRegistReqeustDto.getEmail().trim().toLowerCase(),
                 kakaoUserRegistReqeustDto.getUserName(),
                 kakaoUserRegistReqeustDto.getOauthProvider(),
                 kakaoUserRegistReqeustDto.getKakaoId(),
@@ -111,7 +113,8 @@ public class KakaoOAuthServiceImpl implements KakaoOAuthService {
                 kakaoUserRegistReqeustDto.getBirthday()
                 );
         userRepository.save(user);
-        String accessToken = jwtTokenProvider.createAccessToken(user.getEmail(),false);
+        userRepository.flush();
+        String accessToken = jwtTokenProvider.createAccessToken(user.getEmail(),user.isRole());
         String refreshToken = jwtTokenProvider.createRefreshToken();
 
         refreshTokenRepository.save(new RefreshToken(user.getEmail(),refreshToken));

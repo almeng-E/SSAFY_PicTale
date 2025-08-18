@@ -2,7 +2,9 @@ package com.pictale.sentence.service;
 
 import com.pictale.element.domain.Element;
 import com.pictale.element.dto.response.ElementResponseDto;
+import com.pictale.element.repository.ElementRepository;
 import com.pictale.scene.domain.Scene;
+import com.pictale.scene.exception.SceneNotFoundException;
 import com.pictale.scene.repository.SceneRepository;
 
 import com.pictale.sentence.domain.Sentence;
@@ -11,6 +13,7 @@ import com.pictale.sentence.dto.request.SentenceDeleteRequestDto;
 import com.pictale.sentence.dto.request.SentenceUpdateRequestDto;
 import com.pictale.sentence.dto.response.SentenceListResponseDto;
 import com.pictale.sentence.dto.response.SentenceResponseDto;
+import com.pictale.sentence.exception.SentenceNotFoundException;
 import com.pictale.sentence.repository.SentenceRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -20,17 +23,19 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
-@Transactional
+@Transactional(readOnly = true)
 @RequiredArgsConstructor
 public class SentenceServiceImpl implements SentenceService{
 
+    private final ElementRepository elementRepository;
     private final SentenceRepository sentenceRepository;
     private final SceneRepository sceneRepository;
 
     @Override
+    @Transactional
     public Long createSentence(SentenceCreateRequestDto requestDto) {
         Scene scene = sceneRepository.findById(requestDto.getSceneId())
-                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 scene_id입니다."));
+                .orElseThrow(SceneNotFoundException::new);
 
         Long maxSeq = sentenceRepository.findMaxSentenceSeqBySceneId(scene.getSceneId())
                 .orElse(0L);
@@ -41,13 +46,12 @@ public class SentenceServiceImpl implements SentenceService{
     }
 
     @Override
-    @Transactional(readOnly = true)
     public SentenceListResponseDto getSentencesBySceneId(Long sceneId) {
         List<Sentence> sentenceList = sentenceRepository.findByScene_SceneIdOrderBySentenceSeqAsc(sceneId);
 
         List<SentenceResponseDto> responseList = sentenceList.stream()
                 .map(sentence -> {
-                    List<Element> elements = sentence.getElements(); // ★ 이건 Sentence 엔티티에 getElements()가 있어야 함
+                    List<Element> elements = sentence.getElements();
                     List<ElementResponseDto> elementDtos = elements.stream()
                             .map(e -> new ElementResponseDto(e.getWord(), e.getWordSeq()))
                             .toList();
@@ -60,9 +64,10 @@ public class SentenceServiceImpl implements SentenceService{
     }
 
     @Override
+    @Transactional
     public void updateSentenceSeq(SentenceUpdateRequestDto requestDto) {
         Sentence sentence = sentenceRepository.findById(requestDto.getSentenceId())
-                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 sentence_id입니다."));
+                .orElseThrow(SentenceNotFoundException::new);
 
         Long sceneId = sentence.getScene().getSceneId();
         List<Sentence> sentenceList = sentenceRepository.findByScene_SceneIdOrderBySentenceSeqAsc(sceneId);
@@ -79,10 +84,17 @@ public class SentenceServiceImpl implements SentenceService{
     }
 
     @Override
+    @Transactional
     public void deleteSentence(SentenceDeleteRequestDto requestDto) {
-        Sentence sentence = sentenceRepository.findById(requestDto.getSentenceId())
-                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 sentence_id입니다."));
+        Sentence target = sentenceRepository.findById(requestDto.getSentenceId())
+                .orElseThrow(SentenceNotFoundException::new);
 
-        sentenceRepository.delete(sentence);
+        Long sentenceId = target.getSentenceId();
+        Long sceneId = target.getScene().getSceneId();
+        Long deletedSeq = target.getSentenceSeq();
+
+        elementRepository.deleteBySentence_SentenceId(sentenceId);
+        sentenceRepository.delete(target);
+        sentenceRepository.compactSeqAfterDelete(sceneId, deletedSeq);
     }
 }

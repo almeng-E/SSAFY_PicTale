@@ -41,6 +41,11 @@ export interface SelectionContextType {
   ) => void;
   cancelWordSelection: () => void;
 
+  // 페이지별 배경 선택 플로우 관리
+  startPageBackgroundSelection: (pageId: string, returnPath: string) => void;
+  completePageBackgroundSelection: () => void;
+  cancelPageBackgroundSelection: () => void;
+
   // 유틸리티
   clearSelections: () => void;
   getSelectionsSummary: () => string[];
